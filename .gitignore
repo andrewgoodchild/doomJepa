@@ -2,7 +2,7 @@ ext/
 __pycache__/
 *.pyc
 .env
-results/coreml/compiled/
+results/coreml/compiled
 *.mlpackage
 *.mlmodelc
 *.pt
