@@ -1,0 +1,1717 @@
+{
+ "what": "J2a planning latency, untrained weights (docs/PREREG.md)",
+ "machine": "Mac Studio M5 Max 64 GB",
+ "planning_call": {
+  "samples": 64,
+  "iterations": 3,
+  "horizon_tics": 16,
+  "context": 4
+ },
+ "pass_line_ms": 250,
+ "engine_baseline": {
+  "tics": 3072,
+  "median_ms": 126.64,
+  "p95_ms": 129.59,
+  "n": 5
+ },
+ "measurements": [
+  {
+   "name": "unrolled_plain_T12_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 1.6,
+   "plan": {
+    "median_ms": 226.99,
+    "p95_ms": 228.27,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 74.62,
+    "p95_ms": 75.6,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.95,
+    "p95_ms": 2.12,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:10:31",
+   "wall_s": 12.5
+  },
+  {
+   "name": "unrolled_plain_T12_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 139.89,
+    "p95_ms": 163.54,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 45.22,
+    "p95_ms": 57.81,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.96,
+    "p95_ms": 8.05,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "115% a system process (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:10:40",
+   "wall_s": 8.2
+  },
+  {
+   "name": "unrolled_plain_T12_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.3,
+   "plan": {
+    "median_ms": 552.76,
+    "p95_ms": 554.93,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 182.44,
+    "p95_ms": 184.91,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.57,
+    "p95_ms": 6.03,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:11:07",
+   "wall_s": 26.9
+  },
+  {
+   "name": "unrolled_ane_T12_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 257.96,
+    "p95_ms": 258.86,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 84.39,
+    "p95_ms": 85.46,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.95,
+    "p95_ms": 1.98,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "81% a job of another project (command line removed for publication)",
+    "81% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:11:20",
+   "wall_s": 13.0
+  },
+  {
+   "name": "unrolled_ane_T12_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.2,
+   "plan": {
+    "median_ms": 79.45,
+    "p95_ms": 79.73,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 25.78,
+    "p95_ms": 25.96,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.62,
+    "p95_ms": 1.66,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:11:32",
+   "wall_s": 12.4
+  },
+  {
+   "name": "unrolled_ane_T12_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.1,
+   "plan": {
+    "median_ms": 693.52,
+    "p95_ms": 695.0,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 229.34,
+    "p95_ms": 237.33,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.44,
+    "p95_ms": 5.99,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "102% a system process (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:12:05",
+   "wall_s": 33.3
+  },
+  {
+   "name": "step_plain_T12_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 12.9,
+   "plan": {
+    "median_ms": 242.52,
+    "p95_ms": 244.98,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 79.78,
+    "p95_ms": 81.22,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.99,
+    "p95_ms": 2.28,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "96% a job of another project (command line removed for publication)",
+    "96% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:12:39",
+   "wall_s": 34.0
+  },
+  {
+   "name": "step_plain_T12_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 165.46,
+    "p95_ms": 187.11,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 51.08,
+    "p95_ms": 64.65,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 6.12,
+    "p95_ms": 9.24,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:12:48",
+   "wall_s": 9.1
+  },
+  {
+   "name": "step_plain_T12_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 571.46,
+    "p95_ms": 574.28,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 188.61,
+    "p95_ms": 190.2,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.64,
+    "p95_ms": 5.87,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:13:16",
+   "wall_s": 27.1
+  },
+  {
+   "name": "unrolled_plain_T12_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 225.6,
+   "plan": {
+    "median_ms": 894.33,
+    "p95_ms": 895.73,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 297.52,
+    "p95_ms": 300.12,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.96,
+    "p95_ms": 2.0,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "74% a job of another project (command line removed for publication)",
+    "74% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 09:21:01",
+   "wall_s": 465.6
+  },
+  {
+   "name": "unrolled_plain_T12_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 2.2,
+   "plan": {
+    "median_ms": 503.2,
+    "p95_ms": 538.97,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 161.19,
+    "p95_ms": 189.13,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 6.54,
+    "p95_ms": 9.02,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:03:46",
+   "wall_s": 43.4
+  },
+  {
+   "name": "unrolled_plain_T12_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 2.1,
+   "plan": {
+    "median_ms": 2079.16,
+    "p95_ms": 2190.82,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 690.61,
+    "p95_ms": 692.65,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.18,
+    "p95_ms": 5.32,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:05:25",
+   "wall_s": 98.8
+  },
+  {
+   "name": "unrolled_ane_T12_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 583.4,
+   "plan": {
+    "median_ms": 1034.56,
+    "p95_ms": 1037.52,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 344.06,
+    "p95_ms": 344.09,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.07,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "89% a job of another project (command line removed for publication)",
+    "88% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:16:51",
+   "wall_s": 685.9
+  },
+  {
+   "name": "unrolled_ane_T12_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 2.4,
+   "plan": {
+    "median_ms": 300.99,
+    "p95_ms": 301.15,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 99.63,
+    "p95_ms": 99.88,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.6,
+    "p95_ms": 1.66,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:17:20",
+   "wall_s": 28.5
+  },
+  {
+   "name": "unrolled_ane_T12_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 2.0,
+   "plan": {
+    "median_ms": 2776.63,
+    "p95_ms": 2779.9,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 924.59,
+    "p95_ms": 925.81,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.16,
+    "p95_ms": 5.39,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:19:32",
+   "wall_s": 132.4
+  },
+  {
+   "name": "step_plain_T12_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 11.9,
+   "plan": {
+    "median_ms": 930.63,
+    "p95_ms": 931.73,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 309.45,
+    "p95_ms": 309.74,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.02,
+    "p95_ms": 2.04,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:20:35",
+   "wall_s": 62.7
+  },
+  {
+   "name": "step_plain_T12_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 219.94,
+    "p95_ms": 220.68,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 72.86,
+    "p95_ms": 73.27,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.59,
+    "p95_ms": 1.62,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:20:46",
+   "wall_s": 11.6
+  },
+  {
+   "name": "step_plain_T12_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 12,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 2090.54,
+    "p95_ms": 2095.59,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 696.42,
+    "p95_ms": 698.83,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.21,
+    "p95_ms": 5.36,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:22:21",
+   "wall_s": 94.2
+  },
+  {
+   "name": "unrolled_plain_T48_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 1086.39,
+    "p95_ms": 1086.65,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 361.41,
+    "p95_ms": 361.45,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.06,
+    "p95_ms": 2.12,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "91% a job of another project (command line removed for publication)",
+    "92% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:23:10",
+   "wall_s": 49.5
+  },
+  {
+   "name": "unrolled_plain_T48_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 162.03,
+    "p95_ms": 162.14,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 53.34,
+    "p95_ms": 53.4,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.6,
+    "p95_ms": 1.64,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:23:19",
+   "wall_s": 9.2
+  },
+  {
+   "name": "unrolled_plain_T48_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.1,
+   "plan": {
+    "median_ms": 2325.35,
+    "p95_ms": 2330.1,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 773.83,
+    "p95_ms": 775.14,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.12,
+    "p95_ms": 5.34,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:25:04",
+   "wall_s": 105.0
+  },
+  {
+   "name": "unrolled_ane_T48_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 508.6,
+   "plan": {
+    "median_ms": 1038.14,
+    "p95_ms": 1038.27,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 345.28,
+    "p95_ms": 345.35,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.05,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "87% a job of another project (command line removed for publication)",
+    "87% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:34:43",
+   "wall_s": 578.4
+  },
+  {
+   "name": "unrolled_ane_T48_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.2,
+   "plan": {
+    "median_ms": 322.21,
+    "p95_ms": 325.08,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 107.98,
+    "p95_ms": 108.67,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.23,
+    "p95_ms": 2.48,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:35:01",
+   "wall_s": 18.1
+  },
+  {
+   "name": "unrolled_ane_T48_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.1,
+   "plan": {
+    "median_ms": 2419.05,
+    "p95_ms": 2425.9,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 803.31,
+    "p95_ms": 805.43,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.13,
+    "p95_ms": 5.34,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:36:50",
+   "wall_s": 109.5
+  },
+  {
+   "name": "step_plain_T48_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 28.2,
+   "plan": {
+    "median_ms": 1110.86,
+    "p95_ms": 1112.66,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 369.52,
+    "p95_ms": 369.61,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.04,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:38:32",
+   "wall_s": 101.2
+  },
+  {
+   "name": "step_plain_T48_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 192.66,
+    "p95_ms": 193.36,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 63.69,
+    "p95_ms": 64.08,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.61,
+    "p95_ms": 2.08,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:38:42",
+   "wall_s": 10.1
+  },
+  {
+   "name": "step_plain_T48_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 2358.52,
+    "p95_ms": 2364.55,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 784.47,
+    "p95_ms": 786.06,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.14,
+    "p95_ms": 5.29,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:40:28",
+   "wall_s": 106.0
+  },
+  {
+   "name": "unrolled_plain_T48_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 4333.56,
+    "p95_ms": 4334.65,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 1443.72,
+    "p95_ms": 1443.76,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.04,
+    "p95_ms": 2.07,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "88% a job of another project (command line removed for publication)",
+    "87% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:41:53",
+   "wall_s": 85.4
+  },
+  {
+   "name": "unrolled_plain_T48_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 629.65,
+    "p95_ms": 630.18,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 209.15,
+    "p95_ms": 209.3,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.61,
+    "p95_ms": 1.65,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:42:37",
+   "wall_s": 43.9
+  },
+  {
+   "name": "unrolled_plain_T48_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 1.9,
+   "plan": {
+    "median_ms": 8828.8,
+    "p95_ms": 8838.93,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 2939.03,
+    "p95_ms": 2942.46,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 5.18,
+    "p95_ms": 5.3,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 10:45:33",
+   "wall_s": 176.2
+  },
+  {
+   "name": "unrolled_ane_T48_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T48_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T48_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "step_plain_T48_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 27.1,
+   "plan": {
+    "median_ms": 4431.24,
+    "p95_ms": 4434.64,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 1476.3,
+    "p95_ms": 1477.02,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.04,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "90% a job of another project (command line removed for publication)",
+    "90% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 11:47:50",
+   "wall_s": 136.5
+  },
+  {
+   "name": "step_plain_T48_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 764.31,
+    "p95_ms": 767.22,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 254.05,
+    "p95_ms": 254.58,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.84,
+    "p95_ms": 2.08,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 11:48:26",
+   "wall_s": 35.5
+  },
+  {
+   "name": "step_plain_T48_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 48,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 9471.86,
+    "p95_ms": 9479.47,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 3155.22,
+    "p95_ms": 3158.04,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 5.18,
+    "p95_ms": 5.36,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 11:50:11",
+   "wall_s": 105.7
+  },
+  {
+   "name": "unrolled_plain_T192_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 174.3,
+   "plan": {
+    "median_ms": 8111.49,
+    "p95_ms": 8111.9,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 2703.03,
+    "p95_ms": 2703.13,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.02,
+    "p95_ms": 2.06,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "90% a job of another project (command line removed for publication)",
+    "89% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 11:57:37",
+   "wall_s": 445.8
+  },
+  {
+   "name": "unrolled_plain_T192_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 736.33,
+    "p95_ms": 738.05,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 244.8,
+    "p95_ms": 244.96,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.61,
+    "p95_ms": 1.68,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 11:58:12",
+   "wall_s": 35.0
+  },
+  {
+   "name": "unrolled_plain_T192_k4",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 1.0,
+   "plan": {
+    "median_ms": 13351.91,
+    "p95_ms": 13355.5,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 4455.25,
+    "p95_ms": 4456.95,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 5.17,
+    "p95_ms": 5.33,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "100% a job of another project (command line removed for publication)",
+    "100% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 12:00:41",
+   "wall_s": 148.9
+  },
+  {
+   "name": "unrolled_ane_T192_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T192_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T192_k4",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "step_plain_T192_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_NE",
+   "load_s": 42.7,
+   "plan": {
+    "median_ms": 8222.9,
+    "p95_ms": 8230.45,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 2740.15,
+    "p95_ms": 2740.34,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.06,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "92% a job of another project (command line removed for publication)",
+    "91% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 13:04:32",
+   "wall_s": 230.1
+  },
+  {
+   "name": "step_plain_T192_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 836.8,
+    "p95_ms": 838.2,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 278.08,
+    "p95_ms": 278.45,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.62,
+    "p95_ms": 1.66,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 13:05:10",
+   "wall_s": 38.7
+  },
+  {
+   "name": "step_plain_T192_k4",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 4,
+   "steps": 4,
+   "units": "CPU_ONLY",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 13414.68,
+    "p95_ms": 13420.55,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 4476.54,
+    "p95_ms": 4479.2,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 5.24,
+    "p95_ms": 5.38,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 13:07:39",
+   "wall_s": 149.2
+  },
+  {
+   "name": "unrolled_plain_T192_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_plain_T192_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 1.5,
+   "plan": {
+    "median_ms": 2938.64,
+    "p95_ms": 2953.84,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 990.1,
+    "p95_ms": 1005.94,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.68,
+    "p95_ms": 1.75,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "100% a system process (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 13:30:11",
+   "wall_s": 151.0
+  },
+  {
+   "name": "unrolled_plain_T192_k1",
+   "mode": "unrolled",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 1.8,
+   "plan": {
+    "median_ms": 51319.47,
+    "p95_ms": 51661.41,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 17100.29,
+    "p95_ms": 17108.85,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 5.18,
+    "p95_ms": 5.31,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "99% a system process (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)",
+    "99% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 13:39:40",
+   "wall_s": 569.4
+  },
+  {
+   "name": "unrolled_ane_T192_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T192_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "unrolled_ane_T192_k1",
+   "mode": "unrolled",
+   "layout": "ane",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "failed": "timeout after 1200 s",
+   "wall_s": 1200.0
+  },
+  {
+   "name": "step_plain_T192_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_NE",
+   "load_s": 43.0,
+   "plan": {
+    "median_ms": 32866.25,
+    "p95_ms": 32867.06,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 10954.36,
+    "p95_ms": 10954.53,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 2.03,
+    "p95_ms": 2.05,
+    "n": 30
+   },
+   "placement": {
+    "NeuralEngine": 1.0
+   },
+   "heavy": [
+    "97% a job of another project (command line removed for publication)",
+    "96% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 14:46:53",
+   "wall_s": 432.9
+  },
+  {
+   "name": "step_plain_T192_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_AND_GPU",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 3316.32,
+    "p95_ms": 3318.02,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 1104.98,
+    "p95_ms": 1107.0,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 1.61,
+    "p95_ms": 1.64,
+    "n": 30
+   },
+   "placement": {
+    "GPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 14:47:59",
+   "wall_s": 65.7
+  },
+  {
+   "name": "step_plain_T192_k1",
+   "mode": "step",
+   "layout": "plain",
+   "tokens": 192,
+   "chunk": 1,
+   "steps": 16,
+   "units": "CPU_ONLY",
+   "load_s": 0.9,
+   "plan": {
+    "median_ms": 53565.83,
+    "p95_ms": 53598.41,
+    "n": 5
+   },
+   "rollout": {
+    "median_ms": 17863.62,
+    "p95_ms": 17868.83,
+    "n": 5
+   },
+   "encoder": {
+    "median_ms": 5.17,
+    "p95_ms": 5.31,
+    "n": 30
+   },
+   "placement": {
+    "CPU": 1.0
+   },
+   "heavy": [
+    "98% a job of another project (command line removed for publication)",
+    "98% a job of another project (command line removed for publication)"
+   ],
+   "training_beside": false,
+   "finite": true,
+   "time": "2026-11-10 14:57:50",
+   "wall_s": 590.7
+  }
+ ]
+}

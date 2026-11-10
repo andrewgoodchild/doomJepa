@@ -1,0 +1,146 @@
+# Lab notebook
+
+Newest last. Anything changed after seeing a result is logged here as such.
+
+## 2026-11-10
+
+- **Environment:** venv created at `/Volumes/Scratch/doomJepa/venv` (torch 2.7.0, torchvision 0.22.0, coremltools
+  9.0, vizdoom 1.3.2, numpy 2.2.6, lpips 0.1.4).
+- **DINOv2 weights not fetched yet:** `torch.hub.load('facebookresearch/dinov2', ...)` runs code downloaded from
+  GitHub and was blocked by the session's permission rules. `jepa/model.py` has a ViT-S/14 with DINOv2's shape
+  written here, which is enough for latency. Loading the pretrained weights into it (a state-dict file only, no
+  repo code) is still to do and needs the author's go-ahead for the download.
+- **Smoke test seen before the J2a pre-registration** (not a reading; a companion project's training run may have been
+  starting on the GPU): unrolled rollout graph, 12 tokens per frame, 4 steps of 4 tics, 64 samples, plain layout,
+  an earlier 29M predictor. One rollout call: CPU_AND_NE 75 ms, CPU_AND_GPU 16 ms, CPU_ONLY 172 ms, with all 1,273
+  operations placed on the Neural Engine. Consequence: the grid in `docs/PREREG.md` includes an ANE-layout variant,
+  and the predictor's AdaLN layers were narrowed to bring it to 23.4M (the proposal says about 20M).
+- **Proposal revised before any result** (review of 2026-11-10): J1 probes displacement in the player's frame
+  rather than absolute position; J3 renders start and goal by warping in the no-monsters engine and treats
+  open-loop replay as a ceiling; J2 is measured first with untrained weights. See the revision note at the top of
+  `docs/PROPOSAL.md`.
+- **J2a dry run, to validate the script (not a reading: a companion project's training run was on the GPU beside it):**
+  planning call on CPU_AND_NE at the smallest configuration (12 tokens, 4-tic steps), unrolled: plain layout 228 ms
+  median, ANE layout 259 ms, all operations on the Neural Engine. Engine baseline: the real engine steps the same
+  3,072 tics in about 130 ms. The registered grid was then started in the background (`ext/runs/j2a/grid.log`); it
+  waits for any training run to end before each measurement.
+- **J3 warp check (feasibility, MAP01, no monsters):** 200 part-b poses from each of the replay and random sources
+  reproduced by `warp` plus delta turns: position error median 0.6 units, max 1.3; angle error max 0.5 degrees. So
+  start and goal frames can be rendered from recorded poses as the revised proposal says. Whether every goal is
+  reachable in 10 s from its start (closed doors) is what the engine-oracle ceiling will show.
+- **J1 model-free baselines on test part a** (`jepa/probe.py`, `results/j1_baselines.json`): displacement error at 35
+  tics is about 100 units for copy-last on the random sources and 130–160 on the replays; dead reckoning from the
+  action history gets the replays down to 44–85 units but barely improves the random sources (91–95).
+- **Found while checking that: the random source has the player stuck a lot.** In MAP01–03 random, about 25 % of
+  frames with a movement key held show exactly zero motion (0.2–0.4 % in the replays), and 8–11 % of all random
+  frames belong to episodes that never leave a 16-unit box: the warp put the player somewhere it cannot move from.
+  The shared data is left as it is (read-only here, and a companion project trained on it). For this repo it means: the
+  recorder should reject stuck warps before MAP04/06 are recorded, and J1 on the random sources should be read with
+  the stuck episodes split out.
+- **Recorder changed before MAP04/06 are recorded:** `jepa/record.py` now cuts a random episode after 35 tics of a
+  held movement key with no motion and drops episodes that never got anywhere; it writes to `ext/data_jepa` by
+  default, refuses `ext/data` and refuses to overwrite a recording. On a 6,000-frame MAP04 test (deleted) the
+  zero-motion share of movement frames fell from about 25 % to 9 %.
+- **Chip bake-off, taken beside a companion project's training run on the GPU** (`ext/runs/j2a/beside_training.jsonl`;
+  not the registered J2a reading, which is still queued for a quiet machine). One planning call (3 x 64 samples x
+  16 tics), unrolled graph, plain layout, 23.4M predictor, median ms (p95):
+
+  | Tokens per frame, step | Neural Engine (Core ML) | GPU (Core ML) | GPU (PyTorch MPS, fp16) | NE compile |
+  |---|---|---|---|---|
+  | 12, 4 tics | 227 (229) | 120 (207) | 259 (283) | under 1 min |
+  | 48, 4 tics | 1,086 (1,088) | 372 (423) | 565 (603) | 5 min |
+  | 48, 1 tic | 4,328 (4,331) | 1,399 (1,455) | 2,147 (2,231) | 19 min |
+  | 192, 4 tics | not run | not run | 2,941 (3,064) | |
+
+  Real engine stepping the same 3,072 tics: 127 ms. Every operation was placed on the Neural Engine in the NE
+  runs, so this is the chip's speed on this graph, not a fallback.
+- **Decision (the author delegated it: "switch chips if you think it is worth it"): the planner moves to the GPU through
+  Core ML (CPU_AND_GPU).** The training run beside the measurements can only have slowed the GPU, and it still won
+  by 2–3x, with the gap growing with size; Neural Engine compiles of 5–19 minutes per graph would also slow every
+  iteration of the predictor. The Neural Engine stays free for the doomANE agent. This was decided before the clean
+  registered grid ran; that grid still runs as registered and is the J2a reading.
+- **What the switch does not fix:** on the GPU only the 12-token configuration is under the 250 ms line; 48 tokens
+  with 4-tic steps is at 372 ms contended. A 23M predictor with 64 samples is too heavy for 192 tokens on either
+  chip, so the predictor size and the planner's budget are the next things to settle, on clean numbers.
+- **Predictor size on the GPU, also beside the training run** (`ext/runs/j2a/gpu_sizes_beside_training.jsonl`;
+  exploration after the bake-off, not in the registered grid). Planning call, Core ML GPU, 4-tic steps, median ms
+  (p95): 48 tokens with 6 blocks x 384 wide (11.9M) 184 (267); 8 x 256 (7.4M) 162 (233); 4 x 256 (3.8M) 84 (135);
+  192 tokens with 4 x 256 (4.0M) 303 (359). So a GPU planner inside 250 ms looks reachable at 48 tokens per frame
+  with a 7–12M predictor, not at 192 tokens. To be repeated on a quiet machine before J1's predictor size is fixed.
+- **J2a registered reading (clean grid, no training run beside any measurement; `results/j2a_latency.json`).**
+  Planning call, median ms, 23.4M predictor:
+
+  | Tokens per frame, step | Neural Engine | GPU (Core ML) | CPU | Graph, layout of the best NE / GPU |
+  |---|---|---|---|---|
+  | 12, 4 tics | 227 | 79 | 553 | unrolled plain / unrolled ane |
+  | 12, 1 tic | 894 | 220 | 2,079 | unrolled plain / step plain |
+  | 48, 4 tics | 1,038 | 162 | 2,325 | unrolled ane / unrolled plain |
+  | 48, 1 tic | 4,334 | 630 | 8,829 | unrolled plain / unrolled plain |
+  | 192, 4 tics | 8,111 | 736 | 13,352 | unrolled plain / unrolled plain |
+  | 192, 1 tic | 32,866 | 2,939 | 51,319 | step plain / unrolled plain |
+
+  Engine baseline 127 ms. **Reading against the pre-registered line (250 ms on CPU_AND_NE): "pass with a smaller
+  model of the world", and only just:** the two plain-layout graphs at 12 tokens and 4-tic steps pass (227 and
+  243 ms); the ANE layout at the same size does not (258 ms); nothing larger is within a factor of 3. On the GPU
+  the line is met at 12 tokens (either step) and at 48 tokens with 4-tic steps (162 ms) with the full 23.4M
+  predictor. The GPU's lead grows from 1.6–3x at the smallest size to 7–11x at 48 and 192 tokens, which confirms
+  the chip decision taken earlier on the contended numbers.
+- **Failed, recorded as registered:** the ANE-layout unrolled graph at 48 tokens x 1 tic, 192 x 4 tics and 192 x
+  1 tic timed out (20 min) on all three compute units, so it never reached a chip; the plain unrolled graph at
+  192 x 1 tic timed out on the Neural Engine only. The ANE layout did not help the Neural Engine at any size it
+  ran, and helped the GPU only at 12 tokens.
+- **Consequence for J1:** train the predictor at 48 tokens per frame (8x6, DINOv2 tokens pooled 2x2) with 4-tic
+  steps on the GPU; the proposed size fits with about 90 ms to spare.
+
+## 2026-11-11
+
+- **DINOv2 weights fetched with the author's go-ahead:** the ViT-S/14 state-dict file alone, to
+  `ext/cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth` (88 MB, sha256 b938bf1b…f60cd9), loaded with
+  `weights_only=True` into the ViT written here (`jepa.model.load_dinov2`). Every tensor matched by name and shape;
+  the position embedding is resized from 37x37 to 12x16. The output has not been compared against Meta's own
+  code (which is what was blocked), so agreement with reference DINOv2 features is assumed, not verified.
+- **Encoder sanity check, seven MAP01 replay frames:** token norm about 47; mean patch cosine to a frame falls from
+  0.90 one tic later to 0.85 at 4 and 35 tics and 0.44 at 175 tics; the first principal component of one frame's
+  tokens splits floor from walls and sky. Nothing here was compared with pose.
+- **MAP04 and MAP06 random recorded** (170,000 frames each, `ext/data_jepa`) with the stuck-episode cut. All frames
+  were then encoded to 48-token latents (`jepa/encode.py`, `ext/runs/latents/dinov2s14_p2`, float16, about 50 GB
+  on Scratch).
+- **J1a pre-registered before any probe was trained** (`docs/PREREG.md`). One departure from the proposal, made
+  before any result: the reading uses a small nonlinear readout on the latent pair rather than a linear probe,
+  because a linear map of two latents cannot turn a displacement into the player's heading; the linear probe is
+  reported beside it.
+- **J1a registered reading** (`results/j1a_stage1.json`, part a for MAP01–03, all frames for MAP04/06).
+  - **Cost check: pass.** Agreement of latent distance with pose distance is 0.68–0.72 on all six MAP01–03 sources
+    (line 0.65), average 0.695 against 0.623 for pixel error; near band 0.67–0.75; rank correlation 0.40–0.51
+    against 0.04–0.44 for pixels. MAP04 0.69 and MAP06 0.70, so it holds on maps never seen.
+  - **Displacement probe: weak** (between the pass and stop lines). At 35 tics the registered head's position
+    error is 92–122 units against 108–157 for copy-last (ratio 0.68–0.95, line 0.5), and its angle error equals
+    copy-last (35–59 degrees against 34–61). No source is at or above copy-last on position, so the stop line is
+    not met. The head is worse than dead reckoning on every source, and at 1 tic it is no better than copy-last
+    on position (3.4–4.8 against 3.9–5.3). The linear probe is worse than copy-last everywhere, as expected.
+    MAP04/06 look the same as the MAP01–03 random sources (105–106 against 109–112), so what little it reads is
+    not map-bound.
+  - **Caveat on the instrument:** the head's training loss was still falling at 6,000 steps, and a head that joins
+    the two frames position by position cannot match content that has moved across the image, which is what a turn
+    does. So the weak reading may be the readout, not the latent.
+- **Exploration after that reading (not registered):** the same probe with a two-layer attention readout over both
+  frames' tokens, 15,000 steps (`python -m jepa.stage1 --explore`, `results/j1a_explore_attn.json`), to separate
+  the two explanations before deciding whether to continue.
+- **Result of the exploration (attention readout on true latent pairs; not the registered reading):**
+  - **8 tics:** position error 10–15 units on MAP01–03 against 31–42 for copy-last (0.27–0.50 of it) and below
+    dead reckoning on every source; angle error 3–7 degrees against 11–19. MAP04 16.4 and MAP06 19.4 against 31
+    (0.52 and 0.64).
+  - **35 tics:** position error 65–95 units against 108–157 for copy-last (0.48–0.83; only the MAP02 and MAP03
+    replays reach about half), level with dead reckoning on the random sources and worse than it on the MAP02/03
+    replays; angle error 22–51 degrees against 34–61. On MAP04/06 it is 97–100 against 110–112, worse than dead
+    reckoning (91–92).
+  - **1 tic:** 2.4–3.7 units against 3.9–5.3; better than copy-last, worse than the physics dead reckoner.
+  - **Reading of it (Claude's):** the registered head's weakness at 8 tics was the readout. At 35 tics a better
+    readout still cannot recover displacement from two true frames, so a pair of frames a second apart is not a
+    usable instrument at that horizon: after a second of the random policy the mean turn is about 60 degrees and
+    the two views share little. This says the 35-tic pair probe is a poor measure, not that the latent is poor; the
+    cost check, which is what the planner uses over those distances, passed.
+  - **Consequence proposed for J1 proper (to be pre-registered before the predictor is trained, the author to
+    confirm):** read the probe on predicted latents one step (4 tics) and two steps (8 tics) ahead, and get the
+    35-tic displacement by composing the 4-tic readings along the rollout, beside dead reckoning composed the same
+    way; keep the registered J1a reading ("weak") as it stands.

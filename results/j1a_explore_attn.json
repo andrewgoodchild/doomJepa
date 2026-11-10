@@ -1,0 +1,1709 @@
+{
+ "what": "J1a exploration after the registered reading: attention readout, 15,000 steps, lr 3e-4; part a and MAP04/06",
+ "probe": {
+  "MAP01_random": {
+   "1_tics": {
+    "copy_last": {
+     "n": 8383,
+     "pos_mean": 4.03,
+     "pos_median": 2.58,
+     "angle_mean": 2.55
+    },
+    "dead_reckoning": {
+     "n": 8383,
+     "pos_mean": 3.52,
+     "pos_median": 3.39,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 8383,
+     "pos_mean": 2.48,
+     "pos_median": 2.41,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8383,
+     "pos_mean": 3.1,
+     "pos_median": 2.02,
+     "angle_mean": 1.32
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 8383,
+      "pos_mean": 4.03,
+      "pos_median": 2.58,
+      "angle_mean": 2.55
+     },
+     "dead_reckoning": {
+      "n": 8383,
+      "pos_mean": 3.52,
+      "pos_median": 3.39,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 8383,
+      "pos_mean": 2.48,
+      "pos_median": 2.41,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 8383,
+      "pos_mean": 3.1,
+      "pos_median": 2.02,
+      "angle_mean": 1.32
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 8292,
+     "pos_mean": 31.37,
+     "pos_median": 20.71,
+     "angle_mean": 19.14
+    },
+    "dead_reckoning": {
+     "n": 8292,
+     "pos_mean": 26.32,
+     "pos_median": 24.84,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "n": 8292,
+     "pos_mean": 25.11,
+     "pos_median": 22.63,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8292,
+     "pos_mean": 14.12,
+     "pos_median": 9.83,
+     "angle_mean": 5.75
+    },
+    "physics_wrong_share": 0.333,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 2765,
+      "pos_mean": 56.67,
+      "pos_median": 63.66,
+      "angle_mean": 14.94
+     },
+     "dead_reckoning": {
+      "n": 2765,
+      "pos_mean": 45.1,
+      "pos_median": 43.37,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 2765,
+      "pos_mean": 46.05,
+      "pos_median": 41.0,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2765,
+      "pos_mean": 20.19,
+      "pos_median": 14.85,
+      "angle_mean": 5.84
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 5527,
+      "pos_mean": 18.71,
+      "pos_median": 12.45,
+      "angle_mean": 21.24
+     },
+     "dead_reckoning": {
+      "n": 5527,
+      "pos_mean": 16.92,
+      "pos_median": 14.75,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 5527,
+      "pos_mean": 14.63,
+      "pos_median": 13.02,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 5527,
+      "pos_mean": 11.07,
+      "pos_median": 8.21,
+      "angle_mean": 5.71
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 7941,
+     "pos_mean": 114.94,
+     "pos_median": 91.98,
+     "angle_mean": 61.01
+    },
+    "dead_reckoning": {
+     "n": 7941,
+     "pos_mean": 92.42,
+     "pos_median": 83.61,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "n": 7941,
+     "pos_mean": 93.25,
+     "pos_median": 84.2,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 7941,
+     "pos_mean": 94.92,
+     "pos_median": 76.07,
+     "angle_mean": 46.85
+    },
+    "physics_wrong_share": 0.868,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 6893,
+      "pos_mean": 126.18,
+      "pos_median": 108.11,
+      "angle_mean": 59.92
+     },
+     "dead_reckoning": {
+      "n": 6893,
+      "pos_mean": 102.92,
+      "pos_median": 94.44,
+      "angle_mean": 0.09
+     },
+     "physics": {
+      "n": 6893,
+      "pos_mean": 104.28,
+      "pos_median": 93.74,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 6893,
+      "pos_mean": 99.07,
+      "pos_median": 79.81,
+      "angle_mean": 47.44
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 1048,
+      "pos_mean": 41.06,
+      "pos_median": 28.1,
+      "angle_mean": 68.18
+     },
+     "dead_reckoning": {
+      "n": 1048,
+      "pos_mean": 23.36,
+      "pos_median": 22.37,
+      "angle_mean": 0.11
+     },
+     "physics": {
+      "n": 1048,
+      "pos_mean": 20.72,
+      "pos_median": 22.13,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 1048,
+      "pos_mean": 67.6,
+      "pos_median": 55.47,
+      "angle_mean": 42.98
+     }
+    }
+   }
+  },
+  "MAP01_replay": {
+   "1_tics": {
+    "copy_last": {
+     "n": 8482,
+     "pos_mean": 5.33,
+     "pos_median": 5.05,
+     "angle_mean": 2.28
+    },
+    "dead_reckoning": {
+     "n": 8482,
+     "pos_mean": 3.07,
+     "pos_median": 2.34,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 8482,
+     "pos_mean": 2.43,
+     "pos_median": 2.01,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8482,
+     "pos_mean": 3.66,
+     "pos_median": 2.65,
+     "angle_mean": 1.09
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 8482,
+      "pos_mean": 5.33,
+      "pos_median": 5.05,
+      "angle_mean": 2.28
+     },
+     "dead_reckoning": {
+      "n": 8482,
+      "pos_mean": 3.07,
+      "pos_median": 2.34,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 8482,
+      "pos_mean": 2.43,
+      "pos_median": 2.01,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 8482,
+      "pos_mean": 3.66,
+      "pos_median": 2.65,
+      "angle_mean": 1.09
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 8468,
+     "pos_mean": 41.9,
+     "pos_median": 38.77,
+     "angle_mean": 15.89
+    },
+    "dead_reckoning": {
+     "n": 8468,
+     "pos_mean": 23.15,
+     "pos_median": 17.25,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "n": 8468,
+     "pos_mean": 24.22,
+     "pos_median": 19.1,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8468,
+     "pos_mean": 13.51,
+     "pos_median": 10.38,
+     "angle_mean": 3.84
+    },
+    "physics_wrong_share": 0.245,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 2078,
+      "pos_mean": 80.69,
+      "pos_median": 82.55,
+      "angle_mean": 13.81
+     },
+     "dead_reckoning": {
+      "n": 2078,
+      "pos_mean": 49.93,
+      "pos_median": 46.56,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 2078,
+      "pos_mean": 53.95,
+      "pos_median": 50.2,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2078,
+      "pos_mean": 19.87,
+      "pos_median": 16.41,
+      "angle_mean": 4.85
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 6390,
+      "pos_mean": 29.28,
+      "pos_median": 27.97,
+      "angle_mean": 16.57
+     },
+     "dead_reckoning": {
+      "n": 6390,
+      "pos_mean": 14.44,
+      "pos_median": 12.17,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 6390,
+      "pos_mean": 14.56,
+      "pos_median": 12.65,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 6390,
+      "pos_mean": 11.44,
+      "pos_median": 8.93,
+      "angle_mean": 3.51
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 8414,
+     "pos_mean": 156.89,
+     "pos_median": 138.64,
+     "angle_mean": 45.77
+    },
+    "dead_reckoning": {
+     "n": 8414,
+     "pos_mean": 84.53,
+     "pos_median": 63.95,
+     "angle_mean": 0.06
+    },
+    "physics": {
+     "n": 8414,
+     "pos_mean": 90.46,
+     "pos_median": 67.83,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8414,
+     "pos_mean": 87.35,
+     "pos_median": 66.85,
+     "angle_mean": 33.41
+    },
+    "physics_wrong_share": 0.772,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 6495,
+      "pos_mean": 185.47,
+      "pos_median": 171.88,
+      "angle_mean": 43.54
+     },
+     "dead_reckoning": {
+      "n": 6495,
+      "pos_mean": 102.03,
+      "pos_median": 83.87,
+      "angle_mean": 0.06
+     },
+     "physics": {
+      "n": 6495,
+      "pos_mean": 111.24,
+      "pos_median": 91.98,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 6495,
+      "pos_mean": 94.71,
+      "pos_median": 74.04,
+      "angle_mean": 32.27
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 1919,
+      "pos_mean": 60.15,
+      "pos_median": 50.84,
+      "angle_mean": 53.32
+     },
+     "dead_reckoning": {
+      "n": 1919,
+      "pos_mean": 25.31,
+      "pos_median": 22.11,
+      "angle_mean": 0.07
+     },
+     "physics": {
+      "n": 1919,
+      "pos_mean": 20.13,
+      "pos_median": 21.44,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 1919,
+      "pos_mean": 62.45,
+      "pos_median": 48.7,
+      "angle_mean": 37.26
+     }
+    }
+   }
+  },
+  "MAP02_random": {
+   "1_tics": {
+    "copy_last": {
+     "n": 6751,
+     "pos_mean": 4.09,
+     "pos_median": 2.96,
+     "angle_mean": 2.38
+    },
+    "dead_reckoning": {
+     "n": 6751,
+     "pos_mean": 3.48,
+     "pos_median": 3.38,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 6751,
+     "pos_mean": 2.44,
+     "pos_median": 2.39,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 6751,
+     "pos_mean": 2.95,
+     "pos_median": 1.96,
+     "angle_mean": 1.35
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 6751,
+      "pos_mean": 4.09,
+      "pos_median": 2.96,
+      "angle_mean": 2.38
+     },
+     "dead_reckoning": {
+      "n": 6751,
+      "pos_mean": 3.48,
+      "pos_median": 3.38,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 6751,
+      "pos_mean": 2.44,
+      "pos_median": 2.39,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 6751,
+      "pos_mean": 2.95,
+      "pos_median": 1.96,
+      "angle_mean": 1.35
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 6674,
+     "pos_mean": 31.95,
+     "pos_median": 24.41,
+     "angle_mean": 17.76
+    },
+    "dead_reckoning": {
+     "n": 6674,
+     "pos_mean": 25.95,
+     "pos_median": 24.33,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "n": 6674,
+     "pos_mean": 24.54,
+     "pos_median": 22.97,
+     "angle_mean": 0.01
+    },
+    "probe_attn": {
+     "n": 6674,
+     "pos_mean": 15.34,
+     "pos_median": 10.93,
+     "angle_mean": 6.25
+    },
+    "physics_wrong_share": 0.338,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 2254,
+      "pos_mean": 54.07,
+      "pos_median": 59.85,
+      "angle_mean": 13.81
+     },
+     "dead_reckoning": {
+      "n": 2254,
+      "pos_mean": 43.3,
+      "pos_median": 42.74,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 2254,
+      "pos_mean": 43.81,
+      "pos_median": 39.29,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2254,
+      "pos_mean": 21.35,
+      "pos_median": 16.89,
+      "angle_mean": 6.6
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 4420,
+      "pos_mean": 20.68,
+      "pos_median": 15.47,
+      "angle_mean": 19.77
+     },
+     "dead_reckoning": {
+      "n": 4420,
+      "pos_mean": 17.1,
+      "pos_median": 15.89,
+      "angle_mean": 0.04
+     },
+     "physics": {
+      "n": 4420,
+      "pos_mean": 14.71,
+      "pos_median": 13.16,
+      "angle_mean": 0.01
+     },
+     "probe_attn": {
+      "n": 4420,
+      "pos_mean": 12.27,
+      "pos_median": 8.79,
+      "angle_mean": 6.07
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 6377,
+     "pos_mean": 117.23,
+     "pos_median": 99.19,
+     "angle_mean": 59.34
+    },
+    "dead_reckoning": {
+     "n": 6377,
+     "pos_mean": 93.34,
+     "pos_median": 86.24,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "n": 6377,
+     "pos_mean": 91.79,
+     "pos_median": 82.08,
+     "angle_mean": 0.01
+    },
+    "probe_attn": {
+     "n": 6377,
+     "pos_mean": 93.66,
+     "pos_median": 76.64,
+     "angle_mean": 43.63
+    },
+    "physics_wrong_share": 0.876,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 5586,
+      "pos_mean": 127.86,
+      "pos_median": 113.04,
+      "angle_mean": 58.18
+     },
+     "dead_reckoning": {
+      "n": 5586,
+      "pos_mean": 103.21,
+      "pos_median": 96.12,
+      "angle_mean": 0.09
+     },
+     "physics": {
+      "n": 5586,
+      "pos_mean": 101.79,
+      "pos_median": 91.18,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 5586,
+      "pos_mean": 97.18,
+      "pos_median": 82.08,
+      "angle_mean": 44.18
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 791,
+      "pos_mean": 42.1,
+      "pos_median": 33.07,
+      "angle_mean": 67.56
+     },
+     "dead_reckoning": {
+      "n": 791,
+      "pos_mean": 23.64,
+      "pos_median": 22.38,
+      "angle_mean": 0.12
+     },
+     "physics": {
+      "n": 791,
+      "pos_mean": 21.15,
+      "pos_median": 21.87,
+      "angle_mean": 0.02
+     },
+     "probe_attn": {
+      "n": 791,
+      "pos_mean": 68.77,
+      "pos_median": 50.38,
+      "angle_mean": 39.75
+     }
+    }
+   }
+  },
+  "MAP02_replay": {
+   "1_tics": {
+    "copy_last": {
+     "n": 8223,
+     "pos_mean": 4.57,
+     "pos_median": 5.2,
+     "angle_mean": 1.51
+    },
+    "dead_reckoning": {
+     "n": 8223,
+     "pos_mean": 1.87,
+     "pos_median": 1.76,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 8223,
+     "pos_mean": 1.9,
+     "pos_median": 1.74,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8223,
+     "pos_mean": 3.54,
+     "pos_median": 2.53,
+     "angle_mean": 0.96
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 8223,
+      "pos_mean": 4.57,
+      "pos_median": 5.2,
+      "angle_mean": 1.51
+     },
+     "dead_reckoning": {
+      "n": 8223,
+      "pos_mean": 1.87,
+      "pos_median": 1.76,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 8223,
+      "pos_mean": 1.9,
+      "pos_median": 1.74,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 8223,
+      "pos_mean": 3.54,
+      "pos_median": 2.53,
+      "angle_mean": 0.96
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 8202,
+     "pos_mean": 36.01,
+     "pos_median": 39.84,
+     "angle_mean": 10.73
+    },
+    "dead_reckoning": {
+     "n": 8202,
+     "pos_mean": 13.84,
+     "pos_median": 12.9,
+     "angle_mean": 0.02
+    },
+    "physics": {
+     "n": 8202,
+     "pos_mean": 17.96,
+     "pos_median": 17.02,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8202,
+     "pos_mean": 12.22,
+     "pos_median": 9.15,
+     "angle_mean": 3.3
+    },
+    "physics_wrong_share": 0.088,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 725,
+      "pos_mean": 45.53,
+      "pos_median": 47.68,
+      "angle_mean": 13.02
+     },
+     "dead_reckoning": {
+      "n": 725,
+      "pos_mean": 27.8,
+      "pos_median": 22.54,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 725,
+      "pos_mean": 42.08,
+      "pos_median": 38.95,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 725,
+      "pos_mean": 17.96,
+      "pos_median": 14.75,
+      "angle_mean": 4.35
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 7477,
+      "pos_mean": 35.08,
+      "pos_median": 38.76,
+      "angle_mean": 10.51
+     },
+     "dead_reckoning": {
+      "n": 7477,
+      "pos_mean": 12.49,
+      "pos_median": 11.67,
+      "angle_mean": 0.02
+     },
+     "physics": {
+      "n": 7477,
+      "pos_mean": 15.62,
+      "pos_median": 15.1,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 7477,
+      "pos_mean": 11.66,
+      "pos_median": 8.78,
+      "angle_mean": 3.2
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 8121,
+     "pos_mean": 132.31,
+     "pos_median": 125.59,
+     "angle_mean": 34.37
+    },
+    "dead_reckoning": {
+     "n": 8121,
+     "pos_mean": 45.02,
+     "pos_median": 38.54,
+     "angle_mean": 0.05
+    },
+    "physics": {
+     "n": 8121,
+     "pos_mean": 61.42,
+     "pos_median": 52.52,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8121,
+     "pos_mean": 67.46,
+     "pos_median": 50.38,
+     "angle_mean": 22.43
+    },
+    "physics_wrong_share": 0.684,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 5551,
+      "pos_mean": 162.64,
+      "pos_median": 170.49,
+      "angle_mean": 31.47
+     },
+     "dead_reckoning": {
+      "n": 5551,
+      "pos_mean": 57.13,
+      "pos_median": 54.49,
+      "angle_mean": 0.05
+     },
+     "physics": {
+      "n": 5551,
+      "pos_mean": 80.86,
+      "pos_median": 76.4,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 5551,
+      "pos_mean": 74.03,
+      "pos_median": 57.05,
+      "angle_mean": 22.45
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 2570,
+      "pos_mean": 66.78,
+      "pos_median": 64.95,
+      "angle_mean": 40.65
+     },
+     "dead_reckoning": {
+      "n": 2570,
+      "pos_mean": 18.87,
+      "pos_median": 15.9,
+      "angle_mean": 0.06
+     },
+     "physics": {
+      "n": 2570,
+      "pos_mean": 19.43,
+      "pos_median": 20.29,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2570,
+      "pos_mean": 53.27,
+      "pos_median": 38.89,
+      "angle_mean": 22.38
+     }
+    }
+   }
+  },
+  "MAP03_random": {
+   "1_tics": {
+    "copy_last": {
+     "n": 7442,
+     "pos_mean": 3.93,
+     "pos_median": 2.59,
+     "angle_mean": 2.41
+    },
+    "dead_reckoning": {
+     "n": 7442,
+     "pos_mean": 3.57,
+     "pos_median": 3.58,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 7442,
+     "pos_mean": 2.51,
+     "pos_median": 2.52,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 7442,
+     "pos_mean": 3.07,
+     "pos_median": 1.99,
+     "angle_mean": 1.41
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 7442,
+      "pos_mean": 3.93,
+      "pos_median": 2.59,
+      "angle_mean": 2.41
+     },
+     "dead_reckoning": {
+      "n": 7442,
+      "pos_mean": 3.57,
+      "pos_median": 3.58,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 7442,
+      "pos_mean": 2.51,
+      "pos_median": 2.52,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 7442,
+      "pos_mean": 3.07,
+      "pos_median": 1.99,
+      "angle_mean": 1.41
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 7358,
+     "pos_mean": 30.49,
+     "pos_median": 21.41,
+     "angle_mean": 18.09
+    },
+    "dead_reckoning": {
+     "n": 7358,
+     "pos_mean": 26.66,
+     "pos_median": 25.98,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "n": 7358,
+     "pos_mean": 25.32,
+     "pos_median": 24.44,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 7358,
+     "pos_mean": 15.34,
+     "pos_median": 11.27,
+     "angle_mean": 7.36
+    },
+    "physics_wrong_share": 0.354,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 2607,
+      "pos_mean": 49.05,
+      "pos_median": 53.14,
+      "angle_mean": 14.43
+     },
+     "dead_reckoning": {
+      "n": 2607,
+      "pos_mean": 43.11,
+      "pos_median": 42.84,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 2607,
+      "pos_mean": 43.44,
+      "pos_median": 38.25,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2607,
+      "pos_mean": 18.92,
+      "pos_median": 14.35,
+      "angle_mean": 7.0
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 4751,
+      "pos_mean": 20.31,
+      "pos_median": 15.23,
+      "angle_mean": 20.1
+     },
+     "dead_reckoning": {
+      "n": 4751,
+      "pos_mean": 17.63,
+      "pos_median": 15.91,
+      "angle_mean": 0.03
+     },
+     "physics": {
+      "n": 4751,
+      "pos_mean": 15.37,
+      "pos_median": 14.23,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 4751,
+      "pos_mean": 13.38,
+      "pos_median": 10.05,
+      "angle_mean": 7.56
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 7034,
+     "pos_mean": 108.38,
+     "pos_median": 91.36,
+     "angle_mean": 59.16
+    },
+    "dead_reckoning": {
+     "n": 7034,
+     "pos_mean": 93.4,
+     "pos_median": 87.8,
+     "angle_mean": 0.08
+    },
+    "physics": {
+     "n": 7034,
+     "pos_mean": 91.83,
+     "pos_median": 84.93,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 7034,
+     "pos_mean": 88.58,
+     "pos_median": 68.23,
+     "angle_mean": 50.79
+    },
+    "physics_wrong_share": 0.873,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 6138,
+      "pos_mean": 116.3,
+      "pos_median": 101.59,
+      "angle_mean": 58.12
+     },
+     "dead_reckoning": {
+      "n": 6138,
+      "pos_mean": 103.45,
+      "pos_median": 96.07,
+      "angle_mean": 0.08
+     },
+     "physics": {
+      "n": 6138,
+      "pos_mean": 102.17,
+      "pos_median": 93.55,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 6138,
+      "pos_mean": 93.28,
+      "pos_median": 73.66,
+      "angle_mean": 51.5
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 896,
+      "pos_mean": 54.07,
+      "pos_median": 47.95,
+      "angle_mean": 66.26
+     },
+     "dead_reckoning": {
+      "n": 896,
+      "pos_mean": 24.52,
+      "pos_median": 22.42,
+      "angle_mean": 0.09
+     },
+     "physics": {
+      "n": 896,
+      "pos_mean": 20.94,
+      "pos_median": 21.75,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 896,
+      "pos_mean": 56.39,
+      "pos_median": 44.94,
+      "angle_mean": 45.89
+     }
+    }
+   }
+  },
+  "MAP03_replay": {
+   "1_tics": {
+    "copy_last": {
+     "n": 8232,
+     "pos_mean": 4.52,
+     "pos_median": 5.02,
+     "angle_mean": 2.3
+    },
+    "dead_reckoning": {
+     "n": 8232,
+     "pos_mean": 1.79,
+     "pos_median": 1.67,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 8232,
+     "pos_mean": 1.67,
+     "pos_median": 1.46,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8232,
+     "pos_mean": 2.36,
+     "pos_median": 1.55,
+     "angle_mean": 0.96
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 8232,
+      "pos_mean": 4.52,
+      "pos_median": 5.02,
+      "angle_mean": 2.3
+     },
+     "dead_reckoning": {
+      "n": 8232,
+      "pos_mean": 1.79,
+      "pos_median": 1.67,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 8232,
+      "pos_mean": 1.67,
+      "pos_median": 1.46,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 8232,
+      "pos_mean": 2.36,
+      "pos_median": 1.55,
+      "angle_mean": 0.96
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 8218,
+     "pos_mean": 35.68,
+     "pos_median": 38.93,
+     "angle_mean": 16.57
+    },
+    "dead_reckoning": {
+     "n": 8218,
+     "pos_mean": 13.31,
+     "pos_median": 12.5,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "n": 8218,
+     "pos_mean": 16.41,
+     "pos_median": 15.0,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8218,
+     "pos_mean": 9.78,
+     "pos_median": 7.55,
+     "angle_mean": 3.45
+    },
+    "physics_wrong_share": 0.063,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 519,
+      "pos_mean": 39.81,
+      "pos_median": 41.33,
+      "angle_mean": 22.27
+     },
+     "dead_reckoning": {
+      "n": 519,
+      "pos_mean": 23.45,
+      "pos_median": 21.75,
+      "angle_mean": 0.04
+     },
+     "physics": {
+      "n": 519,
+      "pos_mean": 39.08,
+      "pos_median": 37.57,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 519,
+      "pos_mean": 14.34,
+      "pos_median": 12.3,
+      "angle_mean": 3.7
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 7699,
+      "pos_mean": 35.4,
+      "pos_median": 38.65,
+      "angle_mean": 16.18
+     },
+     "dead_reckoning": {
+      "n": 7699,
+      "pos_mean": 12.63,
+      "pos_median": 11.56,
+      "angle_mean": 0.02
+     },
+     "physics": {
+      "n": 7699,
+      "pos_mean": 14.88,
+      "pos_median": 14.1,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 7699,
+      "pos_mean": 9.47,
+      "pos_median": 7.34,
+      "angle_mean": 3.43
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 8164,
+     "pos_mean": 136.23,
+     "pos_median": 133.21,
+     "angle_mean": 54.64
+    },
+    "dead_reckoning": {
+     "n": 8164,
+     "pos_mean": 43.64,
+     "pos_median": 39.62,
+     "angle_mean": 0.07
+    },
+    "physics": {
+     "n": 8164,
+     "pos_mean": 56.14,
+     "pos_median": 51.73,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 8164,
+     "pos_mean": 65.09,
+     "pos_median": 51.44,
+     "angle_mean": 30.07
+    },
+    "physics_wrong_share": 0.691,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 5638,
+      "pos_mean": 159.07,
+      "pos_median": 164.8,
+      "angle_mean": 52.52
+     },
+     "dead_reckoning": {
+      "n": 5638,
+      "pos_mean": 54.29,
+      "pos_median": 52.17,
+      "angle_mean": 0.07
+     },
+     "physics": {
+      "n": 5638,
+      "pos_mean": 72.9,
+      "pos_median": 68.91,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 5638,
+      "pos_mean": 63.23,
+      "pos_median": 50.51,
+      "angle_mean": 28.69
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 2526,
+      "pos_mean": 85.27,
+      "pos_median": 82.16,
+      "angle_mean": 59.38
+     },
+     "dead_reckoning": {
+      "n": 2526,
+      "pos_mean": 19.89,
+      "pos_median": 16.72,
+      "angle_mean": 0.07
+     },
+     "physics": {
+      "n": 2526,
+      "pos_mean": 18.73,
+      "pos_median": 18.62,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 2526,
+      "pos_mean": 69.23,
+      "pos_median": 54.21,
+      "angle_mean": 33.17
+     }
+    }
+   }
+  },
+  "MAP04_random": {
+   "1_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 4.03,
+     "pos_median": 2.79,
+     "angle_mean": 2.57
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 3.51,
+     "pos_median": 3.45,
+     "angle_mean": 0.01
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 2.47,
+     "pos_median": 2.42,
+     "angle_mean": 0.0
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 3.12,
+     "pos_median": 2.09,
+     "angle_mean": 1.46
+    },
+    "physics_wrong_share": 0.0,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 20000,
+      "pos_mean": 4.03,
+      "pos_median": 2.79,
+      "angle_mean": 2.57
+     },
+     "dead_reckoning": {
+      "n": 20000,
+      "pos_mean": 3.51,
+      "pos_median": 3.45,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 20000,
+      "pos_mean": 2.47,
+      "pos_median": 2.42,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 20000,
+      "pos_mean": 3.12,
+      "pos_median": 2.09,
+      "angle_mean": 1.46
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 31.5,
+     "pos_median": 22.97,
+     "angle_mean": 18.94
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 26.13,
+     "pos_median": 25.14,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 24.78,
+     "pos_median": 23.37,
+     "angle_mean": 0.01
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 16.4,
+     "pos_median": 11.52,
+     "angle_mean": 6.85
+    },
+    "physics_wrong_share": 0.337,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 6730,
+      "pos_mean": 53.04,
+      "pos_median": 58.83,
+      "angle_mean": 15.68
+     },
+     "dead_reckoning": {
+      "n": 6730,
+      "pos_mean": 43.15,
+      "pos_median": 42.93,
+      "angle_mean": 0.04
+     },
+     "physics": {
+      "n": 6730,
+      "pos_mean": 43.66,
+      "pos_median": 39.08,
+      "angle_mean": 0.01
+     },
+     "probe_attn": {
+      "n": 6730,
+      "pos_mean": 22.97,
+      "pos_median": 17.97,
+      "angle_mean": 7.41
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 13270,
+      "pos_mean": 20.58,
+      "pos_median": 15.76,
+      "angle_mean": 20.6
+     },
+     "dead_reckoning": {
+      "n": 13270,
+      "pos_mean": 17.49,
+      "pos_median": 15.69,
+      "angle_mean": 0.05
+     },
+     "physics": {
+      "n": 13270,
+      "pos_mean": 15.2,
+      "pos_median": 14.06,
+      "angle_mean": 0.01
+     },
+     "probe_attn": {
+      "n": 13270,
+      "pos_mean": 13.07,
+      "pos_median": 9.51,
+      "angle_mean": 6.57
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 111.89,
+     "pos_median": 93.94,
+     "angle_mean": 61.55
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 90.73,
+     "pos_median": 86.24,
+     "angle_mean": 0.15
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 89.72,
+     "pos_median": 83.74,
+     "angle_mean": 0.06
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 97.35,
+     "pos_median": 77.8,
+     "angle_mean": 51.47
+    },
+    "physics_wrong_share": 0.872,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 17445,
+      "pos_mean": 121.72,
+      "pos_median": 105.98,
+      "angle_mean": 60.29
+     },
+     "dead_reckoning": {
+      "n": 17445,
+      "pos_mean": 100.51,
+      "pos_median": 94.23,
+      "angle_mean": 0.15
+     },
+     "physics": {
+      "n": 17445,
+      "pos_mean": 99.9,
+      "pos_median": 92.29,
+      "angle_mean": 0.07
+     },
+     "probe_attn": {
+      "n": 17445,
+      "pos_mean": 101.47,
+      "pos_median": 82.29,
+      "angle_mean": 51.47
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 2555,
+      "pos_mean": 44.79,
+      "pos_median": 35.28,
+      "angle_mean": 70.15
+     },
+     "dead_reckoning": {
+      "n": 2555,
+      "pos_mean": 23.91,
+      "pos_median": 22.1,
+      "angle_mean": 0.14
+     },
+     "physics": {
+      "n": 2555,
+      "pos_mean": 20.21,
+      "pos_median": 21.09,
+      "angle_mean": 0.04
+     },
+     "probe_attn": {
+      "n": 2555,
+      "pos_mean": 69.25,
+      "pos_median": 57.12,
+      "angle_mean": 51.48
+     }
+    }
+   }
+  },
+  "MAP06_random": {
+   "1_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 4.02,
+     "pos_median": 2.58,
+     "angle_mean": 2.58
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 3.64,
+     "pos_median": 3.46,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 2.64,
+     "pos_median": 2.4,
+     "angle_mean": 0.03
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 3.48,
+     "pos_median": 2.26,
+     "angle_mean": 1.63
+    },
+    "physics_wrong_share": 0.001,
+    "where_physics_right": {
+     "copy_last": {
+      "n": 19988,
+      "pos_mean": 3.87,
+      "pos_median": 2.58,
+      "angle_mean": 2.55
+     },
+     "dead_reckoning": {
+      "n": 19988,
+      "pos_mean": 3.5,
+      "pos_median": 3.46,
+      "angle_mean": 0.01
+     },
+     "physics": {
+      "n": 19988,
+      "pos_mean": 2.44,
+      "pos_median": 2.4,
+      "angle_mean": 0.0
+     },
+     "probe_attn": {
+      "n": 19988,
+      "pos_mean": 3.33,
+      "pos_median": 2.26,
+      "angle_mean": 1.6
+     }
+    }
+   },
+   "8_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 30.48,
+     "pos_median": 20.7,
+     "angle_mean": 19.29
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 26.64,
+     "pos_median": 24.71,
+     "angle_mean": 0.2
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 25.12,
+     "pos_median": 22.66,
+     "angle_mean": 0.17
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 19.37,
+     "pos_median": 13.1,
+     "angle_mean": 7.8
+    },
+    "physics_wrong_share": 0.323,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 6459,
+      "pos_mean": 53.04,
+      "pos_median": 55.29,
+      "angle_mean": 16.35
+     },
+     "dead_reckoning": {
+      "n": 6459,
+      "pos_mean": 45.77,
+      "pos_median": 43.01,
+      "angle_mean": 0.51
+     },
+     "physics": {
+      "n": 6459,
+      "pos_mean": 46.34,
+      "pos_median": 38.71,
+      "angle_mean": 0.48
+     },
+     "probe_attn": {
+      "n": 6459,
+      "pos_mean": 29.26,
+      "pos_median": 21.35,
+      "angle_mean": 8.58
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 13541,
+      "pos_mean": 19.72,
+      "pos_median": 14.53,
+      "angle_mean": 20.69
+     },
+     "dead_reckoning": {
+      "n": 13541,
+      "pos_mean": 17.51,
+      "pos_median": 15.73,
+      "angle_mean": 0.06
+     },
+     "physics": {
+      "n": 13541,
+      "pos_mean": 15.01,
+      "pos_median": 13.63,
+      "angle_mean": 0.03
+     },
+     "probe_attn": {
+      "n": 13541,
+      "pos_mean": 14.65,
+      "pos_median": 10.77,
+      "angle_mean": 7.43
+     }
+    }
+   },
+   "35_tics": {
+    "copy_last": {
+     "n": 20000,
+     "pos_mean": 109.98,
+     "pos_median": 87.74,
+     "angle_mean": 62.43
+    },
+    "dead_reckoning": {
+     "n": 20000,
+     "pos_mean": 92.31,
+     "pos_median": 83.81,
+     "angle_mean": 0.8
+    },
+    "physics": {
+     "n": 20000,
+     "pos_mean": 90.74,
+     "pos_median": 80.6,
+     "angle_mean": 0.71
+    },
+    "probe_attn": {
+     "n": 20000,
+     "pos_mean": 100.53,
+     "pos_median": 78.32,
+     "angle_mean": 52.51
+    },
+    "physics_wrong_share": 0.862,
+    "where_physics_wrong": {
+     "copy_last": {
+      "n": 17247,
+      "pos_mean": 120.18,
+      "pos_median": 100.66,
+      "angle_mean": 61.35
+     },
+     "dead_reckoning": {
+      "n": 17247,
+      "pos_mean": 103.25,
+      "pos_median": 92.78,
+      "angle_mean": 0.87
+     },
+     "physics": {
+      "n": 17247,
+      "pos_mean": 102.01,
+      "pos_median": 89.56,
+      "angle_mean": 0.79
+     },
+     "probe_attn": {
+      "n": 17247,
+      "pos_mean": 105.48,
+      "pos_median": 83.06,
+      "angle_mean": 52.34
+     }
+    },
+    "where_physics_right": {
+     "copy_last": {
+      "n": 2753,
+      "pos_mean": 46.12,
+      "pos_median": 37.09,
+      "angle_mean": 69.25
+     },
+     "dead_reckoning": {
+      "n": 2753,
+      "pos_mean": 23.79,
+      "pos_median": 22.05,
+      "angle_mean": 0.32
+     },
+     "physics": {
+      "n": 2753,
+      "pos_mean": 20.13,
+      "pos_median": 20.99,
+      "angle_mean": 0.22
+     },
+     "probe_attn": {
+      "n": 2753,
+      "pos_mean": 69.52,
+      "pos_median": 58.56,
+      "angle_mean": 53.55
+     }
+    }
+   }
+  }
+ }
+}

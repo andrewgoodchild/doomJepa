@@ -1,5 +1,14 @@
 # doomJepa: planning Doom in a learned latent space on the Neural Engine (proposal, 2026-11-09)
 
+**Revised 2026-11-10, before any result** (review of the same day; logged in `docs/LAB_NOTEBOOK.md`): J1 probes
+displacement instead of absolute position, J3's start and goal are rendered by warping and open-loop replay becomes a
+ceiling, and J2 is measured first with untrained weights (J2a in `docs/PREREG.md`).
+
+**Revised again 2026-11-10, after the chip bake-off** (numbers and decision in `docs/LAB_NOTEBOOK.md`): the planner
+runs on the GPU through Core ML, not on the Neural Engine. The Neural Engine was 2–3 times slower on the rollout
+graph and took 5–19 minutes to compile it. The title and question below keep their original wording; read "Neural
+Engine" there as "this Mac's GPU", and the Neural Engine result as a finding of the project.
+
 ## Question
 
 Can a small action-conditioned latent world model, trained without pixels as a target and running on the Apple Neural
@@ -45,29 +54,41 @@ cross-map test. This tests generalisation to unseen layouts without touching a h
   actions). It predicts the next frame's latent and is trained with teacher forcing plus a multi-step rollout loss
   (8 steps).
 - **Planner:** CEM or MPPI over 8–16-tic action sequences, with the cost being the distance to a goal frame's latent.
-  It replans every 4 tics, and everything except sampling runs as Core ML graphs on CPU_AND_NE through
-  `coreml_cache`.
+  It replans every 4 tics, and everything except sampling runs as Core ML graphs on CPU_AND_GPU through
+  `coreml_cache` (CPU_AND_NE until the bake-off of 2026-11-10).
 
 ## Experiments
 
 - **J1, does the latent know where you are and where you will be?**
-  - **Probe:** linear probes from the frozen latent to (x, y, angle, health), trained on the training split.
-  - **Prediction:** the probe read on the *predicted* latent 1, 8 and 35 tics ahead, on part b and on MAP04/06.
-  - **Baselines:** copy-last latent (assume nothing moves), dead reckoning from the actions alone, and the probe on
-    the true future latent (ceiling).
-  - **Draft line:** at 35 tics, position error at most half of copy-last; shuffled actions worse by a clear margin.
-- **J2, does it fit the ANE?**
+  - **Probe:** a linear probe from a *pair* of latents (now, later) to the displacement between them in the
+    player's frame: forward, sideways and the change of angle. It is trained on true latent pairs from the training
+    split. Displacement, unlike absolute (x, y), means the same thing on a map the probe never saw. Health is probed
+    on the replay sources only (the random source is recorded in god mode).
+  - **Prediction:** the same probe read on (now, *predicted* later) 1, 8 and 35 tics ahead, on part b and on
+    MAP04/06.
+  - **Baselines:** copy-last (zero displacement), dead reckoning from the actions alone, and the probe on the true
+    future latent (ceiling).
+  - **Split of the reading:** windows where dead reckoning is right (open floor) and where it is wrong by more than
+    32 units (walls, doors, lifts), reported separately. The second set is where a world model can add anything.
+  - **Cost check:** on real frame pairs, the rank correlation between latent distance and pose distance, by
+    distance band. If the cost does not fall as the pose approaches the goal, J3 cannot work with this latent.
+  - **Draft line:** at 35 tics, displacement error at most half of copy-last overall, and below dead reckoning on
+    the windows where dead reckoning is wrong; shuffled actions worse by a margin fixed in the pre-registration.
+- **J2, does it fit the budget?** (GPU since 2026-11-10; the Neural Engine is measured beside it.)
   - **Measured:** encoder, predictor-step and full planning latency, median and p95.
   - **Draft line:** one planning call (3 CEM iterations x 64 samples x 16 steps) within 250 ms. That is the doomANE
     agent's decision rate of about 2 per second, and leaves the agent's own ANE use.
 - **J3, goal reaching.**
-  - **Task:** in the engine with `-nomonsters`, start from a part-b replay state and get a goal frame from the same
-    replay 2–5 s later. The planner then drives the real engine for up to 10 s.
+  - **Task:** poses come from part-b recordings: a start pose and the pose 2–5 s later in the same episode. Both
+    frames are rendered fresh in the engine with `-nomonsters` by warping to the pose, so the goal image shows the
+    same world the planner acts in (the replays were recorded with monsters and cannot be replayed without them).
+    The planner then drives the real engine for up to 10 s.
   - **Success:** within 64 units and 30 degrees of the goal pose.
-  - **Baselines:** the random policy; the recorded action sequence replayed open loop; and engine-oracle CEM
-    (rollouts in the real game from save states, the upper bound).
-  - **Draft line:** success at least twice random and above open-loop replay, on MAP01–03 and reported separately
-    for MAP04/06.
+  - **Floors:** the random policy and doing nothing (some goals lie within 64 units of the start).
+  - **Ceilings:** engine-oracle CEM (rollouts in the real game from save states) and, for the random source, the
+    recorded actions replayed open loop, which the deterministic engine reproduces.
+  - **Draft line:** an absolute success rate and a margin over both floors, with the number of episodes and the
+    interval, fixed in the pre-registration; on MAP01–03 and reported separately for MAP04/06.
 - **J4, help the agent (optional, offline).**
   - **Task:** doomANE's movement decisions at the 7,056 rollout-labelled fight states. These have outcomes for all
     four movements (`results/doom_heads/fight-rollouts-v1.jsonl`).
@@ -78,8 +99,10 @@ cross-map test. This tests generalisation to unseen layouts without touching a h
 
 ## Stages and stop rule
 
-1. **Arm A and the J1 probes**, about 1 day. If even the true latent cannot localise the player (position error above
-   copy-last over 1 s), stop: the representation, not the planner, is the problem.
+0. **J2a, latency with untrained weights**, a few hours. It fixes the token count and step size the predictor is
+   trained with.
+1. **Arm A and the J1 probes**, about 1 day. If even the true latent pair cannot give the displacement (error above
+   copy-last over 1 s), or the cost check fails, stop: the representation, not the planner, is the problem.
 2. **Predictor training, J1 and J2.** Arm B starts only if A passes J1, or fails J2 on latency.
 3. **J3 goal reaching**, then J4.
 4. **Stop:** two failed runs on a stage end the project with the negative result written up, as in a companion project.

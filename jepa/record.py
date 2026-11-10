@@ -18,8 +18,10 @@ turn (the angle change in degrees from this frame to the next, divided by 10; th
 sources), weapon selection (slot / 7, or 0). The game's buttons are the agent's: MOVE_FORWARD, MOVE_BACKWARD,
 MOVE_LEFT, MOVE_RIGHT, TURN_LEFT_RIGHT_DELTA, ATTACK, USE, SELECT_WEAPON1..7 (and SPEED when the run used it).
 
-    ext/venv/bin/python -m wm.record random --maps MAP01 MAP02 MAP03 --frames 170000 165000 165000 --out ext/data
-    ext/venv/bin/python -m wm.record replay --runs-dir ~/code/doomANE/ext/doomLaya-dev/runs --maps MAP01 --frames 170000 --out ext/data
+    ext/venv/bin/python -m jepa.record random --maps MAP04 MAP06 --frames 170000 170000
+    ext/venv/bin/python -m jepa.record replay --runs-dir ~/code/doomANE/ext/doomLaya-dev/runs --maps MAP04 --frames 170000
+
+Output goes to ext/data_jepa; ext/data (the shared MAP01-03 recordings) is read-only in this repo and is refused.
 """
 import argparse
 import json
@@ -40,6 +42,7 @@ AGENT_BUTTONS = [vzd.Button.MOVE_FORWARD, vzd.Button.MOVE_BACKWARD, vzd.Button.M
                 [getattr(vzd.Button, f'SELECT_WEAPON{i}') for i in range(1, 8)]
 # random-policy patterns over (forward, backward, left, right, turn_delta, attack, use, weapon) and their weights
 TURNS = [-9, -6, -3, 3, 6, 9]
+STUCK_TICS = 35   # random source: tics of a held movement key with no motion before the episode is cut
 PATTERNS = [('fwd', 22), ('fwd_turn', 20), ('turn', 20), ('strafe', 10), ('back', 5), ('fwd_attack', 6), ('attack', 6),
             ('turn_attack', 6), ('use', 4), ('fwd_use', 3), ('weapon', 2), ('idle', 5)]
 
@@ -179,7 +182,7 @@ def record_random(doom_map, n_frames, episode_tics, out, seed):
     game.make_action([0] * len(AGENT_BUTTONS), 12)
     game.send_game_command('god'); game.send_game_command('give weapons'); game.send_game_command('give ammo')
     game.make_action([0] * len(AGENT_BUTTONS), 2)
-    ep = 0
+    ep = stuck_episodes = 0
     while not w.full():
         state = game.get_state()
         if state is None or game.is_episode_finished():
@@ -204,11 +207,11 @@ def record_random(doom_map, n_frames, episode_tics, out, seed):
             b = [0] * len(AGENT_BUTTONS); b[4] = -max(-9, min(9, err))
             game.make_action(b, 1)
         game.make_action([0] * len(AGENT_BUTTONS), 3)
-        tics = 0
-        while tics < episode_tics and not w.full():
+        tics, stuck, first = 0, 0, w.i
+        while tics < episode_tics and not w.full() and stuck < STUCK_TICS:
             pattern = random_pattern(rng)
             for _ in range(rng.randint(3, 20)):
-                if tics >= episode_tics or w.full():
+                if tics >= episode_tics or w.full() or stuck >= STUCK_TICS:
                     break
                 state = game.get_state()
                 if state is None or game.is_episode_finished():
@@ -219,13 +222,22 @@ def record_random(doom_map, n_frames, episode_tics, out, seed):
                 angle_after = after.game_variables[2] if after is not None else var[2]
                 w.add(frame, encode(pattern, wrap(angle_after - var[2])), var, ep)
                 tics += 1
+                # a warp can leave the player wedged where no key moves it: a quarter of the first recordings' frames
+                moved = after is not None and np.hypot(after.game_variables[0] - var[0], after.game_variables[1] - var[1]) > 0.01
+                stuck = 0 if moved else stuck + int(any(pattern[:4]))
             if game.is_episode_finished():
                 break
+        if stuck >= STUCK_TICS:   # a second of pushing with no motion: drop that second and end the episode here
+            w.i -= STUCK_TICS
+            stuck_episodes += 1
+            if w.i - first < 2 * STUCK_TICS or np.ptp(w.variables[first:w.i, :2], 0).max() < 16:
+                w.i = first        # it never got anywhere: drop the whole episode
         ep += 1
         if ep % 20 == 0:
             print(f'{doom_map} random: {w.i}/{n_frames} frames, {ep} episodes, {time.time() - t0:.0f} s', flush=True)
     game.close()
-    w.close({'source': 'random', 'map': doom_map, 'episodes': ep, 'episode_tics': episode_tics, 'seed': seed,
+    w.close({'source': 'random', 'map': doom_map, 'episodes': ep, 'stuck_episodes': stuck_episodes,
+             'episode_tics': episode_tics, 'seed': seed,
              'seconds': round(time.time() - t0, 1), 'fps': round(w.i / (time.time() - t0), 1)})
     print(doom_map, 'random done', w.i, 'frames', f'{time.time() - t0:.0f} s', flush=True)
 
@@ -351,13 +363,16 @@ def main():
     p.add_argument('--frames', nargs='+', type=int, default=[60000])
     p.add_argument('--episode-tics', type=int, default=700)
     p.add_argument('--runs-dir', type=Path, default=Path.home() / 'code/doomANE/ext/doomLaya-dev/runs')
-    p.add_argument('--out', type=Path, default=ROOT / 'ext/data')
+    p.add_argument('--out', type=Path, default=ROOT / 'ext/data_jepa')
     p.add_argument('--seed', type=int, default=7)
     p.add_argument('--max-run-frames', type=int, default=15000, help='replay: frames taken from one run at most (0: all)')
     a = p.parse_args()
     for m in a.maps:
         assert m in SPLIT['development'], f'{m} is not a development map'
+    assert a.out.resolve() != (ROOT / 'ext/data').resolve(), 'ext/data is the shared recording set, read-only in this repo'
     a.out.mkdir(parents=True, exist_ok=True)
+    for m in a.maps:
+        assert not (a.out / f'frames_{m}_{a.mode}.npy').exists(), f'{m} {a.mode} is already recorded in {a.out}'
     for doom_map, n in zip(a.maps, a.frames):
         if a.mode == 'random':
             record_random(doom_map, n, a.episode_tics, a.out, a.seed)
