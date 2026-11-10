@@ -144,3 +144,12 @@ Newest last. Anything changed after seeing a result is logged here as such.
     confirm):** read the probe on predicted latents one step (4 tics) and two steps (8 tics) ahead, and get the
     35-tic displacement by composing the 4-tic readings along the rollout, beside dead reckoning composed the same
     way; keep the registered J1a reading ("weak") as it stands.
+- **The author: "commit and continue"** after the J1a report. Work is on branch `stage1-gpu-planner`.
+- **Seen before the J1 pre-registration** (1,500 MAP01 replay training frames): in per-channel normalised latent
+  space the mean squared distance between a frame and the one k tics later is 0.54 at 1 tic, 1.37 at 4, 1.59 at 8,
+  1.40 at 16, 1.71 at 20 and 1.91 at 40, where 2.0 is two unrelated frames. So the tokens decorrelate within a few
+  tics, and there is a dip at 16 tics that looks periodic (view or weapon bob is my guess; not checked). The
+  predictor's one-step target is therefore already far from its input, and copy-last is a weak latent baseline.
+- **Training speed test** (300 steps, discarded): 0.93 s a step in float32, 0.66 s with half precision; `pred1`
+  uses half precision and 20,000 steps (about 4 hours).
+- **`pred1` launched** after the J1 pre-registration was committed (`ext/runs/pred1/train.log`).
