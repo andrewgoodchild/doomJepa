@@ -99,3 +99,49 @@ normalised form of J3's success test. The cost is the planner's: mean squared di
 the player is but its distance is a poor cost; J3 needs a learned cost (for example the probe's displacement to the
 goal) and the proposal is amended before the predictor is trained. Probe at the stop line: stop, as the proposal
 says.
+
+## J1 (stage 2): does the predictor know where an action leads? (written 2026-11-11, before the predictor was trained)
+
+**Status of this entry:** drafted by Claude after J1a; the lines are Claude's. The author said "continue" after the
+J1a report, which proposed reading the probe at 4 and 8 tics and chaining it; he has not seen these numbers.
+Seen before writing: J1a and its exploration (notebook), a 300-step speed test of the training loop (loss only),
+and the normalised latent distance against time gap on 1,500 MAP01 replay training frames (notebook).
+
+**Stated reason for continuing after a weak J1a:** the cost check passed, including on unseen maps, and an
+attention readout recovers 8-tic displacement from true latent pairs at 0.27–0.50 of copy-last. The 35-tic pair
+probe is dropped as an instrument because it fails on true latents.
+
+**Predictor run `pred1`, fixed in advance:** 12 blocks x 384, AdaLN on a 4-tic action chunk (23.4M), 48 tokens,
+four context frames 4 tics apart; rolled four steps from the true context with its own predictions fed back; mean
+squared error at every step in per-channel normalised latent space; AdamW 3e-4 with warm-up and cosine decay,
+weight decay 0.05, batch 64, 20,000 steps, half precision on the GPU. Training split of MAP01–03 only, stuck
+episodes dropped. The last checkpoint is the one read; part a is watched during training, part b is not touched
+until the reading.
+
+**Instrument:** two attention readouts (as in the J1a exploration: two layers, 128 wide, 15,000 steps) trained on
+*true* latent pairs 4 and 8 tics apart from the training split, then frozen.
+
+**Read on part b of each MAP01–03 source and on MAP04/06 (5,000 random windows per source), mean position error
+in map units and mean angle error:**
+
+| Reading | Probe input | Beside it |
+|---|---|---|
+| 8 tics | (true now, predicted two steps later), 8-tic readout | copy-last, both dead reckoners, the readout on the true pair (ceiling), the predictor with actions shuffled across windows |
+| 16 tics, the planner's horizon | four 4-tic readings chained along the rollout (first frame true, then predicted) | the same, with the ceiling chained on true latents |
+| 36 tics, reported only | nine 4-tic readings chained (beyond the four steps trained) | the same |
+
+Also reported: normalised latent error per step beside copy-last.
+
+**Pass, on MAP01–03 (all three):**
+
+1. **8 tics:** position error at most 0.65 of copy-last on the average of the six sources, and below the physics
+   dead reckoner on at least four of them.
+2. **16 tics:** chained position error at most 0.75 of copy-last and at or below the physics dead reckoner, both on
+   the average of the six sources.
+3. **Actions matter:** the 8-tic position error with shuffled actions is at least 1.5 times the error with the
+   real ones.
+
+**Fail (a failed run under the stop rule):** the 8-tic error is at or above copy-last on average, or the
+shuffled-action ratio is below 1.1.
+
+**Weak:** anything between. **MAP04/06:** reported; "generalises" if the three lines also hold there.
