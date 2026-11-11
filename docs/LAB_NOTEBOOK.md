@@ -241,3 +241,11 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Reported, not gated:** the recorded action sequence is among the 8 lowest-cost of 64 on 83.5 % of windows
     (chance 12.5 %), when the goal is the true frame 16 tics ahead. The cost can pick out the right actions at the
     planner's horizon.
+- **Literature check (2026-11-12, web search; numbers are the authors' claims, several read only as abstracts):**
+  DINO-WM (arXiv 2411.04983), V-JEPA 2 (2506.09985), the JEPA-WM ablation study (2512.24497), LeWorldModel
+  (2603.19312), hierarchical planning on latent world models (2604.03208), trajectory reachability metrics
+  (2605.22164), monotone planning costs for image-goal navigation (2608.09073), Temporal-Distance JEPA (2607.25337).
+  Angles taken from it: a learned cost beside raw latent distance (J3 arm B), a coarser second level if the horizon
+  is the limit, and a shallower predictor if latency is. The author asked for J3 to be registered and for code readings
+  of facebookresearch/jepa-wms, kevinghst/HWM_PLDM and LeWorldModel (read only; none of their code is run here).
+- **J3 pre-registered (draft, Claude's lines)** in `docs/PREREG.md`, before any planner code was run.

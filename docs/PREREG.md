@@ -186,3 +186,80 @@ both; **fail** otherwise (the predictor must shrink or be made float16-safe befo
 
 **Reported, not gated:** how often the recorded action sequence is among the 8 lowest-cost of the 64 (chance
 0.125), in torch float32. It is a first look at whether the cost can pick the right actions; J3 is the test.
+
+## J3: goal reaching in the real engine (written 2026-11-12, before any planner code was run)
+
+**Status of this entry:** drafted by Claude at the author's request ("ok register j3"); the lines are Claude's and
+the author has not confirmed the numbers. It may be amended before the first J3 run (three code readings of published
+planners are in progress); any amendment is dated here, and nothing is changed after a J3 episode has been run.
+Seen before writing: J1 on `pred2` (pass on MAP01–03, weak on MAP04/06), the J1a cost check (latent distance agrees
+with pose distance on 0.68–0.72 of triplets), J2's fidelity check and its report that the recorded action sequence
+is among the 8 lowest-cost of 64 on 83.5 % of windows at 16 tics, the warp feasibility check, and the abstracts of
+the papers listed in the notebook (2026-11-12). No planner has been run against the engine.
+
+**Model:** `pred2`'s last checkpoint and the frozen DINOv2 encoder, fp16 Core ML on CPU_AND_GPU. Nothing is retrained
+on test data.
+
+**Task.**
+- **Pairs:** a start pose and the pose k tics later in the same episode, k uniform in 70–175 (2–5 s), from part b of
+  the six MAP01–03 sources (50 pairs each, 300 in all) and from MAP04 and MAP06 random (100 each). Stuck episodes
+  are dropped. A pair is redrawn if the start already meets the success test, so doing nothing scores zero by
+  construction (this replaces the proposal's do-nothing floor).
+- **Rendering:** both poses are reached by warping in a fresh `-nomonsters` game on that map; the goal frame is
+  rendered there, then the player is warped to the start. A pair is redrawn if either warp misses by more than
+  4 units or 2 degrees. Doors and lifts are in their initial state, which can differ from the recording.
+- **Episode:** 12 idle tics to fill the four context frames, then up to 350 tics (10 s). Monsters off, god mode.
+- **Success (the reading):** at the last tic the player is within 64 units and 30 degrees of the goal pose.
+  Reported beside it: within that test at any tic, final distance, and success by straight-line start distance
+  (under 256 units, 256–512, over 512) and by k.
+
+**Planner (both model arms), fixed:**
+- **Actions:** 12 movement primitives, each held for one 4-tic step: idle, forward, back, strafe left/right, turn
+  left/right (9 degrees a tic), forward with turn left/right (6 degrees a tic), forward with USE, USE, and forward
+  with the opposite small turns (3 degrees a tic) counted as two. No attack and no weapon change.
+- **Search:** cross-entropy method over a 4-step (16-tic) sequence: 64 sequences x 3 iterations, each step an
+  independent categorical over the primitives, refit from the 8 lowest-cost with 10 % uniform smoothing, started
+  uniform at the first call and from the previous plan shifted by the executed steps afterwards.
+- **Execution:** the first 2 steps (8 tics) of the best sequence found, then replan; the engine waits while the
+  planner runs. Planning time is recorded per call (median, p95) beside J2's line of 250 ms.
+
+**Arms (same pairs, same seeds):**
+
+| Arm | Dynamics | Cost |
+|---|---|---|
+| A. latent distance (the proposal's) | `pred2` | mean squared difference of the final predicted tokens and the goal's |
+| B. learned cost | `pred2` | a small head on (final predicted tokens, goal tokens), see below |
+| Floor: random policy | none | the recorder's random policy, navigation patterns only |
+| Ceiling 1: oracle dynamics, latent cost | the engine, from save states | as A, on the encoded real frames |
+| Ceiling 2: oracle dynamics, pose cost | the engine | true pose distance max(position / 64, angle / 30) |
+| Ceiling 3: open-loop replay (random sources) | none | the recorded actions replayed from the start pose |
+
+The ceilings use the same search budget and horizon. Ceiling 2 shows what a 16-tic horizon can reach at all; the gap
+from ceiling 1 to ceiling 2 is the cost's; the gap from A to ceiling 1 is the predictor's.
+
+**Arm B's head, and its gate before J3.** An attention readout (as J1's, two layers, 128 wide) is trained on true
+latent pairs up to 175 tics apart in one episode of the training split of MAP01–03, to regress
+log(1 + pose distance) with pose distance as above; 30,000 steps of Adam, 3e-4, batch 512, fixed in advance. It is
+then checked with the J1a cost check on part a (same triplets rule). **Gate:** agreement at least 0.75 on the
+MAP01–03 average and above latent distance on every source; otherwise arm B is recorded as failed at the gate and
+J3 is read on arm A alone. MAP04/06 agreement is reported.
+
+**Lines, on the 300 MAP01–03 pairs, for the better of arms A and B (both are reported):**
+- **Pass:** success at least 25 %, at least twice the random policy's, and the paired difference to the random
+  policy has a 95 % interval (bootstrap over pairs) above zero.
+- **Fail:** the interval of the paired difference to the random policy includes zero.
+- **Weak:** anything between.
+- **MAP04/06:** reported with the same numbers; "generalises" if the pass line holds there.
+- **B against A:** B "helps" if its paired difference to A has a 95 % interval above zero.
+
+**Readings that decide the next step:**
+- Ceiling 2 itself below 25 %: the horizon is the limit, and the next stage is a second, coarser level (subgoals).
+- Ceiling 2 passes but ceiling 1 does not: the cost is the limit; arm B, or a cost trained for ranking, is the path.
+- Ceilings pass and A/B do not: the predictor is the limit in closed loop despite J1.
+
+**Development before the run:** the planner and the engine wrapper are tested only on pairs from the training
+split of MAP01–03 (at most 20 episodes per arm, logged in the notebook). Part b pairs and MAP04/06 are first used
+in the registered run.
+
+**Depends on:** J2's latency reading, still to be repeated on a quiet machine; J3 does not need the 250 ms line to
+run, since the engine waits, but its planning times are reported against it.
