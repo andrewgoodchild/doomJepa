@@ -205,3 +205,6 @@ Newest last. Anything changed after seeing a result is logged here as such.
     ratio 1.28: weaker than on the training maps, mainly because the readout's own ceiling is worse there.
   - **Where it loses to dead reckoning:** on the replay sources, where the player mostly runs forward and dead
     reckoning is at 13–24 units at 8 tics; the readout's ceiling on true latents (11–15) leaves little room.
+- **The author: "Ok sounds good"** to: `pred1` counts as failed run one, the J1 lines stay as written, launch `pred2`
+  as drafted. `pred2` launched after the pre-registration was committed (`ext/runs/pred2/train.log`); it uses the
+  same two frozen readouts as `pred1` (copied into its run directory).

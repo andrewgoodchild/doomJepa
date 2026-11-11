@@ -146,10 +146,10 @@ shuffled-action ratio is below 1.1.
 
 **Weak:** anything between. **MAP04/06:** reported; "generalises" if the three lines also hold there.
 
-## J1, second run `pred2` (drafted 2026-11-11 after `pred1` failed; NOT launched, waiting for the author)
+## J1, second run `pred2` (written 2026-11-11 after `pred1` failed, before `pred2` was launched)
 
-**Status of this entry:** drafted by Claude. The author has not ruled on whether `pred1` counts as a failed run under
-the stop rule, nor confirmed these lines. Seen before writing: the failed `pred1` reading on part b (so part b of
+**Status of this entry:** drafted by Claude; the author agreed ("Ok sounds good", 2026-11-11) to the recommendation
+to count `pred1` as a failed run, keep the lines as written and launch `pred2` as drafted. Seen before writing: the failed `pred1` reading on part b (so part b of
 MAP01–03 has been read once, with 5,000 windows per source), the float16 overflow diagnosis, and the float32
 exploration to step 6,000 on part a (notebook). Because the exploration is the same configuration and seed, its
 first 6,000 steps are in effect a preview of this run on part a.
@@ -160,4 +160,4 @@ instrument (the same two frozen readouts), windows and readings are as registere
 **Pass, fail and weak lines:** unchanged from the J1 entry above. The last checkpoint is the one read, in float32,
 on part b and MAP04/06.
 
-**Stop rule:** if `pred1` counts, this is the second and last run on this stage.
+**Stop rule:** `pred1` counts, so this is the second and last run on this stage.
