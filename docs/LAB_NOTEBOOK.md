@@ -227,3 +227,17 @@ Newest last. Anything changed after seeing a result is logged here as such.
     20,000, no skipped steps. The gap to shuffled actions at step four grew from 0.09 to 0.26.
   - **Caveats:** part b of MAP01–03 was read once before, by the failed `pred1` reading; the lines were not
     changed between the two. The only change was float32. Stage tally: one failed run, one pass.
+- **J2 with trained weights, first measurement (`results/j2_pred2_beside_other_gpu_work.json`): fidelity passes;
+  latency contended, to be repeated when quiet.**
+  - **Fidelity (not affected by load): pass.** fp16 Core ML on the GPU: every cost finite on 200 part-a windows,
+    median rank correlation with float32 torch 0.9999 (minimum 0.999), 7.96 of the 8 lowest-cost sequences shared;
+    encoder tokens within 0.4 %. So `pred2` does not overflow float16 at inference. The Neural Engine also agrees
+    (0.9991, 7.87 of 8).
+  - **Latency: 275 ms median (p95 281) for fp16 on the GPU, over the 250 ms line; fp32 719 ms; Neural Engine
+    1,043 ms.** But the machine was not idle: another project's self-play loop with its own GPU server and training
+    (another of the author's projects) was running. J2a measured this same graph at 162 ms (rollout 53 ms against 90 now),
+    and weights do not change latency. Under J2a's stated conditions a measurement beside heavy work is marked and
+    repeated, so no reading is taken from this number.
+  - **Reported, not gated:** the recorded action sequence is among the 8 lowest-cost of 64 on 83.5 % of windows
+    (chance 12.5 %), when the goal is the true frame 16 tics ahead. The cost can pick out the right actions at the
+    planner's horizon.
