@@ -192,3 +192,16 @@ Newest last. Anything changed after seeing a result is logged here as such.
   `ext/runs/explore_f32`, the `pred1` set-up and schedule in float32, stopped at step 6,000, to see whether the
   part-a curve keeps falling where `pred1` turned up after step 2,000. It decides what a second registered run
   would change; it is not itself a run under the stop rule.
+- **Result of the float32 exploration (`ext/runs/explore_f32`, stopped at step 6,000; part a; not a registered
+  reading; `results/j1_explore_f32_part_a.json`):**
+  - **Training curve:** step-one latent error on part a 0.69, 0.57, 0.53, 0.51, 0.50, 0.49 at steps 1,000 to
+    6,000, still falling, where `pred1` rose from 0.63 at step 2,000. The gap to shuffled actions grows to 0.10 at
+    step one and 0.16 at step four. So the float16 overflow was the main damage to `pred1`.
+  - **J1 script on part a, MAP01–03:** 8 tics 0.61 of copy-last (line 0.65), below physics dead reckoning on 4 of
+    6 sources (line 4; the two misses are the MAP01 and MAP02 replays), 16 tics chained 0.66 of copy-last (line 0.75)
+    and 1.03 of physics dead reckoning (line 1.0, missed), shuffled-action ratio 1.69 (line 1.5). Four of five
+    lines met after 6,000 of 20,000 steps. Turn error 4–6 degrees at 8 tics against 11–19 for copy-last.
+  - **MAP04/06:** 0.78 of copy-last at 8 tics, 2 of 2 below physics, 0.79 at 16 tics, 0.98 of physics, shuffled
+    ratio 1.28: weaker than on the training maps, mainly because the readout's own ceiling is worse there.
+  - **Where it loses to dead reckoning:** on the replay sources, where the player mostly runs forward and dead
+    reckoning is at 13–24 units at 8 tics; the readout's ceiling on true latents (11–15) leaves little room.

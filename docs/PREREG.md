@@ -145,3 +145,19 @@ Also reported: normalised latent error per step beside copy-last.
 shuffled-action ratio is below 1.1.
 
 **Weak:** anything between. **MAP04/06:** reported; "generalises" if the three lines also hold there.
+
+## J1, second run `pred2` (drafted 2026-11-11 after `pred1` failed; NOT launched, waiting for the author)
+
+**Status of this entry:** drafted by Claude. The author has not ruled on whether `pred1` counts as a failed run under
+the stop rule, nor confirmed these lines. Seen before writing: the failed `pred1` reading on part b (so part b of
+MAP01–03 has been read once, with 5,000 windows per source), the float16 overflow diagnosis, and the float32
+exploration to step 6,000 on part a (notebook). Because the exploration is the same configuration and seed, its
+first 6,000 steps are in effect a preview of this run on part a.
+
+**One change from `pred1`:** training in float32 (`--float32`). Model, data, schedule, 20,000 steps, seed,
+instrument (the same two frozen readouts), windows and readings are as registered for `pred1`.
+
+**Pass, fail and weak lines:** unchanged from the J1 entry above. The last checkpoint is the one read, in float32,
+on part b and MAP04/06.
+
+**Stop rule:** if `pred1` counts, this is the second and last run on this stage.
