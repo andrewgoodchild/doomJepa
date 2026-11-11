@@ -208,3 +208,22 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **The author: "Ok sounds good"** to: `pred1` counts as failed run one, the J1 lines stay as written, launch `pred2`
   as drafted. `pred2` launched after the pre-registration was committed (`ext/runs/pred2/train.log`); it uses the
   same two frozen readouts as `pred1` (copied into its run directory).
+
+## 2026-11-12
+
+- **J1 registered reading, `pred2` (float32), last checkpoint (step 20,000), part b (`results/j1_pred2.json`): PASS
+  on MAP01–03; weak on MAP04/06.**
+  - **8 tics:** position error 0.57 of copy-last on the MAP01–03 average (line 0.65); below physics dead reckoning
+    on 5 of 6 sources (line 4; the miss is the MAP02 replay, 25.6 against 25.1). Turn error 3–5 degrees against
+    14–20 for copy-last.
+  - **16 tics chained:** 0.575 of copy-last (line 0.75) and 0.88 of physics dead reckoning (line 1.0).
+  - **Actions:** shuffled-action ratio 1.73 (line 1.5).
+  - **MAP04/06 (never trained on):** 0.74 of copy-last at 8 tics, 2 of 2 below physics, 0.74 at 16 tics, 0.92 of
+    physics, shuffled ratio 1.34. The first line (0.65) and the shuffled line (1.5) are missed, so "generalises"
+    is not earned: the predictor is better than every baseline there but by less.
+  - **Ceiling beside it:** the readouts on true latent pairs give 12–21 units at 8 tics; the predictor is at
+    14–26, so most of the remaining error on the training maps is the instrument's.
+  - **Training curve (part a, step-one latent error):** fell at every evaluation, 0.57 at step 2,000 to 0.44 at
+    20,000, no skipped steps. The gap to shuffled actions at step four grew from 0.09 to 0.26.
+  - **Caveats:** part b of MAP01–03 was read once before, by the failed `pred1` reading; the lines were not
+    changed between the two. The only change was float32. Stage tally: one failed run, one pass.
