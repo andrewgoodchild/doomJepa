@@ -188,3 +188,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     float16 overflow above, but the registration says the last checkpoint is read, so it is recorded as failed and
     not excused; whether a set-up fault should count is the author's ruling. Note that even the undamaged step-2,000
     checkpoint was only "weak" on part a (0.90 of copy-last, shuffled ratio 1.18).
+- **Exploration launched after the failed reading (not a registered run, part a only, part b not read):**
+  `ext/runs/explore_f32`, the `pred1` set-up and schedule in float32, stopped at step 6,000, to see whether the
+  part-a curve keeps falling where `pred1` turned up after step 2,000. It decides what a second registered run
+  would change; it is not itself a run under the stop rule.
