@@ -214,9 +214,9 @@ on test data.
   (under 256 units, 256–512, over 512) and by k.
 
 **Planner (both model arms), fixed:**
-- **Actions:** 12 movement primitives, each held for one 4-tic step: idle, forward, back, strafe left/right, turn
-  left/right (9 degrees a tic), forward with turn left/right (6 degrees a tic), forward with USE, USE, and forward
-  with the opposite small turns (3 degrees a tic) counted as two. No attack and no weapon change.
+- **Actions:** 13 movement primitives, each held for one 4-tic step: idle, forward, back, strafe left, strafe
+  right, turn left, turn right (9 degrees a tic), forward with a turn left or right (6 degrees a tic), forward with
+  a small turn left or right (3 degrees a tic), forward with USE, and USE. No attack and no weapon change.
 - **Search:** cross-entropy method over a 4-step (16-tic) sequence: 64 sequences x 3 iterations, each step an
   independent categorical over the primitives, refit from the 8 lowest-cost with 10 % uniform smoothing, started
   uniform at the first call and from the previous plan shifted by the executed steps afterwards.
