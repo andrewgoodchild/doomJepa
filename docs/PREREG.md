@@ -220,6 +220,9 @@ on test data.
 - **Search:** cross-entropy method over a 4-step (16-tic) sequence: 64 sequences x 3 iterations, each step an
   independent categorical over the primitives, refit from the 8 lowest-cost with 10 % uniform smoothing, started
   uniform at the first call and from the previous plan shifted by the executed steps afterwards.
+  **Amended 2026-11-12, before any planner code was run, after reading jepa-wms and le-wm:** the lowest-cost
+  sequence found so far (at a replan, the previous plan shifted, padded with idle) is always kept as one of the
+  64, as both published planners keep their current mean among the samples.
 - **Execution:** the first 2 steps (8 tics) of the best sequence found, then replan; the engine waits while the
   planner runs. Planning time is recorded per call (median, p95) beside J2's line of 250 ms.
 

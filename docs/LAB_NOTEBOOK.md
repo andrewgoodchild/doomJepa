@@ -249,3 +249,23 @@ Newest last. Anything changed after seeing a result is logged here as such.
   is the limit, and a shallower predictor if latency is. The author asked for J3 to be registered and for code readings
   of facebookresearch/jepa-wms, kevinghst/HWM_PLDM and LeWorldModel (read only; none of their code is run here).
 - **J3 pre-registered (draft, Claude's lines)** in `docs/PREREG.md`, before any planner code was run.
+- **Code readings (read only, nothing run; three subagent reports, 2026-11-12):**
+  - **facebookresearch/jepa-wms (commit 13cf1d9):** CEM 300 samples x 30 iterations, 10 elites, horizon 6 steps at
+    frameskip 5, mean kept as a sample, the mean returned, no warm start. Cost is the final frame's token MSE on raw
+    unpooled DINO tokens (256), plus position/velocity at weight 0.1 on Maze and Wall. Predictor 6 blocks x 384,
+    AdaLN, predicts the next latent directly, context 2 at planning, one-step loss plus one detached extra step.
+    Maze/Wall episodes are a single 30-step open-loop plan and dataset goals lie within the horizon: nothing handles
+    goals beyond it. Success is read at the final step.
+  - **kevinghst/HWM_PLDM (commit e197375):** one top-down maze environment, no stored results or timings. High level
+    is a small predictor on the low level's own frozen latent, fixed stride of 10 low-level steps, an MLP squeezing
+    the action chunk to 8 numbers (no KL), trained with a 6-step rollout, planned over 35–47 steps with 2,000–4,000
+    MPPI samples; its first predicted latent is the low level's goal; a flat planner takes over near the goal.
+  - **LeWorldModel (paper v3, lucas-maes/le-wm commit 8edfeb3):** ViT-Tiny from scratch, one 192-number latent per
+    frame, 6-block predictor, one-step teacher forcing plus SIGReg, no rollout loss. 300 x 30 CEM in 0.98 s against
+    47 s for DINO-WM (hardware not stated). It loses to DINO-WM on its one 3D task (74 against 86, random 48) and
+    on its one navigation task (87 against 100), and its latent loses orientation there (yaw linear r 0.12 against
+    0.83 for DINO). No first-person environment and no unseen-layout test.
+  - **Reading (Claude's):** nothing published plans to goals beyond the horizon in a first-person view, so J3 as
+    registered is the new part, not a replication. Arm B (cost) and the ceilings stay as registered. One amendment
+    made before any planner code ran: the best sequence so far is kept among the samples. LeWorldModel is not a
+    good second arm for Doom on this evidence; a 6-block predictor on the current latent is the cheaper speed-up.
