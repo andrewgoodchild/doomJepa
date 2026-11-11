@@ -161,3 +161,28 @@ instrument (the same two frozen readouts), windows and readings are as registere
 on part b and MAP04/06.
 
 **Stop rule:** `pred1` counts, so this is the second and last run on this stage.
+
+## J2 (trained weights): does the planner fit the budget on the GPU, and does Core ML compute the same costs? (written 2026-11-12, before any export of `pred2`)
+
+**Status of this entry:** drafted by Claude; the lines are Claude's and the author has not confirmed them. The latency
+line is the proposal's. Seen before writing: J2a (random weights: 162 ms on CPU_AND_GPU for this configuration) and
+the float16 overflow that broke `pred1`'s training, which is the reason a fidelity check is added.
+
+**Networks:** the DINOv2 encoder with its weights (pooled to 48 tokens) and `pred2`'s last checkpoint as one
+unrolled graph of four 4-tic steps for 64 action sequences, each exported twice (fp16 and fp32 ML programs), loaded
+through `coreml_cache` on CPU_AND_GPU. CPU_AND_NE is measured beside it for fp16.
+
+**Latency:** one planning call as in J2a (1 encoder call + 3 CEM iterations x 64 samples x 16 tics), 3 warm-up and
+30 timed calls, median and p95, beside the engine baseline of J2a (127 ms). **Line:** median at most 250 ms.
+
+**Fidelity:** 200 part-a windows of MAP01–03 (the fixed set `jepa.train` watches). For each: true context, goal =
+the true latent 16 tics later, 64 action sequences (the recorded one and 63 recorded on other windows). The Core ML
+cost is compared with the float32 torch cost on the CPU. **Line:** every cost finite, median rank correlation
+(Spearman) per window at least 0.98, and on average at least 6 of the 8 lowest-cost sequences shared. The encoder is
+checked on 64 part-a frames (relative error of the tokens; reported).
+
+**Readings:** **pass** if fp16 meets both lines; **pass in fp32** if fp16 fails fidelity but the fp32 package meets
+both; **fail** otherwise (the predictor must shrink or be made float16-safe before J3).
+
+**Reported, not gated:** how often the recorded action sequence is among the 8 lowest-cost of the 64 (chance
+0.125), in torch float32. It is a first look at whether the cost can pick the right actions; J3 is the test.
