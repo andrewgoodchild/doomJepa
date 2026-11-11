@@ -87,9 +87,9 @@ def read_source(s, part, model, heads, mean, std, w_dr, w_ph, rng):
         idx = (t[i:i + 250, None] + offsets[None]).reshape(-1)
         z = norm(s.z(idx).reshape(-1, len(offsets), TOKENS, 384), mean, std)
         true = z[:, CONTEXT - 1:]                                   # true latents at t, t+4, .. t+36
-        with torch.autocast(DEVICE, dtype=torch.float16):
-            pred = rollout(model, z, torch.from_numpy(acts[i:i + 250]).to(DEVICE), STEPS_AHEAD).float()
-            shuf = rollout(model, z, torch.from_numpy(acts[perm[i:i + 250]]).to(DEVICE), STEPS_AHEAD).float()
+        # float32: by step 12,000 of pred1 the half-precision forward pass overflowed to NaN on some windows
+        pred = rollout(model, z, torch.from_numpy(acts[i:i + 250]).to(DEVICE), STEPS_AHEAD)
+        shuf = rollout(model, z, torch.from_numpy(acts[perm[i:i + 250]]).to(DEVICE), STEPS_AHEAD)
         for name, seq in (('pred', pred), ('shuf', shuf), ('true', true[:, 1:])):
             frames = torch.cat([true[:, :1], seq], 1)             # the first frame is always the true one
             out[name + '4'].append(torch.stack([h4(frames[:, j], frames[:, j + 1]) * s4 for j in range(STEPS_AHEAD)]).cpu().numpy())

@@ -153,3 +153,24 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Training speed test** (300 steps, discarded): 0.93 s a step in float32, 0.66 s with half precision; `pred1`
   uses half precision and 20,000 steps (about 4 hours).
 - **`pred1` launched** after the J1 pre-registration was committed (`ext/runs/pred1/train.log`).
+- **Dry run of the J1 script on part a, step-2,000 checkpoint** (`results/j1_pred1_step2000_part_a.json`; a test of
+  the script, not the registered reading, and part b untouched). The script runs and its ceilings match the J1a
+  exploration (8-tic readout on true pairs 11–17 units against 30–42 for copy-last). At step 2,000 the predictor is
+  at 0.90 of copy-last at 8 tics, below physics dead reckoning on 0 of 6 sources, shuffled-action ratio 1.18: it
+  barely uses the actions yet. Its turn error is 8–13 degrees although the turn is a fixed function of the action.
+- **`pred1` is getting worse as it trains (seen at step 12,000, part a, while the run continues):** latent error at
+  step one 0.63 at 2,000 steps, 0.67, 0.68, 0.69, 0.71, then 0.81 at 12,000; the training loss rises with it
+  (0.73 over steps 2,000–4,000 to 0.83 over 10,000–12,000), so this is the optimiser, not overfitting. The gap to
+  shuffled actions shrinks from 0.04 to 0.01. 1.0 is predicting the mean, so the model sits most of the way to the
+  mean prediction. No steps were skipped as non-finite. The run is left to finish, because the registered reading
+  is on the last checkpoint; the expectation, written here before the reading, is weak or fail.
+- **Cause found while the run continues (training-split windows only):** on 256 MAP01 replay training windows the
+  step-12,000 checkpoint gives 0.86 in float32 and NaN in half precision; the step-2,000 checkpoint gives 0.66 in
+  both. The weights have grown (AdaLN 20.6 to 35.9, action embedding 12.6 to 19.7, position embedding 13.9 to
+  21.0), so activations now overflow float16 on some windows. Training runs in half precision with no gradient
+  scaling, so `pred1` has been training on a saturating forward pass; its own log shows no skipped steps, so the
+  overflow is partial, not every batch. Half-precision gradients at step 2,000 were still fine (cosine 0.97 to
+  float32). This is a fault in my training set-up, not a property of the latent.
+- **Change to the J1 script before the registered reading (part b not yet read):** `jepa/j1.py` rolled the predictor
+  in half precision; it now uses float32, because half precision would put NaNs in the reading. The dry run at
+  step 2,000 is unaffected (both precisions agree there).
