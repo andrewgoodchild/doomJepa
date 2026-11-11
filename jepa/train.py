@@ -115,6 +115,8 @@ def main():
     p.add_argument('--warmup', type=int, default=1000)
     p.add_argument('--eval-every', type=int, default=2000)
     p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--float32', action='store_true', help='no half precision (pred1 overflowed float16)')
+    p.add_argument('--stop-at', type=int, default=None, help='end early at this step, keeping the schedule of --steps')
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(a.seed)
@@ -137,7 +139,7 @@ def main():
             g['lr'] = lr
         z, act = batches.next()
         zn = to_norm(z, mean, std)
-        with torch.autocast(DEVICE, dtype=torch.float16):   # 0.66 s a step against 0.93 in float32
+        with torch.autocast(DEVICE, dtype=torch.float16, enabled=not a.float32):   # 0.66 s a step against 0.93 in float32
             pred = rollout(model, zn, torch.from_numpy(act).to(DEVICE))
         loss = ((pred.float() - zn[:, CONTEXT:]) ** 2).mean()
         if not torch.isfinite(loss):
@@ -147,7 +149,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         running.append(loss.item())
-        if step % a.eval_every == 0 or step == a.steps:
+        last = step == (a.steps if a.stop_at is None else a.stop_at)
+        if step % a.eval_every == 0 or last:
             model.eval()
             row = {'step': step, 'train_loss': round(float(np.mean(running or [float('nan')])), 4), 'skipped': skipped, 'minutes': round((time.time() - t0) / 60, 1),
                    **evaluate(model, eval_z, eval_a, mean, std)}
@@ -155,8 +158,10 @@ def main():
             curve.append(row)
             print(json.dumps(row), flush=True)
             torch.save({'model': model.state_dict(), 'mean': mean.cpu(), 'std': std.cpu(), 'step': step,
-                        'config': {'tokens': TOKENS, 'context': CONTEXT, 'chunk': CHUNK, 'roll': ROLL}}, a.out / 'model_last.pt')
+                        'config': {'tokens': TOKENS, 'context': CONTEXT, 'chunk': CHUNK, 'roll': ROLL, 'float32': a.float32}}, a.out / 'model_last.pt')
             (a.out / 'curve.json').write_text(json.dumps(curve, indent=1))
+            if last:
+                break
 
 
 if __name__ == '__main__':

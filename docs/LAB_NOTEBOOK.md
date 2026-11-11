@@ -174,3 +174,17 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Change to the J1 script before the registered reading (part b not yet read):** `jepa/j1.py` rolled the predictor
   in half precision; it now uses float32, because half precision would put NaNs in the reading. The dry run at
   step 2,000 is unaffected (both precisions agree there).
+- **J1 registered reading, `pred1`, last checkpoint (step 20,000), part b, float32 (`results/j1_pred1.json`): FAIL.**
+  - **8 tics:** position error 1.005 of copy-last on the MAP01–03 average (line: at most 0.65; fail line: at or
+    above 1.0); below physics dead reckoning on 0 of 6 sources (line: 4).
+  - **16 tics chained:** 0.97 of copy-last (line 0.75) and 1.49 of physics dead reckoning (line 1.0).
+  - **Actions:** shuffled-action ratio 1.07 (line 1.5; fail line below 1.1).
+  - **MAP04/06:** 1.05, 0/2, 0.98, 1.22, 1.05: fail as well.
+  - **Ceiling beside it:** the readouts on true latent pairs give 12–21 units at 8 tics against 26–44 for
+    copy-last, so the instrument works and the failure is the predictor's.
+  - **Training curve to the end (part a, step-one latent error):** 0.63, 0.67, 0.68, 0.69, 0.71, 0.81, 0.79, 0.78,
+    0.77, 0.76 at steps 2,000 to 20,000; it never got back to its step-2,000 value.
+  - **Status under the stop rule:** this is failed run one of two on this stage. The run was damaged by the
+    float16 overflow above, but the registration says the last checkpoint is read, so it is recorded as failed and
+    not excused; whether a set-up fault should count is the author's ruling. Note that even the undamaged step-2,000
+    checkpoint was only "weak" on part a (0.90 of copy-last, shuffled ratio 1.18).
