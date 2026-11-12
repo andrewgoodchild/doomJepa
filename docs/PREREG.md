@@ -266,3 +266,15 @@ in the registered run.
 
 **Depends on:** J2's latency reading, still to be repeated on a quiet machine; J3 does not need the 250 ms line to
 run, since the engine waits, but its planning times are reported against it.
+
+**Amended 2026-11-13, while the code was being written and before any J3 episode on test pairs:**
+- **Oracle ceilings on a subset.** One oracle planning call restores the engine 192 times (about 2 s), so ceilings 1
+  and 2 run on the first 20 pairs of every source (120 on MAP01–03, 40 on MAP04/06); arms A, B and the random floor
+  are also reported on that subset.
+- **Restores cost two idle tics.** ViZDoom's load repeats the last action for two tics and ignores movement keys
+  held across it; the oracle arms therefore issue an idle tic before each load, and every replan of an oracle
+  episode spends two idle tics that count towards the 350. The ceilings are to that extent lower bounds.
+- **Ceiling 3** replays the recorded actions for the pair's k tics and is read at the end of the replay (USE
+  included, attack and weapon change left out).
+- **Each episode starts from a new game episode** on its map, so doors opened in one episode do not carry over.
+- **Seeds:** each episode's planner seed is fixed by its pair, the same for every arm.

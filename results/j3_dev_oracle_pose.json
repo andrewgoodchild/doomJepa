@@ -1,0 +1,78 @@
+{
+ "arm": "oracle_pose",
+ "split": "dev",
+ "episodes": [
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 100823,
+   "k": 130,
+   "start_distance": 204.21121215820312,
+   "success": true,
+   "ever": true,
+   "final_position_error": 6.3485880239944725,
+   "final_angle_error": 2.9882812915373336,
+   "tics": 350
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 62746,
+   "k": 160,
+   "start_distance": 376.263916015625,
+   "success": true,
+   "ever": true,
+   "final_position_error": 11.181634897840691,
+   "final_angle_error": 5.828247144741283,
+   "tics": 350
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 15041,
+   "k": 113,
+   "start_distance": 119.58099365234375,
+   "success": true,
+   "ever": true,
+   "final_position_error": 23.746872155675046,
+   "final_angle_error": 0.027465897437366493,
+   "tics": 350
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 23418,
+   "k": 119,
+   "start_distance": 132.90728759765625,
+   "success": true,
+   "ever": true,
+   "final_position_error": 28.391989767166958,
+   "final_angle_error": 0.2307128442224382,
+   "tics": 350
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 145402,
+   "k": 157,
+   "start_distance": 245.164794921875,
+   "success": true,
+   "ever": true,
+   "final_position_error": 13.584292732063401,
+   "final_angle_error": 5.883178767190742,
+   "tics": 350
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 9956,
+   "k": 103,
+   "start_distance": 313.90948486328125,
+   "success": true,
+   "ever": true,
+   "final_position_error": 26.133069132413798,
+   "final_angle_error": 2.960815445761682,
+   "tics": 350
+  }
+ ]
+}

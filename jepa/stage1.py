@@ -159,7 +159,8 @@ def spearman(x, y):
     return float(np.corrcoef(ranks(x), ranks(y))[0, 1])
 
 
-def run_cost(sources, rng, log):
+def run_cost(sources, rng, log, extra=None, pixels=True):
+    """`extra`: {label: fn(source, candidate frames, goal frames) -> cost}, read beside latent distance (J3's arm B)."""
     out = {}
     for s in sources:
         lo, hi = s.ranges['all' if s.cross else 'a']
@@ -193,15 +194,15 @@ def run_cost(sources, rng, log):
         clear = np.abs(da - db) >= 0.5
         near = clear & (np.maximum(da, db) < 4)
         row = {'triplets': int(len(g)), 'clear': int(clear.sum()), 'near': int(near.sum())}
-        for label, fn in (('latent', latent), ('pixel', pixel)):
+        fns = [('latent', latent)] + ([('pixel', pixel)] if pixels else []) + [(k, lambda x, f=f: f(s, x, g)) for k, f in (extra or {}).items()]
+        for label, fn in fns:
             ca, cb = fn(a), fn(b)
             agree = (ca < cb) == (da < db)
             row[label] = {'agreement': round(float(agree[clear].mean()), 3), 'agreement_near': round(float(agree[near].mean()), 3),
                           'spearman': round(spearman(np.r_[ca, cb], np.r_[da, db]), 3)}
         out[s.name] = row
-        log(f"{s.name:13s} cost agreement: latent {row['latent']['agreement']:.3f} (near {row['latent']['agreement_near']:.3f}, "
-            f"rho {row['latent']['spearman']:.2f}) | pixel {row['pixel']['agreement']:.3f} (near {row['pixel']['agreement_near']:.3f}, "
-            f"rho {row['pixel']['spearman']:.2f}) | {row['clear']} clear, {row['near']} near")
+        log(f"{s.name:13s} cost agreement: " + ' | '.join(f"{k} {row[k]['agreement']:.3f} (near {row[k]['agreement_near']:.3f}, rho {row[k]['spearman']:.2f})"
+                                                          for k, _ in fns) + f" | {row['clear']} clear, {row['near']} near")
     return out
 
 

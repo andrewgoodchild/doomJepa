@@ -281,3 +281,16 @@ Newest last. Anything changed after seeing a result is logged here as such.
     about 100 % of a core each, the same kind of load as during J2a's reading. The first measurement (275 ms beside
     GPU work) stays in `results/j2_pred2_beside_other_gpu_work.json` and shows the budget is lost when the GPU is
     shared.
+- **The author: "Go"** to the request to build the J3 planner, engine wrapper and cost head and to confirm the J3 lines
+  (25 % success, read at the last tic). Claude reads this as both; if only the build was meant, the lines are still
+  Claude's.
+- **J3 build (`jepa/j3.py`, `jepa/costhead.py`), development only (pairs from the training split of MAP01–03,
+  `results/j3_pairs_dev.json`; no part-b or MAP04/06 pair drawn yet):**
+  - **Engine restores:** ViZDoom's `load` does not return the saved state as is: it repeats the last action for
+    two tics and then ignores movement keys that were held across it. With an idle tic before each load the restore
+    is exact and repeatable (same rollout three times, 9 ms for a restore and 16 tics). Cost: two idle tics per
+    restore, written into the pre-registration as an amendment.
+  - **Smoke tests (within the registered limit of 20 development episodes per arm):** random floor 0 of 20 at the
+    last tic (3 of 20 ever within range); open-loop replay 13 of 20; pose oracle 6 of 6 (44 s an episode); arm A
+    2 of 10, planning call 286 ms while the cost head was training on the same GPU (not a latency reading).
+    These are checks that the code runs, not results.
