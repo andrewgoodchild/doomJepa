@@ -269,3 +269,15 @@ Newest last. Anything changed after seeing a result is logged here as such.
     registered is the new part, not a replication. Arm B (cost) and the ceilings stay as registered. One amendment
     made before any planner code ran: the best sequence so far is kept among the samples. LeWorldModel is not a
     good second arm for Doom on this evidence; a 6-block predictor on the current latent is the cheaper speed-up.
+
+## 2026-11-13
+
+- **J2 with trained weights, repeated with the GPU free (`results/j2_pred2.json`): PASS.**
+  - **Latency:** one planning call 162 ms median (p95 162) for fp16 Core ML on CPU_AND_GPU, against the 250 ms line
+    and the engine baseline of 127 ms; rollout call 53 ms, encoder 1.6 ms. It matches J2a's 162 ms for the same
+    graph with random weights. Beside it: fp32 on the GPU 580 ms, fp16 on the Neural Engine 1,026 ms.
+  - **Fidelity:** as in the first measurement (rank correlation 0.9999, 7.96 of 8 lowest-cost shared, all finite).
+  - **Conditions:** another project's GPU server and training were gone; two of its CPU game servers were running at
+    about 100 % of a core each, the same kind of load as during J2a's reading. The first measurement (275 ms beside
+    GPU work) stays in `results/j2_pred2_beside_other_gpu_work.json` and shows the budget is lost when the GPU is
+    shared.
