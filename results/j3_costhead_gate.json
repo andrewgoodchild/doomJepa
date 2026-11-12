@@ -1,0 +1,130 @@
+{
+ "what": "J3 arm B gate (docs/PREREG.md): cost agreement with pose distance on part a (MAP04/06: all frames)",
+ "map01_03_head": 0.838,
+ "map01_03_latent": 0.695,
+ "map04_06_head": 0.742,
+ "map04_06_latent": 0.692,
+ "gate": "pass",
+ "sources": {
+  "MAP01_random": {
+   "triplets": 20000,
+   "clear": 15969,
+   "near": 4683,
+   "latent": {
+    "agreement": 0.72,
+    "agreement_near": 0.75,
+    "spearman": 0.506
+   },
+   "head": {
+    "agreement": 0.821,
+    "agreement_near": 0.86,
+    "spearman": 0.75
+   }
+  },
+  "MAP01_replay": {
+   "triplets": 20000,
+   "clear": 16116,
+   "near": 4120,
+   "latent": {
+    "agreement": 0.682,
+    "agreement_near": 0.674,
+    "spearman": 0.399
+   },
+   "head": {
+    "agreement": 0.891,
+    "agreement_near": 0.897,
+    "spearman": 0.901
+   }
+  },
+  "MAP02_random": {
+   "triplets": 20000,
+   "clear": 15751,
+   "near": 5308,
+   "latent": {
+    "agreement": 0.691,
+    "agreement_near": 0.747,
+    "spearman": 0.455
+   },
+   "head": {
+    "agreement": 0.782,
+    "agreement_near": 0.835,
+    "spearman": 0.693
+   }
+  },
+  "MAP02_replay": {
+   "triplets": 20000,
+   "clear": 15431,
+   "near": 5693,
+   "latent": {
+    "agreement": 0.695,
+    "agreement_near": 0.693,
+    "spearman": 0.504
+   },
+   "head": {
+    "agreement": 0.901,
+    "agreement_near": 0.935,
+    "spearman": 0.915
+   }
+  },
+  "MAP03_random": {
+   "triplets": 20000,
+   "clear": 15672,
+   "near": 5803,
+   "latent": {
+    "agreement": 0.699,
+    "agreement_near": 0.719,
+    "spearman": 0.474
+   },
+   "head": {
+    "agreement": 0.762,
+    "agreement_near": 0.793,
+    "spearman": 0.647
+   }
+  },
+  "MAP03_replay": {
+   "triplets": 20000,
+   "clear": 16053,
+   "near": 5242,
+   "latent": {
+    "agreement": 0.681,
+    "agreement_near": 0.687,
+    "spearman": 0.465
+   },
+   "head": {
+    "agreement": 0.874,
+    "agreement_near": 0.911,
+    "spearman": 0.873
+   }
+  },
+  "MAP04_random": {
+   "triplets": 20000,
+   "clear": 15569,
+   "near": 5151,
+   "latent": {
+    "agreement": 0.687,
+    "agreement_near": 0.72,
+    "spearman": 0.451
+   },
+   "head": {
+    "agreement": 0.737,
+    "agreement_near": 0.806,
+    "spearman": 0.575
+   }
+  },
+  "MAP06_random": {
+   "triplets": 20000,
+   "clear": 15735,
+   "near": 5216,
+   "latent": {
+    "agreement": 0.697,
+    "agreement_near": 0.743,
+    "spearman": 0.47
+   },
+   "head": {
+    "agreement": 0.746,
+    "agreement_near": 0.815,
+    "spearman": 0.606
+   }
+  }
+ }
+}

@@ -189,10 +189,36 @@ class HeadRollout(torch.nn.Module):
         return self.head(z[:, -1], goal.expand(actions.shape[0], -1, -1))
 
 
+class PlainHead(torch.nn.Module):
+    """The cost head's forward pass in plain operations (Core ML cannot convert nn.TransformerEncoder's fast path);
+    the same weights, checked against the original in export_head_rollout."""
+
+    def __init__(self, head):
+        super().__init__()
+        self.h = head
+
+    def forward(self, frame, goal):
+        x = self.h.token(torch.cat([frame, goal], 1)) + self.h.pos
+        for layer in self.h.body.layers:
+            y = layer.norm1(x)
+            b, n, d = y.shape
+            heads = layer.self_attn.num_heads
+            q, k, v = torch.nn.functional.linear(y, layer.self_attn.in_proj_weight, layer.self_attn.in_proj_bias).chunk(3, -1)
+            q, k, v = (t.reshape(b, n, heads, d // heads).transpose(1, 2) for t in (q, k, v))
+            att = torch.softmax(q @ k.transpose(-1, -2) / (d // heads) ** 0.5, -1)
+            x = x + layer.self_attn.out_proj((att @ v).transpose(1, 2).reshape(b, n, d))
+            x = x + layer.linear2(layer.activation(layer.linear1(layer.norm2(x))))
+        return self.h.out(x.mean(1))[:, 0]
+
+
 def head_rollout_module(ck):
     predictor = Predictor(TOKENS, 384, CONTEXT, CHUNK); predictor.load_state_dict(ck['model'])
     head = CostHead(); head.load_state_dict(torch.load(RUN / 'costhead.pt', map_location='cpu', weights_only=True)['head'])
-    return HeadRollout(predictor.eval(), head.eval(), ROLL).eval()
+    plain = PlainHead(head.eval())
+    with torch.no_grad():
+        a, b = torch.randn(8, TOKENS, 384), torch.randn(8, TOKENS, 384)
+        assert torch.allclose(plain(a, b), head(a, b), atol=1e-4), 'plain head differs from the trained head'
+    return HeadRollout(predictor.eval(), plain, ROLL).eval()
 
 
 def export_head_rollout(ck):

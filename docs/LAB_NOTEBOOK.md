@@ -294,3 +294,13 @@ Newest last. Anything changed after seeing a result is logged here as such.
     last tic (3 of 20 ever within range); open-loop replay 13 of 20; pose oracle 6 of 6 (44 s an episode); arm A
     2 of 10, planning call 286 ms while the cost head was training on the same GPU (not a latency reading).
     These are checks that the code runs, not results.
+- **Arm B gate (`results/j3_costhead_gate.json`): pass.** Agreement with pose distance on part-a triplets: head
+  0.838 on the MAP01–03 average against 0.695 for latent distance (line 0.75), above latent distance on every
+  source (0.76–0.90 against 0.68–0.72). MAP04/06: 0.742 against 0.692. The head is much better on the replay
+  sources (0.87–0.90) than the random ones (0.76–0.82).
+- **Arm B export:** Core ML could not convert `nn.TransformerEncoder`; the head's forward pass is rewritten in plain
+  operations with the same weights (asserted equal to the trained head). Its fp16 Core ML graph against torch on 20
+  training windows: rank correlation 0.9999, 7.95 of the 8 lowest-cost shared.
+- **Arm B smoke test (10 development episodes):** 2 of 10 at the last tic, 3 of 10 ever; planning call 169 ms.
+- **Registered J3 run launched** (`ext/runs/j3/run.log`): test pairs drawn (`results/j3_pairs_test.json`), then arm
+  A and arm B alone on the GPU, then the random floor, the replay and both oracle ceilings in parallel.
