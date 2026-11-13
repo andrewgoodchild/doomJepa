@@ -114,9 +114,15 @@ class Env:
     def save(self):
         self.game.save(self.path)
 
+    def finished(self):
+        """True once the level has been left (a use press on an exit switch ends the engine's episode)."""
+        return self.game.is_episode_finished()
+
     def restore(self):
         """Back to the saved state. The engine repeats the last action for two tics on a load and ignores movement
         keys held across it, so an idle tic is issued first: the restored state is the saved one plus two idle tics."""
+        if self.finished():                         # a simulated rollout left the level
+            self.game.new_episode()
         self.game.make_action(IDLE, 1)
         self.game.load(self.path)
 
@@ -259,6 +265,7 @@ class Cem:
 class Track:
     def __init__(self, env, goal):
         self.env, self.goal, self.ever, self.tics = env, goal, False, 0
+        self.pose, self.left = env.pose(), False    # the last pose inside the level; left = the agent ended the level
 
     def step(self, b, tics=1):
         for _ in range(tics):
@@ -266,12 +273,16 @@ class Track:
                 return False
             self.env.step(b)
             self.tics += 1
-            self.ever = self.ever or pose_distance(self.env.pose(), self.goal) <= 1
+            if self.env.finished():                 # leaving the level ends the episode as a failure
+                self.left = True
+                return False
+            self.pose = self.env.pose()
+            self.ever = self.ever or pose_distance(self.pose, self.goal) <= 1
         return self.tics < EPISODE_TICS
 
     def result(self):
-        pose = self.env.pose()
-        return {'success': bool(pose_distance(pose, self.goal) <= 1), 'ever': bool(self.ever),
+        pose = self.pose
+        return {'success': bool(not self.left and pose_distance(pose, self.goal) <= 1), 'ever': bool(self.ever), 'left_level': self.left,
                 'final_position_error': float(np.hypot(pose[0] - self.goal[0], pose[1] - self.goal[1])),
                 'final_angle_error': float(abs(wrap(pose[2] - self.goal[2]))), 'tics': self.tics}
 
@@ -301,9 +312,9 @@ def run_model(env, pair, models, rng):
         for prim in plan[:EXECUTE]:
             for _ in range(CHUNK):
                 alive = track.step(buttons(prim))
-                frames.append(env.frame())
                 if not alive:
                     break
+                frames.append(env.frame())
             if not alive:
                 break
     return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'plan_ms_p95': float(np.percentile(plan_ms, 95))}
@@ -323,7 +334,9 @@ def run_oracle(env, pair, models, rng, cost_kind):
                 env.restore()
                 for prim in seq:
                     env.game.make_action(buttons(prim), CHUNK)
-                if cost_kind == 'pose':
+                if env.finished():                  # this sequence leaves the level
+                    seen[key] = float('inf')
+                elif cost_kind == 'pose':
                     seen[key] = pose_distance(env.pose(), pair['goal'])
                 else:
                     seen[key] = float(((models.encode(env.frame()) - goal) ** 2).mean())
@@ -368,7 +381,7 @@ def run_replay(env, pair, actions):
     return track.result()
 
 
-def run(arm, split, limit=None):
+def run(arm, split, limit=None, resume=False):
     pairs = json.loads((ROOT / f'results/j3_pairs_{split}.json').read_text())
     if arm.startswith('oracle'):                    # the first ORACLE_PER_SOURCE pairs of every source
         count, keep = {}, []
@@ -384,7 +397,11 @@ def run(arm, split, limit=None):
     models = Models(arm) if arm in ('A', 'B', 'oracle_latent') else None
     out_path = ROOT / f'results/j3_{split}_{arm}.json'
     envs, recorded, rows, t0 = {}, {}, [], time.time()
+    if resume and out_path.exists():                # episodes are independent and seeded per pair
+        rows = json.loads(out_path.read_text())['episodes']
     for i, pair in enumerate(pairs):
+        if i < len(rows):
+            continue
         if pair['map'] not in envs:
             envs[pair['map']] = Env(pair['map'], f'{split}_{arm}')
         env = envs[pair['map']]
@@ -470,12 +487,13 @@ def main():
     p.add_argument('--split', default='dev', choices=['dev', 'test'])
     p.add_argument('--arm', choices=['A', 'B', 'random', 'oracle_latent', 'oracle_pose', 'replay'])
     p.add_argument('--limit', type=int)
+    p.add_argument('--resume', action='store_true', help='continue an interrupted arm from its results file')
     a = p.parse_args()
     SAVE.mkdir(parents=True, exist_ok=True)
     if a.command == 'pairs':
         (ROOT / f'results/j3_pairs_{a.split}.json').write_text(json.dumps(draw_pairs(a.split), indent=1))
     elif a.command == 'run':
-        run(a.arm, a.split, a.limit)
+        run(a.arm, a.split, a.limit, a.resume)
     else:
         summary(a.split)
 

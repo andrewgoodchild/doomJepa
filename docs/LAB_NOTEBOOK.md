@@ -304,3 +304,16 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Arm B smoke test (10 development episodes):** 2 of 10 at the last tic, 3 of 10 ever; planning call 169 ms.
 - **Registered J3 run launched** (`ext/runs/j3/run.log`): test pairs drawn (`results/j3_pairs_test.json`), then arm
   A and arm B alone on the GPU, then the random floor, the replay and both oracle ceilings in parallel.
+- **Registered J3 run, first pass: two crashes, fixed after seeing results (2026-11-13).** Arm A stopped at episode
+  470 of 500 and the latent oracle before its tenth episode, both with the engine returning no frame. Cause: a use
+  press on an exit switch ends the engine's episode, and the code did not handle it. Claude's earlier status
+  message that arm A had finished was wrong: it had crashed with 30 MAP06 pairs to go.
+  - **Change, made after the first pass:** an episode in which the agent leaves the level ends there and counts as a
+    failure (`left_level` in the rows); in the oracles a simulated sequence that leaves the level gets infinite cost
+    and a new episode is started before the saved state is loaded. `--resume` continues an arm from its file.
+  - **What was rerun:** arm A's last 30 pairs (resumed; episodes are independent and seeded per pair), the random
+    floor, the replay ceiling and both oracles. Arm B was not rerun: it reads a frame every tic and completed, so
+    it never left the level. The first pass is kept in `ext/runs/j3/first/`.
+  - **Check on the rerun:** random and replay match the first pass on every row; arm A's first 470 rows are
+    unchanged. The level was left in 2 of A's 500 episodes and 1 of random's 500, all on MAP06. The MAP01–03
+    reading does not depend on the change (no MAP01–03 episode of A, B or random left the level).
