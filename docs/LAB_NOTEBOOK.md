@@ -317,3 +317,19 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Check on the rerun:** random and replay match the first pass on every row; arm A's first 470 rows are
     unchanged. The level was left in 2 of A's 500 episodes and 1 of random's 500, all on MAP06. The MAP01–03
     reading does not depend on the change (no MAP01–03 episode of A, B or random left the level).
+- **J3 registered reading (`results/j3_test_summary.json`): pass on MAP01–03, weak on MAP04/06.** Success = within
+  64 units and 30° of the goal at the last tic.
+  - **MAP01–03 (300 part-b pairs):** arm A 0.330, arm B 0.330, random 0.023. A minus random 0.307 (paired 95 %
+    interval 0.250 to 0.363); B minus A 0.000 (−0.060 to 0.063). Ever within range: A 0.460, B 0.507, random 0.227.
+    Lines: at least 0.25, at least twice random, interval above zero: all met.
+  - **Ceilings on the oracle subset (120 pairs):** pose oracle 0.892, latent oracle 0.400, A 0.325, B 0.300,
+    random 0.033. Open-loop replay (150 pairs) 0.753.
+  - **What limits it:** the cost. With the engine as the simulator and the same 16-tic horizon, the latent cost
+    reaches 0.40 and the pose cost 0.89; the predictor in place of the engine loses 0.075 of the 0.40. The horizon
+    is not the main limit (pose oracle 0.67 beyond 512 units, 0.96 under 256).
+  - **By start distance (A / B):** under 256 units 0.457 / 0.421; 256–512 0.239 / 0.283; over 512 0.045 / 0.091.
+  - **Arm B:** the cost head passed its gate (0.84 agreement against 0.70) but gives no more success in closed loop.
+  - **MAP04/06 (200 pairs):** A 0.210, B 0.170, random 0.025; A minus random 0.185 (0.125 to 0.245); B minus A
+    −0.040 (−0.100 to 0.020). Pose oracle 0.85, latent oracle 0.25 (40 pairs), replay 0.605.
+  - **Planning call:** 168 ms median and p95 for both arms, alone on the GPU.
+  - **Rerun check:** the pose oracle's rerun matches the first pass on all 160 rows; no oracle episode left the level.
