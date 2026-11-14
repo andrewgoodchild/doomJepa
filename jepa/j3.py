@@ -134,13 +134,13 @@ class Env:
 def draw_pairs(split):
     """Start and goal poses k tics apart in one episode, each checked by warping in the no-monsters game."""
     out = []
-    sources = [(n, d, False) for n, d in TRAIN.items()] + ([] if split == 'dev' else [(n, d, True) for n, d in CROSS.items()])
+    sources = [(n, d, False) for n, d in TRAIN.items()] + ([] if split.startswith('dev') else [(n, d, True) for n, d in CROSS.items()])
     for i, (name, data_dir, cross) in enumerate(sources):
         actions, variables, episode = probe.load(name, data_dir)
         s = Source(name, data_dir, cross)
-        lo, hi = (0, len(episode)) if cross else probe.split(len(episode), 'train' if split == 'dev' else 'b')
-        rng = np.random.default_rng((500 if split == 'dev' else 900) + i)
-        want = 20 if split == 'dev' else PER_SOURCE['cross' if cross else 'train']
+        lo, hi = (0, len(episode)) if cross else probe.split(len(episode), {'dev': 'train', 'deva': 'a', 'test': 'b'}[split])
+        rng = np.random.default_rng({'dev': 500, 'deva': 700, 'test': 900}[split] + i)
+        want = 20 if split.startswith('dev') else PER_SOURCE['cross' if cross else 'train']
         env = Env(name.split('_')[0], 'pairs')
         got = tried = 0
         while got < want and tried < want * 40:
@@ -152,7 +152,7 @@ def draw_pairs(split):
             miss_goal = env.goto(variables[t + k, :3]); miss_start = env.goto(variables[t, :3])
             if max(miss_goal[0], miss_start[0]) > WARP_POS or max(miss_goal[1], miss_start[1]) > WARP_ANG:
                 continue
-            out.append({'source': name, 'map': name.split('_')[0], 'cross': cross, 't': t, 'k': k,
+            out.append({'source': name, 'map': name.split('_')[0], 'cross': cross, 't': t, 'k': k, 'episode': int(episode[t]),
                         'start': [float(v) for v in variables[t, :3]], 'goal': [float(v) for v in variables[t + k, :3]],
                         'start_distance': float(np.hypot(*(variables[t + k, :2] - variables[t, :2])))})
             got += 1
@@ -325,6 +325,58 @@ def run_model(env, pair, models, rng):
     return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'plan_ms_p95': float(np.percentile(plan_ms, 95))}
 
 
+def run_subgoal(env, pair, models, rng, memory, cfg):
+    """Arm D (J4, second design): plan towards a memory frame a short way along the route to the goal's place."""
+    goal_frame = setup(env, pair)
+    goal = models.encode(goal_frame).astype(np.float32)
+    goal_node = int(memory.distance_to(goal[0]).argmin())
+    to_goal, nxt = memory.routes_to(goal_node)
+    track = Track(env, pair['goal'])
+    frames = [env.frame()]
+    for _ in range(FILL_TICS):
+        env.step(IDLE); frames.append(env.frame())
+    cem, plan_ms, here, used_goal, jumps, lost, holds = Cem(rng), [], None, 0, 0, 0, 0
+    alive = True
+    while alive:
+        t0 = time.perf_counter()
+        z = np.stack([models.encode(frames[-1 - (CONTEXT - 1 - i) * CHUNK])[0] for i in range(CONTEXT)])[None].astype(np.float32)
+        d = memory.distance_to(z[0, -1])
+        best = int(d.argmin())
+        if here is not None:                        # track: stay near the last place unless a node elsewhere is clearly better
+            local = memory.near(memory.pose[here, :2], cfg['radius'])
+            near_best = int(local[d[local].argmin()])
+            if d[best] < cfg['jump'] * d[near_best]:
+                jumps += best not in local
+            else:
+                best = near_best
+        here = best
+        target = goal
+        if not np.isfinite(to_goal[here]):
+            lost += 1
+        elif to_goal[here] > cfg['ahead']:
+            node = here
+            while to_goal[here] - to_goal[node] < cfg['ahead'] and node != goal_node:
+                node = int(nxt[node])
+            target = memory.lat[node].float().cpu().numpy()[None]
+        used_goal += target is goal
+        hold = bool(to_goal[here] <= cfg.get('hold', -1))      # arrived, by the memory: idle until the next replan
+        holds += hold
+        plan = cem.plan(lambda seqs: models.rollout.predict({'z': z, 'actions': ACTION_TABLE[seqs], 'goal': target})['cost'])
+        plan_ms.append((time.perf_counter() - t0) * 1e3)
+        for prim in plan[:EXECUTE]:
+            for _ in range(CHUNK):
+                alive = track.step(IDLE if hold else buttons(prim))
+                if not alive:
+                    break
+                frames.append(env.frame())
+            if not alive:
+                break
+    found = memory.pose[goal_node]
+    return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'plan_ms_p95': float(np.percentile(plan_ms, 95)),
+            'goal_found': bool(pose_distance(found, pair['goal']) <= 1), 'goal_place_error': float(np.hypot(found[0] - pair['goal'][0], found[1] - pair['goal'][1])),
+            'replans': len(plan_ms), 'replans_on_goal_frame': int(used_goal), 'jumps': int(jumps), 'holds': int(holds), 'replans_off_the_graph': int(lost)}
+
+
 def run_oracle(env, pair, models, rng, cost_kind):
     goal_frame = setup(env, pair)
     goal = models.encode(goal_frame) if cost_kind in ('latent', 'C') else None
@@ -389,7 +441,7 @@ def run_replay(env, pair, actions):
     return track.result()
 
 
-def run(arm, split, limit=None, resume=False):
+def run(arm, split, limit=None, resume=False, cfg=None, tag=None):
     pairs = json.loads((ROOT / f'results/j3_pairs_{split}.json').read_text())
     if arm.startswith('oracle'):                    # the first ORACLE_PER_SOURCE pairs of every source
         count, keep = {}, []
@@ -402,8 +454,9 @@ def run(arm, split, limit=None, resume=False):
         pairs = [p for p in pairs if p['source'].endswith('random')]
     if limit:
         pairs = pairs[:limit]
-    models = Models(arm) if arm in ('A', 'B', 'C', 'oracle_latent', 'oracle_C') else None
-    out_path = ROOT / f'results/j3_{split}_{arm}.json'
+    models = Models(cfg['cost'] if arm == 'D' else arm) if arm in ('A', 'B', 'C', 'D', 'oracle_latent', 'oracle_C') else None
+    out_path = ROOT / f'results/j3_{split}_{arm}{"_" + tag if tag else ""}.json'
+    memories = {}
     envs, recorded, rows, t0 = {}, {}, [], time.time()
     if resume and out_path.exists():                # episodes are independent and seeded per pair
         rows = json.loads(out_path.read_text())['episodes']
@@ -416,6 +469,18 @@ def run(arm, split, limit=None, resume=False):
         rng = np.random.default_rng([7, pair['t'], pair['k']])
         if arm in ('A', 'B', 'C'):
             row = run_model(env, pair, models, rng)
+        elif arm == 'D':
+            from jepa.memory import Memory
+            if 'episode' not in pair:               # J3's test pairs were drawn before the field was written
+                if pair['source'] not in recorded:
+                    recorded[pair['source']] = probe.load(pair['source'], CROSS.get(pair['source'], ROOT / 'ext/data'))[2]
+                pair['episode'] = int(recorded[pair['source']][pair['t']])
+            key = (pair['map'], pair['source'], pair['episode']) if pair['cross'] else (pair['map'],)
+            if key not in memories:
+                if pair['cross']:                   # one at a time on MAP04/06: the pair's own episode is left out
+                    memories.clear()
+                memories[key] = Memory(pair['map'], exclude=key[1:] if pair['cross'] else None)
+            row = run_subgoal(env, pair, models, rng, memories[key], cfg)
         elif arm.startswith('oracle'):
             row = run_oracle(env, pair, models, rng, arm.split('_')[1])
         elif arm == 'random':
@@ -429,7 +494,7 @@ def run(arm, split, limit=None, resume=False):
             done = [r['success'] for r in rows]
             print(f'{arm} {split}: {i + 1}/{len(pairs)} episodes, success {np.mean(done):.3f}, ever {np.mean([r["ever"] for r in rows]):.3f}, '
                   f'{time.time() - t0:.0f} s', flush=True)
-            out_path.write_text(json.dumps({'arm': arm, 'split': split, 'episodes': rows}, indent=1))
+            out_path.write_text(json.dumps({'arm': arm, 'split': split, 'config': cfg, 'episodes': rows}, indent=1))
     for env in envs.values():
         env.close()
 
@@ -492,16 +557,26 @@ def summary(split):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('command', choices=['pairs', 'run', 'summary'])
-    p.add_argument('--split', default='dev', choices=['dev', 'test'])
-    p.add_argument('--arm', choices=['A', 'B', 'C', 'random', 'oracle_latent', 'oracle_pose', 'oracle_C', 'replay'])
+    p.add_argument('--split', default='dev', choices=['dev', 'deva', 'test'])
+    p.add_argument('--arm', choices=['A', 'B', 'C', 'D', 'random', 'oracle_latent', 'oracle_pose', 'oracle_C', 'replay'])
     p.add_argument('--limit', type=int)
+    p.add_argument('--config', type=Path)
+    p.add_argument('--cost', default='A', choices=['A', 'B', 'C'])
+    p.add_argument('--ahead', type=float, default=24)
+    p.add_argument('--radius', type=float, default=192)
+    p.add_argument('--jump', type=float, default=0.7)
+    p.add_argument('--hold', type=float, default=-1)
+    p.add_argument('--tag')
     p.add_argument('--resume', action='store_true', help='continue an interrupted arm from its results file')
     a = p.parse_args()
     SAVE.mkdir(parents=True, exist_ok=True)
     if a.command == 'pairs':
         (ROOT / f'results/j3_pairs_{a.split}.json').write_text(json.dumps(draw_pairs(a.split), indent=1))
     elif a.command == 'run':
-        run(a.arm, a.split, a.limit, a.resume)
+        cfg = None
+        if a.arm == 'D':                            # frozen settings come from results/j4_subgoal_config.json; flags are for development
+            cfg = json.loads(a.config.read_text())['settings'] if a.config else {'cost': a.cost, 'ahead': a.ahead, 'radius': a.radius, 'jump': a.jump, 'hold': a.hold}
+        run(a.arm, a.split, a.limit, a.resume, cfg, a.tag)
     else:
         summary(a.split)
 

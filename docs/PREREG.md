@@ -388,3 +388,10 @@ results.
   the goal's place was found correctly.
 
 **If it fails:** J4 ends, and the write-up is J3's result with both J4 designs as negative findings.
+
+**Amended 2026-11-15, after the first development sweep on part-a pairs and before any test episode.** Seen: with
+B's head, 81 % of episodes whose goal place was found come within the success test at some tic, but only 43 % are
+there at the last tic (40 of 120 episodes arrive and then leave). **Added: a hold rule.** At a replan, if the
+route from the agent's current place to the goal's place is no longer than a threshold (in tics), the agent idles
+until the next replan instead of executing the plan. The threshold joins the settings chosen on development data.
+Everything else, including the lines, is unchanged.
