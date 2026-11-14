@@ -333,3 +333,6 @@ Newest last. Anything changed after seeing a result is logged here as such.
     −0.040 (−0.100 to 0.020). Pose oracle 0.85, latent oracle 0.25 (40 pairs), replay 0.605.
   - **Planning call:** 168 ms median and p95 for both arms, alone on the GPU.
   - **Rerun check:** the pose oracle's rerun matches the first pass on all 160 rows; no oracle episode left the level.
+- **2026-11-14. The author: "Ok do that"** to registering a new stage aimed at a better cost. J4 is written in
+  `docs/PREREG.md` before any of its code; the design and lines are Claude's. Noted while writing it: the shared
+  recordings were made with monsters on, so arm B's head was trained on frames unlike J3's no-monsters goal frames.

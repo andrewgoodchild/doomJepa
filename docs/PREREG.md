@@ -278,3 +278,61 @@ run, since the engine waits, but its planning times are reported against it.
   included, attack and weapon change left out).
 - **Each episode starts from a new game episode** on its map, so doors opened in one episode do not carry over.
 - **Seeds:** each episode's planner seed is fixed by its pair, the same for every arm.
+
+## J4: a cost trained for the planner's choice (written 2026-11-14, before any J4 code was written or run)
+
+**Status of this entry:** drafted by Claude after the author's "Ok do that" to "register a new stage aimed at a better
+cost"; the design and the lines are Claude's and the author has not seen the numbers. Seen before writing: the whole J3
+reading (A 0.330, B 0.330, latent oracle 0.400, pose oracle 0.892, replay 0.753 on MAP01–03), including every
+breakdown in `results/j3_test_summary.json`. Nothing about the new cost has been measured.
+
+**Why arm B may have failed, as guesses to be checked, not findings:**
+- **Wrong question.** B's head was trained and gated on pairs of recorded frames anywhere within 175 tics. The
+  planner asks a narrower one: of 64 states all reachable in 16 tics from one place, which is nearest the goal.
+- **Wrong inputs.** B's head saw only true latents of recorded frames (monsters on); the planner feeds it the
+  predictor's fourth-step output, and the goal frame comes from a no-monsters game.
+
+**The what-if set (made in the engine, MAP01–03 only, no-monsters, god mode, as J3's episodes).**
+- **A situation:** a start pose at frame t and a goal pose at t + k of one recorded episode, k uniform in 8–175.
+  New episode; warp to the goal and render it; warp to the start; a lead-in of m random primitives (m uniform
+  0–20, 4 tics each) to leave the recorded path; the four context frames are the last four at 4-tic spacing (idle
+  tics fill them when m < 3, as in J3). The state is saved, and 16 branches of 4 primitives are run from it, each
+  ending in a frame and a pose. Twelve branches draw each primitive uniformly; four repeat one primitive. A
+  situation is dropped if a warp misses (J3's limits) or the lead-in or a branch leaves the level.
+- **Training:** 12,000 situations, 2,000 from the training split of each of the six sources.
+- **Validation:** 600, 100 from part a of each source. **Cross-map (reported only):** 100 each from MAP04 and MAP06.
+- **Latents:** every frame through the frozen encoder; every branch also through `pred2` from the context
+  (the planner's own fourth-step prediction).
+
+**Arm C's head.** The same network as arm B's (so the planning graph is the same size), trained from scratch for
+30,000 steps of Adam, 3e-4, on batches of 32 situations x 16 branches:
+- **Input:** the branch's final latent (the predictor's on 75 % of situations, the true one on 25 %) and a goal
+  latent (the situation's goal on 70 %, the true final latent of another branch of the same situation on 30 %).
+- **Loss:** smooth L1 to log(1 + pose distance to the goal), plus a pairwise ranking loss over the 16 branches
+  (logistic on the cost difference, for pairs whose targets differ by more than 0.05), equal weights.
+- **Fixed in advance:** all of the above. No setting is tuned on validation; the validation set is read once.
+
+**Gate (validation set, predictor's final latents, each situation's own goal).** For each cost, the rank correlation
+between cost and true pose distance across a situation's 16 branches, averaged over situations.
+- **Gate passes** if C's is above arm A's latent distance and above arm B's head, each with a paired 95 % interval
+  (bootstrap over situations) above zero.
+- **Reported:** how often each cost's lowest branch is among the 4 truly nearest (chance 0.25), the mean pose
+  distance given up against the best branch, the same on true final latents (which separates the two guesses
+  above), and all of it on the MAP04/06 situations.
+- **If the gate fails,** the closed-loop run is not made and J4 has one failed run.
+
+**Closed loop.** Arm C replaces only the cost: `pred2`, J3's planner, J3's test pairs and seeds, J3's success test,
+with the level-exit rule of 2026-11-13. Arms A and B, the floor and the ceilings are J3's results, not rerun.
+- **Pass (300 MAP01–03 pairs):** C's success is at least 0.45 and the paired difference C minus A has a 95 %
+  interval above zero.
+- **Fail:** that interval includes zero or lies below it.
+- **Weak:** anything between.
+- **MAP04/06 (200 pairs):** reported; "carries over" if C minus A has an interval above zero there.
+- **Ceiling for C (reported):** the engine as the model with C's head on encoded real frames, on J3's oracle subset.
+- **Planning call:** median and p95 beside 250 ms.
+
+**Development before the run:** code is tested on training-split situations and on J3's development pairs (at most
+20 episodes), logged in the notebook. The test pairs are used once, in the registered run.
+
+**Stop rule:** a failed gate or a fail reading is one failed J4 run; a second design may be registered; two failed
+runs end the stage with the result written up.
