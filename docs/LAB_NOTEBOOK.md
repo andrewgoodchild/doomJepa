@@ -383,3 +383,20 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Frozen (`results/j4_subgoal_config.json`):** B's head, subgoal 24 tics ahead, hold within 8 tics, tracking
     radius 192, jump at 0.7. Ten settings were tried, each in one pass; the chosen one is the best of ten on 120
     pairs, so 0.475 is an optimistic estimate and is below the 0.50 line.
+- **J4 second design, registered reading (`results/j4_test_summary.json`): weak.** Arm D (subgoals from the
+  memory, frozen settings) on J3's test pairs, alone on the GPU; no episode left the level.
+  - **MAP01–03 (300 pairs):** D 0.420 against A 0.330 and B 0.330; D minus A +0.090 (paired 95 % interval 0.023 to
+    0.157). The line was 0.50 with the interval above zero: the interval clears zero, the level does not.
+  - **By start distance (D / A):** under 256 units 0.457 / 0.457; 256–512 0.402 / 0.239; over 512 0.318 / 0.045.
+    The whole gain is on far starts, as predicted.
+  - **Where D loses episodes:** the goal's place was found on 0.763 of pairs (success 0.524 when found, 0.085 when
+    not); 77 of 300 episodes came within the success test and were not there at the last tic (ever within 0.677).
+  - **By source:** 0.42–0.48 except MAP03 random 0.28.
+  - **MAP04/06 (200 pairs, memory from those maps' own recordings without the pair's episode):** D 0.145 against A
+    0.210; D minus A −0.065 (−0.130 to 0.005). The goal's place was found on 0.605 of pairs and success when found
+    was only 0.198. The memory does not help on maps the predictor and head were not trained on.
+  - **Planning call:** 204 ms median, 205 p95 on MAP01–03 (192 on MAP04/06), memory lookup included; under 250 ms.
+  - **Development against test:** the chosen setting scored 0.475 on the 120 part-a pairs and 0.420 on test, the
+    drop expected from picking the best of ten.
+  - **Stop rule:** J4 has one failed run (the gate of the first design) and one weak reading. Weak is not a fail,
+    so the rule does not end the stage by itself; whether to go on is the author's call.
