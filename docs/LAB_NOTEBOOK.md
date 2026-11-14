@@ -336,3 +336,25 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **2026-11-14. The author: "Ok do that"** to registering a new stage aimed at a better cost. J4 is written in
   `docs/PREREG.md` before any of its code; the design and lines are Claude's. Noted while writing it: the shared
   recordings were made with monsters on, so arm B's head was trained on frames unlike J3's no-monsters goal frames.
+- **J4 build (`jepa/j4.py`).** What-if set made in the engine: 12,000 training situations (2,000 per source,
+  training split), 600 validation (part a), 200 on MAP04/06; about 12 minutes to make and 25 to encode. Arm C's
+  head trained as registered (30,000 steps, 23 minutes; ranking loss 0.71 to 0.51, regression 0.89 to 0.06).
+  - **Departure from the registered text, made while coding and before any reading:** a branch starts from a
+    restored state, which is the saved state plus two idle tics, so the context frames are taken at 2, 6 and 10
+    tics before the save and at the restored state. Every lead-in therefore ends in two idle tics.
+- **J4 gate (`results/j4_gate.json`): fail. This is J4's first failed run; the closed-loop run was not made.**
+  Rank correlation of cost with true pose distance across a situation's 16 branches, part a of MAP01–03, on the
+  predictor's final latents: A 0.143, B 0.232, C 0.212. C minus A +0.069 (0.033 to 0.105); C minus B −0.020
+  (−0.054 to 0.013). The gate needed both intervals above zero.
+  - **Lowest-cost branch among the 4 truly nearest (chance 0.25):** A 0.395, B 0.445, C 0.403.
+  - **On true final latents:** A 0.161, B 0.304, C 0.233. So the predictor's error costs every cost a little, and
+    training on the predictor's outputs (the "wrong inputs" guess) did not help.
+  - **By how far the goal is at the start of the branch (predicted latents; A / B / C):** within the success test
+    (22 situations) 0.54 / 0.60 / 0.64; 1 to 4 units of pose distance (278) 0.20 / 0.33 / 0.33; beyond 4, that is
+    over 256 map units or 120° (300) 0.06 / 0.12 / 0.08. No cost ranks the branches when the goal is far.
+  - **MAP04/06 (200):** A 0.225, B 0.242, C 0.242; neither head is ahead of latent distance there (C minus A
+    +0.017, −0.042 to 0.074). B and C agree to three decimals on all three measures; the per-distance rows differ
+    and sum to those figures, so it is a coincidence, not a shared computation.
+  - **Reading (Claude's):** both guesses in the registration were wrong or minor. The planner's question is hard
+    for any cost that sees only the candidate frame and a far goal frame; B, trained on 900,000 recorded frames,
+    does it as well as C trained on 192,000 branch ends made for the purpose.

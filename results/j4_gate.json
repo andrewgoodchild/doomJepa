@@ -1,0 +1,223 @@
+{
+ "what": "J4 gate (docs/PREREG.md): each cost against true pose distance across the 16 branches of a what-if situation",
+ "cells": "spearman = mean rank correlation; top4 = the lowest-cost branch is among the 4 truly nearest (chance 0.25); given_up = pose distance of the pick above the best branch (1 = 64 units or 30 degrees)",
+ "map01_03_part_a": {
+  "situations": 600,
+  "predicted": {
+   "A": {
+    "spearman": 0.143,
+    "top4": 0.395,
+    "given_up": 0.989
+   },
+   "B": {
+    "spearman": 0.232,
+    "top4": 0.445,
+    "given_up": 0.892
+   },
+   "C": {
+    "spearman": 0.212,
+    "top4": 0.403,
+    "given_up": 0.928
+   }
+  },
+  "true": {
+   "A": {
+    "spearman": 0.161,
+    "top4": 0.433,
+    "given_up": 0.882
+   },
+   "B": {
+    "spearman": 0.304,
+    "top4": 0.54,
+    "given_up": 0.701
+   },
+   "C": {
+    "spearman": 0.233,
+    "top4": 0.48,
+    "given_up": 0.821
+   }
+  },
+  "C_minus_A_spearman_predicted": {
+   "mean": 0.069,
+   "low": 0.033,
+   "high": 0.105
+  },
+  "C_minus_B_spearman_predicted": {
+   "mean": -0.02,
+   "low": -0.054,
+   "high": 0.013
+  },
+  "by_start_distance_predicted": {
+   "within_goal_test": {
+    "A": {
+     "spearman": 0.535,
+     "top4": 0.545,
+     "given_up": 0.336,
+     "n": 22
+    },
+    "B": {
+     "spearman": 0.596,
+     "top4": 0.682,
+     "given_up": 0.35,
+     "n": 22
+    },
+    "C": {
+     "spearman": 0.642,
+     "top4": 0.727,
+     "given_up": 0.354,
+     "n": 22
+    }
+   },
+   "1_to_4": {
+    "A": {
+     "spearman": 0.203,
+     "top4": 0.435,
+     "given_up": 0.976,
+     "n": 278
+    },
+    "B": {
+     "spearman": 0.327,
+     "top4": 0.5,
+     "given_up": 0.794,
+     "n": 278
+    },
+    "C": {
+     "spearman": 0.325,
+     "top4": 0.446,
+     "given_up": 0.848,
+     "n": 278
+    }
+   },
+   "over_4": {
+    "A": {
+     "spearman": 0.058,
+     "top4": 0.347,
+     "given_up": 1.049,
+     "n": 300
+    },
+    "B": {
+     "spearman": 0.117,
+     "top4": 0.377,
+     "given_up": 1.022,
+     "n": 300
+    },
+    "C": {
+     "spearman": 0.075,
+     "top4": 0.34,
+     "given_up": 1.045,
+     "n": 300
+    }
+   }
+  },
+  "gate": "fail"
+ },
+ "map04_06": {
+  "situations": 200,
+  "predicted": {
+   "A": {
+    "spearman": 0.225,
+    "top4": 0.475,
+    "given_up": 0.926
+   },
+   "B": {
+    "spearman": 0.242,
+    "top4": 0.465,
+    "given_up": 0.978
+   },
+   "C": {
+    "spearman": 0.242,
+    "top4": 0.465,
+    "given_up": 0.978
+   }
+  },
+  "true": {
+   "A": {
+    "spearman": 0.236,
+    "top4": 0.57,
+    "given_up": 0.688
+   },
+   "B": {
+    "spearman": 0.295,
+    "top4": 0.54,
+    "given_up": 0.809
+   },
+   "C": {
+    "spearman": 0.241,
+    "top4": 0.54,
+    "given_up": 0.835
+   }
+  },
+  "C_minus_A_spearman_predicted": {
+   "mean": 0.017,
+   "low": -0.042,
+   "high": 0.074
+  },
+  "C_minus_B_spearman_predicted": {
+   "mean": -0.0,
+   "low": -0.055,
+   "high": 0.055
+  },
+  "by_start_distance_predicted": {
+   "within_goal_test": {
+    "A": {
+     "spearman": 0.564,
+     "top4": 0.5,
+     "given_up": 0.36,
+     "n": 18
+    },
+    "B": {
+     "spearman": 0.609,
+     "top4": 0.611,
+     "given_up": 0.37,
+     "n": 18
+    },
+    "C": {
+     "spearman": 0.685,
+     "top4": 0.5,
+     "given_up": 0.421,
+     "n": 18
+    }
+   },
+   "1_to_4": {
+    "A": {
+     "spearman": 0.31,
+     "top4": 0.489,
+     "given_up": 0.829,
+     "n": 94
+    },
+    "B": {
+     "spearman": 0.307,
+     "top4": 0.5,
+     "given_up": 0.856,
+     "n": 94
+    },
+    "C": {
+     "spearman": 0.334,
+     "top4": 0.479,
+     "given_up": 0.868,
+     "n": 94
+    }
+   },
+   "over_4": {
+    "A": {
+     "spearman": 0.066,
+     "top4": 0.455,
+     "given_up": 1.144,
+     "n": 88
+    },
+    "B": {
+     "spearman": 0.098,
+     "top4": 0.398,
+     "given_up": 1.232,
+     "n": 88
+    },
+    "C": {
+     "spearman": 0.053,
+     "top4": 0.443,
+     "given_up": 1.209,
+     "n": 88
+    }
+   }
+  }
+ }
+}

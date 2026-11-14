@@ -172,8 +172,10 @@ class Models:
         self.rollout = None
         if arm == 'A':
             self.rollout = coreml_cache.load(RUN / 'coreml/rollout_fp16.mlpackage', 'CPU_AND_GPU')
-        elif arm == 'B':
-            self.rollout = coreml_cache.load(export_head_rollout(ck), 'CPU_AND_GPU')
+        elif arm in ('B', 'C'):
+            self.rollout = coreml_cache.load(export_head_rollout(ck, arm), 'CPU_AND_GPU')
+        elif arm == 'oracle_C':                     # J4's ceiling: the head on encoded real frames
+            self.head = head_rollout_module(ck, 'C').head
 
     def encode(self, frame):
         x = np.ascontiguousarray(frame.transpose(2, 0, 1)[None]).astype(np.float32) / 255
@@ -217,9 +219,12 @@ class PlainHead(torch.nn.Module):
         return self.h.out(x.mean(1))[:, 0]
 
 
-def head_rollout_module(ck):
+HEADS = {'B': ('costhead.pt', 'rollout_head_fp16.mlpackage'), 'C': ('costhead_c.pt', 'rollout_head_c_fp16.mlpackage')}
+
+
+def head_rollout_module(ck, arm='B'):
     predictor = Predictor(TOKENS, 384, CONTEXT, CHUNK); predictor.load_state_dict(ck['model'])
-    head = CostHead(); head.load_state_dict(torch.load(RUN / 'costhead.pt', map_location='cpu', weights_only=True)['head'])
+    head = CostHead(); head.load_state_dict(torch.load(RUN / HEADS[arm][0], map_location='cpu', weights_only=True)['head'])
     plain = PlainHead(head.eval())
     with torch.no_grad():
         a, b = torch.randn(8, TOKENS, 384), torch.randn(8, TOKENS, 384)
@@ -227,10 +232,10 @@ def head_rollout_module(ck):
     return HeadRollout(predictor.eval(), plain, ROLL).eval()
 
 
-def export_head_rollout(ck):
+def export_head_rollout(ck, arm='B'):
     from jepa.j2 import export
     shapes = {'z': (1, CONTEXT, TOKENS, 384), 'actions': (SAMPLES, ROLL, CHUNK * 8), 'goal': (1, TOKENS, 384)}
-    return export(head_rollout_module(ck), shapes, 'cost', RUN / 'coreml/rollout_head_fp16.mlpackage', 'fp16')
+    return export(head_rollout_module(ck, arm), shapes, 'cost', RUN / 'coreml' / HEADS[arm][1], 'fp16')
 
 
 # ---------------------------------------------------------------- planner
@@ -322,7 +327,7 @@ def run_model(env, pair, models, rng):
 
 def run_oracle(env, pair, models, rng, cost_kind):
     goal_frame = setup(env, pair)
-    goal = models.encode(goal_frame) if cost_kind == 'latent' else None
+    goal = models.encode(goal_frame) if cost_kind in ('latent', 'C') else None
     track = Track(env, pair['goal'])
     cem = Cem(rng)
 
@@ -338,6 +343,9 @@ def run_oracle(env, pair, models, rng, cost_kind):
                     seen[key] = float('inf')
                 elif cost_kind == 'pose':
                     seen[key] = pose_distance(env.pose(), pair['goal'])
+                elif cost_kind == 'C':
+                    with torch.no_grad():
+                        seen[key] = float(models.head(torch.from_numpy(models.encode(env.frame())).float(), torch.from_numpy(goal).float())[0])
                 else:
                     seen[key] = float(((models.encode(env.frame()) - goal) ** 2).mean())
             costs[i] = seen[key]
@@ -394,7 +402,7 @@ def run(arm, split, limit=None, resume=False):
         pairs = [p for p in pairs if p['source'].endswith('random')]
     if limit:
         pairs = pairs[:limit]
-    models = Models(arm) if arm in ('A', 'B', 'oracle_latent') else None
+    models = Models(arm) if arm in ('A', 'B', 'C', 'oracle_latent', 'oracle_C') else None
     out_path = ROOT / f'results/j3_{split}_{arm}.json'
     envs, recorded, rows, t0 = {}, {}, [], time.time()
     if resume and out_path.exists():                # episodes are independent and seeded per pair
@@ -406,7 +414,7 @@ def run(arm, split, limit=None, resume=False):
             envs[pair['map']] = Env(pair['map'], f'{split}_{arm}')
         env = envs[pair['map']]
         rng = np.random.default_rng([7, pair['t'], pair['k']])
-        if arm in ('A', 'B'):
+        if arm in ('A', 'B', 'C'):
             row = run_model(env, pair, models, rng)
         elif arm.startswith('oracle'):
             row = run_oracle(env, pair, models, rng, arm.split('_')[1])
@@ -485,7 +493,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('command', choices=['pairs', 'run', 'summary'])
     p.add_argument('--split', default='dev', choices=['dev', 'test'])
-    p.add_argument('--arm', choices=['A', 'B', 'random', 'oracle_latent', 'oracle_pose', 'replay'])
+    p.add_argument('--arm', choices=['A', 'B', 'C', 'random', 'oracle_latent', 'oracle_pose', 'oracle_C', 'replay'])
     p.add_argument('--limit', type=int)
     p.add_argument('--resume', action='store_true', help='continue an interrupted arm from its results file')
     a = p.parse_args()
