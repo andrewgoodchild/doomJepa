@@ -358,3 +358,6 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Reading (Claude's):** both guesses in the registration were wrong or minor. The planner's question is hard
     for any cost that sees only the candidate frame and a far goal frame; B, trained on 900,000 recorded frames,
     does it as well as C trained on 192,000 branch ends made for the purpose.
+- **2026-11-15. The author: "Sub goals"** (of the two options: subgoals, or stop and write up). J4's second design is
+  registered in `docs/PREREG.md` before any of its code: a pose-labelled memory of each map supplies a near frame
+  to plan towards. The design and lines are Claude's.

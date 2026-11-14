@@ -336,3 +336,55 @@ with the level-exit rule of 2026-11-13. Arms A and B, the floor and the ceilings
 
 **Stop rule:** a failed gate or a fail reading is one failed J4 run; a second design may be registered; two failed
 runs end the stage with the result written up.
+
+## J4, second design: subgoals from a memory of the map (written 2026-11-15, before any of its code)
+
+**Status of this entry:** The author chose "Sub goals" from the two options offered after the gate failed; the design
+and lines below are Claude's and the author has not seen them. Seen before writing: all of J3 and the failed J4 gate,
+including that every cost orders 16-tic branches well when the goal is within the success test (rank correlation
+0.54–0.64), poorly at 1–4 units of pose distance (0.20–0.33) and not at all beyond (0.06–0.12). This is J4's second
+and last run under the stop rule.
+
+**Idea.** The cost is only ever asked about a frame a few steps away. A memory of the map supplies that frame: the
+agent finds where it is and where the goal is in the memory, takes the shortest route through it, and plans towards
+a memory frame a short way along the route. The predictor, the planner and the costs are J3's, unchanged.
+
+**The memory (arm D).**
+- **Nodes:** every 8th frame of the moving episodes of the training split of a map's two sources. Each node's pose
+  is re-rendered by warping in the no-monsters game (as J3's goal frames) and encoded; nodes whose warp misses J3's
+  limits are dropped.
+- **Edges:** from each node to the next node of its episode (the recorded step), and between nodes whose poses are
+  within 24 units and 30 degrees and whose latents are no further apart than the 90th percentile of recorded steps
+  (at most 10 such edges a node). Edge length is in tics (8 for a recorded step; for the others the larger of
+  distance / 8 and angle / 9, plus 1).
+- **Pose labels are used to build the memory** (to render nodes and to join them), as they were to train arm B's
+  head. At test time the agent sees frames only.
+- **Finding a place:** the node with the lowest latent distance to the frame: over all nodes for the goal and the
+  first frame, and afterwards over nodes near the last estimate, with a jump to the best node anywhere when that
+  one is clearly better.
+- **Subgoal:** the node a fixed number of tics along the shortest route from the current node to the goal's node;
+  the goal frame itself once the route is shorter than that. Re-chosen at every replan (every 8 tics).
+
+**Chosen on development data, then frozen before the test run:** the subgoal's distance along the route, the
+tracking radius and jump rule, and which J3/J4 cost scores the plan (A's latent distance, B's head or C's head).
+Development uses new pairs drawn from part a of MAP01–03 (20 per source, the split used for every gate so far) and
+at most 3 passes over them per setting tried; every setting tried is logged. Nothing is tuned on MAP04/06.
+
+**Reported before the run (no line):** how often the place found for a part-a frame is within 64 units and 30
+degrees of its true pose, and within 128 units.
+
+**MAP04/06.** No model is trained on them. Arm D's memory there is built in the same way from those maps' own
+recordings, leaving out the whole episode a test pair was drawn from. This assumes a pose-labelled walk of the new
+map before the task, which J3's arms did not have; it is reported as that, not as cross-map generalisation.
+
+**Closed loop.** J3's test pairs, seeds, planner and success test, with the level-exit rule. Other arms are J3's
+results.
+- **Pass (300 MAP01–03 pairs):** D's success at least 0.50 and the paired difference D minus A has a 95 % interval
+  above zero.
+- **Fail:** that interval includes zero or lies below it.
+- **Weak:** anything between.
+- **Reported:** success by start distance (the gain should be beyond 256 units, where A and B reached 0.05–0.28),
+  MAP04/06 with D minus A, planning call median and p95 including the memory lookup beside 250 ms, and how often
+  the goal's place was found correctly.
+
+**If it fails:** J4 ends, and the write-up is J3's result with both J4 designs as negative findings.
