@@ -1,0 +1,23 @@
+{
+ "what": "J4 second design (docs/PREREG.md): arm D settings, chosen on 120 part-a development pairs and frozen 2026-11-15 before any test episode",
+ "settings": {
+  "cost": "B",
+  "ahead": 24,
+  "radius": 192,
+  "jump": 0.7,
+  "hold": 8
+ },
+ "development_success": {
+  "A (no subgoals)": 0.342,
+  "B ahead 24 no hold": 0.342,
+  "A ahead 24 no hold": 0.333,
+  "C ahead 24 no hold": 0.242,
+  "B ahead 24 hold 8 (chosen)": 0.475,
+  "B ahead 40 hold 8": 0.417,
+  "B ahead 24 hold 16 (80 pairs, stopped)": 0.325,
+  "A ahead 24 hold 8 (80 pairs, stopped)": 0.388,
+  "B ahead 24 hold 4": 0.408,
+  "B ahead 16 hold 8": 0.4,
+  "B ahead 24 hold 8 radius 96": 0.45
+ }
+}

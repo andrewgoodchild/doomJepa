@@ -9,6 +9,7 @@ engine as the model, from save states), replay (recorded actions, random sources
 training split of MAP01-03 and is the only split used before the registered run.
 """
 import argparse
+import gc
 import json
 import random
 import time
@@ -478,9 +479,10 @@ def run(arm, split, limit=None, resume=False, cfg=None, tag=None):
             key = (pair['map'], pair['source'], pair['episode']) if pair['cross'] else (pair['map'],)
             if key not in memories:
                 if pair['cross']:                   # one at a time on MAP04/06: the pair's own episode is left out
-                    memories.clear()
+                    memories.clear(); gc.collect(); torch.mps.empty_cache()
                 memories[key] = Memory(pair['map'], exclude=key[1:] if pair['cross'] else None)
             row = run_subgoal(env, pair, models, rng, memories[key], cfg)
+            torch.mps.empty_cache()                 # without this the process grew to 34 GB over 80 episodes
         elif arm.startswith('oracle'):
             row = run_oracle(env, pair, models, rng, arm.split('_')[1])
         elif arm == 'random':

@@ -260,13 +260,13 @@ def gate():
 # ---------------------------------------------------------------- closed-loop reading
 def summary():
     arms = {}
-    for arm in ('A', 'B', 'C', 'random', 'oracle_latent', 'oracle_pose', 'oracle_C'):
+    for arm in ('A', 'B', 'D', 'random', 'oracle_latent', 'oracle_pose', 'replay'):
         path = ROOT / f'results/j3_test_{arm}.json'
         if path.exists():
             arms[arm] = json.loads(path.read_text())['episodes']
     rng = np.random.default_rng(0)
     oracle_keys = {(r['source'], r['t']) for r in arms['oracle_pose']}
-    out = {'what': 'J4 (docs/PREREG.md): arm C (pred2 with the what-if cost head) on the J3 test pairs; the other arms are J3 results', 'groups': {}}
+    out = {'what': 'J4, second design (docs/PREREG.md): arm D (subgoals from a memory of the map) on the J3 test pairs; the other arms are J3 results', 'groups': {}}
     for group, cross in (('map01_03', False), ('map04_06', True)):
         g = {}
         sel = lambda arm: [r for r in arms.get(arm, []) if r['cross'] == cross]
@@ -278,17 +278,21 @@ def summary():
                       'by_start_distance': {label: rate([r for r in rows if lo <= r['start_distance'] < hi])
                                             for label, lo, hi in (('under_256', 0, 256), ('256_to_512', 256, 512), ('over_512', 512, 1e9))},
                       'by_source': {s: rate([r for r in rows if r['source'] == s]) for s in sorted({r['source'] for r in rows})}}
+            if 'goal_found' in rows[0]:
+                found = [r for r in rows if r['goal_found']]
+                g[arm].update({'goal_place_found': rate(rows, 'goal_found'), 'success_when_found': rate(found), 'success_when_not': rate([r for r in rows if not r['goal_found']]),
+                               'arrived_then_left': int(sum(r['ever'] and not r['success'] for r in rows))})
             if 'plan_ms_median' in rows[0]:
                 g[arm]['plan_ms_median'] = round(float(np.median([r['plan_ms_median'] for r in rows])), 1)
                 g[arm]['plan_ms_p95'] = round(float(np.median([r['plan_ms_p95'] for r in rows])), 1)
-        for a, b in (('C', 'A'), ('C', 'B'), ('C', 'random'), ('oracle_C', 'oracle_latent'), ('oracle_C', 'C')):
+        for a, b in (('D', 'A'), ('D', 'B'), ('D', 'random')):
             if sel(a) and sel(b):
                 g[f'{a}_minus_{b}'] = paired(sel(a), sel(b), rng)
-        diff = g['C_minus_A']
+        diff = g['D_minus_A']
         if not cross:
-            g['reading'] = 'pass' if g['C']['success'] >= 0.45 and diff['low'] > 0 else 'fail' if diff['low'] <= 0 else 'weak'
+            g['reading'] = 'pass' if g['D']['success'] >= 0.50 and diff['low'] > 0 else 'fail' if diff['low'] <= 0 else 'weak'
         else:
-            g['carries_over'] = bool(diff['low'] > 0)
+            g['D_above_A'] = bool(diff['low'] > 0)
         out['groups'][group] = g
     print(json.dumps(out, indent=1), flush=True)
     (ROOT / 'results/j4_test_summary.json').write_text(json.dumps(out, indent=1))

@@ -361,3 +361,25 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **2026-11-15. The author: "Sub goals"** (of the two options: subgoals, or stop and write up). J4's second design is
   registered in `docs/PREREG.md` before any of its code: a pose-labelled memory of each map supplies a near frame
   to plan towards. The design and lines are Claude's.
+- **J4 second design, build and development (2026-11-15; no test pair used).**
+  - **Memory (`jepa/memory.py`):** 35,400–36,100 nodes per map on MAP01–03 (no warp missed), about 35,000 recorded
+    steps and 200,000–216,000 near edges each; 21,250 nodes each on MAP04 and MAP06. From a random goal node a
+    median of 88–96 % of nodes have a route, but some goal nodes are reachable from under 1 %.
+  - **Finding a place (part-a goal frames of the what-if set, 100 per source):** within 64 units and 30° on
+    0.62–0.68 of the random sources and 0.85–0.97 of the replay sources; within 128 units on 0.72–0.75 and
+    0.88–0.99. Lookup 36 ms. The right node is among the 50 nearest on 0.84–1.00, but reranking those with B's or
+    C's head did not help (C's hurt), so the lookup stays latent distance.
+  - **Development pairs:** 120 new pairs from part a (`results/j3_pairs_deva.json`). Arm A on them: 0.342.
+  - **Sweep 1 (subgoal 24 tics ahead, no hold):** cost A 0.333, B 0.342, C 0.242; ever within range 0.64, 0.68,
+    0.62 against A's 0.47. With B, starts of 256 units or more 0.271 against 0.125, nearer starts 0.389 against
+    0.486. Goal place found on 0.75 of pairs; of those 0.81 arrive at some tic and 0.43 are there at the end.
+  - **Hold rule added** (amendment in `docs/PREREG.md`, made after sweep 1 and before any test episode).
+  - **Sweep 2 (hold):** B, 24 ahead, hold 8: **0.475**; B, 40 ahead, hold 8: 0.417; B, 24, hold 16: 0.325 and
+    A, 24, hold 8: 0.388, both on the first 80 pairs only (see below).
+  - **Memory incident:** the four processes of sweep 2 grew to about 34 GB each and the machine ran low on memory.
+    The two trailing settings were stopped at 80 pairs; a cache release per episode was added (4.6 GB a process
+    afterwards). Sweep 2's planning times (about 760 ms) are with four processes on the GPU and are not readings.
+  - **Sweep 3:** B, 24, hold 4: 0.408; B, 16, hold 8: 0.400; B, 24, hold 8, radius 96: 0.450.
+  - **Frozen (`results/j4_subgoal_config.json`):** B's head, subgoal 24 tics ahead, hold within 8 tics, tracking
+    radius 192, jump at 0.7. Ten settings were tried, each in one pass; the chosen one is the best of ten on 120
+    pairs, so 0.475 is an optimistic estimate and is below the 0.50 line.
