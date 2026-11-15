@@ -422,3 +422,23 @@ Newest last. Anything changed after seeing a result is logged here as such.
     comparator. **Goal candidates: one.** The second registered addition was not built: the traces put its ceiling
     at 6 points of place finding and it needed a verify-on-arrival step. Nine of the twelve allowed settings were
     used, counting the two traced passes. The gain on development pairs is 0.033 (4 episodes of 120), within noise.
+- **J4 third design, registered reading (`results/j4_test2_summary.json`): weak.** Arm E (D's settings plus the
+  arrival stop) on 500 new test pairs (`results/j3_pairs_test2.json`), alone on the GPU; arms A and D then ran
+  together on the same pairs. No traceback in any log.
+  - **MAP01–03 (300 pairs):** E 0.437, D 0.443, A 0.293. E minus A +0.143 (paired 95 % interval 0.073 to 0.213);
+    the line was 0.50 with the interval above zero: the interval clears zero, the level does not. **E minus D
+    −0.007 (−0.037 to 0.023): the arrival stop adds nothing.** The development gain of 0.033 was noise.
+  - **By start distance (E / D / A):** under 256 units 0.483 / 0.465 / 0.407; 256–512 0.411 / 0.453 / 0.168; over
+    512 0.273 / 0.303 / 0.061.
+  - **Where E loses episodes:** the goal's place was found on 0.75 of pairs (success 0.507 when found, 0.227 when
+    not); 127 episodes stopped and 0.693 of those succeeded; 57 arrived and were not there at the last tic (D 60;
+    ever within E 0.627, D 0.643).
+  - **MAP04/06 (200 pairs):** E 0.170, D 0.160, A 0.245; E minus A −0.075 (−0.145 to 0.000), D minus A −0.085
+    (−0.160 to −0.010). As on the old pairs, the memory hurts on maps the predictor and head were not trained on;
+    the place was found on 0.585 of pairs and success when found was 0.239.
+  - **Old pairs against new (MAP01–03):** A 0.330 then 0.293; D 0.420 then 0.443; D minus A +0.090 then +0.150.
+    The subgoal gain of the second design replicates on pairs that did not inform it.
+  - **Planning call:** E 205 ms median, 206 p95 on MAP01–03 (192 / 193 on MAP04/06), alone on the GPU. A's and D's
+    times (283 and 403 ms) were taken with two arms sharing the GPU and are not latency figures.
+  - **Stop rule:** this was registered as J4's last run. J4 ends with one failed run (the what-if cost) and two
+    weak readings (subgoals, arrival). The stage is written up next.
