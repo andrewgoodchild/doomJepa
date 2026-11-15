@@ -403,3 +403,22 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **The author: "Do one more registered run"** (against Claude's recommendation to write up). J4's third design is
   registered before any of its code: arrival decided by comparing the current frame with the goal frame, several
   candidates for the goal's place, and new test pairs because the old ones have informed the design.
+- **J4 third design, development (2026-11-15; 120 part-a pairs; no new test pair drawn yet).**
+  - **Traces of frozen arm D:** the goal's true place is the first candidate on 0.75 of pairs, among the first two
+    on 0.81 and the first five on 0.83. At replans where the agent was within the success test the place estimate
+    was right on 0.91 and the route hold fired on 0.78; B's head separates "at the goal" from "not" with AUC 0.932
+    (latent distance 0.895, route length 0.917). A simulated permanent stop on B's head gave at best 0.525.
+  - **Departure from the registration, logged before the test run:** a new head was trained for arrival
+    (`jepa/arrive.py`: B's network, 15,000 steps on pairs of MAP01–03 memory nodes within 320 units, 8 minutes).
+    The registration spoke of rules and thresholds, not a new trained comparator. Its AUC on a second traced pass:
+    0.944 (0.893 against near misses, B's head 0.879).
+  - **Sweep 4:** comparator as the planning cost with hold 0.408, with hold and a latched stop at 0.40 0.375, with
+    no hold 0.283 (all worse than D's 0.475: the comparator is not used as the cost); B's cost with the latched
+    stop 0.442. The latched stop lost 11 episodes D had won: the agent coasted 70–100 units past the goal and
+    stayed stopped although the comparator then read 0.7–0.9.
+  - **Sweep 5 (release threshold added):** stop 0.40 / release 0.55: **0.508** (won 6, lost 2 against D); 0.40 /
+    0.45: 0.483; 0.45 / 0.60: 0.492.
+  - **Frozen (`results/j4_arrive_config.json`):** D's settings plus stop at 0.40 and release at 0.55 on the arrival
+    comparator. **Goal candidates: one.** The second registered addition was not built: the traces put its ceiling
+    at 6 points of place finding and it needed a verify-on-arrival step. Nine of the twelve allowed settings were
+    used, counting the two traced passes. The gain on development pairs is 0.033 (4 episodes of 120), within noise.

@@ -1,0 +1,23 @@
+{
+ "what": "J4 third design (docs/PREREG.md): arm E settings, chosen on 120 part-a development pairs and frozen 2026-11-15 before the new test pairs were drawn",
+ "settings": {
+  "cost": "B",
+  "ahead": 24,
+  "radius": 192,
+  "jump": 0.7,
+  "hold": 8,
+  "stop": 0.4,
+  "release": 0.55
+ },
+ "development_success": {
+  "D frozen (reference, two traced passes)": 0.475,
+  "comparator as cost, hold 8": 0.408,
+  "comparator as cost, hold 8, stop 0.40 latched": 0.375,
+  "B cost, hold 8, stop 0.40 latched": 0.442,
+  "comparator as cost, no hold": 0.283,
+  "B cost, hold 8, stop 0.40 release 0.55 (chosen)": 0.508,
+  "B cost, hold 8, stop 0.40 release 0.45": 0.483,
+  "B cost, hold 8, stop 0.45 release 0.60": 0.492
+ },
+ "goal_candidates": 1
+}

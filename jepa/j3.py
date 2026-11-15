@@ -139,15 +139,16 @@ def draw_pairs(split):
     for i, (name, data_dir, cross) in enumerate(sources):
         actions, variables, episode = probe.load(name, data_dir)
         s = Source(name, data_dir, cross)
-        lo, hi = (0, len(episode)) if cross else probe.split(len(episode), {'dev': 'train', 'deva': 'a', 'test': 'b'}[split])
-        rng = np.random.default_rng({'dev': 500, 'deva': 700, 'test': 900}[split] + i)
+        lo, hi = (0, len(episode)) if cross else probe.split(len(episode), {'dev': 'train', 'deva': 'a', 'test': 'b', 'test2': 'b'}[split])
+        rng = np.random.default_rng({'dev': 500, 'deva': 700, 'test': 900, 'test2': 1100}[split] + i)
         want = 20 if split.startswith('dev') else PER_SOURCE['cross' if cross else 'train']
         env = Env(name.split('_')[0], 'pairs')
+        used = {p['t'] for p in json.loads((ROOT / 'results/j3_pairs_test.json').read_text()) if p['source'] == name} if split == 'test2' else set()
         got = tried = 0
         while got < want and tried < want * 40:
             tried += 1
             t = int(rng.integers(lo, hi - K_RANGE[1])); k = int(rng.integers(K_RANGE[0], K_RANGE[1] + 1))
-            if episode[t] != episode[t + k] or not s.moving[t] or pose_distance(variables[t, :3], variables[t + k, :3]) <= 1:
+            if t in used or episode[t] != episode[t + k] or not s.moving[t] or pose_distance(variables[t, :3], variables[t + k, :3]) <= 1:
                 continue
             env.reset()
             miss_goal = env.goto(variables[t + k, :3]); miss_start = env.goto(variables[t, :3])
@@ -166,17 +167,20 @@ def draw_pairs(split):
 class Models:
     """The encoder and the two rollout graphs (fp16 Core ML on the GPU), built once."""
 
-    def __init__(self, arm):
+    def __init__(self, arm, head=False):
         ck = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
         self.mean, self.std = ck['mean'].numpy(), ck['std'].numpy()
         self.encoder = coreml_cache.load(RUN / 'coreml/encoder_fp16.mlpackage', 'CPU_AND_GPU')
         self.rollout = None
         if arm == 'A':
             self.rollout = coreml_cache.load(RUN / 'coreml/rollout_fp16.mlpackage', 'CPU_AND_GPU')
-        elif arm in ('B', 'C'):
+        elif arm in ('B', 'C', 'arrive'):
             self.rollout = coreml_cache.load(export_head_rollout(ck, arm), 'CPU_AND_GPU')
         elif arm == 'oracle_C':                     # J4's ceiling: the head on encoded real frames
             self.head = head_rollout_module(ck, 'C').head
+        if head:                                    # B's head in torch, for comparing the current frame with the goal frame
+            self.head = head_rollout_module(ck, 'B').head
+            self.arrive = head_rollout_module(ck, 'arrive').head if (RUN / 'arrivehead.pt').exists() else None
 
     def encode(self, frame):
         x = np.ascontiguousarray(frame.transpose(2, 0, 1)[None]).astype(np.float32) / 255
@@ -220,7 +224,8 @@ class PlainHead(torch.nn.Module):
         return self.h.out(x.mean(1))[:, 0]
 
 
-HEADS = {'B': ('costhead.pt', 'rollout_head_fp16.mlpackage'), 'C': ('costhead_c.pt', 'rollout_head_c_fp16.mlpackage')}
+HEADS = {'B': ('costhead.pt', 'rollout_head_fp16.mlpackage'), 'C': ('costhead_c.pt', 'rollout_head_c_fp16.mlpackage'),
+         'arrive': ('arrivehead.pt', 'rollout_head_arrive_fp16.mlpackage')}
 
 
 def head_rollout_module(ck, arm='B'):
@@ -326,17 +331,31 @@ def run_model(env, pair, models, rng):
     return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'plan_ms_p95': float(np.percentile(plan_ms, 95))}
 
 
+def goal_candidates(memory, z, n, apart=128.0):
+    """The memory nodes most like the frame, best first, no two within `apart` units of each other."""
+    out = []
+    for node in np.argsort(memory.distance_to(z))[:2000]:
+        if all(np.hypot(*(memory.pose[node, :2] - memory.pose[o, :2])) > apart for o in out):
+            out.append(int(node))
+            if len(out) == n:
+                break
+    return out
+
+
 def run_subgoal(env, pair, models, rng, memory, cfg):
     """Arm D (J4, second design): plan towards a memory frame a short way along the route to the goal's place."""
     goal_frame = setup(env, pair)
     goal = models.encode(goal_frame).astype(np.float32)
-    goal_node = int(memory.distance_to(goal[0]).argmin())
+    candidates = goal_candidates(memory, goal[0], 5)
+    goal_node = candidates[0]
     to_goal, nxt = memory.routes_to(goal_node)
     track = Track(env, pair['goal'])
     frames = [env.frame()]
     for _ in range(FILL_TICS):
         env.step(IDLE); frames.append(env.frame())
     cem, plan_ms, here, used_goal, jumps, lost, holds = Cem(rng), [], None, 0, 0, 0, 0
+    trace, stopped, stops = [], False, 0
+    goal_t = torch.from_numpy(goal)
     alive = True
     while alive:
         t0 = time.perf_counter()
@@ -361,7 +380,20 @@ def run_subgoal(env, pair, models, rng, memory, cfg):
             target = memory.lat[node].float().cpu().numpy()[None]
         used_goal += target is goal
         hold = bool(to_goal[here] <= cfg.get('hold', -1))      # arrived, by the memory: idle until the next replan
+        if cfg.get('stop') is not None:             # arrived, by sight: the frame matches the goal frame; stay until it clearly does not
+            with torch.no_grad():
+                sight = float(models.arrive(torch.from_numpy(z[0, -1:]), goal_t)[0])
+            stopped = sight <= cfg['stop'] or (stopped and sight <= cfg.get('release', float('inf')))
+            stops += stopped
+            hold = hold or stopped
         holds += hold
+        if cfg.get('trace'):                        # for analysis only: the true pose is never used by the agent
+            now = env.pose()
+            with torch.no_grad():
+                head = float(models.head(torch.from_numpy(z[0, -1:]), goal_t)[0])
+                arrive = float(models.arrive(torch.from_numpy(z[0, -1:]), goal_t)[0])
+            trace.append({'tic': track.tics, 'pose_distance': float(pose_distance(now, pair['goal'])), 'mse_goal': float(((z[0, -1] - goal[0]) ** 2).mean()),
+                          'head_goal': head, 'arrive_goal': arrive, 'route': float(to_goal[here]), 'place_error': float(pose_distance(memory.pose[here], now)), 'hold': hold})
         plan = cem.plan(lambda seqs: models.rollout.predict({'z': z, 'actions': ACTION_TABLE[seqs], 'goal': target})['cost'])
         plan_ms.append((time.perf_counter() - t0) * 1e3)
         for prim in plan[:EXECUTE]:
@@ -375,7 +407,8 @@ def run_subgoal(env, pair, models, rng, memory, cfg):
     found = memory.pose[goal_node]
     return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'plan_ms_p95': float(np.percentile(plan_ms, 95)),
             'goal_found': bool(pose_distance(found, pair['goal']) <= 1), 'goal_place_error': float(np.hypot(found[0] - pair['goal'][0], found[1] - pair['goal'][1])),
-            'replans': len(plan_ms), 'replans_on_goal_frame': int(used_goal), 'jumps': int(jumps), 'holds': int(holds), 'replans_off_the_graph': int(lost)}
+            'replans': len(plan_ms), 'replans_on_goal_frame': int(used_goal), 'jumps': int(jumps), 'holds': int(holds), 'stops': int(stops), 'replans_off_the_graph': int(lost),
+            'candidates_found': [bool(pose_distance(memory.pose[c], pair['goal']) <= 1) for c in candidates], **({'trace': trace} if trace else {})}
 
 
 def run_oracle(env, pair, models, rng, cost_kind):
@@ -455,7 +488,7 @@ def run(arm, split, limit=None, resume=False, cfg=None, tag=None):
         pairs = [p for p in pairs if p['source'].endswith('random')]
     if limit:
         pairs = pairs[:limit]
-    models = Models(cfg['cost'] if arm == 'D' else arm) if arm in ('A', 'B', 'C', 'D', 'oracle_latent', 'oracle_C') else None
+    models = Models(cfg['cost'] if arm == 'D' else arm, head=arm == 'D') if arm in ('A', 'B', 'C', 'D', 'oracle_latent', 'oracle_C') else None
     out_path = ROOT / f'results/j3_{split}_{arm}{"_" + tag if tag else ""}.json'
     memories = {}
     envs, recorded, rows, t0 = {}, {}, [], time.time()
@@ -559,15 +592,18 @@ def summary(split):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('command', choices=['pairs', 'run', 'summary'])
-    p.add_argument('--split', default='dev', choices=['dev', 'deva', 'test'])
+    p.add_argument('--split', default='dev', choices=['dev', 'deva', 'test', 'test2'])
     p.add_argument('--arm', choices=['A', 'B', 'C', 'D', 'random', 'oracle_latent', 'oracle_pose', 'oracle_C', 'replay'])
     p.add_argument('--limit', type=int)
     p.add_argument('--config', type=Path)
-    p.add_argument('--cost', default='A', choices=['A', 'B', 'C'])
+    p.add_argument('--cost', default='A', choices=['A', 'B', 'C', 'arrive'])
+    p.add_argument('--stop', type=float)
+    p.add_argument('--release', type=float, default=float('inf'))
     p.add_argument('--ahead', type=float, default=24)
     p.add_argument('--radius', type=float, default=192)
     p.add_argument('--jump', type=float, default=0.7)
     p.add_argument('--hold', type=float, default=-1)
+    p.add_argument('--trace', action='store_true')
     p.add_argument('--tag')
     p.add_argument('--resume', action='store_true', help='continue an interrupted arm from its results file')
     a = p.parse_args()
@@ -577,7 +613,7 @@ def main():
     elif a.command == 'run':
         cfg = None
         if a.arm == 'D':                            # frozen settings come from results/j4_subgoal_config.json; flags are for development
-            cfg = json.loads(a.config.read_text())['settings'] if a.config else {'cost': a.cost, 'ahead': a.ahead, 'radius': a.radius, 'jump': a.jump, 'hold': a.hold}
+            cfg = json.loads(a.config.read_text())['settings'] if a.config else {'cost': a.cost, 'ahead': a.ahead, 'radius': a.radius, 'jump': a.jump, 'hold': a.hold, 'trace': a.trace, 'stop': a.stop, 'release': a.release}
         run(a.arm, a.split, a.limit, a.resume, cfg, a.tag)
     else:
         summary(a.split)

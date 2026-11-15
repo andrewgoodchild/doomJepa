@@ -298,9 +298,42 @@ def summary():
     (ROOT / 'results/j4_test_summary.json').write_text(json.dumps(out, indent=1))
 
 
+def summary2():
+    """J4, third design: arms A, D and E on the new test pairs."""
+    load = lambda name: json.loads((ROOT / f'results/j3_test2_{name}.json').read_text())['episodes']
+    arms = {'A': load('A'), 'D': load('D'), 'E': load('D_E')}
+    rng = np.random.default_rng(0)
+    out = {'what': 'J4, third design (docs/PREREG.md): arm E (subgoals, stop by sight) against A and D on new test pairs', 'groups': {}}
+    for group, cross in (('map01_03', False), ('map04_06', True)):
+        g = {}
+        sel = lambda arm: [r for r in arms[arm] if r['cross'] == cross]
+        for arm in arms:
+            rows = sel(arm)
+            g[arm] = {'episodes': len(rows), 'success': rate(rows), 'ever_within': rate(rows, 'ever'),
+                      'by_start_distance': {label: rate([r for r in rows if lo <= r['start_distance'] < hi])
+                                            for label, lo, hi in (('under_256', 0, 256), ('256_to_512', 256, 512), ('over_512', 512, 1e9))},
+                      'by_source': {s: rate([r for r in rows if r['source'] == s]) for s in sorted({r['source'] for r in rows})},
+                      'arrived_then_left': int(sum(r['ever'] and not r['success'] for r in rows)), 'left_level': int(sum(r.get('left_level', False) for r in rows)),
+                      'plan_ms_median': round(float(np.median([r['plan_ms_median'] for r in rows])), 1), 'plan_ms_p95': round(float(np.median([r['plan_ms_p95'] for r in rows])), 1)}
+            if 'goal_found' in rows[0]:
+                g[arm].update({'goal_place_found': rate(rows, 'goal_found'), 'success_when_found': rate([r for r in rows if r['goal_found']]),
+                               'success_when_not': rate([r for r in rows if not r['goal_found']])})
+            if 'stops' in rows[0]:
+                stopped = [r for r in rows if r['stops'] > 0]
+                g[arm].update({'episodes_that_stopped': len(stopped), 'success_when_stopped': rate(stopped)})
+        for a, b in (('E', 'A'), ('E', 'D'), ('D', 'A')):
+            g[f'{a}_minus_{b}'] = paired(sel(a), sel(b), rng)
+        diff = g['E_minus_A']
+        if not cross:
+            g['reading'] = 'pass' if g['E']['success'] >= 0.50 and diff['low'] > 0 else 'fail' if diff['low'] <= 0 else 'weak'
+        out['groups'][group] = g
+    print(json.dumps(out, indent=1), flush=True)
+    (ROOT / 'results/j4_test2_summary.json').write_text(json.dumps(out, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('command', choices=['make', 'encode', 'train', 'gate', 'summary'])
+    p.add_argument('command', choices=['make', 'encode', 'train', 'gate', 'summary', 'summary2'])
     p.add_argument('--source')
     p.add_argument('--part', choices=['train', 'a', 'all'])
     p.add_argument('--n', type=int)
@@ -308,7 +341,7 @@ def main():
     if a.command == 'make':
         make(a.source, a.part, a.n)
     else:
-        {'encode': encode, 'train': train, 'gate': gate, 'summary': summary}[a.command]()
+        {'encode': encode, 'train': train, 'gate': gate, 'summary': summary, 'summary2': summary2}[a.command]()
 
 
 if __name__ == '__main__':
