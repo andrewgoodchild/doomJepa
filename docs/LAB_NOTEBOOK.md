@@ -400,3 +400,6 @@ Newest last. Anything changed after seeing a result is logged here as such.
     drop expected from picking the best of ten.
   - **Stop rule:** J4 has one failed run (the gate of the first design) and one weak reading. Weak is not a fail,
     so the rule does not end the stage by itself; whether to go on is the author's call.
+- **The author: "Do one more registered run"** (against Claude's recommendation to write up). J4's third design is
+  registered before any of its code: arrival decided by comparing the current frame with the goal frame, several
+  candidates for the goal's place, and new test pairs because the old ones have informed the design.

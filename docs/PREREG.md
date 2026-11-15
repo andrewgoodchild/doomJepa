@@ -395,3 +395,40 @@ there at the last tic (40 of 120 episodes arrive and then leave). **Added: a hol
 route from the agent's current place to the goal's place is no longer than a threshold (in tics), the agent idles
 until the next replan instead of executing the plan. The threshold joins the settings chosen on development data.
 Everything else, including the lines, is unchanged.
+
+## J4, third design: arriving and staying (written 2026-11-15, before any of its code or development runs)
+
+**Status of this entry:** The author asked for "one more registered run" after the weak reading of the second design;
+the design and lines are Claude's and the author has not seen them. Seen before writing: everything above, including
+arm D on the J3 test pairs (0.420; goal place found on 0.763 of pairs; 77 of 300 episodes arrive and leave).
+Because those test pairs have now informed the design, **this run uses new test pairs**.
+
+**What changes from arm D (the new arm is E).** The memory, the predictor, the planner, B's head and D's frozen
+settings stay. Two additions, both aimed at the losses measured on D:
+- **Arrival by sight.** The agent compares its current frame with the goal frame directly (latent distance), which
+  the J4 gate showed orders states well at close range. Holding (idling until the next replan) is decided from
+  that comparison, alone or together with D's route rule; the exact rule and its thresholds are development
+  choices.
+- **More than one candidate for the goal's place.** The goal frame's nearest memory nodes at distinct places are
+  kept as candidates. The agent goes to the best; if on arrival the frame in front of it does not match the goal
+  frame, that candidate is dropped and it goes to the next. The number of candidates and the match threshold are
+  development choices.
+
+**Development.** On the 120 part-a pairs of the second design, with per-replan traces (the true pose is logged for
+analysis and never given to the agent). At most 12 settings, one pass each, all logged; the chosen settings are
+frozen in `results/j4_arrive_config.json` before the new test pairs are drawn.
+
+**New test pairs.** Drawn by J3's rule with a new seed after the freeze: 50 from part b of each MAP01–03 source and
+100 each from MAP04 and MAP06, none sharing a start frame with a J3 test pair. Arms A (J3's), D (frozen) and E run
+on them with the same seeds.
+
+**Lines, on the 300 new MAP01–03 pairs:**
+- **Pass:** E's success at least 0.50 and the paired difference E minus A has a 95 % interval above zero.
+- **Fail:** that interval includes zero or lies below it.
+- **Weak:** anything between.
+- **Reported:** E minus D with its interval (whether the additions help beyond the memory); success by start
+  distance; how often the goal's place was found and with which candidate; episodes that arrive and leave;
+  MAP04/06 with E minus A; planning call median and p95 beside 250 ms; and A and D on the new pairs beside their
+  J3 and J4 figures on the old ones, as a check that the new pairs are no easier.
+
+**This is J4's last run** whatever it reads; the stage is then written up.
