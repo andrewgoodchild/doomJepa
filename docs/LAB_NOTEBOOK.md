@@ -442,3 +442,4 @@ Newest last. Anything changed after seeing a result is logged here as such.
     times (283 and 403 ms) were taken with two arms sharing the GPU and are not latency figures.
   - **Stop rule:** this was registered as J4's last run. J4 ends with one failed run (the what-if cost) and two
     weak readings (subgoals, arrival). The stage is written up next.
+- **J4 written up:** `docs/J4_WRITEUP.md`. The stage is closed.
