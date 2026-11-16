@@ -448,3 +448,17 @@ Newest last. Anything changed after seeing a result is logged here as such.
 
 - **Project parked (the author's decision).** README rewritten with the result, `docs/WRITEUP.md` added for J1 to J4,
   the branch merged into `main`. Follow-on work with reward and value is in a separate project.
+- **Reopened the same day. The author: "lets push H-JEPA as far as it will go"**, against Claude's advice that the
+  oracle arms put the limit in the cost, not the horizon. J5 is registered on branch `j5-hjepa` (design and lines
+  Claude's, not seen by the author): a two-level planner that may use only learned networks while it plays, developed
+  in gates on part a, then one registered test on new pairs.
+- **Housekeeping:** six orphaned ViZDoom processes from this repo, two days old (left by the two sweep processes
+  stopped during the memory incident of 2026-11-15), were force-stopped at the author's request. No other project's
+  processes were touched.
+- **J5 gate 1 built (`jepa/j5.py`):** the engine as the model of both levels, 16-tic macro steps (7 turns x 6
+  moves), 64 samples x 3 iterations, first step executed, then replan. Frames are encoded in batches in torch on
+  the GPU (105 s an episode against 220 s one frame at a time through Core ML).
+  - **Smoke tests on 2 pairs, before any gate run:** with the pose cost read at the last step both episodes failed
+    at the last tic although both had been at the goal; with the mean over the steps both succeeded. The mean was
+    added to the registration as an amendment before the gate runs were launched.
+  - **Seven runs launched together** on the first 10 pairs of each source (60 pairs), `ext/runs/j5/gate1.sh`.
