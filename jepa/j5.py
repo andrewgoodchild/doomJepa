@@ -1,0 +1,218 @@
+"""J5: a hierarchy (docs/PREREG.md).
+
+    ext/venv/bin/python -m jepa.j5 ceiling --cost B --read min --steps 8 --tag B_min_8      # gate 1, one setting
+    ext/venv/bin/python -m jepa.j5 gate1                                                    # -> results/j5_gate1.json
+
+Gate 1 uses the engine as the model of both levels: sequences of 16-tic macro steps are rolled from a save state.
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from jepa.j3 import IDLE, N, Env, Models, Track, pose_distance, setup
+from jepa.model import load_dinov2
+
+ROOT = Path(__file__).resolve().parents[1]
+MACRO_TICS = 16
+TURNS = [0.0, -22.5, 22.5, -45.0, 45.0, -90.0, 90.0]          # degrees over one macro step; positive is to the left
+MOVES = [('forward', 1, 0, 0, 0, 0), ('idle', 0, 0, 0, 0, 0), ('back', 0, 1, 0, 0, 0), ('strafe_left', 0, 0, 1, 0, 0),
+         ('strafe_right', 0, 0, 0, 1, 0), ('forward_use', 1, 0, 0, 0, 1)]
+STAY = (0, 1)                                                  # no turn, idle
+DEVICE = 'mps'
+
+
+class Batch:
+    """The encoder and the heads in torch on the GPU, for scoring many real frames at once."""
+
+    def __init__(self, models):
+        self.enc = load_dinov2(pool=2).to(DEVICE)
+        self.mean, self.std = torch.from_numpy(models.mean).to(DEVICE), torch.from_numpy(models.std).to(DEVICE)
+        self.heads = {'B': models.head.to(DEVICE), 'arrive': models.arrive.to(DEVICE)}
+
+    @torch.no_grad()
+    def encode(self, frames):
+        """frames [n, 96, 128, 3] uint8 -> normalised latents [n, 48, 384] on the GPU"""
+        out = []
+        for j in range(0, len(frames), 256):
+            x = torch.from_numpy(np.ascontiguousarray(frames[j:j + 256])).to(DEVICE).permute(0, 3, 1, 2).float() / 255
+            out.append((self.enc(x) - self.mean) / self.std)
+        return torch.cat(out)
+
+    @torch.no_grad()
+    def cost(self, kind, z, goal):
+        if kind == 'A':
+            return ((z - goal) ** 2).mean((1, 2)).cpu().numpy()
+        return torch.cat([self.heads[kind](z[j:j + 256], goal.expand(len(z[j:j + 256]), -1, -1)) for j in range(0, len(z), 256)]).cpu().numpy()
+
+
+def macro_buttons(turn, move):
+    _, f, b, l, r, use = MOVES[move]
+    out = [0] * N
+    out[0], out[1], out[2], out[3], out[6] = f, b, l, r, use
+    out[4] = -TURNS[turn] / MACRO_TICS                         # the turn button is positive to the right
+    return out
+
+
+class MacroCem:
+    """Cross-entropy search over sequences of (turn, move); the two are sampled independently at every step."""
+
+    def __init__(self, rng, steps, samples, iterations, smooth=0.1):
+        self.rng, self.steps, self.samples, self.iterations, self.smooth = rng, steps, samples, iterations, smooth
+        self.elite = max(4, samples // 8)
+        self.pt = np.full((steps, len(TURNS)), 1.0 / len(TURNS))
+        self.pm = np.full((steps, len(MOVES)), 1.0 / len(MOVES))
+        self.best = None
+
+    def plan(self, cost_fn):
+        best_cost = np.inf
+        for _ in range(self.iterations):
+            seqs = np.stack([np.stack([self.rng.choice(len(TURNS), self.samples, p=self.pt[s]),
+                                       self.rng.choice(len(MOVES), self.samples, p=self.pm[s])], 1) for s in range(self.steps)], 1)   # [S, steps, 2]
+            seqs[0] = STAY                                     # standing still is always a candidate
+            if self.best is not None:
+                seqs[1] = self.best
+            costs = np.asarray(cost_fn(seqs), np.float64)
+            order = np.argsort(costs, kind='stable')
+            if costs[order[0]] < best_cost or self.best is None:
+                best_cost, self.best = costs[order[0]], seqs[order[0]].copy()
+            top = seqs[order[:self.elite]]
+            for s in range(self.steps):
+                self.pt[s] = (1 - self.smooth) * np.bincount(top[:, s, 0], minlength=len(TURNS)) / self.elite + self.smooth / len(TURNS)
+                self.pm[s] = (1 - self.smooth) * np.bincount(top[:, s, 1], minlength=len(MOVES)) / self.elite + self.smooth / len(MOVES)
+        plan = self.best.copy()
+        self.pt = np.concatenate([self.pt[1:], np.full((1, len(TURNS)), 1.0 / len(TURNS))])
+        self.pm = np.concatenate([self.pm[1:], np.full((1, len(MOVES)), 1.0 / len(MOVES))])
+        self.best = np.concatenate([plan[1:], np.array([STAY])])
+        return plan, best_cost
+
+
+def run_ceiling(env, pair, models, rng, cfg):
+    """The engine as the model. Each sequence is scored at every macro step; `read` takes the last, the lowest or the mean."""
+    goal_frame = setup(env, pair)
+    goal = models.encode(goal_frame[None]) if cfg['cost'] != 'pose' else None
+    track = Track(env, pair['goal'])
+    cem = MacroCem(rng, cfg['steps'], cfg['samples'], cfg['iterations'])
+    rolled = 0
+
+    def cost_fn(seqs):
+        nonlocal rolled
+        per_step = np.full((len(seqs), cfg['steps']), np.inf)
+        lat, where, seen = [], [], {}
+        for i, seq in enumerate(seqs):
+            key = seq.tobytes()
+            if key in seen:
+                per_step[i] = per_step[seen[key]]
+                continue
+            seen[key] = i
+            env.restore()
+            for s, (turn, move) in enumerate(seq):
+                env.game.make_action(macro_buttons(turn, move), MACRO_TICS)
+                rolled += MACRO_TICS
+                if env.finished():                              # the sequence leaves the level: this step and the rest stay infinite
+                    break
+                if cfg['read'] == 'last' and s < cfg['steps'] - 1:
+                    continue
+                if cfg['cost'] == 'pose':
+                    per_step[i, s] = pose_distance(env.pose(), pair['goal'])
+                else:
+                    lat.append(env.frame()); where.append((i, s))
+        if lat:
+            for (i, s), v in zip(where, models.cost(cfg['cost'], models.encode(np.stack(lat)), goal)):
+                per_step[i, s] = v
+        for i, seq in enumerate(seqs):                          # copies of a repeated sequence, filled after scoring
+            per_step[i] = per_step[seen[seq.tobytes()]]
+        if cfg['read'] == 'mean':                               # a sequence that leaves the level is infinite at any reading
+            return per_step.mean(1)
+        return per_step[:, -1] if cfg['read'] == 'last' else np.where(np.isinf(per_step[:, -1]), np.inf, per_step.min(1))
+
+    alive, plans, t0 = True, 0, time.time()
+    while alive:
+        env.save()
+        plan, _ = cem.plan(cost_fn)
+        plans += 1
+        env.restore()
+        alive = track.step(IDLE, 2)                            # the two idle tics every restore costs, counted in the episode
+        if alive:
+            alive = track.step(macro_buttons(*plan[0]), MACRO_TICS)
+    return {**track.result(), 'plans': plans, 'tics_rolled': rolled, 'seconds': round(time.time() - t0, 1)}
+
+
+def subset(pairs, per_source):
+    count, keep = {}, []
+    for p in pairs:
+        count[p['source']] = count.get(p['source'], 0) + 1
+        if count[p['source']] <= per_source:
+            keep.append(p)
+    return keep
+
+
+def ceiling(a):
+    cfg = {'cost': a.cost, 'read': a.read, 'steps': a.steps, 'samples': a.samples, 'iterations': a.iterations}
+    pairs = subset(json.loads((ROOT / 'results/j3_pairs_deva.json').read_text()), a.per_source)[:a.limit]
+    models = Batch(Models('oracle_latent', head=True)) if a.cost != 'pose' else None
+    out_path = ROOT / f'results/j5_ceiling_{a.tag}.json'
+    rows = json.loads(out_path.read_text())['episodes'] if a.resume and out_path.exists() else []
+    envs, t0 = {}, time.time()
+    for i, pair in enumerate(pairs):
+        if i < len(rows):
+            continue
+        if pair['map'] not in envs:
+            envs[pair['map']] = Env(pair['map'], f'j5_{a.tag}')
+        row = run_ceiling(envs[pair['map']], pair, models, np.random.default_rng([11, pair['t'], pair['k']]), cfg)
+        rows.append({**{k: pair[k] for k in ('source', 't', 'k', 'start_distance')}, **row})
+        torch.mps.empty_cache()
+        if (i + 1) % 5 == 0 or i + 1 == len(pairs):
+            print(f'{a.tag}: {i + 1}/{len(pairs)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, '
+                  f'ever {np.mean([r["ever"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
+            out_path.write_text(json.dumps({'config': cfg, 'episodes': rows}, indent=1))
+    for env in envs.values():
+        env.close()
+
+
+def gate1():
+    """Every ceiling run beside arms A and D on the same pairs."""
+    def bands(rows):
+        cut = lambda lo, hi: [r['success'] for r in rows if lo <= r['start_distance'] < hi]
+        f = lambda v: round(float(np.mean(v)), 3) if v else None
+        return {'episodes': len(rows), 'success': f([r['success'] for r in rows]), 'ever_within': f([r['ever'] for r in rows]),
+                'under_256': f(cut(0, 256)), '256_to_512': f(cut(256, 512)), 'over_512': f(cut(512, 1e9)),
+                'left_level': int(sum(r.get('left_level', False) for r in rows))}
+    out = {'what': 'J5 gate 1 (docs/PREREG.md): the engine as the model of both levels, development pairs of part a', 'runs': {}}
+    keys = None
+    for path in sorted((ROOT / 'results').glob('j5_ceiling_*.json')):
+        d = json.loads(path.read_text())
+        keys = keys or {(r['source'], r['t']) for r in d['episodes']}
+        out['runs'][path.stem[len('j5_ceiling_'):]] = {**d['config'], **bands(d['episodes']),
+                                                       'seconds_an_episode': round(float(np.mean([r['seconds'] for r in d['episodes']])), 1)}
+    for name, file in (('A', 'j3_deva_A.json'), ('D', 'j3_deva_D_B_24_h8.json')):
+        rows = [r for r in json.loads((ROOT / 'results' / file).read_text())['episodes'] if (r['source'], r['t']) in keys]
+        out['runs'][f'arm_{name}_same_pairs'] = bands(rows)
+    (ROOT / 'results/j5_gate1.json').write_text(json.dumps(out, indent=1))
+    for k, v in out['runs'].items():
+        print(k, json.dumps(v))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('ceiling')
+    c.add_argument('--cost', choices=['A', 'B', 'arrive', 'pose'], required=True)
+    c.add_argument('--read', choices=['last', 'min', 'mean'], default='mean')
+    c.add_argument('--steps', type=int, default=8)
+    c.add_argument('--samples', type=int, default=64)
+    c.add_argument('--iterations', type=int, default=3)
+    c.add_argument('--per-source', type=int, default=10)
+    c.add_argument('--limit', type=int, default=None)
+    c.add_argument('--tag', required=True)
+    c.add_argument('--resume', action='store_true')
+    sub.add_parser('gate1')
+    a = p.parse_args()
+    ceiling(a) if a.cmd == 'ceiling' else gate1()
+
+
+if __name__ == '__main__':
+    main()

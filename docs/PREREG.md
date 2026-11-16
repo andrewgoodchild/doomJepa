@@ -461,6 +461,13 @@ every run is logged. The gates decide what is built next; none is a registered r
   - **If it is below 0.50:** a longer horizon does not help these costs even with a perfect model. The top level
     then needs a cost trained for range (time or route length to the goal), and gate 1 is repeated with it.
   - **Between:** Claude's call, logged with its reasons.
+- **Amendment to gate 1, 2026-11-17, after smoke tests on 2 pairs and before any gate run:** a third reading is
+  added, the mean of the score over the steps, and is the main one. With the pose cost read only at the last step
+  the agent ended 1 unit from one goal but 36 degrees off and 96 units from the other: a plan scored only at its
+  end has no reason to be at the goal now. With the mean both succeeded. A sequence that leaves the level is
+  infinite under every reading. Budget: 64 samples, 3 iterations, as J3. Runs: latent distance, B's head and the
+  arrival head with the mean at 8 steps; B's head with the lowest and with the last at 8 steps; B's head with the
+  mean at 2 steps; the pose cost with the mean at 8 steps.
 - **Later gates** are written here, dated, before each is run.
 
 **The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
