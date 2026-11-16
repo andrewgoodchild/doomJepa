@@ -432,3 +432,47 @@ on them with the same seeds.
   J3 and J4 figures on the old ones, as a check that the new pairs are no easier.
 
 **This is J4's last run** whatever it reads; the stage is then written up.
+
+## J5: a hierarchy (H-JEPA) (written 2026-11-17, before any J5 code was written or run)
+
+**Status of this entry:** the project was parked on 2026-11-17 and reopened the same day when the author said "lets
+push H-JEPA as far as it will go", against Claude's advice that the measured limit is the cost and not the horizon.
+The design and lines are Claude's and the author has not seen them. Seen before writing: everything above.
+
+**Question.** Does a second, slower level of prediction let the planner reach goals that the 16-tic planner cannot,
+using only learned networks while it plays?
+
+**The arm (H).** Two levels on the same frozen latent. The top level predicts in steps of about 16 tics over a
+horizon long enough to contain the goal (the goals are 70–175 tics from the start) and plans over it; its first
+step becomes the goal of the low level, which is J3's planner. While playing, arm H may use the encoder, trained
+predictors and trained cost heads. It may not use the engine as a model, the true pose, or a lookup in the
+pose-labelled memory. Pose labels and the memory may be used to train its networks.
+
+**Development, in gates.** All on part a of MAP01–03 (the 120 development pairs of J4 and the training split);
+every run is logged. The gates decide what is built next; none is a registered run under the stop rule.
+- **Gate 1, ceilings before any training.** The engine stands in for both levels' models: sequences of 16-tic
+  macro steps (a turn of 0, ±22.5, ±45 or ±90 degrees spread over the step, with one of forward, idle, back, strafe
+  left, strafe right, forward with use) are rolled in the engine from a save state, scored, the first step is
+  executed and the plan is redone. Scores: latent distance, B's head, the arrival head, read at the last step or as
+  the lowest over the steps; horizons of 2 and 8 steps; the pose cost at 8 steps as the ceiling of the search
+  itself. 60 pairs (the first 10 of each source).
+  - **If the best learned-cost ceiling at 8 steps is at least 0.60:** the horizon was a limit. The top predictor
+    is trained next and gate 2 measures how much of the ceiling it keeps.
+  - **If it is below 0.50:** a longer horizon does not help these costs even with a perfect model. The top level
+    then needs a cost trained for range (time or route length to the goal), and gate 1 is repeated with it.
+  - **Between:** Claude's call, logged with its reasons.
+- **Later gates** are written here, dated, before each is run.
+
+**The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
+by J3's rule with a new seed: 50 from part b of each MAP01–03 source and 100 each from MAP04 and MAP06, none
+sharing a start frame with an earlier test pair. Arms A, D (frozen) and H run on them.
+
+**Lines, on the 300 new MAP01–03 pairs:**
+- **Pass:** H's success at least 0.50 and the paired difference H minus A has a 95 % interval above zero.
+- **Fail:** that interval includes zero or lies below it.
+- **Weak:** anything between.
+- **Reported:** H minus D with its interval (a learned hierarchy against the memory); success by start distance;
+  MAP04/06 with H minus A; planning time median and p95 beside 250 ms, with H marked "not real time" if over.
+
+**Stop rule.** Two failed registered runs end J5. J5 also ends without a registered run if a gate shows no
+arm H can be built that beats arm A on the development pairs; that is then written up as the result.
