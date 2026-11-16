@@ -75,6 +75,37 @@ to play.
 Long-horizon play needs a learned long-range signal: a value function, a reach estimate or a hierarchy. That is
 the subject of a separate follow-on project.
 
+## Why JEPA gets so much attention, and what this result says about it
+
+JEPA is a serious bet about how to learn about the world, and most of the attention is about representation
+learning, which is not what this repo tested.
+
+**Why it got attention:**
+- **The argument is appealing.** Predicting every pixel of the future spends capacity on things that cannot be
+  predicted, such as texture and noise. Predicting in feature space lets the model ignore them, in contrast to
+  generative video models.
+- **Yann LeCun put his weight behind it.** His 2022 position paper framed JEPA as a path to machine intelligence
+  that language models cannot reach. Much of the noise is that debate, not the results.
+- **The representation results are good.** I-JEPA and V-JEPA learn image and video features that compete with the
+  best self-supervised methods. DINOv2, used here, comes from the same family of ideas.
+- **V-JEPA 2 showed robot planning.** Its authors report moving a real arm to goal images with no reward and
+  little robot data, which made the "world model for planning" claim concrete.
+
+**Why that did not carry over to Doom:**
+- **The demonstrations are short-range and in view.** Tabletop arms and top-down mazes keep the goal visible, so
+  latent distance to a goal image points the right way. In a first-person corridor it does not, which is what the
+  oracle arm above measured.
+- **The planning claims are ahead of the evidence.** Of the three public codebases read for this project
+  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`; read only, none run), none handled a goal
+  beyond the planning horizon in a first-person view.
+- **Hierarchy is the proposed answer, and it is mostly still a proposal.** LeCun's architecture has JEPAs
+  planning at several time scales, plus a cost module. The published work has mostly built the bottom level.
+
+**The fair reading:** JEPA is a strong way to learn features and a plausible ingredient of a world model. It is
+not yet a method for acting over long horizons. This repo found that limit on one task, on one machine, with a
+frozen encoder that was not itself trained as a JEPA. It is evidence about goal-image planning, not a verdict on
+the whole idea.
+
 ## Layout
 
 | Path | Holds |
