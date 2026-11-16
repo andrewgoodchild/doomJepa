@@ -443,3 +443,8 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Stop rule:** this was registered as J4's last run. J4 ends with one failed run (the what-if cost) and two
     weak readings (subgoals, arrival). The stage is written up next.
 - **J4 written up:** `docs/J4_WRITEUP.md`. The stage is closed.
+
+## 2026-11-17
+
+- **Project parked (the author's decision).** README rewritten with the result, `docs/WRITEUP.md` added for J1 to J4,
+  the branch merged into `main`. Follow-on work with reward and value is in a separate project.
