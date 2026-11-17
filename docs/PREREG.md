@@ -541,3 +541,38 @@ sharing a start frame with an earlier test pair. Arms A, D (frozen) and H run on
 
 **Stop rule.** Two failed registered runs end J5. J5 also ends without a registered run if a gate shows no
 arm H can be built that beats arm A on the development pairs; that is then written up as the result.
+
+## J6: is the pose in the latents? (written 2026-11-18, before the probe is trained or any J6 run)
+
+The author asked for this as a closing measurement; the project stays closed otherwise. The design and lines are
+Claude's.
+
+**Question.** J3's ceilings on 120 test pairs: with the engine's own rollouts the latent-distance cost reaches
+0.400 and the true-pose cost 0.892. Is the gap a property of the cost, or do the frozen latents not hold the
+pose? And how much of a pose-based cost survives the learned predictor?
+
+**The probe (`jepa/j6.py`).** One network from a single frame's 48 latent tokens and the map's identity to the
+absolute pose (x, y, sin and cos of the angle): two transformer layers 128 wide, trained on the training split
+of the six MAP01–03 sources, 30,000 steps of 512, learning rate 3e-4. Its error on part a is reported (median
+position and angle error, share within 64 units and 30 degrees). It is a known-map device, like J4's memory.
+
+**The cost.** Pose distance (the larger of position / 64 and angle / 30) between the probe's pose of a frame and
+the probe's pose of the goal image. The true pose is used nowhere at play time.
+
+**Runs, once each, no tuning:** J3's settings (13 primitives, 16-tic horizon, 64 samples x 3 iterations, 350
+tics) on J3's 120 ceiling pairs (the first 20 test pairs of each MAP01–03 source), so the figures sit beside
+0.400 and 0.892. These pairs were used in J3; nothing here was tuned on them.
+- **Engine:** the probe cost on frames the engine renders for each candidate sequence.
+- **Predictor:** the probe cost on `pred2`'s predicted latent after four steps, beside arms A and B on the
+  same 120 pairs.
+
+**Lines, on the engine run:**
+- **At least 0.75:** the latents hold the pose well enough; the cost was what was wrong.
+- **At most 0.50:** the frozen features (as read by this probe) are the limit.
+- **Between:** partly both; reported with the probe's error.
+
+**The predictor run has no line.** It is reported as a share of the engine run's figure, with its paired
+difference from arm A and a 95 % interval.
+
+**Also checked for the write-up, not experiments:** whether J3's arms A and B, both 0.330, scored the same
+episodes; and the encoders against Meta's reference code, if that code may be run here.
