@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 from jepa.j3 import FILL_TICS, IDLE, N, RUN, Env, Models, Track, pose_distance, setup
-from jepa.model import Predictor, load_dinov2
+from jepa.model import load_dinov2
 from jepa.train import CHUNK, CONTEXT, TOKENS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,10 +33,6 @@ class Batch:
         self.enc = load_dinov2(pool=2).to(DEVICE)
         self.mean, self.std = torch.from_numpy(models.mean).to(DEVICE), torch.from_numpy(models.std).to(DEVICE)
         self.heads = {'B': models.head.to(DEVICE), 'arrive': models.arrive.to(DEVICE)}
-        ck = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
-        self.predictor = Predictor(TOKENS, 384, CONTEXT, CHUNK)
-        self.predictor.load_state_dict(ck['model'])
-        self.predictor = self.predictor.eval().to(DEVICE)
 
     @torch.no_grad()
     def encode(self, frames):
@@ -69,6 +65,37 @@ def macro_encoded(turn, move):
 
 
 MACRO_TABLE = np.stack([np.stack([macro_encoded(t, m) for m in range(len(MOVES))]) for t in range(len(TURNS))])   # [turns, moves, CHUNK*8]
+
+
+class MacroRollout(torch.nn.Module):
+    """Gate 2 as one graph: the predictor rolled over macro steps, the cost head read at the end of each."""
+
+    def __init__(self, predictor, head, steps):
+        super().__init__()
+        self.predictor, self.head, self.steps = predictor, head, steps
+
+    def forward(self, z, actions, goal):
+        z = z.expand(actions.shape[0], -1, -1, -1)
+        goal = goal.expand(actions.shape[0], -1, -1)
+        out = []
+        for s in range(self.steps):
+            for _ in range(MACRO_TICS // CHUNK):
+                z = torch.cat([z[:, 1:], self.predictor(z, actions[:, s]).unsqueeze(1)], 1)
+            out.append(self.head(z[:, -1], goal))
+        return torch.stack(out, 1)                              # [samples, steps]
+
+
+def macro_rollout(steps, samples):
+    """(the torch module, the fp16 Core ML graph on the GPU)"""
+    import coreml_cache
+    from jepa.j2 import export
+    from jepa.j3 import head_rollout_module
+    ck = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
+    base = head_rollout_module(ck, 'B')
+    module = MacroRollout(base.predictor, base.head, steps).eval()
+    shapes = {'z': (1, CONTEXT, TOKENS, 384), 'actions': (samples, steps, CHUNK * 8), 'goal': (1, TOKENS, 384)}
+    path = export(module, shapes, 'cost', RUN / 'coreml' / f'macro_rollout_B_{steps}x{samples}_fp16.mlpackage', 'fp16')
+    return module, coreml_cache.load(path, 'CPU_AND_GPU')
 
 
 class MacroCem:
@@ -164,24 +191,16 @@ def run_model(env, pair, models, rng, cfg):
     for _ in range(FILL_TICS):                                 # idle tics to fill the context, not counted, as J3
         env.step(IDLE); frames.append(env.frame())
     cem = MacroCem(rng, cfg['steps'], cfg['samples'], cfg['iterations'])
-    z0 = None
+    z0, goal_np = None, goal.cpu().numpy().astype(np.float32)
 
-    @torch.no_grad()
     def cost_fn(seqs):
-        acts = torch.from_numpy(MACRO_TABLE[seqs[..., 0], seqs[..., 1]]).to(DEVICE)       # [S, steps, CHUNK*8]
-        z, per = z0.expand(len(seqs), -1, -1, -1), []
-        for s in range(cfg['steps']):
-            for _ in range(MACRO_TICS // CHUNK):
-                z = torch.cat([z[:, 1:], models.predictor(z, acts[:, s]).unsqueeze(1)], 1)
-            if cfg['read'] != 'last' or s == cfg['steps'] - 1:
-                per.append(models.cost(cfg['cost'], z[:, -1], goal))
-        per = np.stack(per, 1)
+        per = cfg['graph'].predict({'z': z0, 'actions': MACRO_TABLE[seqs[..., 0], seqs[..., 1]], 'goal': goal_np})['cost']
         return {'mean': per.mean(1), 'min': per.min(1), 'last': per[:, -1]}[cfg['read']]
 
     alive, plans, plan_ms, t0 = True, 0, [], time.time()
     while alive:
         t1 = time.perf_counter()
-        z0 = models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * CHUNK] for i in range(CONTEXT)]))[None]
+        z0 = models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * CHUNK] for i in range(CONTEXT)]))[None].cpu().numpy().astype(np.float32)
         plan, _ = cem.plan(cost_fn)
         plan_ms.append((time.perf_counter() - t1) * 1e3)
         plans += 1
@@ -211,6 +230,10 @@ def ceiling(a):
     runner, kind = (run_model, 'model') if a.cmd == 'model' else (run_ceiling, 'ceiling')
     out_path = ROOT / f'results/j5_{kind}_{a.tag}.json'
     rows = json.loads(out_path.read_text())['episodes'] if a.resume and out_path.exists() else []
+    saved = dict(cfg)
+    if a.cmd == 'model':
+        assert a.cost == 'B', 'the exported graph carries head B'
+        cfg['graph'] = macro_rollout(a.steps, a.samples)[1]
     envs, t0 = {}, time.time()
     for i, pair in enumerate(pairs):
         if i < len(rows):
@@ -223,7 +246,7 @@ def ceiling(a):
         if (i + 1) % 5 == 0 or i + 1 == len(pairs):
             print(f'{a.tag}: {i + 1}/{len(pairs)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, '
                   f'ever {np.mean([r["ever"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
-            out_path.write_text(json.dumps({'config': cfg, 'episodes': rows}, indent=1))
+            out_path.write_text(json.dumps({'config': saved, 'episodes': rows}, indent=1))
     for env in envs.values():
         env.close()
 
