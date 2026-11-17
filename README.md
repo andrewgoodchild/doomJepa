@@ -5,8 +5,9 @@ mostly negative:** the planner reaches a goal image on about 0.30 of attempts ag
 only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
 only 0.40, while a cost on the true position reaches 0.89. The limit is the cost, not the world model.
 
-The project is closed. It was reopened once to try a two-level planner over a longer horizon (J5), which ended
-at its development gates. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
+The main line of work is finished. A two-level planner over a longer horizon (J5) ended at its development
+gates. The project was reopened on 2026-11-18 for exploration (J6 and J7 in `docs/PREREG.md`), which is in
+progress and not yet reflected below. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
 as misses. The full account is `docs/WRITEUP.md`.
 
 ## What JEPA is

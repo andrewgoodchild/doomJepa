@@ -599,3 +599,17 @@ Newest last. Anything changed after seeing a result is logged here as such.
     with a memory in place of a model.
   - **Encoders:** V-JEPA 2.1 ViT-B was no better as a cost, raw or under a trained head; much better at place
     recall. DINOv3 was not tested (gated files).
+- **J6 registered (the author asked for a pose-probe cost as a closing measurement) and J7 registered (the author:
+  "Open the project and queue up some exploration").** Branch `j6-pose-probe`.
+  - **J3's identical 0.330 for arms A and B is a coincidence:** each succeeded on 99 of 300 pairs, 54 in
+    common, 45 unique to each; final positions differ on 295 of 300 episodes.
+  - **Encoder fidelity not checked:** loading Meta's DINOv2 code through `torch.hub` was denied by the session's
+    permission rules. `jepa/fidelity.py` is written and not run.
+  - **Pose probe trained (`results/j6_probe.json`), before any J6 run:** on part a the median position error
+    is 112 units and the angle error 8 degrees; 0.33 of frames are within 64 units and 30 degrees (replay
+    sources 0.31 to 0.61, random-action sources 0.08 to 0.22). It is weak; the runs go ahead as registered.
+  - **Smoke tests, results discarded:** the hand-off runner on one pair with the engine and with `top1` as the
+    top level; six training steps with the inverse-dynamics loss.
+  - **Published since J5 was designed:** H-JEPA (arXiv 2610.06805, October 2026) and HWM (arXiv 2604.03208)
+    report gains from hierarchies whose top level hands subgoal latents to the level below, on AntMaze, PushT
+    and robot arms. J5 did not build that hand-off; E1 and E3 do.

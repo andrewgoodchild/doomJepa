@@ -576,3 +576,36 @@ difference from arm A and a 95 % interval.
 
 **Also checked for the write-up, not experiments:** whether J3's arms A and B, both 0.330, scored the same
 episodes; and the encoders against Meta's reference code, if that code may be run here.
+
+## J7: exploration after reopening (written 2026-11-18, before any J7 run)
+
+The author reopened the project: "Open the project and queue up some exploration". The queue and its lines are
+Claude's. Everything is on the 60 development pairs of J5's gates; none of it is a registered run, and a
+registered test follows only if a line below says so.
+
+**E1, the subgoal hand-off with a perfect top level.** The top level plans 8 macro steps with the engine as
+its model (gate 1's best setting: head B, mean reading) and hands the low level the latent of the frame its
+plan reaches `k` macro steps ahead. The low level is arm B's planner (`pred2` and head B over 16 tics) aimed at
+that subgoal, replanned every 8 tics; the top level replans every 16. Run at k = 2 and k = 4.
+- **At least 0.50** (the engine top level acting directly scored 0.583, arm A 0.300): the learned low level can
+  follow subgoals, so the missing piece is the top model alone.
+- **At most 0.35:** the hand-off itself loses the gain.
+- **Between:** reported as partial.
+
+**E2, a top predictor trained to use the action.** `top1`'s set-up plus an inverse-dynamics loss (weight 1.0):
+a small head reads the frame before and the predicted frame and must recover the step's mean action
+(`jepa/train.py --idm 1.0`, run `ext/runs/top2`). Reported: part-a error beside shuffled actions, the action
+check of 2026-11-18 (true action ranked first; `top1` 0.100), and gate 3 repeated (head B, mean, 8 steps;
+`top1` 0.050).
+- **Gate at least 0.30:** the top-level question is open again and a tuned arm H is worth building.
+- **Otherwise:** recorded; the inverse-dynamics loss alone does not make the model plannable.
+
+**E3, the hand-off with a learned top level.** As E1 with `top1`, and with `top2` when trained, as the top
+model at k = 2; the subgoal is the top model's own predicted latent.
+- **If either beats arm A on the 60 pairs with a paired 95 % interval above zero:** an arm H exists. It is
+  frozen as it stands and J5's registered test (new pairs, arms A, D, H) is run.
+- **Otherwise:** recorded with E1's ceiling beside it.
+
+**Not in the queue:** running the published H-JEPA code (`kevinghst/H-JEPA`, on `stable-worldmodel`) on
+ViZDoom. That means running code fetched from GitHub, which the session's rules have not allowed; it waits on
+the author.
