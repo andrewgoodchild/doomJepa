@@ -482,6 +482,18 @@ every run is logged. The gates decide what is built next; none is a registered r
   - **If it is at most 0.35:** the model does not hold over 32 steps. A top predictor with a 16-tic step
     (8 steps for the same horizon) is trained and the gate repeated.
   - **Between:** Claude's call, logged with its reasons.
+- **Gate 3, a top predictor with a 16-tic step (written 2026-11-17, after gate 2 was read at 0.150 and before
+  the predictor is trained).** `pred2`'s architecture with one step of 16 tics: four context latents 16 tics
+  apart, the 16 recorded actions of the step as its action, trained on the training split rolled 8 steps
+  (128 tics, the planning horizon) from true context, 12,000 steps of batch 64, otherwise `pred2`'s settings
+  (`jepa/train.py --chunk 16 --roll 8`, run `ext/runs/top1`). Its part-a error at each of the 8 steps is
+  reported beside copy-last and shuffled actions. Then gate 2 is repeated with it: one predictor step a macro
+  step, 48 idle tics to fill the context (not counted, as J3's 12), head B, the mean and the lowest at 8 steps.
+  - **If the mean at 8 steps is at least 0.50:** this planner is arm H's top level.
+  - **If it is at most 0.30** (arm A on these pairs): a learned model does not keep the horizon's gain, at
+    either step length. No arm H that plans over the long horizon with a learned model beats arm A, the stop
+    rule's condition for ending J5 without a registered run.
+  - **Between:** Claude's call, logged with its reasons.
 - **Encoder check (written 2026-11-17, before any other encoder's features were computed; the author asked for it).**
   Do newer frozen encoders give a better cost than DINOv2 ViT-S/14? Candidates: V-JEPA 2.1 ViT-B/16 (weights
   file loaded into a model written here; single frames, and clips of four frames 4 tics apart) and DINOv3 ViT-S/16

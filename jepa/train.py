@@ -76,11 +76,11 @@ def fixed_set(sources, part, n, seed):
     return np.concatenate(zs), np.concatenate(acts)
 
 
-def rollout(model, z, a, steps=ROLL):
+def rollout(model, z, a, steps=None):
     """z [B, CONTEXT+steps, T, D] normalised (only the context is read), a [B, steps, CHUNK*8] -> [B, steps, T, D]."""
     ctx = z[:, :CONTEXT]
     preds = []
-    for i in range(steps):
+    for i in range(steps or a.shape[1]):
         nxt = model(ctx, a[:, i])
         preds.append(nxt)
         ctx = torch.cat([ctx[:, 1:], nxt.unsqueeze(1)], 1)
@@ -116,8 +116,12 @@ def main():
     p.add_argument('--eval-every', type=int, default=2000)
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--float32', action='store_true', help='no half precision (pred1 overflowed float16)')
+    p.add_argument('--chunk', type=int, default=CHUNK, help='tics a step (J5 top predictor: 16)')
+    p.add_argument('--roll', type=int, default=ROLL, help='steps rolled in training')
     p.add_argument('--stop-at', type=int, default=None, help='end early at this step, keeping the schedule of --steps')
     a = p.parse_args()
+    global CHUNK, ROLL
+    CHUNK, ROLL = a.chunk, a.roll
     a.out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(a.seed)
     sources = [Source(n, d, False) for n, d in TRAIN.items()]
