@@ -107,6 +107,7 @@ def evaluate(model, z, a, mean, std, batch=256):
 
 
 def main():
+    global CHUNK, ROLL
     p = argparse.ArgumentParser()
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--steps', type=int, default=20000)
@@ -120,7 +121,6 @@ def main():
     p.add_argument('--roll', type=int, default=ROLL, help='steps rolled in training')
     p.add_argument('--stop-at', type=int, default=None, help='end early at this step, keeping the schedule of --steps')
     a = p.parse_args()
-    global CHUNK, ROLL
     CHUNK, ROLL = a.chunk, a.roll
     a.out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(a.seed)
