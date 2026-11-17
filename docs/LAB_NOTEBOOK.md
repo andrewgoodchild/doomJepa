@@ -554,3 +554,8 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **What it shows:** the longer the learned rollout, the worse the planner: 0.30 at 4 steps, 0.32 at 8,
     0.15 at 32, while the engine's rollouts gain from the same horizon. Nothing beyond 512 units is reached.
   - **Planning call:** 2.9 s median beside a companion project's training; not a latency figure, and far over 250 ms.
+- **Gate 3 registered; top predictor `ext/runs/top1` training** (16-tic step, rolled 8 steps, 12,000 steps of
+  batch 64, float32 as `pred2`). A first launch in half precision was stopped after three minutes and restarted
+  in float32, before any evaluation row beyond step 0: `pred2` was trained in float32 because the first
+  predictor overflowed in float16, and the registration says "otherwise `pred2`'s settings". The gate-3 path was
+  run once on the untrained step-0 checkpoint to check that the code runs (1 pair, result discarded).
