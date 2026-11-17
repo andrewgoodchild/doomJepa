@@ -482,6 +482,22 @@ every run is logged. The gates decide what is built next; none is a registered r
   - **Line:** an encoder is worth re-encoding and retraining for only if it beats DINOv2 by at least 0.05 on the
     mean cost agreement or by at least 0.10 on place recall. Otherwise the encoder stays.
 
+- **Head test (written 2026-11-17, after the encoder check was read and before any head was trained on V-JEPA
+  features; the author: "ok do the cheap test first").** Raw V-JEPA 2.1 distance was no better a cost than DINOv2's.
+  Does a cost head trained on V-JEPA 2.1 features learn range better than the same head on DINOv2 features?
+  - **Features:** V-JEPA 2.1 ViT-B/16, single frames at 96×128 (48 tokens of 768), against the stored DINOv2
+    latents (48 tokens of 384). Both standardised per channel on the training frames.
+  - **Training:** 100,000 fixed pairs from the training split of the six MAP01–03 sources, drawn by the cost
+    head's rule (1 to 175 tics apart, one moving episode), the same pairs for both encoders. J3's cost head
+    (only its input width differs), 6,000 steps of 512, learning rate 3e-4, target log(1 + pose distance).
+    Three seeds an encoder.
+  - **Measure:** cost agreement on the encoder check's triplets (part a, 2,000 a source), mean over sources and
+    seeds, overall and in the far band (both candidates at pose distance 4 or more). J3's head B (trained on
+    15 million fresh pairs) is reported on the same triplets for scale.
+  - **Line:** V-JEPA 2.1 goes into arm H only if its head beats the DINOv2 head by at least 0.05 in the far band,
+    with every V-JEPA seed above every DINOv2 seed there. Otherwise arm H is built on DINOv2 alone and the
+    encoder question is closed for J5.
+
 **The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
 by J3's rule with a new seed: 50 from part b of each MAP01–03 source and 100 each from MAP04 and MAP06, none
 sharing a start frame with an earlier test pair. Arms A, D (frozen) and H run on them.
