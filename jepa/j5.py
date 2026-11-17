@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from jepa.j3 import FILL_TICS, IDLE, N, RUN, Env, Models, Track, pose_distance, setup
+from jepa.j3 import IDLE, N, RUN, Env, Models, Track, pose_distance, setup
 from jepa.model import load_dinov2
 from jepa.train import CHUNK, CONTEXT, TOKENS
 
@@ -58,44 +58,48 @@ def macro_buttons(turn, move):
     return out
 
 
-def macro_encoded(turn, move):
-    """The recorder's 8-channel action for one predictor step (CHUNK tics) of this macro action."""
-    _, f, b, l, r, use = MOVES[move]
-    return np.tile(np.array([f, b, l, r, 0, use, TURNS[turn] / MACRO_TICS / 10.0, 0], np.float32), CHUNK)
-
-
-MACRO_TABLE = np.stack([np.stack([macro_encoded(t, m) for m in range(len(MOVES))]) for t in range(len(TURNS))])   # [turns, moves, CHUNK*8]
+def macro_table(chunk):
+    """[turns, moves, chunk*8]: the recorder's 8-channel action for one predictor step (chunk tics) of each macro action."""
+    def one(turn, move):
+        _, f, b, l, r, use = MOVES[move]
+        return np.tile(np.array([f, b, l, r, 0, use, TURNS[turn] / MACRO_TICS / 10.0, 0], np.float32), chunk)
+    return np.stack([np.stack([one(t, m) for m in range(len(MOVES))]) for t in range(len(TURNS))])
 
 
 class MacroRollout(torch.nn.Module):
     """Gate 2 as one graph: the predictor rolled over macro steps, the cost head read at the end of each."""
 
-    def __init__(self, predictor, head, steps):
+    def __init__(self, predictor, head, steps, per_macro):
         super().__init__()
-        self.predictor, self.head, self.steps = predictor, head, steps
+        self.predictor, self.head, self.steps, self.per_macro = predictor, head, steps, per_macro
 
     def forward(self, z, actions, goal):
         z = z.expand(actions.shape[0], -1, -1, -1)
         goal = goal.expand(actions.shape[0], -1, -1)
         out = []
         for s in range(self.steps):
-            for _ in range(MACRO_TICS // CHUNK):
+            for _ in range(self.per_macro):
                 z = torch.cat([z[:, 1:], self.predictor(z, actions[:, s]).unsqueeze(1)], 1)
             out.append(self.head(z[:, -1], goal))
         return torch.stack(out, 1)                              # [samples, steps]
 
 
-def macro_rollout(steps, samples):
-    """(the torch module, the fp16 Core ML graph on the GPU)"""
+def macro_rollout(steps, samples, run=RUN):
+    """(the torch module, the fp16 Core ML graph on the GPU, the predictor's step in tics). Head B is pred2's."""
     import coreml_cache
     from jepa.j2 import export
     from jepa.j3 import head_rollout_module
-    ck = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
-    base = head_rollout_module(ck, 'B')
-    module = MacroRollout(base.predictor, base.head, steps).eval()
-    shapes = {'z': (1, CONTEXT, TOKENS, 384), 'actions': (samples, steps, CHUNK * 8), 'goal': (1, TOKENS, 384)}
-    path = export(module, shapes, 'cost', RUN / 'coreml' / f'macro_rollout_B_{steps}x{samples}_fp16.mlpackage', 'fp16')
-    return module, coreml_cache.load(path, 'CPU_AND_GPU')
+    from jepa.model import Predictor
+    base = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
+    ck = torch.load(run / 'model_last.pt', map_location='cpu', weights_only=True)
+    assert torch.allclose(ck['mean'], base['mean']) and torch.allclose(ck['std'], base['std']), 'latent statistics differ from pred2'
+    chunk = ck['config']['chunk']
+    predictor = Predictor(TOKENS, 384, CONTEXT, chunk); predictor.load_state_dict(ck['model'])
+    module = MacroRollout(predictor.eval(), head_rollout_module(base, 'B').head, steps, MACRO_TICS // chunk).eval()
+    shapes = {'z': (1, CONTEXT, TOKENS, 384), 'actions': (samples, steps, chunk * 8), 'goal': (1, TOKENS, 384)}
+    (run / 'coreml').mkdir(exist_ok=True)
+    path = export(module, shapes, 'cost', run / 'coreml' / f'macro_rollout_B_{steps}x{samples}_step{ck["step"]}_fp16.mlpackage', 'fp16')
+    return module, coreml_cache.load(path, 'CPU_AND_GPU'), chunk
 
 
 class MacroCem:
@@ -188,19 +192,21 @@ def run_model(env, pair, models, rng, cfg):
     goal = models.encode(goal_frame[None])
     track = Track(env, pair['goal'])
     frames = [env.frame()]
-    for _ in range(FILL_TICS):                                 # idle tics to fill the context, not counted, as J3
+    chunk, fill = cfg['chunk'], (CONTEXT - 1) * cfg['chunk']
+    table = macro_table(chunk)
+    for _ in range(fill):                                      # idle tics to fill the context, not counted, as J3
         env.step(IDLE); frames.append(env.frame())
     cem = MacroCem(rng, cfg['steps'], cfg['samples'], cfg['iterations'])
     z0, goal_np = None, goal.cpu().numpy().astype(np.float32)
 
     def cost_fn(seqs):
-        per = cfg['graph'].predict({'z': z0, 'actions': MACRO_TABLE[seqs[..., 0], seqs[..., 1]], 'goal': goal_np})['cost']
+        per = cfg['graph'].predict({'z': z0, 'actions': table[seqs[..., 0], seqs[..., 1]], 'goal': goal_np})['cost']
         return {'mean': per.mean(1), 'min': per.min(1), 'last': per[:, -1]}[cfg['read']]
 
     alive, plans, plan_ms, t0 = True, 0, [], time.time()
     while alive:
         t1 = time.perf_counter()
-        z0 = models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * CHUNK] for i in range(CONTEXT)]))[None].cpu().numpy().astype(np.float32)
+        z0 = models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * chunk] for i in range(CONTEXT)]))[None].cpu().numpy().astype(np.float32)
         plan, _ = cem.plan(cost_fn)
         plan_ms.append((time.perf_counter() - t1) * 1e3)
         plans += 1
@@ -210,7 +216,7 @@ def run_model(env, pair, models, rng, cfg):
             if not alive:
                 break
             frames.append(env.frame())
-        frames = frames[-(FILL_TICS + 1):]
+        frames = frames[-(fill + 1):]
     return {**track.result(), 'plans': plans, 'plan_ms_median': round(float(np.median(plan_ms)), 1), 'seconds': round(time.time() - t0, 1)}
 
 
@@ -233,7 +239,8 @@ def ceiling(a):
     saved = dict(cfg)
     if a.cmd == 'model':
         assert a.cost == 'B', 'the exported graph carries head B'
-        cfg['graph'] = macro_rollout(a.steps, a.samples)[1]
+        _, cfg['graph'], cfg['chunk'] = macro_rollout(a.steps, a.samples, a.run)
+        saved['run'], saved['chunk'] = a.run.name, cfg['chunk']
     envs, t0 = {}, time.time()
     for i, pair in enumerate(pairs):
         if i < len(rows):
@@ -251,7 +258,7 @@ def ceiling(a):
         env.close()
 
 
-def gate(kind='ceiling', name='j5_gate1'):
+def gate(kind='ceiling', name='j5_gate1', only=None):
     """Every ceiling run beside arms A and D on the same pairs."""
     def bands(rows):
         cut = lambda lo, hi: [r['success'] for r in rows if lo <= r['start_distance'] < hi]
@@ -263,6 +270,8 @@ def gate(kind='ceiling', name='j5_gate1'):
     keys = None
     for path in sorted((ROOT / 'results').glob(f'j5_{kind}_*.json')):
         d = json.loads(path.read_text())
+        if only is not None and d['config'].get('run', 'pred2') != only:
+            continue
         keys = keys or {(r['source'], r['t']) for r in d['episodes']}
         out['runs'][path.stem[len(f'j5_{kind}_'):]] = {**d['config'], **bands(d['episodes']),
                                                        'seconds_an_episode': round(float(np.mean([r['seconds'] for r in d['episodes']])), 1)}
@@ -280,12 +289,12 @@ def main():
     for cmd in ('ceiling', 'model'):
         c = sub.add_parser(cmd)
         add_args(c)
-    sub.add_parser('gate1'); sub.add_parser('gate2')
+    sub.add_parser('gate1'); sub.add_parser('gate2'); sub.add_parser('gate3')
     a = p.parse_args()
     if a.cmd in ('ceiling', 'model'):
         ceiling(a)
     else:
-        gate() if a.cmd == 'gate1' else gate('model', 'j5_gate2')
+        gate() if a.cmd == 'gate1' else gate('model', 'j5_gate2', 'pred2') if a.cmd == 'gate2' else gate('model', 'j5_gate3', 'top1')
 
 
 def add_args(c):
@@ -298,6 +307,7 @@ def add_args(c):
     c.add_argument('--limit', type=int, default=None)
     c.add_argument('--tag', required=True)
     c.add_argument('--resume', action='store_true')
+    c.add_argument('--run', type=Path, default=RUN, help='model: the predictor run (default pred2)')
 
 
 if __name__ == '__main__':
