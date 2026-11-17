@@ -266,9 +266,9 @@ def gate(kind='ceiling', name='j5_gate1'):
         keys = keys or {(r['source'], r['t']) for r in d['episodes']}
         out['runs'][path.stem[len(f'j5_{kind}_'):]] = {**d['config'], **bands(d['episodes']),
                                                        'seconds_an_episode': round(float(np.mean([r['seconds'] for r in d['episodes']])), 1)}
-    for name, file in (('A', 'j3_deva_A.json'), ('D', 'j3_deva_D_B_24_h8.json')):
+    for arm, file in (('A', 'j3_deva_A.json'), ('D', 'j3_deva_D_B_24_h8.json')):
         rows = [r for r in json.loads((ROOT / 'results' / file).read_text())['episodes'] if (r['source'], r['t']) in keys]
-        out['runs'][f'arm_{name}_same_pairs'] = bands(rows)
+        out['runs'][f'arm_{arm}_same_pairs'] = bands(rows)
     (ROOT / f'results/{name}.json').write_text(json.dumps(out, indent=1))
     for k, v in out['runs'].items():
         print(k, json.dumps(v))

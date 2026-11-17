@@ -538,3 +538,19 @@ Newest last. Anything changed after seeing a result is logged here as such.
     re-encoding the test was meant to avoid, and nothing here argues for it.
   - **Also learned:** the number of training pairs matters more than the encoder (0.56 to 0.65 in the far band).
   - **Cache:** 24 GB of features in `ext/runs/j5/headtest/` on the Scratch volume, kept.
+- **J5 gate 2 read (`results/j5_gate2.json`): the existing predictor does not hold over 32 steps.** Same 60
+  pairs and search as gate 1, head B on predicted latents. The rollout runs as one fp16 Core ML graph (in torch
+  on the GPU a predictor step took about 100 ms); it matches torch to within 0.012 on the cost.
+
+  | Head B | Learned predictor | Engine (gate 1) |
+  |---|---|---|
+  | Mean, 8 macro steps (32 predictor steps) | 0.150 | 0.583 |
+  | Lowest, 8 macro steps | 0.217 | 0.567 |
+  | Mean, 2 macro steps (8 predictor steps) | 0.317 | 0.417 |
+  | Arm A, same pairs (4 predictor steps) | 0.300 | |
+
+  - **Against the line:** 0.150 is under 0.35. A top predictor with a 16-tic step is trained next and the gate
+    repeated, as registered.
+  - **What it shows:** the longer the learned rollout, the worse the planner: 0.30 at 4 steps, 0.32 at 8,
+    0.15 at 32, while the engine's rollouts gain from the same horizon. Nothing beyond 512 units is reached.
+  - **Planning call:** 2.9 s median beside a companion project's training; not a latency figure, and far over 250 ms.
