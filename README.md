@@ -82,18 +82,8 @@ nearby subgoals, and that gain replicated on fresh pairs. It needs pose-labelled
 made things worse on maps the predictor was not trained on, so it is a navigation aid for known maps, not a way
 to play.
 
-## Where the approach does work
+### Why the published results did not carry over to Doom
 
-- **Short-range control from pixels with no reward:** 0.46 under 256 units against a random floor near zero.
-- **Cheap dynamics:** the predictor trains in a few hours on one Mac and a planning call takes 162 ms.
-- **Scenes where the goal stays in view,** such as the tabletop and top-down tasks in the JEPA planning papers.
-
-Long-horizon play needs a learned long-range signal: a value function, a reach estimate or a hierarchy. That is
-the subject of a separate follow-on project.
-
-## What this result says about JEPA
-
-**Why that did not carry over to Doom:**
 - **The demonstrations are short-range and in view.** Tabletop arms and top-down mazes keep the goal visible, so
   latent distance to a goal image points the right way. In a first-person corridor it does not, which is what the
   oracle arm above measured.
@@ -107,6 +97,15 @@ the subject of a separate follow-on project.
 not yet a method for acting over long horizons. This repo found that limit on one task, on one machine, with a
 frozen encoder that was not itself trained as a JEPA. It is evidence about goal-image planning, not a verdict on
 the whole idea.
+
+## Where the approach does work
+
+- **Short-range control from pixels with no reward:** 0.46 under 256 units against a random floor near zero.
+- **Cheap dynamics:** the predictor trains in a few hours on one Mac and a planning call takes 162 ms.
+- **Scenes where the goal stays in view,** such as the tabletop and top-down tasks in the JEPA planning papers.
+
+Long-horizon play needs a learned long-range signal: a value function, a reach estimate or a hierarchy. That is
+the subject of a separate follow-on project.
 
 ## Layout
 
