@@ -1,0 +1,57 @@
+{
+ "what": "J5 gate3 (docs/PREREG.md): the learned predictor as the model, development pairs of part a",
+ "runs": {
+  "top1_B_mean_8": {
+   "cost": "B",
+   "read": "mean",
+   "steps": 8,
+   "samples": 64,
+   "iterations": 3,
+   "run": "top1",
+   "chunk": 16,
+   "episodes": 60,
+   "success": 0.05,
+   "ever_within": 0.3,
+   "under_256": 0.088,
+   "256_to_512": 0.0,
+   "over_512": 0.0,
+   "left_level": 0,
+   "seconds_an_episode": 14.2
+  },
+  "top1_B_min_8": {
+   "cost": "B",
+   "read": "min",
+   "steps": 8,
+   "samples": 64,
+   "iterations": 3,
+   "run": "top1",
+   "chunk": 16,
+   "episodes": 60,
+   "success": 0.05,
+   "ever_within": 0.267,
+   "under_256": 0.059,
+   "256_to_512": 0.059,
+   "over_512": 0.0,
+   "left_level": 0,
+   "seconds_an_episode": 14.2
+  },
+  "arm_A_same_pairs": {
+   "episodes": 60,
+   "success": 0.3,
+   "ever_within": 0.4,
+   "under_256": 0.441,
+   "256_to_512": 0.176,
+   "over_512": 0.0,
+   "left_level": 1
+  },
+  "arm_D_same_pairs": {
+   "episodes": 60,
+   "success": 0.433,
+   "ever_within": 0.617,
+   "under_256": 0.5,
+   "256_to_512": 0.471,
+   "over_512": 0.111,
+   "left_level": 0
+  }
+ }
+}

@@ -104,6 +104,34 @@ Details are in `docs/J4_WRITEUP.md`.
 - **Far starts:** beyond 512 units design 2 reaches 0.30–0.32 against 0.05–0.06 for arm A.
 - **Other maps:** on MAP04/06 the memory arms score 0.145–0.170 against 0.210–0.245 for arm A.
 
+## J5: a hierarchy (H-JEPA) — ended at its gates, no registered run
+
+Added 2026-11-18. The project was reopened to test whether planning over a longer horizon, in 16-tic macro
+steps, reaches goals the 16-tic planner cannot. The design was a top level planning 128 tics ahead over a
+low level, with only learned networks at play time. It was developed in gates on 60 development pairs.
+
+| Planner over 128 tics (8 macro steps), cost head B | At goal |
+|---|---|
+| Gate 1: the engine as the model, pose cost (ceiling of the search) | 0.833 |
+| Gate 1: the engine as the model | 0.583 |
+| Gate 1: the engine as the model, 32 tics only | 0.417 |
+| Gate 2: the 4-tic predictor rolled 32 steps | 0.150 |
+| Gate 3: a predictor trained with a 16-tic step, rolled 8 steps | 0.050 |
+| Arm D on the same pairs (memory and subgoals) | 0.433 |
+| Arm A on the same pairs (16-tic planner) | 0.300 |
+
+- **The horizon is a real limit, with a perfect model.** Head B gains 0.167 (0.033 to 0.300) from 32 to 128
+  tics of engine rollout. Raw latent distance gains nothing (0.267).
+- **A learned model loses that gain and more.** The longer the learned rollout, the worse the planner. The
+  16-tic predictor beats copy-last on recorded data (0.72 to 0.78 against 1.29 to 1.86) but depends little on
+  the action (0.80 to 0.92 with shuffled actions), and a planner needs exactly that dependence.
+- **Stop rule:** gate 3's line was arm A's score; 0.050 is under it, so J5 ended with no test run.
+- **Encoder check:** V-JEPA 2.1 ViT-B/16, ported here and not verified against Meta's code, matched DINOv2 as a
+  cost (0.703 against 0.700 agreement) and under a trained head (far band 0.556 against 0.561), and was much
+  better at recognising a place (recall 0.539 against 0.216). DINOv3 was not tested.
+- **Not tried:** a top level that hands subgoal latents to the low level, a top predictor trained on held macro
+  actions, and more than one seed of the top predictor.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
@@ -112,6 +140,8 @@ Details are in `docs/J4_WRITEUP.md`.
   that is out of view, and a trained head on the same pair of frames does not fix that.
 - **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
   separated the model's error from the cost's, for the price of two more arms.
+- **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
+  gains from 128 tics; with either learned predictor it falls below the 16-tic planner (J5).
 - **The memory result is real but narrow.** It turns the problem into graph search plus short-range control, and
   it depends on having recordings of the map.
 

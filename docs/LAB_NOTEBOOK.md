@@ -559,3 +559,43 @@ Newest last. Anything changed after seeing a result is logged here as such.
   in float32, before any evaluation row beyond step 0: `pred2` was trained in float32 because the first
   predictor overflowed in float16, and the registration says "otherwise `pred2`'s settings". The gate-3 path was
   run once on the untrained step-0 checkpoint to check that the code runs (1 pair, result discarded).
+
+## 2026-11-18
+
+- **Top predictor trained (`ext/runs/top1`):** 12,000 steps in 406 minutes beside a companion project's training, no
+  skipped steps. Part-a error at 16 to 128 tics ahead: 0.72 to 0.78, against 0.80 to 0.92 with shuffled
+  actions and 1.29 to 1.86 for copy-last. Training loss ended at 0.66.
+- **J5 gate 3 read (`results/j5_gate3.json`): 0.050, under arm A's 0.300.** Same 60 pairs, head B on the top
+  predictor's latents, 8 steps of 16 tics.
+
+  | Head B, 8 macro steps | Engine | `pred2` (32 steps of 4 tics) | `top1` (8 steps of 16 tics) |
+  |---|---|---|---|
+  | Mean | 0.583 | 0.150 | 0.050 |
+  | Lowest | 0.567 | 0.217 | 0.050 |
+
+  Arm A on these pairs is 0.300, arm D 0.433, random actions about 0.02. A planning call took 632 ms median
+  (not a latency figure; another project shared the GPU).
+- **Diagnostic after seeing gate 3, not registered (`results/j5_action_check.json`):** is the result a bug? From
+  60 development starts one random macro action was executed in the engine and each predictor was asked which
+  of the 42 it was, by the error of its predicted latent to the true next latent.
+
+  | | True action ranked first (chance 0.024) | In the first five | Right turn picked (chance 0.14) | Error with the true action | Copy-last |
+  |---|---|---|---|---|---|
+  | `pred2`, four steps | 0.117 | 0.467 | 0.333 | 1.11 | 1.38 |
+  | `top1`, one step | 0.100 | 0.300 | 0.267 | 1.13 | 1.38 |
+
+  Both predictors respond to the action, both weakly, and `top1`'s predictions vary less across actions (spread
+  0.19 against 0.47). The pipeline is doing what it was built to do; the model is weak, not miswired. The error
+  here (1.1) is well above the part-a figure (0.72) because a start after 48 idle tics followed by one held
+  action is unlike the recordings.
+- **J5 ends by its stop rule, without a registered run.** Gate 3's line was written before the predictor was
+  trained: at or under arm A, no arm H that plans over the long horizon with a learned model beats arm A.
+  - **What J5 found:** a long horizon helps when the model is the engine (head B 0.417 at 32 tics, 0.583 at
+    128), and hurts when the model is learned (0.300 at 16 tics, 0.317 at 32, 0.150 and 0.050 at 128).
+    The limit of the hierarchy is the long-range model, on top of the cost limit already known (the pose cost
+    reaches 0.833 with the same search).
+  - **Not tried:** a top level that picks subgoal latents for the low level; a top predictor trained on held
+    macro actions; more than one seed or a longer training run of `top1`. Arm D already covers the subgoal idea
+    with a memory in place of a model.
+  - **Encoders:** V-JEPA 2.1 ViT-B was no better as a cost, raw or under a trained head; much better at place
+    recall. DINOv3 was not tested (gated files).

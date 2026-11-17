@@ -523,6 +523,11 @@ every run is logged. The gates decide what is built next; none is a registered r
     with every V-JEPA seed above every DINOv2 seed there. Otherwise arm H is built on DINOv2 alone and the
     encoder question is closed for J5.
 
+**Outcome (2026-11-18).** Gate 1: 0.583 (between the thresholds; horizon branch taken). Gate 2: 0.150. Gate 3:
+0.050, under arm A's 0.300. J5 ended by the stop rule below without a registered run; no arm H was frozen and
+the registered test was not run. Encoder check: line met on place recall only; head test: line not met.
+Details in `docs/LAB_NOTEBOOK.md` (2026-11-17 and 2026-11-18).
+
 **The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
 by J3's rule with a new seed: 50 from part b of each MAP01–03 source and 100 each from MAP04 and MAP06, none
 sharing a start frame with an earlier test pair. Arms A, D (frozen) and H run on them.
