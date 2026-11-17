@@ -488,3 +488,30 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Decision (Claude's, after seeing these numbers):** the line allows a retrain; it is not started now. The
     GPU is taken by gate 1, re-encoding 1M frames is about 2 hours at 96×128 or 5 at 192×256, and gate 1 decides
     which part of arm H would use the features. Revisited when gate 1 is read.
+- **J5 gate 1 read (`results/j5_gate1.json`; 60 development pairs, the engine as the model of both levels).**
+
+  | Cost, reading, steps | At goal | Ever within | <256 | 256–512 | >512 (9 pairs) |
+  |---|---|---|---|---|---|
+  | Pose, mean, 8 (ceiling of the search) | 0.833 | 0.933 | 0.853 | 0.824 | 0.778 |
+  | Head B, mean, 8 | 0.583 | 0.750 | 0.647 | 0.706 | 0.111 |
+  | Head B, lowest, 8 | 0.567 | 0.883 | 0.500 | 0.647 | 0.667 |
+  | Arrival head, mean, 8 | 0.517 | 0.683 | 0.676 | 0.412 | 0.111 |
+  | Head B, mean, 2 | 0.417 | 0.650 | 0.618 | 0.235 | 0.000 |
+  | Head B, last, 8 | 0.283 | 0.700 | 0.265 | 0.353 | 0.222 |
+  | Latent distance, mean, 8 | 0.267 | 0.350 | 0.353 | 0.235 | 0.000 |
+  | Arm D on the same pairs (learned predictor, memory) | 0.433 | 0.617 | 0.500 | 0.471 | 0.111 |
+  | Arm A on the same pairs (learned predictor) | 0.300 | 0.400 | 0.441 | 0.176 | 0.000 |
+
+  - **Against the thresholds:** the best learned cost at 8 steps is 0.583: between 0.50 and 0.60, so the call
+    is Claude's.
+  - **Paired differences (bootstrap 95 %):** head B at 8 steps minus at 2 steps +0.167 (0.033 to 0.300); minus
+    arm A +0.283 (0.100 to 0.450); minus arm D +0.150 (−0.017 to 0.317); pose minus head B +0.250 (0.117 to
+    0.383).
+  - **What it shows:** the horizon is a limit for head B (not for raw latent distance, which gains nothing from
+    8 steps). The cost is still the larger limit: 0.25 below the pose cost. With the lowest-over-steps reading
+    the agent comes within reach of 0.88 of goals, 6 of the 9 beyond 512 units, but often does not stay.
+  - **Call:** the horizon branch is taken. Reasons: the 2-to-8-step gain has an interval above zero, the
+    ceiling is 0.28 above arm A, and 0.583 is one episode short of 0.60. The range cost is not dropped: the
+    head test on V-JEPA 2.1 features, already registered, is its first step.
+  - **Seconds an episode** (230 to 250 for the 8-step learned-cost runs) were taken with seven runs sharing the
+    machine and are not timing figures.
