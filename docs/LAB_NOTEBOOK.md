@@ -448,3 +448,154 @@ Newest last. Anything changed after seeing a result is logged here as such.
 
 - **Project parked (the author's decision).** README rewritten with the result, `docs/WRITEUP.md` added for J1 to J4,
   the branch merged into `main`. Follow-on work with reward and value is in a separate project.
+- **Reopened the same day. The author: "lets push H-JEPA as far as it will go"**, against Claude's advice that the
+  oracle arms put the limit in the cost, not the horizon. J5 is registered on branch `j5-hjepa` (design and lines
+  Claude's, not seen by the author): a two-level planner that may use only learned networks while it plays, developed
+  in gates on part a, then one registered test on new pairs.
+- **Housekeeping:** six orphaned ViZDoom processes from this repo, two days old (left by the two sweep processes
+  stopped during the memory incident of 2026-11-15), were force-stopped at the author's request. No other project's
+  processes were touched.
+- **J5 gate 1 built (`jepa/j5.py`):** the engine as the model of both levels, 16-tic macro steps (7 turns x 6
+  moves), 64 samples x 3 iterations, first step executed, then replan. Frames are encoded in batches in torch on
+  the GPU (105 s an episode against 220 s one frame at a time through Core ML).
+  - **Smoke tests on 2 pairs, before any gate run:** with the pose cost read at the last step both episodes failed
+    at the last tic although both had been at the goal; with the mean over the steps both succeeded. The mean was
+    added to the registration as an amendment before the gate runs were launched.
+  - **Seven runs launched together** on the first 10 pairs of each source (60 pairs), `ext/runs/j5/gate1.sh`.
+- **Encoder check (registered in J5's entry; `jepa/bakeoff.py`, `results/j5_encoders.json`).**
+  - **Download:** `vjepa2_1_vitb_dist_vitG_384.pt` from Meta's public file host to `ext/cache/vjepa2/`,
+    1,664,223,428 bytes, sha256 `848a77c3…c2959ddf4d`. The author approved the download ("proceed with steps 1 to 9").
+    DINOv3's files returned 401 (gated); the access request is the author's, so DINOv3 is not in this check.
+  - **Port (`jepa/vjepa21.py`):** the encoder was written here from a reading of Meta's source; none of Meta's
+    code was run. Every weight loads with no missing or unexpected key. **Not compared number-for-number with
+    Meta's code.** The position encoding has no weights, so an error there would not show at load time and would
+    lower V-JEPA's figures below.
+  - **Reading (standardised features; DINOv2 reproduces its registered 0.695 as 0.700):**
+
+    | Encoder | Cost agreement | Near | Far (both ≥ 4) | Place recall |
+    |---|---|---|---|---|
+    | DINOv2 ViT-S/14 (in use) | 0.700 | 0.728 | 0.564 | 0.216 |
+    | V-JEPA 2.1 ViT-B/16, single frame at 192×256 | 0.703 | 0.772 | 0.517 | 0.539 |
+    | V-JEPA 2.1, clip of four frames | 0.701 | 0.763 | 0.512 | 0.405 |
+    | V-JEPA 2.1, single frame at 96×128 | 0.691 | 0.759 | 0.516 | 0.483 |
+
+  - **Against the line:** cost agreement +0.003 (line +0.05): not met. Place recall +0.32 (line +0.10): met, on
+    all three maps (0.52 to 0.56 against 0.20 to 0.23).
+  - **What it means:** V-JEPA 2.1 is far better at recognising a place and no better as a cost. In the far band,
+    where every cost has failed, it is slightly worse (0.52 against 0.56). The clip is worse than the single
+    frame. A new encoder would therefore help a memory or a top level that has to recognise places, and would
+    not by itself fix the planner's cost.
+  - **Decision (Claude's, after seeing these numbers):** the line allows a retrain; it is not started now. The
+    GPU is taken by gate 1, re-encoding 1M frames is about 2 hours at 96×128 or 5 at 192×256, and gate 1 decides
+    which part of arm H would use the features. Revisited when gate 1 is read.
+- **J5 gate 1 read (`results/j5_gate1.json`; 60 development pairs, the engine as the model of both levels).**
+
+  | Cost, reading, steps | At goal | Ever within | <256 | 256–512 | >512 (9 pairs) |
+  |---|---|---|---|---|---|
+  | Pose, mean, 8 (ceiling of the search) | 0.833 | 0.933 | 0.853 | 0.824 | 0.778 |
+  | Head B, mean, 8 | 0.583 | 0.750 | 0.647 | 0.706 | 0.111 |
+  | Head B, lowest, 8 | 0.567 | 0.883 | 0.500 | 0.647 | 0.667 |
+  | Arrival head, mean, 8 | 0.517 | 0.683 | 0.676 | 0.412 | 0.111 |
+  | Head B, mean, 2 | 0.417 | 0.650 | 0.618 | 0.235 | 0.000 |
+  | Head B, last, 8 | 0.283 | 0.700 | 0.265 | 0.353 | 0.222 |
+  | Latent distance, mean, 8 | 0.267 | 0.350 | 0.353 | 0.235 | 0.000 |
+  | Arm D on the same pairs (learned predictor, memory) | 0.433 | 0.617 | 0.500 | 0.471 | 0.111 |
+  | Arm A on the same pairs (learned predictor) | 0.300 | 0.400 | 0.441 | 0.176 | 0.000 |
+
+  - **Against the thresholds:** the best learned cost at 8 steps is 0.583: between 0.50 and 0.60, so the call
+    is Claude's.
+  - **Paired differences (bootstrap 95 %):** head B at 8 steps minus at 2 steps +0.167 (0.033 to 0.300); minus
+    arm A +0.283 (0.100 to 0.450); minus arm D +0.150 (−0.017 to 0.317); pose minus head B +0.250 (0.117 to
+    0.383).
+  - **What it shows:** the horizon is a limit for head B (not for raw latent distance, which gains nothing from
+    8 steps). The cost is still the larger limit: 0.25 below the pose cost. With the lowest-over-steps reading
+    the agent comes within reach of 0.88 of goals, 6 of the 9 beyond 512 units, but often does not stay.
+  - **Call:** the horizon branch is taken. Reasons: the 2-to-8-step gain has an interval above zero, the
+    ceiling is 0.28 above arm A, and 0.583 is one episode short of 0.60. The range cost is not dropped: the
+    head test on V-JEPA 2.1 features, already registered, is its first step.
+  - **Seconds an episode** (230 to 250 for the 8-step learned-cost runs) were taken with seven runs sharing the
+    machine and are not timing figures.
+- **Head test registered and started** (the author: "ok do the cheap test first"; `jepa/headtest.py`).
+- **Gate 2 registered** (the existing predictor rolled 32 steps as the top model; `jepa/j5.py model`). Its
+  two-pair smoke test did not finish: after 12 minutes it was still waiting on the GPU. The machine had 19 of
+  20 GB of swap in use, with two other projects' jobs holding about 40 GB (an evaluation at 24 GB and
+  a companion project's training at 16 GB) against 3.3 GB for the head test. The smoke test was stopped; no other
+  project's process was touched. Gate 2's code is therefore untested and its runs wait for memory.
+- **Head test read (`results/j5_headtest.json`): line not met.** Same cost head, same 100,000 training pairs,
+  three seeds an encoder, 1,780 far-band triplets.
+
+  | Features | Cost agreement | Far band | Seeds, far band |
+  |---|---|---|---|
+  | DINOv2 ViT-S/14 | 0.741 | 0.561 | 0.562, 0.566, 0.555 |
+  | V-JEPA 2.1 ViT-B/16 at 96×128 | 0.737 | 0.556 | 0.560, 0.555, 0.554 |
+  | J3's head B (DINOv2, 15 million fresh pairs), for scale | 0.836 | 0.649 | |
+
+  - **Reading:** far-band difference −0.005 against a line of +0.05. By the registration arm H is built on
+    DINOv2 alone and the encoder question is closed for J5.
+  - **Limit of the test:** both heads fit their 100,000 pairs closely (loss about 0.014) and both score well
+    below head B, which saw 150 times as many pairs. The test shows V-JEPA features are no better when pairs are
+    few; it does not show what a head would do on V-JEPA features of all 1M frames. That would need the full
+    re-encoding the test was meant to avoid, and nothing here argues for it.
+  - **Also learned:** the number of training pairs matters more than the encoder (0.56 to 0.65 in the far band).
+  - **Cache:** 24 GB of features in `ext/runs/j5/headtest/` on the Scratch volume, kept.
+- **J5 gate 2 read (`results/j5_gate2.json`): the existing predictor does not hold over 32 steps.** Same 60
+  pairs and search as gate 1, head B on predicted latents. The rollout runs as one fp16 Core ML graph (in torch
+  on the GPU a predictor step took about 100 ms); it matches torch to within 0.012 on the cost.
+
+  | Head B | Learned predictor | Engine (gate 1) |
+  |---|---|---|
+  | Mean, 8 macro steps (32 predictor steps) | 0.150 | 0.583 |
+  | Lowest, 8 macro steps | 0.217 | 0.567 |
+  | Mean, 2 macro steps (8 predictor steps) | 0.317 | 0.417 |
+  | Arm A, same pairs (4 predictor steps) | 0.300 | |
+
+  - **Against the line:** 0.150 is under 0.35. A top predictor with a 16-tic step is trained next and the gate
+    repeated, as registered.
+  - **What it shows:** the longer the learned rollout, the worse the planner: 0.30 at 4 steps, 0.32 at 8,
+    0.15 at 32, while the engine's rollouts gain from the same horizon. Nothing beyond 512 units is reached.
+  - **Planning call:** 2.9 s median beside a companion project's training; not a latency figure, and far over 250 ms.
+- **Gate 3 registered; top predictor `ext/runs/top1` training** (16-tic step, rolled 8 steps, 12,000 steps of
+  batch 64, float32 as `pred2`). A first launch in half precision was stopped after three minutes and restarted
+  in float32, before any evaluation row beyond step 0: `pred2` was trained in float32 because the first
+  predictor overflowed in float16, and the registration says "otherwise `pred2`'s settings". The gate-3 path was
+  run once on the untrained step-0 checkpoint to check that the code runs (1 pair, result discarded).
+
+## 2026-11-18
+
+- **Top predictor trained (`ext/runs/top1`):** 12,000 steps in 406 minutes beside a companion project's training, no
+  skipped steps. Part-a error at 16 to 128 tics ahead: 0.72 to 0.78, against 0.80 to 0.92 with shuffled
+  actions and 1.29 to 1.86 for copy-last. Training loss ended at 0.66.
+- **J5 gate 3 read (`results/j5_gate3.json`): 0.050, under arm A's 0.300.** Same 60 pairs, head B on the top
+  predictor's latents, 8 steps of 16 tics.
+
+  | Head B, 8 macro steps | Engine | `pred2` (32 steps of 4 tics) | `top1` (8 steps of 16 tics) |
+  |---|---|---|---|
+  | Mean | 0.583 | 0.150 | 0.050 |
+  | Lowest | 0.567 | 0.217 | 0.050 |
+
+  Arm A on these pairs is 0.300, arm D 0.433, random actions about 0.02. A planning call took 632 ms median
+  (not a latency figure; another project shared the GPU).
+- **Diagnostic after seeing gate 3, not registered (`results/j5_action_check.json`):** is the result a bug? From
+  60 development starts one random macro action was executed in the engine and each predictor was asked which
+  of the 42 it was, by the error of its predicted latent to the true next latent.
+
+  | | True action ranked first (chance 0.024) | In the first five | Right turn picked (chance 0.14) | Error with the true action | Copy-last |
+  |---|---|---|---|---|---|
+  | `pred2`, four steps | 0.117 | 0.467 | 0.333 | 1.11 | 1.38 |
+  | `top1`, one step | 0.100 | 0.300 | 0.267 | 1.13 | 1.38 |
+
+  Both predictors respond to the action, both weakly, and `top1`'s predictions vary less across actions (spread
+  0.19 against 0.47). The pipeline is doing what it was built to do; the model is weak, not miswired. The error
+  here (1.1) is well above the part-a figure (0.72) because a start after 48 idle tics followed by one held
+  action is unlike the recordings.
+- **J5 ends by its stop rule, without a registered run.** Gate 3's line was written before the predictor was
+  trained: at or under arm A, no arm H that plans over the long horizon with a learned model beats arm A.
+  - **What J5 found:** a long horizon helps when the model is the engine (head B 0.417 at 32 tics, 0.583 at
+    128), and hurts when the model is learned (0.300 at 16 tics, 0.317 at 32, 0.150 and 0.050 at 128).
+    The limit of the hierarchy is the long-range model, on top of the cost limit already known (the pose cost
+    reaches 0.833 with the same search).
+  - **Not tried:** a top level that picks subgoal latents for the low level; a top predictor trained on held
+    macro actions; more than one seed or a longer training run of `top1`. Arm D already covers the subgoal idea
+    with a memory in place of a model.
+  - **Encoders:** V-JEPA 2.1 ViT-B was no better as a cost, raw or under a trained head; much better at place
+    recall. DINOv3 was not tested (gated files).

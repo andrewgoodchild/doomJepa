@@ -432,3 +432,112 @@ on them with the same seeds.
   J3 and J4 figures on the old ones, as a check that the new pairs are no easier.
 
 **This is J4's last run** whatever it reads; the stage is then written up.
+
+## J5: a hierarchy (H-JEPA) (written 2026-11-17, before any J5 code was written or run)
+
+**Status of this entry:** the project was parked on 2026-11-17 and reopened the same day when the author said "lets
+push H-JEPA as far as it will go", against Claude's advice that the measured limit is the cost and not the horizon.
+The design and lines are Claude's and the author has not seen them. Seen before writing: everything above.
+
+**Question.** Does a second, slower level of prediction let the planner reach goals that the 16-tic planner cannot,
+using only learned networks while it plays?
+
+**The arm (H).** Two levels on the same frozen latent. The top level predicts in steps of about 16 tics over a
+horizon long enough to contain the goal (the goals are 70–175 tics from the start) and plans over it; its first
+step becomes the goal of the low level, which is J3's planner. While playing, arm H may use the encoder, trained
+predictors and trained cost heads. It may not use the engine as a model, the true pose, or a lookup in the
+pose-labelled memory. Pose labels and the memory may be used to train its networks.
+
+**Development, in gates.** All on part a of MAP01–03 (the 120 development pairs of J4 and the training split);
+every run is logged. The gates decide what is built next; none is a registered run under the stop rule.
+- **Gate 1, ceilings before any training.** The engine stands in for both levels' models: sequences of 16-tic
+  macro steps (a turn of 0, ±22.5, ±45 or ±90 degrees spread over the step, with one of forward, idle, back, strafe
+  left, strafe right, forward with use) are rolled in the engine from a save state, scored, the first step is
+  executed and the plan is redone. Scores: latent distance, B's head, the arrival head, read at the last step or as
+  the lowest over the steps; horizons of 2 and 8 steps; the pose cost at 8 steps as the ceiling of the search
+  itself. 60 pairs (the first 10 of each source).
+  - **If the best learned-cost ceiling at 8 steps is at least 0.60:** the horizon was a limit. The top predictor
+    is trained next and gate 2 measures how much of the ceiling it keeps.
+  - **If it is below 0.50:** a longer horizon does not help these costs even with a perfect model. The top level
+    then needs a cost trained for range (time or route length to the goal), and gate 1 is repeated with it.
+  - **Between:** Claude's call, logged with its reasons.
+- **Amendment to gate 1, 2026-11-17, after smoke tests on 2 pairs and before any gate run:** a third reading is
+  added, the mean of the score over the steps, and is the main one. With the pose cost read only at the last step
+  the agent ended 1 unit from one goal but 36 degrees off and 96 units from the other: a plan scored only at its
+  end has no reason to be at the goal now. With the mean both succeeded. A sequence that leaves the level is
+  infinite under every reading. Budget: 64 samples, 3 iterations, as J3. Runs: latent distance, B's head and the
+  arrival head with the mean at 8 steps; B's head with the lowest and with the last at 8 steps; B's head with the
+  mean at 2 steps; the pose cost with the mean at 8 steps.
+- **Later gates** are written here, dated, before each is run.
+- **Gate 2, the learned model over the long horizon (written 2026-11-17, after gate 1 was read at 0.583 and
+  before any run).** Before a top predictor is trained, the existing predictor (`pred2`, 4-tic steps) stands in
+  for it: each 16-tic macro step is four of its steps, so 8 macro steps are 32 steps from four real context
+  frames. Same search, same 60 pairs, head B on the predicted latents; the first macro step is executed in the
+  engine and the plan is redone. No save states, so the two idle tics of gate 1 are not paid (a small advantage
+  over the ceiling runs, noted with the reading). Runs: head B with the mean at 8 steps, with the lowest at 8
+  steps, and with the mean at 2 steps.
+  - **If the mean at 8 steps is at least 0.50** (ceiling 0.583, arm D 0.433, arm A 0.300 on these pairs): the
+    learned model keeps most of the ceiling. This planner becomes arm H's top level; a 16-tic predictor is
+    trained only if needed for planning time.
+  - **If it is at most 0.35:** the model does not hold over 32 steps. A top predictor with a 16-tic step
+    (8 steps for the same horizon) is trained and the gate repeated.
+  - **Between:** Claude's call, logged with its reasons.
+- **Gate 3, a top predictor with a 16-tic step (written 2026-11-17, after gate 2 was read at 0.150 and before
+  the predictor is trained).** `pred2`'s architecture with one step of 16 tics: four context latents 16 tics
+  apart, the 16 recorded actions of the step as its action, trained on the training split rolled 8 steps
+  (128 tics, the planning horizon) from true context, 12,000 steps of batch 64, otherwise `pred2`'s settings
+  (`jepa/train.py --chunk 16 --roll 8`, run `ext/runs/top1`). Its part-a error at each of the 8 steps is
+  reported beside copy-last and shuffled actions. Then gate 2 is repeated with it: one predictor step a macro
+  step, 48 idle tics to fill the context (not counted, as J3's 12), head B, the mean and the lowest at 8 steps.
+  - **If the mean at 8 steps is at least 0.50:** this planner is arm H's top level.
+  - **If it is at most 0.30** (arm A on these pairs): a learned model does not keep the horizon's gain, at
+    either step length. No arm H that plans over the long horizon with a learned model beats arm A, the stop
+    rule's condition for ending J5 without a registered run.
+  - **Between:** Claude's call, logged with its reasons.
+- **Encoder check (written 2026-11-17, before any other encoder's features were computed; the author asked for it).**
+  Do newer frozen encoders give a better cost than DINOv2 ViT-S/14? Candidates: V-JEPA 2.1 ViT-B/16 (weights
+  file loaded into a model written here; single frames, and clips of four frames 4 tics apart) and DINOv3 ViT-S/16
+  if the author obtains access (its files are gated). Nothing is retrained for the check.
+  - **Cost agreement:** J1a's triplet rule on part a of the six MAP01–03 sources (2,000 triplets a source), mean
+    squared feature difference after per-channel standardising, beside DINOv2 under the same treatment and its
+    registered 0.695. Also reported for triplets where both candidates are far from the goal (pose distance
+    of 4 or more), the band where every cost so far has failed.
+  - **Place recall:** for 500 part-a frames a map, is the nearest of 6,000 training-split frames of the same map
+    within 64 units and 30 degrees, among queries that have such a frame.
+  - **Line:** an encoder is worth re-encoding and retraining for only if it beats DINOv2 by at least 0.05 on the
+    mean cost agreement or by at least 0.10 on place recall. Otherwise the encoder stays.
+
+- **Head test (written 2026-11-17, after the encoder check was read and before any head was trained on V-JEPA
+  features; the author: "ok do the cheap test first").** Raw V-JEPA 2.1 distance was no better a cost than DINOv2's.
+  Does a cost head trained on V-JEPA 2.1 features learn range better than the same head on DINOv2 features?
+  - **Features:** V-JEPA 2.1 ViT-B/16, single frames at 96×128 (48 tokens of 768), against the stored DINOv2
+    latents (48 tokens of 384). Both standardised per channel on the training frames.
+  - **Training:** 100,000 fixed pairs from the training split of the six MAP01–03 sources, drawn by the cost
+    head's rule (1 to 175 tics apart, one moving episode), the same pairs for both encoders. J3's cost head
+    (only its input width differs), 6,000 steps of 512, learning rate 3e-4, target log(1 + pose distance).
+    Three seeds an encoder.
+  - **Measure:** cost agreement on the encoder check's triplets (part a, 2,000 a source), mean over sources and
+    seeds, overall and in the far band (both candidates at pose distance 4 or more). J3's head B (trained on
+    15 million fresh pairs) is reported on the same triplets for scale.
+  - **Line:** V-JEPA 2.1 goes into arm H only if its head beats the DINOv2 head by at least 0.05 in the far band,
+    with every V-JEPA seed above every DINOv2 seed there. Otherwise arm H is built on DINOv2 alone and the
+    encoder question is closed for J5.
+
+**Outcome (2026-11-18).** Gate 1: 0.583 (between the thresholds; horizon branch taken). Gate 2: 0.150. Gate 3:
+0.050, under arm A's 0.300. J5 ended by the stop rule below without a registered run; no arm H was frozen and
+the registered test was not run. Encoder check: line met on place recall only; head test: line not met.
+Details in `docs/LAB_NOTEBOOK.md` (2026-11-17 and 2026-11-18).
+
+**The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
+by J3's rule with a new seed: 50 from part b of each MAP01–03 source and 100 each from MAP04 and MAP06, none
+sharing a start frame with an earlier test pair. Arms A, D (frozen) and H run on them.
+
+**Lines, on the 300 new MAP01–03 pairs:**
+- **Pass:** H's success at least 0.50 and the paired difference H minus A has a 95 % interval above zero.
+- **Fail:** that interval includes zero or lies below it.
+- **Weak:** anything between.
+- **Reported:** H minus D with its interval (a learned hierarchy against the memory); success by start distance;
+  MAP04/06 with H minus A; planning time median and p95 beside 250 ms, with H marked "not real time" if over.
+
+**Stop rule.** Two failed registered runs end J5. J5 also ends without a registered run if a gate shows no
+arm H can be built that beats arm A on the development pairs; that is then written up as the result.

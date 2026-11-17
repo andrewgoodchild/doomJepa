@@ -1,0 +1,55 @@
+{
+ "what": "J5 head test (docs/PREREG.md)",
+ "encoders": {
+  "dinov2_vits14": {
+   "seeds": {
+    "0": {
+     "agreement": 0.738,
+     "agreement_far": 0.562,
+     "final_loss": 0.0139
+    },
+    "1": {
+     "agreement": 0.74,
+     "agreement_far": 0.566,
+     "final_loss": 0.015
+    },
+    "2": {
+     "agreement": 0.744,
+     "agreement_far": 0.555,
+     "final_loss": 0.0134
+    }
+   },
+   "mean_agreement": 0.741,
+   "mean_agreement_far": 0.561
+  },
+  "vjepa21_vitb16_image_x1": {
+   "seeds": {
+    "0": {
+     "agreement": 0.738,
+     "agreement_far": 0.56,
+     "final_loss": 0.0141
+    },
+    "1": {
+     "agreement": 0.729,
+     "agreement_far": 0.555,
+     "final_loss": 0.0139
+    },
+    "2": {
+     "agreement": 0.745,
+     "agreement_far": 0.554,
+     "final_loss": 0.0135
+    }
+   },
+   "mean_agreement": 0.737,
+   "mean_agreement_far": 0.556
+  }
+ },
+ "far_triplets": 1780,
+ "far_difference": -0.005,
+ "every_vjepa_seed_above_every_dinov2_seed": false,
+ "line": "not met",
+ "head_B_for_scale": {
+  "agreement": 0.836,
+  "agreement_far": 0.649
+ }
+}

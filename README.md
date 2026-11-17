@@ -5,7 +5,8 @@ mostly negative:** the planner reaches a goal image on about 0.30 of attempts ag
 only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
 only 0.40, while a cost on the true position reaches 0.89. The limit is the cost, not the world model.
 
-The project is closed. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
+The project is closed. It was reopened once to try a two-level planner over a longer horizon (J5), which ended
+at its development gates. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
 as misses. The full account is `docs/WRITEUP.md`.
 
 ## What JEPA is
@@ -48,6 +49,7 @@ learning, which is not what this repo tested.
 | J2 | Does the trained planner fit the budget? | Pass: 162 ms a planning call on the GPU |
 | J3 | Does it reach goal images in the real engine? | Pass on its line (0.33 against 0.02 random), far below the ceilings |
 | J4 | Can a better cost close the gap? | One failed run and two weak readings |
+| J5 | Does a hierarchy over a longer horizon help? | Ended at its gates: yes with a perfect model, no with a learned one |
 
 ## The main result
 
@@ -82,6 +84,27 @@ nearby subgoals, and that gain replicated on fresh pairs. It needs pose-labelled
 made things worse on maps the predictor was not trained on, so it is a navigation aid for known maps, not a way
 to play.
 
+### The hierarchy (J5)
+
+LeCun's proposed answer to long horizons is a hierarchy: a top level that plans in coarse steps over a low
+level. J5 tested the top level directly, planning 128 tics ahead in 16-tic steps on 60 development pairs.
+
+| Model used for the 128-tic plan (trained cost head) | At goal |
+|---|---|
+| The real engine | 0.583 |
+| The real engine, 32 tics only | 0.417 |
+| The 4-tic predictor rolled 32 steps | 0.150 |
+| A predictor trained with a 16-tic step | 0.050 |
+| The 16-tic planner on the same pairs | 0.300 |
+
+- **The horizon does matter:** with a perfect model, planning further ahead lifts success from 0.42 to 0.58.
+- **The learned models cannot use it:** both fall below the short planner. The 16-tic predictor predicts how a
+  scene tends to change but depends little on the action, which is the one thing a planner needs from it.
+- **A newer encoder did not help the cost:** V-JEPA 2.1 ViT-B matched DINOv2 as a planning cost and was much
+  better at recognising a place (0.54 against 0.22 recall).
+
+J5 ended by its stop rule before any test run. A top level that hands subgoals to the low level was not built.
+
 ### Why the published results did not carry over to Doom
 
 - **The demonstrations are short-range and in view.** Tabletop arms and top-down mazes keep the goal visible, so
@@ -115,7 +138,7 @@ the subject of a separate follow-on project.
 | `docs/J4_WRITEUP.md` | the last stage in more detail |
 | `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan and the pass lines, written before the runs |
 | `docs/LAB_NOTEBOOK.md` | what happened, in order, including the mistakes |
-| `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts |
+| `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
 | `results/` | the JSON behind every number |
 
 ## Reproducing it
@@ -125,8 +148,9 @@ the subject of a separate follow-on project.
 - **Environment:** Python 3.13 with `torch==2.7.0 coremltools==9.0 vizdoom==1.3.2 numpy==2.2.* lpips`.
 - **Data that is not in this repo:** the 1 million MAP01–03 frames were recorded by a companion
   project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
-- **Weights that are not in this repo:** the DINOv2 ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is
-  loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
+- **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
+  into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
+  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
 - **Order of the scripts:** `jepa/encode.py`, `jepa/train.py`, `jepa/j1.py`, `jepa/j2.py`, `jepa/costhead.py`,
   `jepa/j3.py`, then `jepa/memory.py`, `jepa/arrive.py` and `jepa/j4.py`. Each file's docstring gives its command.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
