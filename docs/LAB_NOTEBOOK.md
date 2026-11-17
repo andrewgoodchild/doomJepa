@@ -462,3 +462,29 @@ Newest last. Anything changed after seeing a result is logged here as such.
     at the last tic although both had been at the goal; with the mean over the steps both succeeded. The mean was
     added to the registration as an amendment before the gate runs were launched.
   - **Seven runs launched together** on the first 10 pairs of each source (60 pairs), `ext/runs/j5/gate1.sh`.
+- **Encoder check (registered in J5's entry; `jepa/bakeoff.py`, `results/j5_encoders.json`).**
+  - **Download:** `vjepa2_1_vitb_dist_vitG_384.pt` from Meta's public file host to `ext/cache/vjepa2/`,
+    1,664,223,428 bytes, sha256 `848a77c3…c2959ddf4d`. The author approved the download ("proceed with steps 1 to 9").
+    DINOv3's files returned 401 (gated); the access request is the author's, so DINOv3 is not in this check.
+  - **Port (`jepa/vjepa21.py`):** the encoder was written here from a reading of Meta's source; none of Meta's
+    code was run. Every weight loads with no missing or unexpected key. **Not compared number-for-number with
+    Meta's code.** The position encoding has no weights, so an error there would not show at load time and would
+    lower V-JEPA's figures below.
+  - **Reading (standardised features; DINOv2 reproduces its registered 0.695 as 0.700):**
+
+    | Encoder | Cost agreement | Near | Far (both ≥ 4) | Place recall |
+    |---|---|---|---|---|
+    | DINOv2 ViT-S/14 (in use) | 0.700 | 0.728 | 0.564 | 0.216 |
+    | V-JEPA 2.1 ViT-B/16, single frame at 192×256 | 0.703 | 0.772 | 0.517 | 0.539 |
+    | V-JEPA 2.1, clip of four frames | 0.701 | 0.763 | 0.512 | 0.405 |
+    | V-JEPA 2.1, single frame at 96×128 | 0.691 | 0.759 | 0.516 | 0.483 |
+
+  - **Against the line:** cost agreement +0.003 (line +0.05): not met. Place recall +0.32 (line +0.10): met, on
+    all three maps (0.52 to 0.56 against 0.20 to 0.23).
+  - **What it means:** V-JEPA 2.1 is far better at recognising a place and no better as a cost. In the far band,
+    where every cost has failed, it is slightly worse (0.52 against 0.56). The clip is worse than the single
+    frame. A new encoder would therefore help a memory or a top level that has to recognise places, and would
+    not by itself fix the planner's cost.
+  - **Decision (Claude's, after seeing these numbers):** the line allows a retrain; it is not started now. The
+    GPU is taken by gate 1, re-encoding 1M frames is about 2 hours at 96×128 or 5 at 192×256, and gate 1 decides
+    which part of arm H would use the features. Revisited when gate 1 is read.
