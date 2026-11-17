@@ -149,8 +149,8 @@ the subject of a separate follow-on project.
 - **Data that is not in this repo:** the 1 million MAP01–03 frames were recorded by a companion
   project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
 - **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
-  into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2 ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is
-  loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
+  into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
+  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
 - **Order of the scripts:** `jepa/encode.py`, `jepa/train.py`, `jepa/j1.py`, `jepa/j2.py`, `jepa/costhead.py`,
   `jepa/j3.py`, then `jepa/memory.py`, `jepa/arrive.py` and `jepa/j4.py`. Each file's docstring gives its command.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
