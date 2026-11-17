@@ -469,6 +469,18 @@ every run is logged. The gates decide what is built next; none is a registered r
   arrival head with the mean at 8 steps; B's head with the lowest and with the last at 8 steps; B's head with the
   mean at 2 steps; the pose cost with the mean at 8 steps.
 - **Later gates** are written here, dated, before each is run.
+- **Encoder check (written 2026-11-17, before any other encoder's features were computed; the author asked for it).**
+  Do newer frozen encoders give a better cost than DINOv2 ViT-S/14? Candidates: V-JEPA 2.1 ViT-B/16 (weights
+  file loaded into a model written here; single frames, and clips of four frames 4 tics apart) and DINOv3 ViT-S/16
+  if the author obtains access (its files are gated). Nothing is retrained for the check.
+  - **Cost agreement:** J1a's triplet rule on part a of the six MAP01–03 sources (2,000 triplets a source), mean
+    squared feature difference after per-channel standardising, beside DINOv2 under the same treatment and its
+    registered 0.695. Also reported for triplets where both candidates are far from the goal (pose distance
+    of 4 or more), the band where every cost so far has failed.
+  - **Place recall:** for 500 part-a frames a map, is the nearest of 6,000 training-split frames of the same map
+    within 64 units and 30 degrees, among queries that have such a frame.
+  - **Line:** an encoder is worth re-encoding and retraining for only if it beats DINOv2 by at least 0.05 on the
+    mean cost agreement or by at least 0.10 on place recall. Otherwise the encoder stays.
 
 **The registered test.** When arm H is frozen (its settings in `results/j5_config.json`), new test pairs are drawn
 by J3's rule with a new seed: 50 from part b of each MAP01–03 source and 100 each from MAP04 and MAP06, none
