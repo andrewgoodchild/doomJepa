@@ -521,3 +521,20 @@ Newest last. Anything changed after seeing a result is logged here as such.
   20 GB of swap in use, with two other projects' jobs holding about 40 GB (an evaluation at 24 GB and
   a companion project's training at 16 GB) against 3.3 GB for the head test. The smoke test was stopped; no other
   project's process was touched. Gate 2's code is therefore untested and its runs wait for memory.
+- **Head test read (`results/j5_headtest.json`): line not met.** Same cost head, same 100,000 training pairs,
+  three seeds an encoder, 1,780 far-band triplets.
+
+  | Features | Cost agreement | Far band | Seeds, far band |
+  |---|---|---|---|
+  | DINOv2 ViT-S/14 | 0.741 | 0.561 | 0.562, 0.566, 0.555 |
+  | V-JEPA 2.1 ViT-B/16 at 96×128 | 0.737 | 0.556 | 0.560, 0.555, 0.554 |
+  | J3's head B (DINOv2, 15 million fresh pairs), for scale | 0.836 | 0.649 | |
+
+  - **Reading:** far-band difference −0.005 against a line of +0.05. By the registration arm H is built on
+    DINOv2 alone and the encoder question is closed for J5.
+  - **Limit of the test:** both heads fit their 100,000 pairs closely (loss about 0.014) and both score well
+    below head B, which saw 150 times as many pairs. The test shows V-JEPA features are no better when pairs are
+    few; it does not show what a head would do on V-JEPA features of all 1M frames. That would need the full
+    re-encoding the test was meant to avoid, and nothing here argues for it.
+  - **Also learned:** the number of training pairs matters more than the encoder (0.56 to 0.65 in the far band).
+  - **Cache:** 24 GB of features in `ext/runs/j5/headtest/` on the Scratch volume, kept.
