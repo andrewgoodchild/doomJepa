@@ -469,6 +469,19 @@ every run is logged. The gates decide what is built next; none is a registered r
   arrival head with the mean at 8 steps; B's head with the lowest and with the last at 8 steps; B's head with the
   mean at 2 steps; the pose cost with the mean at 8 steps.
 - **Later gates** are written here, dated, before each is run.
+- **Gate 2, the learned model over the long horizon (written 2026-11-17, after gate 1 was read at 0.583 and
+  before any run).** Before a top predictor is trained, the existing predictor (`pred2`, 4-tic steps) stands in
+  for it: each 16-tic macro step is four of its steps, so 8 macro steps are 32 steps from four real context
+  frames. Same search, same 60 pairs, head B on the predicted latents; the first macro step is executed in the
+  engine and the plan is redone. No save states, so the two idle tics of gate 1 are not paid (a small advantage
+  over the ceiling runs, noted with the reading). Runs: head B with the mean at 8 steps, with the lowest at 8
+  steps, and with the mean at 2 steps.
+  - **If the mean at 8 steps is at least 0.50** (ceiling 0.583, arm D 0.433, arm A 0.300 on these pairs): the
+    learned model keeps most of the ceiling. This planner becomes arm H's top level; a 16-tic predictor is
+    trained only if needed for planning time.
+  - **If it is at most 0.35:** the model does not hold over 32 steps. A top predictor with a 16-tic step
+    (8 steps for the same horizon) is trained and the gate repeated.
+  - **Between:** Claude's call, logged with its reasons.
 - **Encoder check (written 2026-11-17, before any other encoder's features were computed; the author asked for it).**
   Do newer frozen encoders give a better cost than DINOv2 ViT-S/14? Candidates: V-JEPA 2.1 ViT-B/16 (weights
   file loaded into a model written here; single frames, and clips of four frames 4 tics apart) and DINOv3 ViT-S/16

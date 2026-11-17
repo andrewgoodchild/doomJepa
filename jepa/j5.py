@@ -13,8 +13,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from jepa.j3 import IDLE, N, Env, Models, Track, pose_distance, setup
-from jepa.model import load_dinov2
+from jepa.j3 import FILL_TICS, IDLE, N, RUN, Env, Models, Track, pose_distance, setup
+from jepa.model import Predictor, load_dinov2
+from jepa.train import CHUNK, CONTEXT, TOKENS
 
 ROOT = Path(__file__).resolve().parents[1]
 MACRO_TICS = 16
@@ -32,6 +33,10 @@ class Batch:
         self.enc = load_dinov2(pool=2).to(DEVICE)
         self.mean, self.std = torch.from_numpy(models.mean).to(DEVICE), torch.from_numpy(models.std).to(DEVICE)
         self.heads = {'B': models.head.to(DEVICE), 'arrive': models.arrive.to(DEVICE)}
+        ck = torch.load(RUN / 'model_last.pt', map_location='cpu', weights_only=True)
+        self.predictor = Predictor(TOKENS, 384, CONTEXT, CHUNK)
+        self.predictor.load_state_dict(ck['model'])
+        self.predictor = self.predictor.eval().to(DEVICE)
 
     @torch.no_grad()
     def encode(self, frames):
@@ -55,6 +60,15 @@ def macro_buttons(turn, move):
     out[0], out[1], out[2], out[3], out[6] = f, b, l, r, use
     out[4] = -TURNS[turn] / MACRO_TICS                         # the turn button is positive to the right
     return out
+
+
+def macro_encoded(turn, move):
+    """The recorder's 8-channel action for one predictor step (CHUNK tics) of this macro action."""
+    _, f, b, l, r, use = MOVES[move]
+    return np.tile(np.array([f, b, l, r, 0, use, TURNS[turn] / MACRO_TICS / 10.0, 0], np.float32), CHUNK)
+
+
+MACRO_TABLE = np.stack([np.stack([macro_encoded(t, m) for m in range(len(MOVES))]) for t in range(len(TURNS))])   # [turns, moves, CHUNK*8]
 
 
 class MacroCem:
@@ -141,6 +155,46 @@ def run_ceiling(env, pair, models, rng, cfg):
     return {**track.result(), 'plans': plans, 'tics_rolled': rolled, 'seconds': round(time.time() - t0, 1)}
 
 
+def run_model(env, pair, models, rng, cfg):
+    """Gate 2: the learned predictor as the model. A macro step is MACRO_TICS / CHUNK predictor steps."""
+    goal_frame = setup(env, pair)
+    goal = models.encode(goal_frame[None])
+    track = Track(env, pair['goal'])
+    frames = [env.frame()]
+    for _ in range(FILL_TICS):                                 # idle tics to fill the context, not counted, as J3
+        env.step(IDLE); frames.append(env.frame())
+    cem = MacroCem(rng, cfg['steps'], cfg['samples'], cfg['iterations'])
+    z0 = None
+
+    @torch.no_grad()
+    def cost_fn(seqs):
+        acts = torch.from_numpy(MACRO_TABLE[seqs[..., 0], seqs[..., 1]]).to(DEVICE)       # [S, steps, CHUNK*8]
+        z, per = z0.expand(len(seqs), -1, -1, -1), []
+        for s in range(cfg['steps']):
+            for _ in range(MACRO_TICS // CHUNK):
+                z = torch.cat([z[:, 1:], models.predictor(z, acts[:, s]).unsqueeze(1)], 1)
+            if cfg['read'] != 'last' or s == cfg['steps'] - 1:
+                per.append(models.cost(cfg['cost'], z[:, -1], goal))
+        per = np.stack(per, 1)
+        return {'mean': per.mean(1), 'min': per.min(1), 'last': per[:, -1]}[cfg['read']]
+
+    alive, plans, plan_ms, t0 = True, 0, [], time.time()
+    while alive:
+        t1 = time.perf_counter()
+        z0 = models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * CHUNK] for i in range(CONTEXT)]))[None]
+        plan, _ = cem.plan(cost_fn)
+        plan_ms.append((time.perf_counter() - t1) * 1e3)
+        plans += 1
+        b = macro_buttons(*plan[0])
+        for _ in range(MACRO_TICS):
+            alive = track.step(b)
+            if not alive:
+                break
+            frames.append(env.frame())
+        frames = frames[-(FILL_TICS + 1):]
+    return {**track.result(), 'plans': plans, 'plan_ms_median': round(float(np.median(plan_ms)), 1), 'seconds': round(time.time() - t0, 1)}
+
+
 def subset(pairs, per_source):
     count, keep = {}, []
     for p in pairs:
@@ -154,7 +208,8 @@ def ceiling(a):
     cfg = {'cost': a.cost, 'read': a.read, 'steps': a.steps, 'samples': a.samples, 'iterations': a.iterations}
     pairs = subset(json.loads((ROOT / 'results/j3_pairs_deva.json').read_text()), a.per_source)[:a.limit]
     models = Batch(Models('oracle_latent', head=True)) if a.cost != 'pose' else None
-    out_path = ROOT / f'results/j5_ceiling_{a.tag}.json'
+    runner, kind = (run_model, 'model') if a.cmd == 'model' else (run_ceiling, 'ceiling')
+    out_path = ROOT / f'results/j5_{kind}_{a.tag}.json'
     rows = json.loads(out_path.read_text())['episodes'] if a.resume and out_path.exists() else []
     envs, t0 = {}, time.time()
     for i, pair in enumerate(pairs):
@@ -162,7 +217,7 @@ def ceiling(a):
             continue
         if pair['map'] not in envs:
             envs[pair['map']] = Env(pair['map'], f'j5_{a.tag}')
-        row = run_ceiling(envs[pair['map']], pair, models, np.random.default_rng([11, pair['t'], pair['k']]), cfg)
+        row = runner(envs[pair['map']], pair, models, np.random.default_rng([11, pair['t'], pair['k']]), cfg)
         rows.append({**{k: pair[k] for k in ('source', 't', 'k', 'start_distance')}, **row})
         torch.mps.empty_cache()
         if (i + 1) % 5 == 0 or i + 1 == len(pairs):
@@ -173,7 +228,7 @@ def ceiling(a):
         env.close()
 
 
-def gate1():
+def gate(kind='ceiling', name='j5_gate1'):
     """Every ceiling run beside arms A and D on the same pairs."""
     def bands(rows):
         cut = lambda lo, hi: [r['success'] for r in rows if lo <= r['start_distance'] < hi]
@@ -181,17 +236,17 @@ def gate1():
         return {'episodes': len(rows), 'success': f([r['success'] for r in rows]), 'ever_within': f([r['ever'] for r in rows]),
                 'under_256': f(cut(0, 256)), '256_to_512': f(cut(256, 512)), 'over_512': f(cut(512, 1e9)),
                 'left_level': int(sum(r.get('left_level', False) for r in rows))}
-    out = {'what': 'J5 gate 1 (docs/PREREG.md): the engine as the model of both levels, development pairs of part a', 'runs': {}}
+    out = {'what': f'J5 {name[3:]} (docs/PREREG.md): the {"engine" if kind == "ceiling" else "learned predictor"} as the model, development pairs of part a', 'runs': {}}
     keys = None
-    for path in sorted((ROOT / 'results').glob('j5_ceiling_*.json')):
+    for path in sorted((ROOT / 'results').glob(f'j5_{kind}_*.json')):
         d = json.loads(path.read_text())
         keys = keys or {(r['source'], r['t']) for r in d['episodes']}
-        out['runs'][path.stem[len('j5_ceiling_'):]] = {**d['config'], **bands(d['episodes']),
+        out['runs'][path.stem[len(f'j5_{kind}_'):]] = {**d['config'], **bands(d['episodes']),
                                                        'seconds_an_episode': round(float(np.mean([r['seconds'] for r in d['episodes']])), 1)}
     for name, file in (('A', 'j3_deva_A.json'), ('D', 'j3_deva_D_B_24_h8.json')):
         rows = [r for r in json.loads((ROOT / 'results' / file).read_text())['episodes'] if (r['source'], r['t']) in keys]
         out['runs'][f'arm_{name}_same_pairs'] = bands(rows)
-    (ROOT / 'results/j5_gate1.json').write_text(json.dumps(out, indent=1))
+    (ROOT / f'results/{name}.json').write_text(json.dumps(out, indent=1))
     for k, v in out['runs'].items():
         print(k, json.dumps(v))
 
@@ -199,7 +254,18 @@ def gate1():
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest='cmd', required=True)
-    c = sub.add_parser('ceiling')
+    for cmd in ('ceiling', 'model'):
+        c = sub.add_parser(cmd)
+        add_args(c)
+    sub.add_parser('gate1'); sub.add_parser('gate2')
+    a = p.parse_args()
+    if a.cmd in ('ceiling', 'model'):
+        ceiling(a)
+    else:
+        gate() if a.cmd == 'gate1' else gate('model', 'j5_gate2')
+
+
+def add_args(c):
     c.add_argument('--cost', choices=['A', 'B', 'arrive', 'pose'], required=True)
     c.add_argument('--read', choices=['last', 'min', 'mean'], default='mean')
     c.add_argument('--steps', type=int, default=8)
@@ -209,9 +275,6 @@ def main():
     c.add_argument('--limit', type=int, default=None)
     c.add_argument('--tag', required=True)
     c.add_argument('--resume', action='store_true')
-    sub.add_parser('gate1')
-    a = p.parse_args()
-    ceiling(a) if a.cmd == 'ceiling' else gate1()
 
 
 if __name__ == '__main__':

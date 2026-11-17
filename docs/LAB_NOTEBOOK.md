@@ -515,3 +515,9 @@ Newest last. Anything changed after seeing a result is logged here as such.
     head test on V-JEPA 2.1 features, already registered, is its first step.
   - **Seconds an episode** (230 to 250 for the 8-step learned-cost runs) were taken with seven runs sharing the
     machine and are not timing figures.
+- **Head test registered and started** (the author: "ok do the cheap test first"; `jepa/headtest.py`).
+- **Gate 2 registered** (the existing predictor rolled 32 steps as the top model; `jepa/j5.py model`). Its
+  two-pair smoke test did not finish: after 12 minutes it was still waiting on the GPU. The machine had 19 of
+  20 GB of swap in use, with two other projects' jobs holding about 40 GB (an evaluation at 24 GB and
+  a companion project's training at 16 GB) against 3.3 GB for the head test. The smoke test was stopped; no other
+  project's process was touched. Gate 2's code is therefore untested and its runs wait for memory.
