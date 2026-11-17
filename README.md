@@ -22,6 +22,22 @@ The appeal is that nothing has to render pixels and nothing has to be trained wi
 DINO-WM form of the idea: the encoder is pretrained and frozen, so only the predictor is trained here, and the
 encoder itself was never trained with a JEPA objective.
 
+### Why JEPA gets so much attention
+
+JEPA is a serious bet about how to learn about the world, and most of the attention is about representation
+learning, which is not what this repo tested.
+
+**Why it got attention:**
+- **The argument is appealing.** Predicting every pixel of the future spends capacity on things that cannot be
+  predicted, such as texture and noise. Predicting in feature space lets the model ignore them, in contrast to
+  generative video models.
+- **Yann LeCun put his weight behind it.** His 2022 position paper framed JEPA as a path to machine intelligence
+  that language models cannot reach. Much of the noise is that debate, not the results.
+- **The representation results are good.** I-JEPA and V-JEPA learn image and video features that compete with the
+  best self-supervised methods. DINOv2, used here, comes from the same family of ideas.
+- **V-JEPA 2 showed robot planning.** Its authors report moving a real arm to goal images with no reward and
+  little robot data, which made the "world model for planning" claim concrete.
+
 ## What was built
 
 | Stage | Question | Reading |
@@ -75,21 +91,7 @@ to play.
 Long-horizon play needs a learned long-range signal: a value function, a reach estimate or a hierarchy. That is
 the subject of a separate follow-on project.
 
-## Why JEPA gets so much attention, and what this result says about it
-
-JEPA is a serious bet about how to learn about the world, and most of the attention is about representation
-learning, which is not what this repo tested.
-
-**Why it got attention:**
-- **The argument is appealing.** Predicting every pixel of the future spends capacity on things that cannot be
-  predicted, such as texture and noise. Predicting in feature space lets the model ignore them, in contrast to
-  generative video models.
-- **Yann LeCun put his weight behind it.** His 2022 position paper framed JEPA as a path to machine intelligence
-  that language models cannot reach. Much of the noise is that debate, not the results.
-- **The representation results are good.** I-JEPA and V-JEPA learn image and video features that compete with the
-  best self-supervised methods. DINOv2, used here, comes from the same family of ideas.
-- **V-JEPA 2 showed robot planning.** Its authors report moving a real arm to goal images with no reward and
-  little robot data, which made the "world model for planning" claim concrete.
+## What this result says about JEPA
 
 **Why that did not carry over to Doom:**
 - **The demonstrations are short-range and in view.** Tabletop arms and top-down mazes keep the goal visible, so
