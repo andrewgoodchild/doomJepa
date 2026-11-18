@@ -609,3 +609,64 @@ model at k = 2; the subgoal is the top model's own predicted latent.
 **Not in the queue:** running the published H-JEPA code (`kevinghst/H-JEPA`, on `stable-worldmodel`) on
 ViZDoom. That means running code fetched from GitHub, which the session's rules have not allowed; it waits on
 the author.
+
+## J8: the published code on Doom (written 2026-11-18, before any J8 code is written, installed or run)
+
+The author, 2026-11-18: "Install the dependencies and get on with t1 to t5". The public repos were cloned to
+`ext/cache/repos/` with his permission the same evening and read; none of their code has been run except
+DINOv2's model for the fidelity check. What the reading found is in `docs/LAB_NOTEBOOK.md`.
+
+**Question.** Do the pieces of the published JEPA planners that this project did not have (a larger search, a
+trained encoder, an inverse-dynamics loss, the published hierarchy) change the result on Doom?
+
+**Fixed for all five tests.**
+- **Pairs:** the 60 development pairs of J5's gates (the first 10 of each `j3_pairs_deva` source), unless a
+  test says otherwise. Arm A on them is 0.300 (`results/j3_deva_A.json`).
+- **Success:** this project's rule (within 64 units and 30° at the end of 350 tics). The papers' rule (ever
+  within) is reported beside it and is never the line.
+- **Comparison:** paired bootstrap on the same pairs, 95 % interval.
+- **Maps and data:** MAP01–03, the training split `pred2` was trained on; part a for offline measures.
+
+**T1: is the planner under-searching?** No line; it runs regardless.
+- **Arms on `pred2`:** the latent cost at the last step (arm A's cost), and the mean of the latent cost over
+  the four steps, each searched with 320 samples, 30 iterations and 32 elites (LeWM and jepa-wms use 300 × 30;
+  320 is five calls of the 64-sample graph). Everything else is arm A's.
+- **Arm on the engine:** the latent cost at the last step with the same search, on the first 10 pairs a source
+  of J3's ceiling pairs, beside the 64 × 3 run on the same pairs (`results/j3_test_oracle_latent.json`). If a
+  smoke episode takes more than 15 minutes, this arm runs with 10 iterations and that is logged.
+- **Reading:** the planner was under-searching if a large-search arm beats its 64 × 3 counterpart with the
+  interval above zero. Otherwise the search budget is not the limit.
+
+**T2: does a trained encoder give a better cost?**
+- **Model:** LeWM's model and loss as published (ViT-tiny from scratch, one 192-number latent a frame, causal
+  predictor with 3 frames of context, prediction loss plus 0.09 × SIGReg), run from H-JEPA's bundled copy of
+  the code. Changes are limited to the device, the precision (float32), the image shape (96 × 128, patch 8) and
+  the step (4 tics, the four per-tic actions joined, as LeWM joins five). The diff is kept in the repo.
+- **Budget:** the number of epochs is fixed from a throughput measurement of at most 500 steps so that training
+  takes at most 24 hours, and is logged before the run starts.
+- **Measure:** the encoder check of J5 (`jepa/bakeoff.py`, same triplets and queries) on the trained latent.
+  DINOv2 standardised: agreement 0.700, far band 0.564, place recall 0.216. Head B, trained on pose labels:
+  0.836 and 0.649.
+- **Line:** far-band agreement at least 0.65 (the standardised reading). Agreement at least 0.70 with the far
+  band under 0.65 is reported as "no better than DINOv2".
+
+**T3: does an inverse-dynamics loss help?** T2 with one added loss: a small MLP reads the latents of two
+consecutive frames and regresses the joined action between them (mean squared error on standardised actions,
+weight 1.0, as in EB-JEPA). Same budget, measure and line as T2.
+
+**T4: planning with the trained encoder.** Runs only if T2 or T3 meets its line; the better of the two by
+far-band agreement is used.
+- **Planner:** this repo's CEM over the 13 primitives, 16-tic horizon, replanning every 8 tics, with arm A's
+  search (64 × 3) and T1's (320 × 30). The cost is the squared distance between the last predicted latent and
+  the goal image's latent, as LeWM's is.
+- **Line:** success above arm A with the interval above zero. A reading at or above 0.300 without that is
+  "matches arm A".
+
+**T5: the published hierarchy.** Runs only if T4 at least matches arm A. H-JEPA with two levels trained on
+the same data, planned with its own hierarchical solver, against flat LeWM from T4. The handling of Doom's
+discrete actions and the line are written here as a dated amendment before T5 is trained.
+
+**Stop rule.** If T2 and T3 both miss, J8 ends there and T4 and T5 are not run.
+
+**Not tested.** jepa-wms (the setup this project already has, frozen DINOv2 with a predictor; T1 takes its
+search settings), EB-JEPA as a framework (it supports one environment; T3 takes its loss), pyjepa.
