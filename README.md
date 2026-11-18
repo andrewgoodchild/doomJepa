@@ -154,7 +154,9 @@ the subject of a separate follow-on project.
   project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
 - **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
   into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
-  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
+  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Against Meta's own code it agrees exactly when Meta's
+  position-embedding offset is set to 0, and to a mean cosine of 0.998 at Meta's default of 0.1
+  (`results/j6_fidelity.json`).
 - **Order of the scripts:** `jepa/encode.py`, `jepa/train.py`, `jepa/j1.py`, `jepa/j2.py`, `jepa/costhead.py`,
   `jepa/j3.py`, then `jepa/memory.py`, `jepa/arrive.py` and `jepa/j4.py`. Each file's docstring gives its command.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.

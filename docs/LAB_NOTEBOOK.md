@@ -633,3 +633,16 @@ Newest last. Anything changed after seeing a result is logged here as such.
     true frame 32 tics away, and a nearer subgoal is worse than a farther one.
   - **`top2` (E2) is still training:** step 8,000 of 12,000 at 460 minutes; part-a error 0.74 to 0.78 against
     0.81 to 0.90 with shuffled actions, a wider gap than `top1`'s.
+- **Permission to fetch the public repos (the author, evening):** "I give you permission to fetch these repos and
+  Dino v2". Cloned at depth 1 into `ext/cache/repos/` on Scratch, nothing installed: `stable-worldmodel`
+  21446f1, `le-wm` 8edfeb3, `H-JEPA` 97054ec, `jepa-wms` 13cf1d9, `eb_jepa` 966e61e, `dinov2` 7764ea0, and the
+  `pyjepa` 0.3.0 wheel. Only DINOv2's model code has been run.
+- **Encoder fidelity checked (`results/j6_fidelity.json`), 32 frames a source, same weights file, on the CPU:**
+  - **With Meta's position-embedding offset set to 0, the two models agree exactly** (largest absolute
+    difference 0.0 on all six sources).
+  - **At Meta's default offset of 0.1 they differ a little:** mean absolute difference 0.10 against a mean
+    token magnitude of 1.8, mean cosine 0.998, and a few tokens as low as 0.68.
+  - **Reading:** the port in `jepa/model.py` is the same network. The one difference is that it resizes the
+    position embedding to the 12×16 grid without Meta's 0.1 offset, so the project's latents are DINOv2's
+    with a slightly different position embedding, not the reference output token for token. Nothing was
+    re-encoded and no result changes.
