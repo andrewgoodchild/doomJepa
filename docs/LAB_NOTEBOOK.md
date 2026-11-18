@@ -646,3 +646,27 @@ Newest last. Anything changed after seeing a result is logged here as such.
     position embedding to the 12×16 grid without Meta's 0.1 offset, so the project's latents are DINOv2's
     with a slightly different position embedding, not the reference output token for token. Nothing was
     re-encoded and no result changes.
+- **J8 registered and started (the author: "Install the dependencies and get on with t1 to t5").**
+  - **Code review before registration:** three read-only passes over the six codebases. What differs from this
+    project: LeWM and H-JEPA train the encoder (one 192-number latent a frame, SIGReg against collapse);
+    H-JEPA's upper levels plan in their own latent space with learned latent actions and a gradient planner
+    on continuous actions; EB-JEPA's ablation loses almost everything without its inverse-dynamics loss
+    (97 % to 1 % on Two Rooms); LeWM and jepa-wms search with 300 samples and 30 iterations; all count success
+    as "ever within range". None reports a first-person result.
+  - **Environment:** Python 3.11 venv at `ext/venv_hjepa` (uv, caches on Scratch) with H-JEPA's core and
+    training dependencies, without `decord` and the `env` extra. Working copy of H-JEPA 97054ec at
+    `ext/runs/j8/H-JEPA`; its diff and the three Doom configs are in `docs/j8/`.
+  - **Changes to H-JEPA's code, all for the Mac or the image shape:** a non-square image size is passed as a
+    list; position-embedding interpolation is skipped for the non-square model; one logging metric made
+    contiguous for MPS; forked data workers; the inverse-dynamics loss can target the raw joined action
+    (T3). `accelerator: mps`, `precision: 32-true`.
+  - **Predictor size:** H-JEPA's bundled LeWM configs use a smaller predictor (depth 4, 8 heads) than LeWM's
+    own release (depth 6, 16 heads, MLP 2048). The registration says "as published", so the Doom config uses
+    LeWM's own. 17.9 million parameters.
+  - **Data:** `jepa/j8_data.py` wrote 856,600 training frames in 682 episodes (32 GB) and 47,900 part-a frames
+    to `ext/runs/j8/home/`.
+  - **T1 smoke (one pair, discarded):** 118 s an episode on `pred2`, a median of 736 distinct sequences rolled
+    a plan out of the 9,600 sampled.
+  - **T2 and T3 budget, fixed before training:** a 300-step measurement gave 0.74 steps a second with the GPU
+    shared (6,612 steps an epoch at batch 128). Budget: **6 epochs each** (39,672 steps; H-JEPA's own sim
+    configs use 5 to 10), about 15 hours each at that rate. The two run side by side.
