@@ -613,3 +613,14 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Published since J5 was designed:** H-JEPA (arXiv 2610.06805, October 2026) and HWM (arXiv 2604.03208)
     report gains from hierarchies whose top level hands subgoal latents to the level below, on AntMaze, PushT
     and robot arms. J5 did not build that hand-off; E1 and E3 do.
+- **J6 read (11:35, `results/j6_summary.json`), 120 pairs:**
+  - **Probe cost on the engine's rollouts: 0.200.** That is at most 0.50, so by the registered line the frozen
+    features, as read by this probe, are the limit. It is below the latent cost on the same rollouts (0.400;
+    difference −0.200, interval −0.292 to −0.108) and far below the true pose cost (0.892).
+  - **Probe cost on `pred2`'s predictions: 0.158,** below arm A (0.325; difference −0.167, interval −0.267 to
+    −0.067) and arm B (0.300). No line was set for this run.
+  - **Not gated:** both probe runs pass within the success radius at some point more often than the latent
+    cost does (0.525 and 0.542 against 0.450) and do not hold it.
+  - **What the reading does not cover:** one probe design, trained on these recordings. A pose error of 112
+    units at the median says the probe is the weak part; it does not show that no reader of these latents
+    could do better.

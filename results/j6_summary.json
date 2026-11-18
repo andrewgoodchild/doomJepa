@@ -1,0 +1,96 @@
+{
+ "what": "J6 (docs/PREREG.md): the probe pose cost beside J3's arms on the same 120 pairs",
+ "runs": {
+  "probe_engine": {
+   "episodes": 120,
+   "success": 0.2,
+   "ever_within": 0.525,
+   "under_256": 0.264,
+   "256_to_512": 0.139,
+   "over_512": 0.0
+  },
+  "probe_predictor": {
+   "episodes": 120,
+   "success": 0.158,
+   "ever_within": 0.542,
+   "under_256": 0.153,
+   "256_to_512": 0.222,
+   "over_512": 0.0
+  },
+  "latent_engine": {
+   "episodes": 120,
+   "success": 0.4,
+   "ever_within": 0.45,
+   "under_256": 0.528,
+   "256_to_512": 0.278,
+   "over_512": 0.0
+  },
+  "pose_engine": {
+   "episodes": 120,
+   "success": 0.892,
+   "ever_within": 0.9,
+   "under_256": 0.958,
+   "256_to_512": 0.833,
+   "over_512": 0.667
+  },
+  "arm_A": {
+   "episodes": 120,
+   "success": 0.325,
+   "ever_within": 0.45,
+   "under_256": 0.389,
+   "256_to_512": 0.306,
+   "over_512": 0.0
+  },
+  "arm_B": {
+   "episodes": 120,
+   "success": 0.3,
+   "ever_within": 0.467,
+   "under_256": 0.375,
+   "256_to_512": 0.222,
+   "over_512": 0.083
+  }
+ },
+ "paired": {
+  "probe_engine minus latent_engine": {
+   "difference": -0.2,
+   "interval": [
+    -0.292,
+    -0.108
+   ]
+  },
+  "pose_engine minus probe_engine": {
+   "difference": 0.692,
+   "interval": [
+    0.6,
+    0.775
+   ]
+  },
+  "probe_predictor minus arm_A": {
+   "difference": -0.167,
+   "interval": [
+    -0.267,
+    -0.067
+   ]
+  },
+  "probe_predictor minus arm_B": {
+   "difference": -0.142,
+   "interval": [
+    -0.233,
+    -0.05
+   ]
+  },
+  "probe_engine minus probe_predictor": {
+   "difference": 0.042,
+   "interval": [
+    -0.05,
+    0.133
+   ]
+  }
+ },
+ "line": "the frozen features are the limit",
+ "predictor_share_of_engine": 0.79,
+ "goal_probe": {
+  "position_error_median": 108.15,
+  "within_64_and_30": 0.292
+ }
+}
