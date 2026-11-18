@@ -104,6 +104,9 @@ level. J5 tested the top level directly, planning 128 tics ahead in 16-tic steps
 - **A newer encoder did not help the cost:** V-JEPA 2.1 ViT-B matched DINOv2 as a planning cost and was much
   better at recognising a place (0.54 against 0.22 recall).
 
+**The common cause is the same as in the main result:** the latent cost cannot tell the planner which way a goal
+lies unless it is nearly in view, and stacking levels does not fix that.
+
 J5 ended by its stop rule before any test run. A top level that hands subgoals to the low level was not built.
 
 ### Why the published results did not carry over to Doom
