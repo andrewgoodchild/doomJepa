@@ -675,3 +675,30 @@ Newest last. Anything changed after seeing a result is logged here as such.
     J7 predictor `top2` at 50 GB. I stopped both J8 runs at about step 100; nothing of theirs is kept. They
     now run one after the other, starting when `top2` finishes (`ext/runs/j8/chain.sh`). The 6-epoch budget is
     unchanged.
+
+## 2026-11-19
+
+- **J7 queue finished (23:19 on the 18th). E2 and E3 read; both miss.**
+  - **`top2` (inverse-dynamics weight 1.0), 12,000 steps, 656 minutes:** part-a error 0.72 to 0.78 against 0.80
+    to 0.93 with shuffled actions, a wider gap than `top1`'s. The inverse-dynamics loss fell to 0.0004, so the
+    predicted frame carries the action in a form the reader can pick out; that did not make the prediction
+    more accurate for the true action.
+  - **Action diagnostic (`results/j7_action_check.json`):** the true macro action ranks first on 0.067 of
+    starts for `top2`, against 0.100 for `top1` and 0.117 for `pred2` (chance 0.024). No better.
+  - **E2, `top2` as the model for the 128-tic plan (`results/j7_top2.json`): 0.050.** The line was 0.30; the
+    top-level question stays closed.
+  - **E3, hand-off with `top2`, k = 2 (`results/j7_handoff.json`): 0.050,** as with `top1`. Neither learned
+    hand-off beats arm A (0.300), so no arm H is frozen and J5's registered test is not run.
+  - **J7 as a whole:** the subgoal hand-off loses the long horizon's gain even with a perfect top level
+    (0.150 and 0.317 against 0.583), and an inverse-dynamics loss on this repo's 16-tic predictor does not
+    make it usable for planning.
+- **J8 T1, the two `pred2` arms read (`results/j8_t1.json`), 60 development pairs:**
+  - **Latent cost at the last step, 320 × 30: 0.417** against arm A's 0.300 on the same pairs; difference
+    +0.117, interval −0.017 to +0.250. The interval includes zero, so by the registered reading this is not
+    shown to be under-searching, though it leans that way. A median of 811 distinct sequences a plan.
+  - **Mean of the latent cost over the four steps, 320 × 30: 0.067** (difference −0.233, interval −0.367 to
+    −0.100). Summing the cost over steps, as EB-JEPA and jepa-wms can, is clearly worse here: the agent passes
+    the goal about as often (ever within 0.383) and does not stop there.
+  - **Engine arm:** the smoke episode took 714 s, under the 15-minute limit, so it runs with 30 iterations as
+    registered (started 03:05, about 12 hours).
+- **T2 training started 03:01** after an idle gap; T3 follows it.

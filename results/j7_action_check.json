@@ -1,0 +1,36 @@
+{
+ "what": "Action diagnostic (J5, after gate 3; J7 with top2): one random macro action executed in the engine for 16 tics from 60 development starts; rank of the true action among 42 by the error of the predicted latent to the true next latent (chance: top1 0.024, turn 0.143, move 0.167)",
+ "pred2": {
+  "states": 60,
+  "top1": 0.117,
+  "top5": 0.467,
+  "median_rank_of_42": 5.0,
+  "best_has_true_turn": 0.333,
+  "best_has_true_move": 0.383,
+  "error_true_action": 1.109,
+  "error_spread_over_actions": 0.466,
+  "error_copy_last": 1.375
+ },
+ "top1": {
+  "states": 60,
+  "top1": 0.1,
+  "top5": 0.3,
+  "median_rank_of_42": 8.0,
+  "best_has_true_turn": 0.267,
+  "best_has_true_move": 0.35,
+  "error_true_action": 1.129,
+  "error_spread_over_actions": 0.192,
+  "error_copy_last": 1.375
+ },
+ "top2": {
+  "states": 60,
+  "top1": 0.067,
+  "top5": 0.267,
+  "median_rank_of_42": 8.0,
+  "best_has_true_turn": 0.283,
+  "best_has_true_move": 0.267,
+  "error_true_action": 1.124,
+  "error_spread_over_actions": 0.192,
+  "error_copy_last": 1.375
+ }
+}
