@@ -624,3 +624,12 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **What the reading does not cover:** one probe design, trained on these recordings. A pose error of 112
     units at the median says the probe is the weak part; it does not show that no reader of these latents
     could do better.
+- **J7 E1 read (14:10, `results/j7_handoff.json`), 60 development pairs:**
+  - **Hand-off with the engine as the top level: 0.150 at k = 2 (32 tics) and 0.317 at k = 4 (64 tics).** Both
+    are at most 0.35, so by the registered line the hand-off loses the gain. The same engine plan executed
+    directly scored 0.583 (gate 1); arm A on these pairs is 0.300 and arm D 0.433.
+  - **Hand-off with `top1` as the top level, k = 2 (part of E3): 0.050,** the same as `top1` at gate 3.
+  - **Reading:** the low-level planner does not reliably reach a subgoal latent even when the subgoal is a
+    true frame 32 tics away, and a nearer subgoal is worse than a farther one.
+  - **`top2` (E2) is still training:** step 8,000 of 12,000 at 460 minutes; part-a error 0.74 to 0.78 against
+    0.81 to 0.90 with shuffled actions, a wider gap than `top1`'s.
