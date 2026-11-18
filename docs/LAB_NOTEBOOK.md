@@ -670,3 +670,8 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **T2 and T3 budget, fixed before training:** a 300-step measurement gave 0.74 steps a second with the GPU
     shared (6,612 steps an epoch at batch 128). Budget: **6 epochs each** (39,672 steps; H-JEPA's own sim
     configs use 5 to 10), about 15 hours each at that rate. The two run side by side.
+  - **Memory incident (21:15), my doing:** swap rose from 18 GB to 53 GB within four minutes of starting T2
+    and T3 side by side. Each used about 20 GB (float32, 192 patches a frame, batch of 512 frames), beside the
+    J7 predictor `top2` at 50 GB. I stopped both J8 runs at about step 100; nothing of theirs is kept. They
+    now run one after the other, starting when `top2` finishes (`ext/runs/j8/chain.sh`). The 6-epoch budget is
+    unchanged.
