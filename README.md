@@ -5,8 +5,9 @@ mostly negative:** the planner reaches a goal image on about 0.30 of attempts ag
 only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
 only 0.40, while a cost on the true position reaches 0.89. The limit is the cost, not the world model.
 
-The main line of work is finished. A two-level planner over a longer horizon (J5) ended at its development
-gates. Three follow-ups (J6 to J8, below) tested the remaining explanations and did not change the result.
+The project is closed (2026-11-20). A two-level planner over a longer horizon (J5) ended at its development
+gates. Three follow-ups (J6 to J8, below) tested the remaining explanations, including the published LeWM code
+trained on Doom, and did not change the result.
 Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
 ## What JEPA is
@@ -67,7 +68,21 @@ and goal pairs from MAP01–03.
 
 By distance from start to goal the planner scores 0.457 under 256 units, 0.239 at 256–512 and 0.045 beyond.
 
-## Why JEPA planning does not fit this problem
+## Why it failed
+
+The planning signal failed, not the world model. Distance to a goal image in latent space only says which way
+to go when the goal is nearly in view, and in first-person Doom it almost never is.
+
+- **A perfect simulator did not fix it.** With the real engine in place of the learned predictor, the latent
+  cost reached 0.40 and a cost on the true position 0.89. The search and the model were fine.
+- **Success fell off with distance:** 0.46 under 256 units, 0.24 at 256–512 and 0.05 beyond.
+- **Every repair kept the same weakness.** A trained cost head, a pose probe, a longer horizon, a top level
+  handing down subgoals, a five-fold larger search and an encoder trained on Doom all still ask whether a
+  predicted frame looks like a target frame. None beat the first planner.
+- **A better feature score did not mean a better planner.** LeWM trained on Doom ordered recorded frames by
+  distance better than DINOv2 (0.651 against 0.564 on the far band) and planned much worse (0.033 against 0.300).
+
+### Why JEPA planning does not fit this problem
 
 - **The cost is only local.** In a first-person view, two places a corridor apart share almost no image content,
   so their latents are simply "different" and the distance says nothing about which way to go. The row with the
@@ -133,10 +148,24 @@ better than it reaches a goal image.
 - **Hierarchy is the proposed answer, and it is mostly still a proposal.** LeCun's architecture has JEPAs
   planning at several time scales, plus a cost module. The published work has mostly built the bottom level.
 
-**The fair reading:** JEPA is a strong way to learn features and a plausible ingredient of a world model. It is
-not yet a method for acting over long horizons. This repo found that limit on one task, on one machine, with a
-frozen encoder that was not itself trained as a JEPA. It is evidence about goal-image planning, not a verdict on
-the whole idea.
+## Does JEPA have a future?
+
+An opinion, written at the close of the project. Probably yes as a way to learn features, and not yet as a
+route to agents that act in the world.
+
+- **Holds up:** the representation results (I-JEPA, V-JEPA), and short-range control from pixels with no
+  reward, which worked here and which V-JEPA 2 reports on a real robot arm.
+- **Not shown:** acting over long horizons. The planning demonstrations keep the goal in view and a few seconds
+  away, which is the one case where latent distance points the right way.
+- **Missing from the method:** any account of what to want. There is no reward, value or curiosity, so anything
+  beyond "make the camera see this picture" has to come from elsewhere.
+- **The likely role:** an ingredient (an encoder or a latent dynamics model) inside a system that also has
+  value, memory and exploration.
+
+**Limits of this evidence:** one task, one machine, one seed of each model, three maps, and a small training
+budget. For most of the project the encoder was frozen and was not itself trained as a JEPA; the one model
+trained end to end (LeWM, J8) had six epochs. It is evidence about goal-image planning, not a verdict on the
+whole idea.
 
 ## Where the approach does work
 
