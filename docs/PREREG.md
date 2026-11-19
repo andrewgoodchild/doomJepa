@@ -435,9 +435,9 @@ on them with the same seeds.
 
 ## J5: a hierarchy (H-JEPA) (written 2026-11-17, before any J5 code was written or run)
 
-**Status of this entry:** the project was parked on 2026-11-17 and reopened the same day when the author said "lets
-push H-JEPA as far as it will go", against Claude's advice that the measured limit is the cost and not the horizon.
-The design and lines are Claude's and the author has not seen them. Seen before writing: everything above.
+**Status of this entry:** the project was parked on 2026-11-17 and reopened the same day, when the author chose to
+push the hierarchy as far as it would go. The assistant had advised that the measured limit was the cost and not
+the horizon. The design and lines are the assistant's and the author had not seen them when they were written. Seen before writing: everything above.
 
 **Question.** Does a second, slower level of prediction let the planner reach goals that the 16-tic planner cannot,
 using only learned networks while it plays?

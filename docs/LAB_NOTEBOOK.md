@@ -400,7 +400,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     drop expected from picking the best of ten.
   - **Stop rule:** J4 has one failed run (the gate of the first design) and one weak reading. Weak is not a fail,
     so the rule does not end the stage by itself; whether to go on is the author's call.
-- **The author: "Do one more registered run"** (against Claude's recommendation to write up). J4's third design is
+- **The author chose to run one more registered design;** the assistant had recommended writing up. J4's third design is
   registered before any of its code: arrival decided by comparing the current frame with the goal frame, several
   candidates for the goal's place, and new test pairs because the old ones have informed the design.
 - **J4 third design, development (2026-11-15; 120 part-a pairs; no new test pair drawn yet).**
@@ -448,9 +448,9 @@ Newest last. Anything changed after seeing a result is logged here as such.
 
 - **Project parked (the author's decision).** README rewritten with the result, `docs/WRITEUP.md` added for J1 to J4,
   the branch merged into `main`. Follow-on work with reward and value is in a separate project.
-- **Reopened the same day. The author: "lets push H-JEPA as far as it will go"**, against Claude's advice that the
-  oracle arms put the limit in the cost, not the horizon. J5 is registered on branch `j5-hjepa` (design and lines
-  Claude's, not seen by the author): a two-level planner that may use only learned networks while it plays, developed
+- **Reopened the same day.** The author chose to push the hierarchy as far as it would go; the assistant had
+  advised that the oracle arms put the limit in the cost, not the horizon. J5 is registered on branch `j5-hjepa`
+  (design and lines the assistant's, not yet seen by the author): a two-level planner that may use only learned networks while it plays, developed
   in gates on part a, then one registered test on new pairs.
 - **Housekeeping:** six orphaned ViZDoom processes from this repo, two days old (left by the two sweep processes
   stopped during the memory incident of 2026-11-15), were force-stopped at the author's request. No other project's
