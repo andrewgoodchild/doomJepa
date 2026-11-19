@@ -702,3 +702,14 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Engine arm:** the smoke episode took 714 s, under the 15-minute limit, so it runs with 30 iterations as
     registered (started 03:05, about 12 hours).
 - **T2 training started 03:01** after an idle gap; T3 follows it.
+
+### J8 T1 engine arm read (2026-11-19, 18:30)
+
+- **Result:** the real engine's rollouts with the last-step latent cost at 320 samples × 30 iterations reach
+  0.333 on the 60 pairs (ever within 0.383), against 0.367 for the 64 × 3 search on the same pairs. Difference
+  −0.033, interval −0.133 to +0.067. Median 855 distinct sequences a plan. The run took 47,591 s.
+- **Reading (as registered):** the interval is not above zero, so the engine ceiling of J3 was not set by
+  under-searching. With `pred2` the larger search leaned positive (0.417 against 0.300, interval −0.017 to +0.250)
+  and did not clear zero either. T1 reads: the search budget is not the limit.
+- **T2 training finished** at 12:16 (6 epochs, exit 0, no traceback). T3 is at epoch 5 of 6. T2's frames are
+  being embedded now for the registered measure.
