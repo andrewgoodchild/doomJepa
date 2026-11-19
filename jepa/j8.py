@@ -4,6 +4,8 @@
     ext/venv/bin/python -m jepa.j8 model --read mean        # -> results/j8_t1_model_mean.json
     ext/venv/bin/python -m jepa.j8 engine                   # -> results/j8_t1_engine_last.json
     ext/venv/bin/python -m jepa.j8 summary                  # -> results/j8_t1.json
+    ext/venv/bin/python -m jepa.j8 lewm --run doom_lewm --search small|big    # T4 -> results/j8_t4_<run>_<search>.json
+    ext/venv/bin/python -m jepa.j8 summary4                 # -> results/j8_t4.json
 
 The cost of a sequence does not change within one planning call, so each distinct sequence is rolled once.
 """
@@ -149,6 +151,100 @@ def run_engine(env, pair, models, rng, iterations):
     return {**track.result(), 'distinct_sequences_median': float(np.median(rolled))}
 
 
+class Lewm:
+    """The trained LeWM exported by jepa/j8_export.py: one 192-number latent a frame, history of 3 frames.
+    Runs on the CPU: the traced graph holds CPU constants and the model is small."""
+    HISTORY = 3
+
+    def __init__(self, run):
+        folder = j3.RUN.parent / 'j8/export' / run
+        self.encoder = torch.jit.load(str(folder / 'encoder.pt'), map_location='cpu').eval()
+        self.rollout = torch.jit.load(str(folder / 'rollout.pt'), map_location='cpu').eval()
+        stats = np.load(folder / 'action_stats.npz')
+        self.table = np.stack([np.tile((j3.encoded(i) - stats['mean'][0]) / stats['std'][0], CHUNK) for i in range(j3.P)]).astype(np.float32)
+        self.idle = np.tile((np.zeros(8, np.float32) - stats['mean'][0]) / stats['std'][0], CHUNK).astype(np.float32)
+
+    @torch.no_grad()
+    def encode(self, frames):
+        return self.encoder(torch.from_numpy(np.ascontiguousarray(frames)))
+
+    @torch.no_grad()
+    def cost(self, z, past, seqs, goal):
+        out = []
+        for i in range(0, len(seqs), BATCH):
+            part = seqs[i:i + BATCH]
+            pad = np.concatenate([part, np.repeat(part[-1:], BATCH - len(part), 0)])
+            out.append(self.rollout(z, past, torch.from_numpy(self.table[pad]), goal)[:len(part)].cpu().numpy())
+        return np.concatenate(out)
+
+
+def run_lewm(env, pair, model, rng, big):
+    goal = model.encode(j3.setup(env, pair)[None])
+    track = j3.Track(env, pair['goal'])
+    frames, chunks = [env.frame()], []                       # chunks[i]: the action chunk executed after frame 4 i
+    for _ in range(j3.FILL_TICS):
+        env.step(j3.IDLE); frames.append(env.frame())
+    chunks += [model.idle] * (j3.FILL_TICS // CHUNK)
+    cem = BigCem(rng) if big else j3.Cem(rng)
+    plan_ms, rolled, alive = [], [], True
+    while alive:
+        t0 = time.perf_counter()
+        z = model.encode(np.stack([frames[-1 - (model.HISTORY - 1 - i) * CHUNK] for i in range(model.HISTORY)]))[None]
+        past = torch.from_numpy(np.stack(chunks[-(model.HISTORY - 1):])[None])
+        cost_fn, seen = cached(lambda seqs: model.cost(z, past, seqs, goal))
+        plan = cem.plan(cost_fn)
+        plan_ms.append((time.perf_counter() - t0) * 1e3); rolled.append(len(seen))
+        for prim in plan[:j3.EXECUTE]:
+            for _ in range(CHUNK):
+                alive = track.step(j3.buttons(prim))
+                if not alive:
+                    break
+                frames.append(env.frame())
+            if not alive:
+                break
+            chunks.append(model.table[prim])
+    return {**track.result(), 'plan_ms_median': float(np.median(plan_ms)), 'distinct_sequences_median': float(np.median(rolled))}
+
+
+def run4(a):
+    pairs = first(json.loads((ROOT / 'results/j3_pairs_deva.json').read_text()), PER_SOURCE)
+    pairs = pairs[:a.limit] if a.limit else pairs
+    tag = a.tag or f'{a.run}_{a.search}'
+    out_path, model, rows, envs, t0 = ROOT / f'results/j8_t4_{tag}.json', Lewm(a.run), [], {}, time.time()
+    for i, pair in enumerate(pairs):
+        if pair['map'] not in envs:
+            envs[pair['map']] = j3.Env(pair['map'], f'j8_{tag}')
+        rng, t1 = np.random.default_rng([7, pair['t'], pair['k']]), time.time()
+        row = run_lewm(envs[pair['map']], pair, model, rng, a.search == 'big')
+        rows.append({**{k: pair[k] for k in ('source', 'cross', 't', 'k', 'start_distance')}, **row, 'seconds': round(time.time() - t1, 1)})
+        if (i + 1) % 5 == 0 or i + 1 == len(pairs):
+            print(f'{tag}: {i + 1}/{len(pairs)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, '
+                  f'ever {np.mean([r["ever"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
+            out_path.write_text(json.dumps({'what': 'J8 T4', 'config': {'run': a.run, 'search': a.search}, 'episodes': rows}, indent=1))
+    for env in envs.values():
+        env.close()
+
+
+def summary4():
+    rng, out = np.random.default_rng(0), {'what': 'J8 T4 (docs/PREREG.md): this repo\'s planner on the trained LeWM, beside arm A on the same 60 pairs', 'runs': {}, 'paired': {}}
+
+    def load(path):
+        return {(r['source'], r['t'], r['k']): r for r in json.loads(path.read_text())['episodes']}
+    base = load(ROOT / 'results/j3_deva_A.json')
+    for path in sorted((ROOT / 'results').glob('j8_t4_doom_*.json')):
+        tag, big = path.stem[6:], load(path)
+        keys = [k for k in big if k in base]
+        b, s = np.array([big[k]['success'] for k in keys], float), np.array([base[k]['success'] for k in keys], float)
+        d = (b - s)[rng.integers(0, len(keys), (10000, len(keys)))].mean(1)
+        bands = {n: round(float(np.mean([big[k]['success'] for k in keys if lo <= big[k]['start_distance'] < hi] or [np.nan])), 3)
+                 for n, lo, hi in (('under_256', 0, 256), ('256_to_512', 256, 512), ('over_512', 512, 1e9))}
+        out['runs'][tag] = {'episodes': len(keys), 'success': round(float(b.mean()), 3), 'ever_within': round(float(np.mean([big[k]['ever'] for k in keys])), 3), **bands,
+                            'arm_A_success': round(float(s.mean()), 3), 'plan_ms_median': float(np.median([big[k]['plan_ms_median'] for k in keys]))}
+        out['paired'][f'{tag} minus arm A'] = {'difference': round(float((b - s).mean()), 3), 'interval': [round(float(np.percentile(d, 2.5)), 3), round(float(np.percentile(d, 97.5)), 3)]}
+    (ROOT / 'results/j8_t4.json').write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 def first(pairs, n):
     count, keep = {}, []
     for p in pairs:
@@ -213,14 +309,16 @@ def summary():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('cmd', choices=['model', 'engine', 'summary'])
+    p.add_argument('cmd', choices=['model', 'engine', 'summary', 'lewm', 'summary4'])
+    p.add_argument('--run', default='doom_lewm')
+    p.add_argument('--search', choices=['small', 'big'], default='small')
     p.add_argument('--read', choices=['last', 'mean'], default='last')
     p.add_argument('--iterations', type=int, default=ITERATIONS)
     p.add_argument('--limit', type=int)
     p.add_argument('--tag')
     p.add_argument('--resume', action='store_true')
     a = p.parse_args()
-    summary() if a.cmd == 'summary' else run(a)
+    {'summary': summary, 'summary4': summary4}[a.cmd]() if a.cmd.startswith('summary') else (run4(a) if a.cmd == 'lewm' else run(a))
 
 
 if __name__ == '__main__':

@@ -730,3 +730,18 @@ Newest last. Anything changed after seeing a result is logged here as such.
   level). So T4 runs for T2.
 - **Caution:** a pass by 0.001 on about 1,800 far triplets is inside the noise of the line itself. The solid part
   is the gap to DINOv2 (+0.087 far, +0.060 overall), from one vector of 192 numbers against 18,432.
+
+### J8 T4 planner built and smoke-tested (2026-11-19, 19:55)
+
+- **Export (`jepa/j8_export.py`):** the trained LeWM's encoder and a 4-step rollout are traced to TorchScript so
+  this repo's planner can load them without H-JEPA's packages. Traced and loaded copies agree exactly. They run
+  on the CPU: the traced graph failed on the GPU ("Placeholder storage has not been allocated on MPS device").
+- **Check on part a (512 one-step predictions, T2):** error 0.0262 with the true action, 0.0301 with a shuffled
+  action, 0.0282 copying the last latent, against a latent variance of 0.956. The predictor uses the action, but
+  one 4-tic step moves the latent very little, so the spread a planner sees over actions is small.
+- **Planner (`jepa.j8 lewm`):** `j3.Cem` (64 × 3) or `BigCem` (320 × 30) over the 13 primitives, 4 steps, 2
+  executed; context of 3 frames 4 tics apart with the 2 action chunks executed between them; cost is the mean
+  squared difference of the last predicted latent to the goal's.
+- **Smoke test:** two development pairs with the small search, to check that it runs: 177 ms a plan, 8 s an
+  episode. Neither ended at the goal. No reading is taken from two episodes.
+- **Waiting for T3** before the T4 run, because the registration uses the better of T2 and T3 by far-band agreement.
