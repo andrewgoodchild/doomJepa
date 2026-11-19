@@ -758,3 +758,24 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Added after seeing these numbers, logged as such:** the same two T4 runs on T3, as an unregistered arm with
   no line. Reason: T3 is the only model in this project whose prediction clearly depends on the action, which
   is what the planner needs, and each run costs minutes.
+
+### J8 T4 read, and J8 ends (2026-11-20, 00:10)
+
+| Model, search (60 development pairs) | At goal | Ever within | Minus arm A (interval) |
+|---|---|---|---|
+| T2 LeWM, 64 × 3 | 0.033 | 0.150 | −0.267 (−0.383 to −0.167) |
+| T2 LeWM, 320 × 30 | 0.033 | 0.167 | −0.267 (−0.383 to −0.150) |
+| T3 LeWM + inverse dynamics, 64 × 3 (unregistered) | 0.083 | 0.233 | −0.217 (−0.333 to −0.100) |
+| T3 LeWM + inverse dynamics, 320 × 30 (unregistered) | 0.067 | 0.217 | −0.233 (−0.350 to −0.117) |
+| Arm A | 0.300 | 0.400 | |
+
+- **Reading (as registered):** T4's line was success above arm A with the interval above zero. Both searches
+  on T2 are far below arm A with intervals wholly under zero. T4 misses, so T5 (the published hierarchy) does
+  not run, and J8 ends.
+- **What it says:** T2's latent orders frames by distance better than DINOv2's (far band 0.651 against 0.564),
+  and plans much worse. A single 192-number latent moves about 3 % of its variance in a 4-tic step, and the
+  predictor's use of the action is a tenth of that, so the planner's choice among sequences is close to noise.
+  T3 uses the action strongly and is still far below arm A. A larger search changed nothing for either.
+- **Limits:** one seed and six epochs of each model; the LeWM planner wiring is mine (context of 3 frames 4 tics
+  apart, this repo's discrete CEM) and was checked only by the one-step test and the traced-copy test; LeWM's
+  own gradient or continuous-action solver was not used, as registered.

@@ -1,0 +1,75 @@
+{
+ "what": "J8 T4 (docs/PREREG.md): this repo's planner on the trained LeWM, beside arm A on the same 60 pairs",
+ "runs": {
+  "doom_lewm_big": {
+   "episodes": 60,
+   "success": 0.033,
+   "ever_within": 0.167,
+   "under_256": 0.059,
+   "256_to_512": 0.0,
+   "over_512": 0.0,
+   "arm_A_success": 0.3,
+   "plan_ms_median": 1260.1747084408998
+  },
+  "doom_lewm_idm_big": {
+   "episodes": 60,
+   "success": 0.067,
+   "ever_within": 0.217,
+   "under_256": 0.118,
+   "256_to_512": 0.0,
+   "over_512": 0.0,
+   "arm_A_success": 0.3,
+   "plan_ms_median": 1267.425271042157
+  },
+  "doom_lewm_idm_small": {
+   "episodes": 60,
+   "success": 0.083,
+   "ever_within": 0.233,
+   "under_256": 0.147,
+   "256_to_512": 0.0,
+   "over_512": 0.0,
+   "arm_A_success": 0.3,
+   "plan_ms_median": 126.82911474257708
+  },
+  "doom_lewm_small": {
+   "episodes": 60,
+   "success": 0.033,
+   "ever_within": 0.15,
+   "under_256": 0.029,
+   "256_to_512": 0.059,
+   "over_512": 0.0,
+   "arm_A_success": 0.3,
+   "plan_ms_median": 118.80046903388575
+  }
+ },
+ "paired": {
+  "doom_lewm_big minus arm A": {
+   "difference": -0.267,
+   "interval": [
+    -0.383,
+    -0.15
+   ]
+  },
+  "doom_lewm_idm_big minus arm A": {
+   "difference": -0.233,
+   "interval": [
+    -0.35,
+    -0.117
+   ]
+  },
+  "doom_lewm_idm_small minus arm A": {
+   "difference": -0.217,
+   "interval": [
+    -0.333,
+    -0.1
+   ]
+  },
+  "doom_lewm_small minus arm A": {
+   "difference": -0.267,
+   "interval": [
+    -0.383,
+    -0.167
+   ]
+  }
+ }
+}

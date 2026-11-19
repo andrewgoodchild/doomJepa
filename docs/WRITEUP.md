@@ -13,6 +13,9 @@ Mac Studio (M5 Max, 64 GB).
 - **The cost is the limit.** With the real engine as the model, latent distance reaches 0.40 and a pose cost 0.89.
 - **A map memory helps on known maps.** Routing over remembered frames lifts success to about 0.44, replicated on
   fresh pairs, and hurts on maps the predictor was not trained on.
+- **The follow-ups did not change that (J6 to J8).** A pose probe as the cost, a subgoal hand-off, an
+  inverse-dynamics loss, a five-fold larger search and an encoder trained end to end on Doom with the published
+  LeWM code all ended at or below the first planner.
 - **Nothing here plays Doom.** The next step needs reward and value, which is a different project.
 
 ## Set-up
@@ -185,6 +188,20 @@ and read in detail. Five tests were registered.
   it scores 0.333 against 0.367 for 64 × 3 on the same 60 pairs (difference −0.033, interval −0.133 to +0.067).
   With `pred2` it scores 0.417 against 0.300 (interval −0.017 to +0.250), which leans positive and does not
   clear zero. Averaging the cost over the rollout's steps is much worse (0.067).
+- **T2, LeWM trained end to end on these recordings** (ViT-tiny from scratch, one latent of 192 numbers, 6
+  epochs, through H-JEPA's code with the changes in `docs/j8/hjepa_mac.diff`): a better cost on recorded frames
+  than frozen DINOv2. Agreement 0.760 against 0.700, far band 0.651 against 0.564 (line 0.65, met by 0.001),
+  place recall 0.319 against 0.216.
+- **T3, the same with an inverse-dynamics loss** (EB-JEPA's ablation took its planner from 97 % to 1 % without
+  one): far band 0.588, a miss. Its predictor depends on the action far more than T2's (one-step error 0.058
+  with the true action against 0.141 shuffled; T2's were 0.026 and 0.030).
+- **T4, planning with the trained model:** a miss. On the 60 pairs T2 reaches 0.033 with either search and T3
+  0.083 and 0.067 (an arm added after T3's reading), against 0.300 for arm A. All four intervals are wholly
+  under zero.
+- **T5, the published two-level hierarchy:** not run, by the stop rule.
+- **Reading:** a better score on the triplet measure did not make a better planner. LeWM's single latent moves
+  little in a 4-tic step, so the differences between action sequences are small beside the model's error. One
+  seed, six epochs, and this repo's discrete planner in place of LeWM's own solver.
 
 ## What the project shows
 

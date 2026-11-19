@@ -116,6 +116,8 @@ J5 ended by its stop rule before any test run.
 | Does a top level that hands subgoal images to the short planner help? (J7) | No: 0.317 at best with a perfect top level, against 0.583 planning directly and 0.300 for the short planner |
 | Does an inverse-dynamics loss make the top predictor use its actions? (J7) | No: 0.050 at goal |
 | Is the planner under-searching? (J8, 320 samples × 30 iterations) | No: 0.333 against 0.367 with the real engine as the model |
+| Is an encoder trained on Doom a better cost than frozen DINOv2? (J8, LeWM through H-JEPA's code) | On recorded frames, yes: far-band agreement 0.651 against 0.564 |
+| Does planning with that trained model beat the first planner? (J8) | No: 0.033 against 0.300, and 0.083 with an inverse-dynamics loss |
 
 The hand-off fails for the same reason as everything else: the short planner cannot reach a subgoal image any
 better than it reaches a goal image.
@@ -126,7 +128,7 @@ better than it reaches a goal image.
   latent distance to a goal image points the right way. In a first-person corridor it does not, which is what the
   oracle arm above measured.
 - **The planning claims are ahead of the evidence.** Of the three public codebases read for this project
-  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`), none handled a goal
+  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`; LeWM was later trained and run here, J8), none handled a goal
   beyond the planning horizon in a first-person view.
 - **Hierarchy is the proposed answer, and it is mostly still a proposal.** LeCun's architecture has JEPAs
   planning at several time scales, plus a cost module. The published work has mostly built the bottom level.
@@ -154,6 +156,7 @@ the subject of a separate follow-on project.
 | `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan and the pass lines, written before the runs |
 | `docs/LAB_NOTEBOOK.md` | what happened, in order, including the mistakes |
 | `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
+| `docs/j8/` | the changes and configs used to train LeWM on Doom through H-JEPA's code |
 | `results/` | the JSON behind every number |
 
 ## Reproducing it
