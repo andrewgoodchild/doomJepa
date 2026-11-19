@@ -745,3 +745,16 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Smoke test:** two development pairs with the small search, to check that it runs: 177 ms a plan, 8 s an
   episode. Neither ended at the goal. No reading is taken from two episodes.
 - **Waiting for T3** before the T4 run, because the registration uses the better of T2 and T3 by far-band agreement.
+
+### J8 T3 read: LeWM with an inverse-dynamics loss (2026-11-19, 22:00)
+
+- **Training:** finished 21:34 (6 epochs, exit 0, no traceback).
+- **Result (`results/j8_encoders.json`, part a):** agreement 0.717, near 0.753, far 0.588, Spearman 0.493, place
+  recall 0.300. The far band misses the 0.65 line; it is above DINOv2's 0.564 and below T2's 0.651.
+- **Action use (`check.json`, 512 one-step predictions):** error 0.058 with the true action, 0.141 shuffled,
+  0.100 copying the last latent. T2's were 0.0262, 0.0301 and 0.0282. The inverse-dynamics loss made the latent
+  carry the action strongly and made it a somewhat worse cost.
+- **T4 as registered:** runs on T2 (the better far band), with the 64 × 3 and 320 × 30 searches.
+- **Added after seeing these numbers, logged as such:** the same two T4 runs on T3, as an unregistered arm with
+  no line. Reason: T3 is the only model in this project whose prediction clearly depends on the action, which
+  is what the planner needs, and each run costs minutes.
