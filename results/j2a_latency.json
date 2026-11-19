@@ -79,7 +79,7 @@
     "GPU": 1.0
    },
    "heavy": [
-    "115% a system process (command line removed for publication)",
+    "115% another process (command line removed for publication)",
     "98% a job of another project (command line removed for publication)",
     "98% a job of another project (command line removed for publication)"
    ],
@@ -224,7 +224,7 @@
     "CPU": 1.0
    },
    "heavy": [
-    "102% a system process (command line removed for publication)",
+    "102% another process (command line removed for publication)",
     "100% a job of another project (command line removed for publication)",
     "100% a job of another project (command line removed for publication)"
    ],

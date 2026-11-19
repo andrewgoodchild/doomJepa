@@ -1,7 +1,7 @@
 # J4 write-up: a better cost for the latent planner (2026-11-15)
 
 J4 asked whether the J3 planner's limit, its cost, could be lifted. It ran three registered designs
-(`docs/PREREG.md`); the third was registered as the last. The result is one failed run and two weak readings.
+(`docs/PREREG.md`). The second was registered as J4's last run; a third was then registered and run, on the reasoning that a weak reading is not a fail (`docs/LAB_NOTEBOOK.md`). The result is one failed run and two weak readings.
 Every number is from the one Mac Studio (M5 Max, 64 GB); the full log is `docs/LAB_NOTEBOOK.md`.
 
 ## Where J4 started (J3, `results/j3_test_summary.json`)
@@ -34,7 +34,7 @@ ranking. The gate was per-situation Spearman rank against the true end poses (`r
 | C | 0.212 |
 
 C minus B was −0.020 (−0.054 to 0.013). For goals more than 4 units of pose distance away all three were near
-zero (0.06 / 0.12 / 0.08). No single-frame cost ranks actions toward a far goal; no planner run was made.
+zero (0.06 / 0.12 / 0.08). None of the three single-frame costs tested ranks actions toward a far goal; no planner run was made.
 
 ## Design 2: subgoals from a memory of the map — weak
 

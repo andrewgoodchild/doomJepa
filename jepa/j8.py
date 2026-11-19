@@ -161,6 +161,7 @@ class Lewm:
         self.encoder = torch.jit.load(str(folder / 'encoder.pt'), map_location='cpu').eval()
         self.rollout = torch.jit.load(str(folder / 'rollout.pt'), map_location='cpu').eval()
         stats = np.load(folder / 'action_stats.npz')
+        assert stats['mean'].shape == stats['std'].shape == (1, 8)
         self.table = np.stack([np.tile((j3.encoded(i) - stats['mean'][0]) / stats['std'][0], CHUNK) for i in range(j3.P)]).astype(np.float32)
         self.idle = np.tile((np.zeros(8, np.float32) - stats['mean'][0]) / stats['std'][0], CHUNK).astype(np.float32)
 

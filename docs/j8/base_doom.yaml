@@ -1,5 +1,6 @@
 # @package _global_
 # doomJepa J8: Freedoom MAP01-03 recordings (96x128, one row a tic), settings shared by the Doom models.
+# Derived from github.com/kevinghst/H-JEPA at commit 97054ec (MIT licence, see LICENSE-H-JEPA in this folder).
 data:
   dataset:
     name: doom_train

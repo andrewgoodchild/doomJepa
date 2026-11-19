@@ -1,3 +1,6 @@
+Changes to github.com/kevinghst/H-JEPA at commit 97054ec, made to train it on a Mac for doomJepa's J8.
+The unchanged and removed lines are H-JEPA's code (MIT licence, see LICENSE-H-JEPA in this folder).
+
 diff --git a/h_jepa/hjepa_utils.py b/h_jepa/hjepa_utils.py
 index a9996a6..2b4d71c 100644
 --- a/h_jepa/hjepa_utils.py

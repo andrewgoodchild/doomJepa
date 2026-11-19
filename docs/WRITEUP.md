@@ -1,7 +1,7 @@
-# doomJepa: project write-up (2026-11-17, extended 2026-11-19)
+# doomJepa: project write-up (2026-11-17, extended to 2026-11-20)
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
-Mac, inside a real-time budget. It ran from 2026-11-10 to 2026-11-16. Every stage was pre-registered
+Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, and J5 to J8 from 2026-11-17 to 2026-11-20. It was designed, coded, run and written up by Claude (Anthropic's coding assistant) working with the author; the notebook records whose each choice was. Every stage was pre-registered
 (`docs/PREREG.md`); the day-by-day record, with the mistakes, is `docs/LAB_NOTEBOOK.md`. Every number is from one
 Mac Studio (M5 Max, 64 GB).
 
@@ -14,7 +14,7 @@ Mac Studio (M5 Max, 64 GB).
 - **A map memory helps on known maps.** Routing over remembered frames lifts success to about 0.44, replicated on
   fresh pairs, and hurts on maps the predictor was not trained on.
 - **The follow-ups did not change that (J6 to J8).** A pose probe as the cost, a subgoal hand-off, an
-  inverse-dynamics loss, a five-fold larger search and an encoder trained end to end on Doom with the published
+  inverse-dynamics loss, a search with 50 times the evaluations and an encoder trained end to end on Doom with the published
   LeWM code all ended at or below the first planner.
 - **Nothing here plays Doom.** The next step needs reward and value, which is a different project.
 
@@ -41,7 +41,7 @@ The proposal aimed at the Apple Neural Engine. One planning call, median millise
 | 192, 4 tics | 8,111 | 736 | 13,352 |
 
 The real engine steps the same 3,072 tics in 127 ms. The Neural Engine met the 250 ms line only at the smallest
-size, and its compiles took 5–19 minutes a graph. The planner moved to the GPU at 48 tokens and 4-tic steps.
+size, and its compiles took minutes a graph (5–19 in the first bake-off, which ran beside other jobs). The planner moved to the GPU at 48 tokens and 4-tic steps.
 
 ## J1a: is the frozen latent usable? — cost check pass, probe weak
 
@@ -87,7 +87,7 @@ recording. Success is being within 64 units and 30° of the goal at the last of 
 
 - **A against random:** +0.307 (95 % interval 0.250 to 0.363). **B against A:** 0.000 (−0.060 to 0.063).
 - **By start distance (A / B):** under 256 units 0.457 / 0.421; 256–512 0.239 / 0.283; beyond 0.045 / 0.091.
-- **Planning call:** 168 ms.
+- **Planning call:** 168 ms (the median over episodes of each episode's median).
 - **Reading:** replacing the learned model with the engine moves success from 0.33 to 0.40; replacing the cost
   moves it to 0.89. The cost is the limit.
 - **Faults found during the run:** a use press on an exit switch ends the engine's episode and crashed two arms.
@@ -109,7 +109,7 @@ Details are in `docs/J4_WRITEUP.md`.
 
 ## J5: a hierarchy (H-JEPA) — ended at its gates, no registered run
 
-Added 2026-11-18. The project was reopened to test whether planning over a longer horizon, in 16-tic macro
+Written up 2026-11-18; registered and run on 2026-11-17. The project was reopened to test whether planning over a longer horizon, in 16-tic macro
 steps, reaches goals the 16-tic planner cannot. The design was a top level planning 128 tics ahead over a
 low level, with only learned networks at play time. It was developed in gates on 60 development pairs.
 
@@ -123,8 +123,10 @@ low level, with only learned networks at play time. It was developed in gates on
 | Arm D on the same pairs (memory and subgoals) | 0.433 |
 | Arm A on the same pairs (16-tic planner) | 0.300 |
 
-- **The horizon is a real limit, with a perfect model.** Head B gains 0.167 (0.033 to 0.300) from 32 to 128
-  tics of engine rollout. Raw latent distance gains nothing (0.267).
+- **The horizon looks like a limit, with a perfect model.** Head B gains 0.167 (0.033 to 0.300) from 32 to 128
+  tics of engine rollout. 0.583 is just under the 0.60 registered for "the horizon was a limit", so the gate
+  read "between" and going on was a judgement. Raw latent distance scored 0.267 at 128 tics, but only with
+  the cost averaged over the steps, a reading J8 later found to hurt the latent cost, so that number says little.
 - **A learned model loses that gain and more.** The longer the learned rollout, the worse the planner. The
   16-tic predictor beats copy-last on recorded data (0.72 to 0.78 against 1.29 to 1.86) but depends little on
   the action (0.80 to 0.92 with shuffled actions), and a planner needs exactly that dependence.
@@ -137,8 +139,9 @@ low level, with only learned networks at play time. It was developed in gates on
 
 ## J6: is it the features or the cost? — the features, as one probe reads them
 
-Added 2026-11-19. A probe was trained to read the pose difference between two frames from their frozen latents
-(its target is log(1 + pose distance)), and used as the planning cost on J3's 120 pairs.
+Read 2026-11-18. A probe was trained to read the absolute pose (x, y and angle) from one frame's frozen
+latents and the map's identity. The planning cost is the pose distance between the probe's reading of a
+predicted frame and its reading of the goal image, on J3's 120 pairs.
 
 | Arm (120 pairs) | At goal |
 |---|---|
@@ -150,9 +153,10 @@ Added 2026-11-19. A probe was trained to read the pose difference between two fr
 
 - **Reading:** the line was 0.50 on the engine's rollouts. At 0.200 the probe is worse than plain latent
   distance, so the pose is not there to be read from the frozen features by this probe.
-- **Caveat:** this is one probe design, with a median position error of 112 units.
-- **The 0.330 coincidence:** in J3 the latent cost and the trained head both scored 0.330. They agree on which
-  pairs are reachable (near, in view) and both fail on the rest, so the same pairs are solved.
+- **Caveat:** this is one probe design, and it is weak: its median position error is 112 units against a
+  64-unit goal radius. The result says this probe is a poor cost, not that no probe could work.
+- **The 0.330 coincidence:** in J3 the latent cost and the trained head both scored 0.330. That is chance:
+  each succeeded on 99 of the 300 pairs, with only 54 in common.
 
 ## J7: a top level that hands subgoals down — the hand-off loses the gain
 
@@ -173,7 +177,7 @@ the first subgoal latent to the 16-tic planner. Run on the 60 development pairs.
   under it. The low level cannot reach a subgoal image any better than it reaches a goal image.
 - **An inverse-dynamics loss did not make the top predictor use its actions.** `top2` (weight 1.0, 12,000
   steps) ranked the true macro action first of 42 on 0.067 of checks, against 0.100 for `top1`, 0.117 for
-  `pred2` and 0.024 by chance.
+  `pred2` and 0.024 by chance. That is 4, 6 and 7 hits of 60, so this check cannot tell the three apart.
   Half the training sources are random-action recordings, where the action is the only thing to learn from.
 - **No test run:** both learned arms missed their gates, so J5's registered test was not run.
 
@@ -184,24 +188,27 @@ and read in detail. Five tests were registered.
 
 - **Fidelity:** the DINOv2 port agrees exactly with Meta's code when Meta's position-embedding offset is 0, and
   to a mean cosine of 0.998 at Meta's default of 0.1 (`results/j6_fidelity.json`). Nothing was re-encoded.
-- **T1, the published search budget (320 samples, 30 iterations):** not the limit. With the engine as the model
-  it scores 0.333 against 0.367 for 64 × 3 on the same 60 pairs (difference −0.033, interval −0.133 to +0.067).
-  With `pred2` it scores 0.417 against 0.300 (interval −0.017 to +0.250), which leans positive and does not
-  clear zero. Averaging the cost over the rollout's steps is much worse (0.067).
+- **T1, a search near the published budget (320 samples, 30 iterations; the papers use 300):** not shown to
+  be the limit. With the engine as the model it scores 0.333 against 0.367 for 64 × 3 on the same 60 test pairs
+  (difference −0.033, interval −0.133 to +0.067). With `pred2` on 60 development pairs it scores 0.417 against
+  0.300 (interval −0.017 to +0.250), which leans positive and does not clear zero. Averaging the cost over the rollout's steps is much worse (0.067).
 - **T2, LeWM trained end to end on these recordings** (ViT-tiny from scratch, one latent of 192 numbers, 6
   epochs, through H-JEPA's code with the changes in `docs/j8/hjepa_mac.diff`): a better cost on recorded frames
   than frozen DINOv2. Agreement 0.760 against 0.700, far band 0.651 against 0.564 (line 0.65, met by 0.001),
   place recall 0.319 against 0.216.
-- **T3, the same with an inverse-dynamics loss** (EB-JEPA's ablation took its planner from 97 % to 1 % without
-  one): far band 0.588, a miss. Its predictor depends on the action far more than T2's (one-step error 0.058
+- **T3, the same with an inverse-dynamics loss** (EB-JEPA's code reports its planner falling from 97 % to 1 % without
+  one, as read from that repository): far band 0.588, a miss. Its predictor depends on the action far more than T2's (one-step error 0.058
   with the true action against 0.141 shuffled; T2's were 0.026 and 0.030).
 - **T4, planning with the trained model:** a miss. On the 60 pairs T2 reaches 0.033 with either search and T3
   0.083 and 0.067 (an arm added after T3's reading), against 0.300 for arm A. All four intervals are wholly
   under zero.
 - **T5, the published two-level hierarchy:** not run, by the stop rule.
 - **Reading:** a better score on the triplet measure did not make a better planner. LeWM's single latent moves
-  little in a 4-tic step, so the differences between action sequences are small beside the model's error. One
-  seed, six epochs, and this repo's discrete planner in place of LeWM's own solver.
+  little in a 4-tic step, so the differences between action sequences are small beside the model's error.
+- **Limits of T2 to T4:** one seed and six epochs; T2's predictor barely beat copying the last latent (0.0262
+  against 0.0282); the planner is this repo's discrete search, not LeWM's own solver, and its wiring was
+  checked only by a one-step test and a traced-copy test; the comparison with arm A changes the encoder, the
+  predictor and the context together. It is a small-budget port, not a test of the LeWM or H-JEPA papers.
 
 ## What the project shows
 
@@ -219,6 +226,18 @@ and read in detail. Five tests were registered.
 ## Limits of the evidence
 
 - **One seed** of each network, one machine, three training maps.
+- **"The cost is the limit" is a reading at the 16-tic horizon.** It rests on the gap between the two engine
+  arms (+0.492, interval 0.400 to 0.583), not on J3's registered rule, which needed the latent engine arm to
+  fall under 0.25. The engine's gain over the learned predictor is +0.075 (−0.008 to +0.158). The engine arms
+  idle 2 tics at each replan. At 128 tics the learned model is a limit too (J5).
+- **The success rule matters.** Under "within range at any time", the planner scores 0.460 and random actions
+  0.227, against 0.330 and 0.023 at the last tic.
+- **The beyond-512 figures rest on 44 pairs** (12 in the engine arms).
+- **J4 ran a third design** after its second was registered as the last; the notebook gives the reasoning.
+- **The git history shows registration before reading from J1 onward.** For J2a and J1a the pass lines and the
+  first results are in the same commit, and the chip was chosen on numbers measured beside other jobs.
+- **Statements about other people's work** come from reading papers, abstracts and code, and may be wrong in
+  detail. None of the published planners was reproduced here.
 - **The DINOv2 weights were loaded into a ViT written here;** it differs from Meta's code only by the
   position-embedding offset (J8). The V-JEPA 2.1 port was not checked.
 - **No monsters** in any planning run, and the player could not die.

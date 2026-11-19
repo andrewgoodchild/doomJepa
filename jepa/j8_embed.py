@@ -1,6 +1,8 @@
 """J8, T2/T3: the trained LeWM latent of every recorded frame. Run in the H-JEPA environment, from its h_jepa folder:
 
-    cd ext/runs/j8/H-JEPA/h_jepa && PYTHONPATH=.. ../../../../venv_hjepa/bin/python ../../../../../jepa/j8_embed.py doom_lewm [epoch]
+    cd ext/runs/j8/H-JEPA/h_jepa && PYTHONPATH=..:. <H-JEPA venv>/bin/python <this repo>/jepa/j8_embed.py doom_lewm [epoch]
+
+(Use absolute paths for the interpreter and the script: `ext` is a symlink, so `../..` does not lead back here.)
 
 -> ext/runs/j8/latents/<run>[_epochN]/latents_<source>.npy, float16 [frames, 192]. The model is the object H-JEPA
 saved; frames are scaled and normalised as its training loop does.

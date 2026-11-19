@@ -1,4 +1,5 @@
 # doomJepa J8 T2: flat LeWM (published predictor: depth 6, 16 heads, mlp 2048; SIGReg 0.09).
+# Derived from github.com/kevinghst/H-JEPA at commit 97054ec (MIT licence, see LICENSE-H-JEPA in this folder).
 defaults:
 - base/doom
 - _self_

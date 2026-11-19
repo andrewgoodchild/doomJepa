@@ -1,7 +1,8 @@
 """J8, T4: the trained LeWM as two TorchScript files this repo's planner can load without H-JEPA's packages.
 
-    cd ext/runs/j8/H-JEPA/h_jepa && PYTHONPATH=..:. /Volumes/Scratch/doomJepa/venv_hjepa/bin/python \
-        <this repo>/jepa/j8_export.py doom_lewm
+    cd ext/runs/j8/H-JEPA/h_jepa && PYTHONPATH=..:. <H-JEPA venv>/bin/python <this repo>/jepa/j8_export.py doom_lewm
+
+(Use absolute paths for the interpreter and the script: `ext` is a symlink, so `../..` does not lead back here.)
 
 -> ext/runs/j8/export/<run>/encoder.pt   uint8 frames [n, 96, 128, 3] -> latents [n, 192]
    ext/runs/j8/export/<run>/rollout.pt   z [1, 3, 192], past [1, 2, 32], actions [64, 4, 32], goal [1, 192] -> cost [64]
