@@ -220,6 +220,93 @@ def run_model(env, pair, models, rng, cfg):
     return {**track.result(), 'plans': plans, 'plan_ms_median': round(float(np.median(plan_ms)), 1), 'seconds': round(time.time() - t0, 1)}
 
 
+def run_handoff(env, pair, models, rng, cfg):
+    """J7: the top level plans macro steps and hands the low level a subgoal latent `k` macro steps ahead; the low
+    level is arm B's planner (pred2 and head B over 16 tics) aimed at the subgoal, replanned every 8 tics."""
+    from jepa import j3
+    goal_frame = setup(env, pair)
+    goal = models.encode(goal_frame[None])
+    track = Track(env, pair['goal'])
+    engine = cfg['top'] == 'engine'
+    spacing = j3.CHUNK if engine else cfg['chunk']
+    fill = (CONTEXT - 1) * max(spacing, j3.CHUNK)
+    frames = [env.frame()]
+    for _ in range(fill):                                      # idle tics to fill the context, not counted, as J3
+        env.step(IDLE); frames.append(env.frame())
+    top, low = MacroCem(rng, cfg['steps'], cfg['samples'], cfg['iterations']), j3.Cem(rng)
+    goal_np = goal.cpu().numpy().astype(np.float32)
+    table = None if engine else macro_table(cfg['chunk'])
+
+    def context(step):
+        return models.encode(np.stack([frames[-1 - (CONTEXT - 1 - i) * step] for i in range(CONTEXT)]))[None]
+
+    def engine_cost(seqs):                                     # head B on the engine's frames, mean over the steps
+        per_step, lat, where, seen = np.full((len(seqs), cfg['steps']), np.inf), [], [], {}
+        for i, seq in enumerate(seqs):
+            key = seq.tobytes()
+            if key in seen:
+                continue
+            seen[key] = i
+            env.restore()
+            for s, (turn, move) in enumerate(seq):
+                env.game.make_action(macro_buttons(turn, move), MACRO_TICS)
+                if env.finished():
+                    break
+                lat.append(env.frame()); where.append((i, s))
+        if lat:
+            for (i, s), v in zip(where, models.cost('B', models.encode(np.stack(lat)), goal)):
+                per_step[i, s] = v
+        for i, seq in enumerate(seqs):
+            per_step[i] = per_step[seen[seq.tobytes()]]
+        return per_step.mean(1)
+
+    def step_tics(b, n):
+        alive = True
+        for _ in range(n):
+            alive = track.step(b)
+            if not alive:
+                break
+            frames.append(env.frame())
+        return alive
+
+    alive, plans, t0 = True, 0, time.time()
+    while alive:
+        sub = goal
+        if engine:
+            env.save()
+            plan, _ = top.plan(engine_cost)
+            env.restore()
+            for s in range(cfg['k']):
+                env.game.make_action(macro_buttons(*plan[s]), MACRO_TICS)
+                if env.finished():
+                    break
+            if not env.finished():
+                sub = models.encode(env.frame()[None])
+            env.restore()
+            alive = step_tics(IDLE, 2)                         # the two idle tics every restore costs, counted
+        else:
+            z0 = context(cfg['chunk'])
+            z0_np = z0.cpu().numpy().astype(np.float32)
+            plan, _ = top.plan(lambda seqs: cfg['graph'].predict({'z': z0_np, 'actions': table[seqs[..., 0], seqs[..., 1]], 'goal': goal_np})['cost'].mean(1))
+            with torch.no_grad():                              # the top model's own prediction k macro steps along its plan
+                z = z0.cpu()
+                for s in range(cfg['k']):
+                    for _ in range(MACRO_TICS // cfg['chunk']):
+                        z = torch.cat([z[:, 1:], cfg['module'].predictor(z, torch.from_numpy(table[plan[s][0], plan[s][1]])[None]).unsqueeze(1)], 1)
+                sub = z[:, -1]
+        plans += 1
+        sub_np = sub.cpu().numpy().astype(np.float32)
+        for _ in range(MACRO_TICS // (j3.EXECUTE * j3.CHUNK)):
+            if not alive:
+                break
+            z = context(j3.CHUNK).cpu().numpy().astype(np.float32)
+            p = low.plan(lambda seqs: cfg['low'].predict({'z': z, 'actions': j3.ACTION_TABLE[seqs], 'goal': sub_np})['cost'])
+            for prim in p[:j3.EXECUTE]:
+                alive = alive and step_tics(j3.buttons(prim), j3.CHUNK)
+        frames = frames[-(fill + 1):]
+    return {**track.result(), 'plans': plans, 'seconds': round(time.time() - t0, 1)}
+
+
 def subset(pairs, per_source):
     count, keep = {}, []
     for p in pairs:
@@ -233,10 +320,17 @@ def ceiling(a):
     cfg = {'cost': a.cost, 'read': a.read, 'steps': a.steps, 'samples': a.samples, 'iterations': a.iterations}
     pairs = subset(json.loads((ROOT / 'results/j3_pairs_deva.json').read_text()), a.per_source)[:a.limit]
     models = Batch(Models('oracle_latent', head=True)) if a.cost != 'pose' else None
-    runner, kind = (run_model, 'model') if a.cmd == 'model' else (run_ceiling, 'ceiling')
+    runner, kind = {'model': (run_model, 'model'), 'handoff': (run_handoff, 'handoff')}.get(a.cmd, (run_ceiling, 'ceiling'))
     out_path = ROOT / f'results/j5_{kind}_{a.tag}.json'
     rows = json.loads(out_path.read_text())['episodes'] if a.resume and out_path.exists() else []
     saved = dict(cfg)
+    if a.cmd == 'handoff':
+        from jepa import j3
+        cfg.update(top=a.top, k=a.k, low=j3.Models('B').rollout)
+        saved.update(top=a.top, k=a.k)
+        if a.top != 'engine':
+            cfg['module'], cfg['graph'], cfg['chunk'] = macro_rollout(a.steps, a.samples, ROOT / 'ext/runs' / a.top)
+            saved['chunk'] = cfg['chunk']
     if a.cmd == 'model':
         assert a.cost == 'B', 'the exported graph carries head B'
         _, cfg['graph'], cfg['chunk'] = macro_rollout(a.steps, a.samples, a.run)
@@ -286,13 +380,17 @@ def gate(kind='ceiling', name='j5_gate1', only=None):
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest='cmd', required=True)
-    for cmd in ('ceiling', 'model'):
+    for cmd in ('ceiling', 'model', 'handoff'):
         c = sub.add_parser(cmd)
         add_args(c)
-    sub.add_parser('gate1'); sub.add_parser('gate2'); sub.add_parser('gate3')
+    sub.add_parser('gate1'); sub.add_parser('gate2'); sub.add_parser('gate3'); sub.add_parser('handoffs'); sub.add_parser('top2')
     a = p.parse_args()
-    if a.cmd in ('ceiling', 'model'):
+    if a.cmd in ('ceiling', 'model', 'handoff'):
         ceiling(a)
+    elif a.cmd == 'handoffs':
+        gate('handoff', 'j7_handoff')
+    elif a.cmd == 'top2':
+        gate('model', 'j7_top2', 'top2')
     else:
         gate() if a.cmd == 'gate1' else gate('model', 'j5_gate2', 'pred2') if a.cmd == 'gate2' else gate('model', 'j5_gate3', 'top1')
 
@@ -308,6 +406,8 @@ def add_args(c):
     c.add_argument('--tag', required=True)
     c.add_argument('--resume', action='store_true')
     c.add_argument('--run', type=Path, default=RUN, help='model: the predictor run (default pred2)')
+    c.add_argument('--top', default='engine', help='handoff: engine, or the name of a predictor run under ext/runs')
+    c.add_argument('--k', type=int, default=2, help='handoff: the subgoal is this many macro steps along the top plan')
 
 
 if __name__ == '__main__':

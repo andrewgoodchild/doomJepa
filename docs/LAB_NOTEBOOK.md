@@ -599,3 +599,183 @@ Newest last. Anything changed after seeing a result is logged here as such.
     with a memory in place of a model.
   - **Encoders:** V-JEPA 2.1 ViT-B was no better as a cost, raw or under a trained head; much better at place
     recall. DINOv3 was not tested (gated files).
+- **J6 registered (the author asked for a pose-probe cost as a closing measurement) and J7 registered (the author:
+  "Open the project and queue up some exploration").** Branch `j6-pose-probe`.
+  - **J3's identical 0.330 for arms A and B is a coincidence:** each succeeded on 99 of 300 pairs, 54 in
+    common, 45 unique to each; final positions differ on 295 of 300 episodes.
+  - **Encoder fidelity not checked:** loading Meta's DINOv2 code through `torch.hub` was denied by the session's
+    permission rules. `jepa/fidelity.py` is written and not run.
+  - **Pose probe trained (`results/j6_probe.json`), before any J6 run:** on part a the median position error
+    is 112 units and the angle error 8 degrees; 0.33 of frames are within 64 units and 30 degrees (replay
+    sources 0.31 to 0.61, random-action sources 0.08 to 0.22). It is weak; the runs go ahead as registered.
+  - **Smoke tests, results discarded:** the hand-off runner on one pair with the engine and with `top1` as the
+    top level; six training steps with the inverse-dynamics loss.
+  - **Published since J5 was designed:** H-JEPA (arXiv 2610.06805, October 2026) and HWM (arXiv 2604.03208)
+    report gains from hierarchies whose top level hands subgoal latents to the level below, on AntMaze, PushT
+    and robot arms. J5 did not build that hand-off; E1 and E3 do.
+- **J6 read (11:35, `results/j6_summary.json`), 120 pairs:**
+  - **Probe cost on the engine's rollouts: 0.200.** That is at most 0.50, so by the registered line the frozen
+    features, as read by this probe, are the limit. It is below the latent cost on the same rollouts (0.400;
+    difference −0.200, interval −0.292 to −0.108) and far below the true pose cost (0.892).
+  - **Probe cost on `pred2`'s predictions: 0.158,** below arm A (0.325; difference −0.167, interval −0.267 to
+    −0.067) and arm B (0.300). No line was set for this run.
+  - **Not gated:** both probe runs pass within the success radius at some point more often than the latent
+    cost does (0.525 and 0.542 against 0.450) and do not hold it.
+  - **What the reading does not cover:** one probe design, trained on these recordings. A pose error of 112
+    units at the median says the probe is the weak part; it does not show that no reader of these latents
+    could do better.
+- **J7 E1 read (14:10, `results/j7_handoff.json`), 60 development pairs:**
+  - **Hand-off with the engine as the top level: 0.150 at k = 2 (32 tics) and 0.317 at k = 4 (64 tics).** Both
+    are at most 0.35, so by the registered line the hand-off loses the gain. The same engine plan executed
+    directly scored 0.583 (gate 1); arm A on these pairs is 0.300 and arm D 0.433.
+  - **Hand-off with `top1` as the top level, k = 2 (part of E3): 0.050,** the same as `top1` at gate 3.
+  - **Reading:** the low-level planner does not reliably reach a subgoal latent even when the subgoal is a
+    true frame 32 tics away, and a nearer subgoal is worse than a farther one.
+  - **`top2` (E2) is still training:** step 8,000 of 12,000 at 460 minutes; part-a error 0.74 to 0.78 against
+    0.81 to 0.90 with shuffled actions, a wider gap than `top1`'s.
+- **Permission to fetch the public repos (the author, evening):** "I give you permission to fetch these repos and
+  Dino v2". Cloned at depth 1 into `ext/cache/repos/` on Scratch, nothing installed: `stable-worldmodel`
+  21446f1, `le-wm` 8edfeb3, `H-JEPA` 97054ec, `jepa-wms` 13cf1d9, `eb_jepa` 966e61e, `dinov2` 7764ea0, and the
+  `pyjepa` 0.3.0 wheel. Only DINOv2's model code has been run.
+- **Encoder fidelity checked (`results/j6_fidelity.json`), 32 frames a source, same weights file, on the CPU:**
+  - **With Meta's position-embedding offset set to 0, the two models agree exactly** (largest absolute
+    difference 0.0 on all six sources).
+  - **At Meta's default offset of 0.1 they differ a little:** mean absolute difference 0.10 against a mean
+    token magnitude of 1.8, mean cosine 0.998, and a few tokens as low as 0.68.
+  - **Reading:** the port in `jepa/model.py` is the same network. The one difference is that it resizes the
+    position embedding to the 12×16 grid without Meta's 0.1 offset, so the project's latents are DINOv2's
+    with a slightly different position embedding, not the reference output token for token. Nothing was
+    re-encoded and no result changes.
+- **J8 registered and started (the author: "Install the dependencies and get on with t1 to t5").**
+  - **Code review before registration:** three read-only passes over the six codebases. What differs from this
+    project: LeWM and H-JEPA train the encoder (one 192-number latent a frame, SIGReg against collapse);
+    H-JEPA's upper levels plan in their own latent space with learned latent actions and a gradient planner
+    on continuous actions; EB-JEPA's ablation loses almost everything without its inverse-dynamics loss
+    (97 % to 1 % on Two Rooms); LeWM and jepa-wms search with 300 samples and 30 iterations; all count success
+    as "ever within range". None reports a first-person result.
+  - **Environment:** Python 3.11 venv at `ext/venv_hjepa` (uv, caches on Scratch) with H-JEPA's core and
+    training dependencies, without `decord` and the `env` extra. Working copy of H-JEPA 97054ec at
+    `ext/runs/j8/H-JEPA`; its diff and the three Doom configs are in `docs/j8/`.
+  - **Changes to H-JEPA's code, all for the Mac or the image shape:** a non-square image size is passed as a
+    list; position-embedding interpolation is skipped for the non-square model; one logging metric made
+    contiguous for MPS; forked data workers; the inverse-dynamics loss can target the raw joined action
+    (T3). `accelerator: mps`, `precision: 32-true`.
+  - **Predictor size:** H-JEPA's bundled LeWM configs use a smaller predictor (depth 4, 8 heads) than LeWM's
+    own release (depth 6, 16 heads, MLP 2048). The registration says "as published", so the Doom config uses
+    LeWM's own. 17.9 million parameters.
+  - **Data:** `jepa/j8_data.py` wrote 856,600 training frames in 682 episodes (32 GB) and 47,900 part-a frames
+    to `ext/runs/j8/home/`.
+  - **T1 smoke (one pair, discarded):** 118 s an episode on `pred2`, a median of 736 distinct sequences rolled
+    a plan out of the 9,600 sampled.
+  - **T2 and T3 budget, fixed before training:** a 300-step measurement gave 0.74 steps a second with the GPU
+    shared (6,612 steps an epoch at batch 128). Budget: **6 epochs each** (39,672 steps; H-JEPA's own sim
+    configs use 5 to 10), about 15 hours each at that rate. The two run side by side.
+  - **Memory incident (21:15), my doing:** swap rose from 18 GB to 53 GB within four minutes of starting T2
+    and T3 side by side. Each used about 20 GB (float32, 192 patches a frame, batch of 512 frames), beside the
+    J7 predictor `top2` at 50 GB. I stopped both J8 runs at about step 100; nothing of theirs is kept. They
+    now run one after the other, starting when `top2` finishes (`ext/runs/j8/chain.sh`). The 6-epoch budget is
+    unchanged.
+
+## 2026-11-19
+
+- **J7 queue finished (23:19 on the 18th). E2 and E3 read; both miss.**
+  - **`top2` (inverse-dynamics weight 1.0), 12,000 steps, 656 minutes:** part-a error 0.72 to 0.78 against 0.80
+    to 0.93 with shuffled actions, a wider gap than `top1`'s. The inverse-dynamics loss fell to 0.0004, so the
+    predicted frame carries the action in a form the reader can pick out; that did not make the prediction
+    more accurate for the true action.
+  - **Action diagnostic (`results/j7_action_check.json`):** the true macro action ranks first on 0.067 of
+    starts for `top2`, against 0.100 for `top1` and 0.117 for `pred2` (chance 0.024). No better.
+  - **E2, `top2` as the model for the 128-tic plan (`results/j7_top2.json`): 0.050.** The line was 0.30; the
+    top-level question stays closed.
+  - **E3, hand-off with `top2`, k = 2 (`results/j7_handoff.json`): 0.050,** as with `top1`. Neither learned
+    hand-off beats arm A (0.300), so no arm H is frozen and J5's registered test is not run.
+  - **J7 as a whole:** the subgoal hand-off loses the long horizon's gain even with a perfect top level
+    (0.150 and 0.317 against 0.583), and an inverse-dynamics loss on this repo's 16-tic predictor does not
+    make it usable for planning.
+- **J8 T1, the two `pred2` arms read (`results/j8_t1.json`), 60 development pairs:**
+  - **Latent cost at the last step, 320 × 30: 0.417** against arm A's 0.300 on the same pairs; difference
+    +0.117, interval −0.017 to +0.250. The interval includes zero, so by the registered reading this is not
+    shown to be under-searching, though it leans that way. A median of 811 distinct sequences a plan.
+  - **Mean of the latent cost over the four steps, 320 × 30: 0.067** (difference −0.233, interval −0.367 to
+    −0.100). Summing the cost over steps, as EB-JEPA and jepa-wms can, is clearly worse here: the agent passes
+    the goal about as often (ever within 0.383) and does not stop there.
+  - **Engine arm:** the smoke episode took 714 s, under the 15-minute limit, so it runs with 30 iterations as
+    registered (started 03:05, about 12 hours).
+- **T2 training started 03:01** after an idle gap; T3 follows it.
+
+### J8 T1 engine arm read (2026-11-19, 18:30)
+
+- **Result:** the real engine's rollouts with the last-step latent cost at 320 samples × 30 iterations reach
+  0.333 on the 60 pairs (ever within 0.383), against 0.367 for the 64 × 3 search on the same pairs. Difference
+  −0.033, interval −0.133 to +0.067. Median 855 distinct sequences a plan. The run took 47,591 s.
+- **Reading (as registered):** the interval is not above zero, so the engine ceiling of J3 was not set by
+  under-searching. With `pred2` the larger search leaned positive (0.417 against 0.300, interval −0.017 to +0.250)
+  and did not clear zero either. T1 reads: the search budget is not the limit.
+- **T2 training finished** at 12:16 (6 epochs, exit 0, no traceback). T3 is at epoch 5 of 6. T2's frames are
+  being embedded now for the registered measure.
+
+### J8 T2 read: LeWM trained end to end on Doom, as a cost (2026-11-19, 19:20)
+
+- **Embedding:** two false starts of `jepa/j8_embed.py` (a relative path through the `ext` symlink, then the
+  H-JEPA folder missing from the import path). It now runs with an absolute script path and `PYTHONPATH=..:.`.
+- **Result (`results/j8_encoders.json`, part a, never trained on):**
+
+| Encoder | Agreement | Near | Far | Spearman | Place recall |
+|---|---|---|---|---|---|
+| LeWM ViT-tiny, 192 numbers, 6 epochs on MAP01–03 | 0.760 | 0.772 | 0.651 | 0.576 | 0.319 |
+| DINOv2 ViT-S/14, frozen, 48 × 384 (J5's check) | 0.700 | 0.728 | 0.564 | 0.479 | 0.216 |
+
+- **Reading (as registered):** the line was far-band agreement ≥ 0.65, standardised. 0.651 meets it, by 0.001.
+  The far band is above DINOv2's on five of the six sources (0.61 to 0.71 against 0.44 to 0.61; MAP02 replay is
+  level). So T4 runs for T2.
+- **Caution:** a pass by 0.001 on about 1,800 far triplets is inside the noise of the line itself. The solid part
+  is the gap to DINOv2 (+0.087 far, +0.060 overall), from one vector of 192 numbers against 18,432.
+
+### J8 T4 planner built and smoke-tested (2026-11-19, 19:55)
+
+- **Export (`jepa/j8_export.py`):** the trained LeWM's encoder and a 4-step rollout are traced to TorchScript so
+  this repo's planner can load them without H-JEPA's packages. Traced and loaded copies agree exactly. They run
+  on the CPU: the traced graph failed on the GPU ("Placeholder storage has not been allocated on MPS device").
+- **Check on part a (512 one-step predictions, T2):** error 0.0262 with the true action, 0.0301 with a shuffled
+  action, 0.0282 copying the last latent, against a latent variance of 0.956. The predictor uses the action, but
+  one 4-tic step moves the latent very little, so the spread a planner sees over actions is small.
+- **Planner (`jepa.j8 lewm`):** `j3.Cem` (64 × 3) or `BigCem` (320 × 30) over the 13 primitives, 4 steps, 2
+  executed; context of 3 frames 4 tics apart with the 2 action chunks executed between them; cost is the mean
+  squared difference of the last predicted latent to the goal's.
+- **Smoke test:** two development pairs with the small search, to check that it runs: 177 ms a plan, 8 s an
+  episode. Neither ended at the goal. No reading is taken from two episodes.
+- **Waiting for T3** before the T4 run, because the registration uses the better of T2 and T3 by far-band agreement.
+
+### J8 T3 read: LeWM with an inverse-dynamics loss (2026-11-19, 22:00)
+
+- **Training:** finished 21:34 (6 epochs, exit 0, no traceback).
+- **Result (`results/j8_encoders.json`, part a):** agreement 0.717, near 0.753, far 0.588, Spearman 0.493, place
+  recall 0.300. The far band misses the 0.65 line; it is above DINOv2's 0.564 and below T2's 0.651.
+- **Action use (`check.json`, 512 one-step predictions):** error 0.058 with the true action, 0.141 shuffled,
+  0.100 copying the last latent. T2's were 0.0262, 0.0301 and 0.0282. The inverse-dynamics loss made the latent
+  carry the action strongly and made it a somewhat worse cost.
+- **T4 as registered:** runs on T2 (the better far band), with the 64 × 3 and 320 × 30 searches.
+- **Added after seeing these numbers, logged as such:** the same two T4 runs on T3, as an unregistered arm with
+  no line. Reason: T3 is the only model in this project whose prediction clearly depends on the action, which
+  is what the planner needs, and each run costs minutes.
+
+### J8 T4 read, and J8 ends (2026-11-20, 00:10)
+
+| Model, search (60 development pairs) | At goal | Ever within | Minus arm A (interval) |
+|---|---|---|---|
+| T2 LeWM, 64 × 3 | 0.033 | 0.150 | −0.267 (−0.383 to −0.167) |
+| T2 LeWM, 320 × 30 | 0.033 | 0.167 | −0.267 (−0.383 to −0.150) |
+| T3 LeWM + inverse dynamics, 64 × 3 (unregistered) | 0.083 | 0.233 | −0.217 (−0.333 to −0.100) |
+| T3 LeWM + inverse dynamics, 320 × 30 (unregistered) | 0.067 | 0.217 | −0.233 (−0.350 to −0.117) |
+| Arm A | 0.300 | 0.400 | |
+
+- **Reading (as registered):** T4's line was success above arm A with the interval above zero. Both searches
+  on T2 are far below arm A with intervals wholly under zero. T4 misses, so T5 (the published hierarchy) does
+  not run, and J8 ends.
+- **What it says:** T2's latent orders frames by distance better than DINOv2's (far band 0.651 against 0.564),
+  and plans much worse. A single 192-number latent moves about 3 % of its variance in a 4-tic step, and the
+  predictor's use of the action is a tenth of that, so the planner's choice among sequences is close to noise.
+  T3 uses the action strongly and is still far below arm A. A larger search changed nothing for either.
+- **Limits:** one seed and six epochs of each model; the LeWM planner wiring is mine (context of 3 frames 4 tics
+  apart, this repo's discrete CEM) and was checked only by the one-step test and the traced-copy test; LeWM's
+  own gradient or continuous-action solver was not used, as registered.

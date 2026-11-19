@@ -1,0 +1,101 @@
+{
+ "what": "this repo's DINOv2 ViT-S/14 against Meta's code, same weights, 32 frames a source",
+ "sources": {
+  "MAP01_random": {
+   "offset_0.1": {
+    "max_abs_difference": 7.9054,
+    "mean_abs_difference": 0.09968,
+    "reference_mean_abs": 1.8139,
+    "min_cosine": 0.70112,
+    "mean_cosine": 0.99794
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.8123,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  },
+  "MAP01_replay": {
+   "offset_0.1": {
+    "max_abs_difference": 4.21939,
+    "mean_abs_difference": 0.09657,
+    "reference_mean_abs": 1.8506,
+    "min_cosine": 0.8533,
+    "mean_cosine": 0.99811
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.8492,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  },
+  "MAP02_random": {
+   "offset_0.1": {
+    "max_abs_difference": 5.87983,
+    "mean_abs_difference": 0.10338,
+    "reference_mean_abs": 1.8024,
+    "min_cosine": 0.87789,
+    "mean_cosine": 0.99778
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.7999,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  },
+  "MAP02_replay": {
+   "offset_0.1": {
+    "max_abs_difference": 5.85663,
+    "mean_abs_difference": 0.09987,
+    "reference_mean_abs": 1.8285,
+    "min_cosine": 0.8306,
+    "mean_cosine": 0.99792
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.8272,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  },
+  "MAP03_random": {
+   "offset_0.1": {
+    "max_abs_difference": 10.8619,
+    "mean_abs_difference": 0.1041,
+    "reference_mean_abs": 1.8181,
+    "min_cosine": 0.68165,
+    "mean_cosine": 0.99778
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.816,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  },
+  "MAP03_replay": {
+   "offset_0.1": {
+    "max_abs_difference": 8.21799,
+    "mean_abs_difference": 0.10144,
+    "reference_mean_abs": 1.8283,
+    "min_cosine": 0.73935,
+    "mean_cosine": 0.99782
+   },
+   "offset_0.0": {
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0,
+    "reference_mean_abs": 1.8264,
+    "min_cosine": 1.0,
+    "mean_cosine": 1.0
+   }
+  }
+ }
+}

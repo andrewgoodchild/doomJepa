@@ -119,6 +119,7 @@ def main():
     p.add_argument('--float32', action='store_true', help='no half precision (pred1 overflowed float16)')
     p.add_argument('--chunk', type=int, default=CHUNK, help='tics a step (J5 top predictor: 16)')
     p.add_argument('--roll', type=int, default=ROLL, help='steps rolled in training')
+    p.add_argument('--idm', type=float, default=0.0, help='weight of an inverse-dynamics loss on the predictions (J7)')
     p.add_argument('--stop-at', type=int, default=None, help='end early at this step, keeping the schedule of --steps')
     a = p.parse_args()
     CHUNK, ROLL = a.chunk, a.roll
@@ -132,11 +133,17 @@ def main():
     del sample
     eval_z, eval_a = fixed_set(sources, 'a', 3000, 1)
     model = Predictor(TOKENS, 384, CONTEXT, CHUNK).to(DEVICE)
-    opt = torch.optim.AdamW(model.parameters(), a.lr, weight_decay=0.05)
+    idm = None
+    if a.idm:                                       # reads (the frame before, the predicted frame) -> the step's mean action
+        from jepa.stage1 import AttnHead
+        idm = AttnHead()
+        idm.out = torch.nn.Sequential(torch.nn.LayerNorm(128), torch.nn.Linear(128, 8))
+        idm = idm.to(DEVICE)
+    opt = torch.optim.AdamW(list(model.parameters()) + (list(idm.parameters()) if idm else []), a.lr, weight_decay=0.05)
     batches = Batches(sources, a.batch, a.seed + 100)
     print(f'predictor {n_params(model) / 1e6:.1f}M, {sum(len(p) for p in batches.pools)} training windows, '
           f'{len(eval_z)} part-a windows', flush=True)
-    curve, t0, running, skipped = [], time.time(), [], 0
+    curve, t0, running, skipped, idm_running = [], time.time(), [], 0, []
     for step in range(a.steps + 1):
         lr = a.lr * min(1, (step + 1) / a.warmup) * (0.5 * (1 + math.cos(math.pi * step / a.steps)) * 0.95 + 0.05)
         for g in opt.param_groups:
@@ -146,10 +153,19 @@ def main():
         with torch.autocast(DEVICE, dtype=torch.float16, enabled=not a.float32):   # 0.66 s a step against 0.93 in float32
             pred = rollout(model, zn, torch.from_numpy(act).to(DEVICE))
         loss = ((pred.float() - zn[:, CONTEXT:]) ** 2).mean()
+        if idm is not None:
+            act_t = torch.from_numpy(act).to(DEVICE)
+            before = torch.cat([zn[:, CONTEXT - 1:CONTEXT], pred[:, :-1].float()], 1)
+            guess = idm(before.flatten(0, 1), pred.float().flatten(0, 1))
+            idm_loss = ((guess - act_t.reshape(-1, CHUNK, 8).mean(1)) ** 2).mean()
+            idm_running.append(idm_loss.item())
+            loss_total = loss + a.idm * idm_loss
+        else:
+            loss_total = loss
         if not torch.isfinite(loss):
             skipped += 1
             continue
-        opt.zero_grad(); loss.backward()
+        opt.zero_grad(); loss_total.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         running.append(loss.item())
@@ -158,11 +174,13 @@ def main():
             model.eval()
             row = {'step': step, 'train_loss': round(float(np.mean(running or [float('nan')])), 4), 'skipped': skipped, 'minutes': round((time.time() - t0) / 60, 1),
                    **evaluate(model, eval_z, eval_a, mean, std)}
+            if idm is not None:
+                row['idm_loss'] = round(float(np.mean(idm_running or [float('nan')])), 4); idm_running = []
             model.train(); running = []
             curve.append(row)
             print(json.dumps(row), flush=True)
             torch.save({'model': model.state_dict(), 'mean': mean.cpu(), 'std': std.cpu(), 'step': step,
-                        'config': {'tokens': TOKENS, 'context': CONTEXT, 'chunk': CHUNK, 'roll': ROLL, 'float32': a.float32}}, a.out / 'model_last.pt')
+                        'config': {'tokens': TOKENS, 'context': CONTEXT, 'chunk': CHUNK, 'roll': ROLL, 'float32': a.float32, 'idm': a.idm}}, a.out / 'model_last.pt')
             (a.out / 'curve.json').write_text(json.dumps(curve, indent=1))
             if last:
                 break

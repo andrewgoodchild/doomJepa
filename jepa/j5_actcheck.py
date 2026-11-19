@@ -10,7 +10,9 @@ from jepa.train import CONTEXT, TOKENS
 ROOT = j5.ROOT
 batch = j5.Batch(Models('oracle_latent', head=True))
 preds = {}
-for name, run in (('pred2', RUN), ('top1', ROOT / 'ext/runs/top1')):
+for name, run in (('pred2', RUN), ('top1', ROOT / 'ext/runs/top1'), ('top2', ROOT / 'ext/runs/top2')):
+    if not (run / 'model_last.pt').exists():
+        continue
     ck = torch.load(run / 'model_last.pt', map_location='cpu', weights_only=True)
     p = Predictor(TOKENS, 384, CONTEXT, ck['config']['chunk']); p.load_state_dict(ck['model'])
     preds[name] = (p.eval().to('mps'), ck['config']['chunk'])
@@ -52,4 +54,4 @@ for name, r in rows.items():
                  'best_has_true_move': round(np.mean([x['move_right'] for x in r]), 3), 'error_true_action': round(np.mean([x['err_true'] for x in r]), 3),
                  'error_spread_over_actions': round(np.mean([x['err_spread'] for x in r]), 3), 'error_copy_last': round(np.mean([x['copy'] for x in r]), 3)}
     print(name, out[name])
-(ROOT / 'results/j5_action_check.json').write_text(json.dumps({'what': 'J5 diagnostic after gate 3: one random macro action executed in the engine for 16 tics from 60 development starts; rank of the true action among 42 by the error of the predicted latent to the true next latent (chance: top1 0.024, turn 0.143, move 0.167)', **out}, indent=1))
+(ROOT / f'results/{"j7" if "top2" in preds else "j5"}_action_check.json').write_text(json.dumps({'what': 'Action diagnostic (J5, after gate 3; J7 with top2): one random macro action executed in the engine for 16 tics from 60 development starts; rank of the true action among 42 by the error of the predicted latent to the true next latent (chance: top1 0.024, turn 0.143, move 0.167)', **out}, indent=1))

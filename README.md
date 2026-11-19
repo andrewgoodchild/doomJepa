@@ -5,9 +5,9 @@ mostly negative:** the planner reaches a goal image on about 0.30 of attempts ag
 only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
 only 0.40, while a cost on the true position reaches 0.89. The limit is the cost, not the world model.
 
-The project is closed. It was reopened once to try a two-level planner over a longer horizon (J5), which ended
-at its development gates. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
-as misses. The full account is `docs/WRITEUP.md`.
+The main line of work is finished. A two-level planner over a longer horizon (J5) ended at its development
+gates. Three follow-ups (J6 to J8, below) tested the remaining explanations and did not change the result.
+Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
 ## What JEPA is
 
@@ -103,7 +103,24 @@ level. J5 tested the top level directly, planning 128 tics ahead in 16-tic steps
 - **A newer encoder did not help the cost:** V-JEPA 2.1 ViT-B matched DINOv2 as a planning cost and was much
   better at recognising a place (0.54 against 0.22 recall).
 
-J5 ended by its stop rule before any test run. A top level that hands subgoals to the low level was not built.
+**The common cause is the same as in the main result:** the latent cost cannot tell the planner which way a goal
+lies unless it is nearly in view, and stacking levels does not fix that.
+
+J5 ended by its stop rule before any test run.
+
+### The follow-ups (J6 to J8)
+
+| Question | Reading |
+|---|---|
+| Can a trained probe read pose from the frozen features and serve as the cost? (J6) | No: 0.200 on the real engine's rollouts, under plain latent distance (0.400) |
+| Does a top level that hands subgoal images to the short planner help? (J7) | No: 0.317 at best with a perfect top level, against 0.583 planning directly and 0.300 for the short planner |
+| Does an inverse-dynamics loss make the top predictor use its actions? (J7) | No: 0.050 at goal |
+| Is the planner under-searching? (J8, 320 samples × 30 iterations) | No: 0.333 against 0.367 with the real engine as the model |
+| Is an encoder trained on Doom a better cost than frozen DINOv2? (J8, LeWM through H-JEPA's code) | On recorded frames, yes: far-band agreement 0.651 against 0.564 |
+| Does planning with that trained model beat the first planner? (J8) | No: 0.033 against 0.300, and 0.083 with an inverse-dynamics loss |
+
+The hand-off fails for the same reason as everything else: the short planner cannot reach a subgoal image any
+better than it reaches a goal image.
 
 ### Why the published results did not carry over to Doom
 
@@ -111,7 +128,7 @@ J5 ended by its stop rule before any test run. A top level that hands subgoals t
   latent distance to a goal image points the right way. In a first-person corridor it does not, which is what the
   oracle arm above measured.
 - **The planning claims are ahead of the evidence.** Of the three public codebases read for this project
-  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`; read only, none run), none handled a goal
+  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`; LeWM was later trained and run here, J8), none handled a goal
   beyond the planning horizon in a first-person view.
 - **Hierarchy is the proposed answer, and it is mostly still a proposal.** LeCun's architecture has JEPAs
   planning at several time scales, plus a cost module. The published work has mostly built the bottom level.
@@ -139,6 +156,7 @@ the subject of a separate follow-on project.
 | `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan and the pass lines, written before the runs |
 | `docs/LAB_NOTEBOOK.md` | what happened, in order, including the mistakes |
 | `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
+| `docs/j8/` | the changes and configs used to train LeWM on Doom through H-JEPA's code |
 | `results/` | the JSON behind every number |
 
 ## Reproducing it
@@ -150,7 +168,9 @@ the subject of a separate follow-on project.
   project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
 - **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
   into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
-  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Its output was not compared against Meta's own code.
+  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Against Meta's own code it agrees exactly when Meta's
+  position-embedding offset is set to 0, and to a mean cosine of 0.998 at Meta's default of 0.1
+  (`results/j6_fidelity.json`).
 - **Order of the scripts:** `jepa/encode.py`, `jepa/train.py`, `jepa/j1.py`, `jepa/j2.py`, `jepa/costhead.py`,
   `jepa/j3.py`, then `jepa/memory.py`, `jepa/arrive.py` and `jepa/j4.py`. Each file's docstring gives its command.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.

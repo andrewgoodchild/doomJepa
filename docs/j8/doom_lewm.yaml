@@ -1,0 +1,6 @@
+# doomJepa J8 T2: flat LeWM (published predictor: depth 6, 16 heads, mlp 2048; SIGReg 0.09).
+defaults:
+- base/doom
+- _self_
+output_model_name: doom_lewm
+num_levels: 1

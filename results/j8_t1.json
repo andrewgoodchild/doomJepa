@@ -1,0 +1,52 @@
+{
+ "what": "J8 T1 (docs/PREREG.md): the 320-sample search beside the 64 x 3 search on the same pairs",
+ "runs": {
+  "model_last": {
+   "episodes": 60,
+   "success": 0.417,
+   "ever_within": 0.45,
+   "small_search_success": 0.3,
+   "small_search_ever_within": 0.4,
+   "distinct_sequences_median": 811.25
+  },
+  "model_mean": {
+   "episodes": 60,
+   "success": 0.067,
+   "ever_within": 0.383,
+   "small_search_success": 0.3,
+   "small_search_ever_within": 0.4,
+   "distinct_sequences_median": 936.75
+  },
+  "engine_last": {
+   "episodes": 60,
+   "success": 0.333,
+   "ever_within": 0.383,
+   "small_search_success": 0.367,
+   "small_search_ever_within": 0.4,
+   "distinct_sequences_median": 854.5
+  }
+ },
+ "paired": {
+  "model_last minus small search": {
+   "difference": 0.117,
+   "interval": [
+    -0.017,
+    0.25
+   ]
+  },
+  "model_mean minus small search": {
+   "difference": -0.233,
+   "interval": [
+    -0.367,
+    -0.1
+   ]
+  },
+  "engine_last minus small search": {
+   "difference": -0.033,
+   "interval": [
+    -0.133,
+    0.067
+   ]
+  }
+ }
+}

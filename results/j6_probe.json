@@ -1,0 +1,55 @@
+{
+ "what": "J6 pose probe on part a (docs/PREREG.md): absolute pose from one frame's latents",
+ "final_loss": 0.0118,
+ "mean": {
+  "position_median": 111.65,
+  "position_p90": 397.9,
+  "angle_median": 8.367,
+  "within_64_and_30": 0.327,
+  "within_128_and_30": 0.597
+ },
+ "sources": {
+  "MAP01_random": {
+   "position_median": 117.1,
+   "position_p90": 436.2,
+   "angle_median": 10.4,
+   "within_64_and_30": 0.224,
+   "within_128_and_30": 0.484
+  },
+  "MAP01_replay": {
+   "position_median": 61.6,
+   "position_p90": 149.6,
+   "angle_median": 4.5,
+   "within_64_and_30": 0.521,
+   "within_128_and_30": 0.85
+  },
+  "MAP02_random": {
+   "position_median": 127.6,
+   "position_p90": 421.8,
+   "angle_median": 10.9,
+   "within_64_and_30": 0.216,
+   "within_128_and_30": 0.461
+  },
+  "MAP02_replay": {
+   "position_median": 52.0,
+   "position_p90": 133.0,
+   "angle_median": 3.5,
+   "within_64_and_30": 0.614,
+   "within_128_and_30": 0.887
+  },
+  "MAP03_random": {
+   "position_median": 219.4,
+   "position_p90": 1015.8,
+   "angle_median": 16.3,
+   "within_64_and_30": 0.08,
+   "within_128_and_30": 0.234
+  },
+  "MAP03_replay": {
+   "position_median": 92.2,
+   "position_p90": 231.0,
+   "angle_median": 4.6,
+   "within_64_and_30": 0.306,
+   "within_128_and_30": 0.667
+  }
+ }
+}
