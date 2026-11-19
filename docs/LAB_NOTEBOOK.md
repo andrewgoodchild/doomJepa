@@ -713,3 +713,20 @@ Newest last. Anything changed after seeing a result is logged here as such.
   and did not clear zero either. T1 reads: the search budget is not the limit.
 - **T2 training finished** at 12:16 (6 epochs, exit 0, no traceback). T3 is at epoch 5 of 6. T2's frames are
   being embedded now for the registered measure.
+
+### J8 T2 read: LeWM trained end to end on Doom, as a cost (2026-11-19, 19:20)
+
+- **Embedding:** two false starts of `jepa/j8_embed.py` (a relative path through the `ext` symlink, then the
+  H-JEPA folder missing from the import path). It now runs with an absolute script path and `PYTHONPATH=..:.`.
+- **Result (`results/j8_encoders.json`, part a, never trained on):**
+
+| Encoder | Agreement | Near | Far | Spearman | Place recall |
+|---|---|---|---|---|---|
+| LeWM ViT-tiny, 192 numbers, 6 epochs on MAP01–03 | 0.760 | 0.772 | 0.651 | 0.576 | 0.319 |
+| DINOv2 ViT-S/14, frozen, 48 × 384 (J5's check) | 0.700 | 0.728 | 0.564 | 0.479 | 0.216 |
+
+- **Reading (as registered):** the line was far-band agreement ≥ 0.65, standardised. 0.651 meets it, by 0.001.
+  The far band is above DINOv2's on five of the six sources (0.61 to 0.71 against 0.44 to 0.61; MAP02 replay is
+  level). So T4 runs for T2.
+- **Caution:** a pass by 0.001 on about 1,800 far triplets is inside the noise of the line itself. The solid part
+  is the gap to DINOv2 (+0.087 far, +0.060 overall), from one vector of 192 numbers against 18,432.

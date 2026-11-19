@@ -1,0 +1,129 @@
+{
+ "doom_lewm": {
+  "cost": {
+   "MAP01_random": {
+    "raw": {
+     "agreement": 0.748,
+     "agreement_near": 0.779,
+     "agreement_far": 0.668,
+     "far_triplets": 301,
+     "spearman": 0.593
+    },
+    "standardised": {
+     "agreement": 0.749,
+     "agreement_near": 0.779,
+     "agreement_far": 0.671,
+     "far_triplets": 301,
+     "spearman": 0.596
+    }
+   },
+   "MAP01_replay": {
+    "raw": {
+     "agreement": 0.823,
+     "agreement_near": 0.814,
+     "agreement_far": 0.696,
+     "far_triplets": 398,
+     "spearman": 0.758
+    },
+    "standardised": {
+     "agreement": 0.825,
+     "agreement_near": 0.811,
+     "agreement_far": 0.709,
+     "far_triplets": 398,
+     "spearman": 0.757
+    }
+   },
+   "MAP02_random": {
+    "raw": {
+     "agreement": 0.749,
+     "agreement_near": 0.763,
+     "agreement_far": 0.63,
+     "far_triplets": 262,
+     "spearman": 0.507
+    },
+    "standardised": {
+     "agreement": 0.756,
+     "agreement_near": 0.767,
+     "agreement_far": 0.637,
+     "far_triplets": 262,
+     "spearman": 0.506
+    }
+   },
+   "MAP02_replay": {
+    "raw": {
+     "agreement": 0.774,
+     "agreement_near": 0.82,
+     "agreement_far": 0.59,
+     "far_triplets": 290,
+     "spearman": 0.632
+    },
+    "standardised": {
+     "agreement": 0.78,
+     "agreement_near": 0.823,
+     "agreement_far": 0.61,
+     "far_triplets": 290,
+     "spearman": 0.646
+    }
+   },
+   "MAP03_random": {
+    "raw": {
+     "agreement": 0.69,
+     "agreement_near": 0.698,
+     "agreement_far": 0.636,
+     "far_triplets": 206,
+     "spearman": 0.306
+    },
+    "standardised": {
+     "agreement": 0.689,
+     "agreement_near": 0.698,
+     "agreement_far": 0.636,
+     "far_triplets": 206,
+     "spearman": 0.31
+    }
+   },
+   "MAP03_replay": {
+    "raw": {
+     "agreement": 0.762,
+     "agreement_near": 0.764,
+     "agreement_far": 0.647,
+     "far_triplets": 323,
+     "spearman": 0.643
+    },
+    "standardised": {
+     "agreement": 0.761,
+     "agreement_near": 0.756,
+     "agreement_far": 0.644,
+     "far_triplets": 323,
+     "spearman": 0.641
+    }
+   }
+  },
+  "place": {
+   "MAP01": {
+    "queries_with_a_match": 445,
+    "recall": 0.312
+   },
+   "MAP02": {
+    "queries_with_a_match": 454,
+    "recall": 0.333
+   },
+   "MAP03": {
+    "queries_with_a_match": 442,
+    "recall": 0.312
+   }
+  },
+  "mean_raw": {
+   "agreement": 0.758,
+   "agreement_near": 0.773,
+   "agreement_far": 0.644,
+   "spearman": 0.573
+  },
+  "mean_standardised": {
+   "agreement": 0.76,
+   "agreement_near": 0.772,
+   "agreement_far": 0.651,
+   "spearman": 0.576
+  },
+  "mean_place_recall": 0.319
+ }
+}
