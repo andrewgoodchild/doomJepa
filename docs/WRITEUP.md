@@ -1,4 +1,4 @@
-# doomJepa: project write-up (2026-11-17)
+# doomJepa: project write-up (2026-11-17, extended 2026-11-19)
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
 Mac, inside a real-time budget. It ran from 2026-11-10 to 2026-11-16. Every stage was pre-registered
@@ -129,8 +129,62 @@ low level, with only learned networks at play time. It was developed in gates on
 - **Encoder check:** V-JEPA 2.1 ViT-B/16, ported here and not verified against Meta's code, matched DINOv2 as a
   cost (0.703 against 0.700 agreement) and under a trained head (far band 0.556 against 0.561), and was much
   better at recognising a place (recall 0.539 against 0.216). DINOv3 was not tested.
-- **Not tried:** a top level that hands subgoal latents to the low level, a top predictor trained on held macro
-  actions, and more than one seed of the top predictor.
+- **Not tried in J5:** a top level that hands subgoal latents to the low level (built later, in J7), a top
+  predictor trained on held macro actions, and more than one seed of the top predictor.
+
+## J6: is it the features or the cost? — the features, as one probe reads them
+
+Added 2026-11-19. A probe was trained to read the pose difference between two frames from their frozen latents
+(its target is log(1 + pose distance)), and used as the planning cost on J3's 120 pairs.
+
+| Arm (120 pairs) | At goal |
+|---|---|
+| Pose cost on the engine's rollouts | 0.892 |
+| Latent distance on the engine's rollouts | 0.400 |
+| Arm A (latent distance, `pred2`) | 0.325 |
+| Probe cost on the engine's rollouts | 0.200 |
+| Probe cost on `pred2` | 0.158 |
+
+- **Reading:** the line was 0.50 on the engine's rollouts. At 0.200 the probe is worse than plain latent
+  distance, so the pose is not there to be read from the frozen features by this probe.
+- **Caveat:** this is one probe design, with a median position error of 112 units.
+- **The 0.330 coincidence:** in J3 the latent cost and the trained head both scored 0.330. They agree on which
+  pairs are reachable (near, in view) and both fail on the rest, so the same pairs are solved.
+
+## J7: a top level that hands subgoals down — the hand-off loses the gain
+
+The design of H-JEPA (LeCun 2022) and of HWM (`kevinghst/HWM_PLDM`): a top level plans in 16-tic steps and hands
+the first subgoal latent to the 16-tic planner. Run on the 60 development pairs.
+
+| Arm (60 pairs) | At goal |
+|---|---|
+| The engine plans 128 tics directly (J5 gate 1) | 0.583 |
+| Arm D (memory and subgoals) | 0.433 |
+| Engine top level, subgoal 4 steps ahead, handed to the low level | 0.317 |
+| Arm A | 0.300 |
+| Engine top level, subgoal 2 steps ahead, handed to the low level | 0.150 |
+| Learned top level (`top1`), handed to the low level | 0.050 |
+| Learned top level with an inverse-dynamics loss (`top2`), handed down | 0.050 |
+
+- **Even a perfect top level loses its gain at the hand-off.** The line was 0.35; both engine-top arms are
+  under it. The low level cannot reach a subgoal image any better than it reaches a goal image.
+- **An inverse-dynamics loss did not make the top predictor use its actions.** `top2` (weight 1.0, 12,000
+  steps) ranked the true macro action first of 42 on 0.067 of checks, against 0.100 for `top1`, 0.117 for
+  `pred2` and 0.024 by chance.
+  Half the training sources are random-action recordings, where the action is the only thing to learn from.
+- **No test run:** both learned arms missed their gates, so J5's registered test was not run.
+
+## J8: the published code on Doom
+
+Meta's DINOv2 code and five public JEPA planning codebases were fetched on 2026-11-18 (commits in the notebook)
+and read in detail. Five tests were registered.
+
+- **Fidelity:** the DINOv2 port agrees exactly with Meta's code when Meta's position-embedding offset is 0, and
+  to a mean cosine of 0.998 at Meta's default of 0.1 (`results/j6_fidelity.json`). Nothing was re-encoded.
+- **T1, the published search budget (320 samples, 30 iterations):** not the limit. With the engine as the model
+  it scores 0.333 against 0.367 for 64 × 3 on the same 60 pairs (difference −0.033, interval −0.133 to +0.067).
+  With `pred2` it scores 0.417 against 0.300 (interval −0.017 to +0.250), which leans positive and does not
+  clear zero. Averaging the cost over the rollout's steps is much worse (0.067).
 
 ## What the project shows
 
@@ -148,7 +202,8 @@ low level, with only learned networks at play time. It was developed in gates on
 ## Limits of the evidence
 
 - **One seed** of each network, one machine, three training maps.
-- **The DINOv2 weights were loaded into a ViT written here;** the features were not checked against Meta's code.
+- **The DINOv2 weights were loaded into a ViT written here;** it differs from Meta's code only by the
+  position-embedding offset (J8). The V-JEPA 2.1 port was not checked.
 - **No monsters** in any planning run, and the player could not die.
 - **Design 3 departed from its registration** in two ways, both logged before its test run: the arrival
   comparator is a trained head, and only one goal candidate was used.

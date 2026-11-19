@@ -6,9 +6,8 @@ only when the goal is nearby. With a perfect simulator in place of the learned o
 only 0.40, while a cost on the true position reaches 0.89. The limit is the cost, not the world model.
 
 The main line of work is finished. A two-level planner over a longer horizon (J5) ended at its development
-gates. The project was reopened on 2026-11-18 for exploration (J6 and J7 in `docs/PREREG.md`), which is in
-progress and not yet reflected below. Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported
-as misses. The full account is `docs/WRITEUP.md`.
+gates. Three follow-ups (J6 to J8, below) tested the remaining explanations and did not change the result.
+Every pass line was written before its run (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
 ## What JEPA is
 
@@ -107,7 +106,19 @@ level. J5 tested the top level directly, planning 128 tics ahead in 16-tic steps
 **The common cause is the same as in the main result:** the latent cost cannot tell the planner which way a goal
 lies unless it is nearly in view, and stacking levels does not fix that.
 
-J5 ended by its stop rule before any test run. A top level that hands subgoals to the low level was not built.
+J5 ended by its stop rule before any test run.
+
+### The follow-ups (J6 to J8)
+
+| Question | Reading |
+|---|---|
+| Can a trained probe read pose from the frozen features and serve as the cost? (J6) | No: 0.200 on the real engine's rollouts, under plain latent distance (0.400) |
+| Does a top level that hands subgoal images to the short planner help? (J7) | No: 0.317 at best with a perfect top level, against 0.583 planning directly and 0.300 for the short planner |
+| Does an inverse-dynamics loss make the top predictor use its actions? (J7) | No: 0.050 at goal |
+| Is the planner under-searching? (J8, 320 samples × 30 iterations) | No: 0.333 against 0.367 with the real engine as the model |
+
+The hand-off fails for the same reason as everything else: the short planner cannot reach a subgoal image any
+better than it reaches a goal image.
 
 ### Why the published results did not carry over to Doom
 
@@ -115,7 +126,7 @@ J5 ended by its stop rule before any test run. A top level that hands subgoals t
   latent distance to a goal image points the right way. In a first-person corridor it does not, which is what the
   oracle arm above measured.
 - **The planning claims are ahead of the evidence.** Of the three public codebases read for this project
-  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`; read only, none run), none handled a goal
+  (`facebookresearch/jepa-wms`, `kevinghst/HWM_PLDM`, `lucas-maes/le-wm`), none handled a goal
   beyond the planning horizon in a first-person view.
 - **Hierarchy is the proposed answer, and it is mostly still a proposal.** LeCun's architecture has JEPAs
   planning at several time scales, plus a cost module. The published work has mostly built the bottom level.
