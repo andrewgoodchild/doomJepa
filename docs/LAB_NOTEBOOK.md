@@ -779,3 +779,19 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Limits:** one seed and six epochs of each model; the LeWM planner wiring is mine (context of 3 frames 4 tics
   apart, this repo's discrete CEM) and was checked only by the one-step test and the traced-copy test; LeWM's
   own gradient or continuous-action solver was not used, as registered.
+
+## 2026-11-20: J9, the project reopened for the published H-JEPA planner
+
+- **Decision:** asked whether H-JEPA had been pushed as far as it would go, the assistant answered no: T5 was
+  never run, the solver was this repo's, and each model had one small training run. The author chose to reopen
+  the project and run it. This overrides J8's stop rule. Branch `j9-hjepa`.
+- **Before this:** an adversarial review for publication was done on `main` (commits 96ad6a2 and c71b2c6).
+  Publication waits for J9.
+- **Scratch:** J8's training file was deleted in the clean-up on 2026-11-20 and is being rebuilt with
+  `jepa/j8_data.py`.
+- **Read before registering (code only, nothing run):** H-JEPA's `hierarchical_solver.py`, the bundled
+  `GradientSolver` and `WorldModelPolicy`, and the four-room training and evaluation configs. Their flat
+  planner looks 23 action blocks ahead and optimises continuous actions by gradient; J8's T4 looked 4 blocks
+  ahead with a discrete search. Their flat LeWM trains for 10 epochs on 1 million transitions, so J8's six
+  epochs on 857,000 frames was not far from the published budget.
+- **J9 registered** in `docs/PREREG.md` before any J9 training or planning.

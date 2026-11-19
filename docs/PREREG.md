@@ -670,3 +670,75 @@ discrete actions and the line are written here as a dated amendment before T5 is
 
 **Not tested.** jepa-wms (the setup this project already has, frozen DINOv2 with a predictor; T1 takes its
 search settings), EB-JEPA as a framework (it supports one environment; T3 takes its loss), pyjepa.
+
+## J9: the published H-JEPA planner on Doom (written 2026-11-20, before any J9 model is trained or planner run)
+
+**Status of this entry.** J8's stop rule ended the stage at T4, so T5 (the published hierarchy) was not run.
+The author then asked whether H-JEPA had been pushed as far as it would go; it had not, and the author chose
+to reopen the project and run it. This overrides J8's stop rule and is logged as such. The assistant's
+estimate before the run is a low chance (about one in five) of beating arm A. The design and lines below are
+the assistant's.
+
+**Seen before writing.** Everything above, including J8's T4: flat LeWM planned with this repo's discrete
+search over 16 tics scored 0.033 (T2) and 0.083 (T3) on the 60 development pairs. H-JEPA's code at commit
+97054ec has been read: its planners use a gradient solver on continuous actions over a long horizon (23
+action blocks for the flat four-room planner), which J8 did not do.
+
+**What J9 asks.** Whether the published method, run as close to its own code and settings as Doom allows,
+reaches goal images in Doom better than this project's first planner (arm A, 0.300 on the 60 pairs).
+
+**Fixed for every J9 run.**
+- **Code:** H-JEPA's own `JEPA`, `GradientSolver` and `HierarchicalSolver` classes, imported from the working
+  copy at `ext/runs/j8/H-JEPA` (the J8 changes plus whatever the Mac needs, kept as a diff in `docs/j9/`).
+  The solver runs on the Mac's GPU or CPU in place of CUDA.
+- **Episode:** this repo's (`j3.Env`, `j3.Track`): 350 tics, no monsters, success is within 64 units and 30
+  degrees at the last tic. "Ever within" is reported beside it.
+- **Settings taken from H-JEPA's four-room configs,** the nearest of its tasks to navigation from images:
+  planning context of one frame, 2 action blocks executed between solver calls, a decreasing horizon that ends
+  at the episode's end, AdamW, 90 gradient steps with its early stopping.
+  - **Flat:** horizon 22 blocks (88 tics; theirs is 23 blocks), 200 samples, learning rate 0.1, cost on the
+    last 2 predicted latents.
+  - **Two levels:** level 2 horizon 12 with 800 samples and learning rate 0.1; level 1 horizon 2 with 100
+    samples and learning rate 0.08, cost on the last 2; one subgoal; `horizon_one_goal_cost_space: upper`.
+- **Doom's actions.** The solver optimises standardised action blocks of 4 tics × 8 channels, as the models
+  were trained. For each tic the plan is un-standardised and executed as: forward, backward, left, right and
+  use pressed when their channel is above 0.5; the turn is the turn channel × 10 degrees, clipped to the
+  range in the recordings; attack and weapon are never pressed, as in every planning run of this project.
+- **Pairs.** The 60 development pairs of J8 for the registered runs. Tuning uses 30 other pairs (the 11th to
+  15th pair of each source in `results/j3_pairs_deva.json`), which no registered J9 run reads.
+
+**Models.**
+- **Flat:** the two J8 checkpoints as they are (`doom_lewm`, `doom_lewm_idm`). No retraining.
+- **Two levels (`doom_hjepa_l2`):** H-JEPA's `fourroom_hjepa_l2` settings on the Doom base config: level 2
+  with stride 2, window 1, a latent-MLP encoder to 192 numbers, a latent action of 4 numbers, a predictor of
+  depth 4, SIGReg 0.18, learning rate 1e-5; level 1 as `doom_lewm`; trained end to end for 7 epochs (H-JEPA's
+  base setting), one seed.
+- **Reserve:** at most two more training runs in J9, each stated in a dated note here before it starts (for
+  example the HWM baseline, or the inverse-dynamics loss at level 1).
+
+**Tuning allowed, and bounded.** "As far as it will go" is taken to permit tuning, on the 30 tuning pairs
+only. At most 10 planner settings may be tried for the flat planner and 10 for the two-level planner (horizon,
+samples, gradient steps, learning rate, cost window, the action rule above, `action_clip_sigma`). Each trial
+and its score is logged. The settings are then frozen in a dated note here before the 60-pair run. If no
+tuning is done, the settings above stand.
+
+**Registered runs, once each, on the 60 pairs.**
+1. Flat `doom_lewm` with the frozen flat settings.
+2. Flat `doom_lewm_idm` with the same settings.
+3. `doom_hjepa_l2` with the frozen two-level settings.
+4. `doom_hjepa_l2`'s level 1 planned flat with the frozen flat settings (the fair flat comparison for run 3).
+
+**Lines.**
+- **Main line:** run 3 above arm A (0.300) with the paired bootstrap interval above zero: "the published
+  hierarchy beats this project's planner". At or above 0.300 without that: "matches". Below: "does not".
+- **Does the hierarchy help:** run 3 minus run 4, interval above zero.
+- **Was J8's flat result the search:** runs 1 and 2 against J8's T4 numbers (0.033 and 0.083) and against arm A.
+- **Confirmation:** if the main line is met, run 3 is repeated once on J3's 300 test pairs against arm A's
+  0.330, and that number is the one reported.
+
+**Stop rule.** J9 ends when the four runs (and the confirmation, if earned) are read. Nothing further is
+tuned or trained after the 60-pair runs are seen.
+
+**What a miss will and will not mean.** It will mean that H-JEPA's code and four-room settings, with one
+seed, a week's budget on one Mac and a rule for Doom's buttons that its authors did not design, did not beat
+arm A on this task. It will not show that the method cannot work in a first-person game.
