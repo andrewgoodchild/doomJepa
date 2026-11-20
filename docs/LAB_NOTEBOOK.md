@@ -827,3 +827,20 @@ Newest last. Anything changed after seeing a result is logged here as such.
   (`results/j9_tune_flat1.json`).
 - **Flat tuning trial 2 of 10 (logged before it runs).** The four-room settings unchanged (samples 200, steps 90),
   same model and pairs, to see what the cut in trial 1 cost.
+
+## 2026-11-21 (early hours): J9, the two-level training's memory failure found and fixed
+
+- **Corrections to the 22:00 note.** The memory cap did not fix it: the run died out of GPU memory at step 2,850
+  (23:04), and so did four more attempts, each about 800 steps after its process started. Three guesses were wrong
+  and are withdrawn: cached GPU buffers (releasing them every 4 steps changed nothing), the varying number of frames
+  encoded a step (encoding all 7 every step died at the same point), and my pause of the job.
+- **The cause.** A census of GPU tensors showed whole input batches staying alive: 2 copies at step 300, 8 at 700,
+  18 at 760. They sit in reference cycles, which only Python's cycle collector frees, and its full sweeps become
+  rarer as the process ages. The flat models, trained through the same code, did not show it.
+- **The fix.** `hjepa_forward` now calls `gc.collect()` every 20 training steps when the model has more than one
+  level. H-JEPA's encoding path is as published. Resumed from step 2,000 at 02:22: live GPU memory 0.38 GB at 500,
+  1,000 and 1,500 steps, about 0.9 steps a second. The launcher keeps the memory cap (0.75 / 0.6) so a recurrence
+  fails fast instead of swapping. The working copy's full diff from commit 97054ec is `docs/j9/hjepa_mac.diff`.
+- **Cost.** About 21 hours of training time lost; the only checkpoint until tonight was step 2,000. Each restart
+  resumed mid-epoch from that checkpoint, with a dataloader that does not resume its order, so the first epoch has
+  seen some batches more than once.

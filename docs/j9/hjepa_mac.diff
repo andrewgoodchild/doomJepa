@@ -1,0 +1,76 @@
+diff --git a/h_jepa/hjepa_utils.py b/h_jepa/hjepa_utils.py
+index a9996a6..3e6ff59 100644
+--- a/h_jepa/hjepa_utils.py
++++ b/h_jepa/hjepa_utils.py
+@@ -55,6 +55,13 @@ def _pred_component(pred, output, level, component):
+ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+     """Encode HJEPA inputs, predict next states, and compute per-level losses."""
+     normalize_batch(batch)
++    if self.model.num_levels > 1:                                # doomJepa J9: whole batches survive in reference cycles that Python's
++        hjepa_forward.calls = getattr(hjepa_forward, "calls", 0) + 1   # collector reaches ever more rarely; on MPS that fills memory by ~800 steps
++        if hjepa_forward.calls % 20 == 0:
++            import gc
++            gc.collect()
++            if hjepa_forward.calls % 500 == 0 and torch.backends.mps.is_available():
++                print(f"MPSMEM call {hjepa_forward.calls} live {torch.mps.current_allocated_memory() / 2**30:.2f} GB driver {torch.mps.driver_allocated_memory() / 2**30:.2f} GB", flush=True)
+ 
+     output = self.model.encode_hierarchical(batch)
+ 
+@@ -91,7 +98,7 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+ 
+         with torch.no_grad():
+             output[f"mse_loss{level_suffix}"] = F.mse_loss(pred_emb, tgt_emb)
+-            output[f"l1_loss{level_suffix}"] = F.smooth_l1_loss(pred_emb, tgt_emb)
++            output[f"l1_loss{level_suffix}"] = F.smooth_l1_loss(pred_emb.contiguous(), tgt_emb.contiguous())  # doomJepa J8: MPS needs contiguous inputs here
+             output[f"dim_mean_loss{level_suffix}"] = tgt_emb.mean()
+             output[f"dim_std_loss{level_suffix}"] = tgt_emb.std()
+             output[f"dim_min_loss{level_suffix}"] = tgt_emb.min()
+@@ -160,7 +167,9 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+ 
+         idm_coeff = float(level_cfg.get("idm_coeff", 0.0))
+         if idm_coeff > 0:
+-            idm_loss = jepa.idm_loss_fn(emb, act_emb)
++            # doomJepa J8 T3: idm.target == "raw" regresses the standardised joined action, not its embedding
++            idm_target = batch[f"action_level{level}"] if level_cfg.idm.get("target", "embed") == "raw" else act_emb
++            idm_loss = jepa.idm_loss_fn(emb, idm_target)
+             output[f"idm_loss{level_suffix}"] = idm_loss
+             level_loss = level_loss + idm_coeff * idm_loss
+ 
+@@ -328,7 +337,7 @@ def create_world_model(cfg):
+                 InverseDynamicsModel(
+                     state_dim=embed_dim,
+                     hidden_dim=int(level_cfg.idm.hidden_dim),
+-                    action_dim=int(level_cfg.predictor.action_dim),
++                    action_dim=int(level_cfg.idm.get("action_dim", level_cfg.predictor.get("action_dim", 0))),
+                 )
+             )
+ 
+diff --git a/h_jepa/models/encoders/hf_vit.py b/h_jepa/models/encoders/hf_vit.py
+index b3f157b..f83e936 100644
+--- a/h_jepa/models/encoders/hf_vit.py
++++ b/h_jepa/models/encoders/hf_vit.py
+@@ -25,7 +25,8 @@ def create_hf_vit(
+ 
+     config_params = dict(VIT_SIZE_CONFIGS[size])
+     config_params["intermediate_size"] = config_params["hidden_size"] * 4
+-    config_params["image_size"] = image_size
++    # doomJepa J8: a non-square size arrives as an OmegaConf list
++    config_params["image_size"] = image_size if isinstance(image_size, int) else [int(v) for v in image_size]
+     config_params["patch_size"] = patch_size
+     config_params.update(kwargs)
+ 
+diff --git a/h_jepa/models/jepa.py b/h_jepa/models/jepa.py
+index c3b039f..32aa89d 100644
+--- a/h_jepa/models/jepa.py
++++ b/h_jepa/models/jepa.py
+@@ -11,7 +11,9 @@ def detach_clone(v):
+ 
+ def _run_encoder(encoder, x):
+     if x.ndim >= 4:
+-        return encoder(x, interpolate_pos_encoding=True)
++        # doomJepa J8: HF's interpolation assumes a square grid; a non-square model is built at its own size
++        square = isinstance(getattr(encoder.config, "image_size", 0), int)
++        return encoder(x, interpolate_pos_encoding=square)
+     return encoder(x)
+ 
+ 
