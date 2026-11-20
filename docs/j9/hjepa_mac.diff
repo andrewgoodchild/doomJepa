@@ -1,3 +1,7 @@
+Changes to github.com/kevinghst/H-JEPA at commit 97054ec, as its working copy stands for doomJepa's J9 (J8's changes plus
+a periodic garbage collection in hjepa_forward). The unchanged and removed lines are H-JEPA's code (MIT licence, see
+docs/j8/LICENSE-H-JEPA).
+
 diff --git a/h_jepa/hjepa_utils.py b/h_jepa/hjepa_utils.py
 index a9996a6..3e6ff59 100644
 --- a/h_jepa/hjepa_utils.py
