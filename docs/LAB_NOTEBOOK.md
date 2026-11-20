@@ -867,3 +867,26 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Flat tuning trials 7 and 8 of 10 (logged before they run, one after the other, four processes).** Trial 7:
   horizon 4 blocks (16 tics, the horizon of this repo's own planner). Trial 8: button threshold 0.3 instead of 0.5,
   so a button the plan half-presses is pressed. Everything else as trial 1.
+- **Flat tuning trials 7 and 8, read (07:15).** Trial 7 (horizon 4): success 0.067, ever within 0.300. Trial 8
+  (button threshold 0.3): success 0.067, ever within 0.333.
+
+## 2026-11-21 07:20: J9, flat planner settings frozen (before any run on the 60 development pairs)
+
+Eight of the ten allowed flat tuning trials were run, all with `doom_lewm_idm` on the 30 tuning pairs:
+
+| Trial | Change from the four-room settings | Success | Ever within |
+|---|---|---|---|
+| 1 | samples 50, steps 30 | 0.100 | 0.333 |
+| 2 | none (samples 200, steps 90) | 0.067 | 0.333 |
+| 3 | trial 1 + horizon 8 | 0.067 | 0.400 |
+| 4 | trial 1 + learning rate 0.3 | 0.033 | 0.333 |
+| 5 | trial 1 + action clip 2 sigma | 0.000 | 0.267 |
+| 6 | trial 1 + cost on the last state only | 0.033 | 0.233 |
+| 7 | trial 1 + horizon 4 | 0.067 | 0.300 |
+| 8 | trial 1 + button threshold 0.3 | 0.067 | 0.333 |
+
+No trial stands out from the others (0 to 3 successes in 30), so the choice is by the highest count and, among
+near-equals, the settings closest to the published ones at an affordable cost: **trial 1** (horizon 22, samples 50,
+steps 30, learning rate 0.1, cost on the last 2 states, no action clip, threshold 0.5). The two unused trials are
+given up. Registered runs 1 (`doom_lewm`) and 2 (`doom_lewm_idm`) and the flat arm of run 4 use these settings.
+Runs 1 and 2 start now, four CPU processes each, one after the other.
