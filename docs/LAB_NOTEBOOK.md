@@ -851,3 +851,12 @@ Newest last. Anything changed after seeing a result is logged here as such.
   came within range at some point but only a tenth ended there. Trial 3: horizon 8 blocks (32 tics) instead of 22,
   for a nearer-sighted plan. Trial 4: learning rate 0.3 instead of 0.1, since 30 steps at 0.1 may move the plan
   little. Everything else as trial 1.
+- **Flat tuning trials 3 and 4, read (05:00).** Trial 3 (horizon 8): success 0.067, ever within 0.400. Trial 4
+  (learning rate 0.3): success 0.033, ever within 0.333. Four trials span 1 to 3 successes in 30, which is within
+  noise of each other (`results/j9_tune_flat3.json`, `results/j9_tune_flat4.json`).
+- **Two-level planner smoke test (not a reading).** `HierarchicalSolver` ran a whole episode on the epoch-1
+  checkpoint of `doom_hjepa_l2` at the first attempt, 179 s on four CPU threads at reduced sample counts. The
+  result file was deleted. Two-level tuning waits for the 7-epoch model.
+- **Flat tuning trials 5 and 6 of 10 (logged before they run, side by side).** Trial 5: `action_clip_sigma` 2, so
+  the optimiser cannot push actions more than two standard deviations from the recordings' mean (unset until now).
+  Trial 6: cost on the last predicted state only (`cost_last_n` 1). Everything else as trial 1.
