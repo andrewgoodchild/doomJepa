@@ -795,3 +795,24 @@ Newest last. Anything changed after seeing a result is logged here as such.
   ahead with a discrete search. Their flat LeWM trains for 10 epochs on 1 million transitions, so J8's six
   epochs on 857,000 frames was not far from the published budget.
 - **J9 registered** in `docs/PREREG.md` before any J9 training or planning.
+
+## 2026-11-20 (evening): J9, the planner's speed, a restart, and tuning trial 1 logged before it runs
+
+- **Smoke episodes (not readings).** H-JEPA's flat `GradientSolver` runs on Doom through `jepa/j9.py`. At the
+  four-room settings (200 samples, 90 gradient steps, horizon 22) one solver call took 19–22 s beside training,
+  about 17 minutes an episode. Two trial episodes both failed; their files were deleted.
+- **Where the time goes.** A profile shows the cost is the rollout itself: 22 sequential predictor calls and the
+  backward pass through them, about 0.3 s a gradient step at 50 samples and 1.2 s at 200 on one CPU thread. The
+  GPU is no faster for this size of model (43–53 s for 90 steps with training paused).
+- **Training was lost twice.** The first `doom_hjepa_l2` run slowed from 0.6 to about 0.03 steps a second during
+  the day (cause not found) and was killed at step 3,150 of epoch 1 when the Mac restarted at 20:19. Resumed from
+  the step-2,000 checkpoint at 20:28, it ran at 1 step a second until I paused it with SIGSTOP to time the planner
+  alone; after SIGCONT it hung in a copy to the GPU. Killed and resumed again from step 2,000 at 21:11. Planner
+  tests on the GPU beside training also cut training to 0.25 steps a second. From here the planner stays on the CPU
+  while training runs, and the training job is never paused.
+- **How the runs are made affordable (decided before any reading).** Episodes run as six single-thread CPU
+  processes, each taking every sixth pair (`--shard`), merged afterwards. This changes speed, not the planner.
+  Sample and step counts are planner settings and fall under the registered tuning allowance.
+- **Flat tuning trial 1 of 10 (logged before it runs).** Model `doom_lewm_idm` (chosen for tuning because its
+  latent responds more to the action; the frozen settings then apply to both flat models), the 30 tuning pairs,
+  samples 50, steps 30, everything else at the four-room values.
