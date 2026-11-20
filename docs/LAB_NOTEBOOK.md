@@ -844,3 +844,10 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Cost.** About 21 hours of training time lost; the only checkpoint until tonight was step 2,000. Each restart
   resumed mid-epoch from that checkpoint, with a dataloader that does not resume its order, so the first epoch has
   seen some batches more than once.
+- **Flat tuning trial 2, read (04:06).** The four-room settings: success 0.067 (2 of 30), ever within 0.333, median
+  69 s a solver call beside training (`results/j9_tune_flat2.json`). No better than trial 1's 0.100 at a seventh of
+  the cost, so later trials keep samples 50 and steps 30.
+- **Flat tuning trials 3 and 4 of 10 (logged before they run, run side by side).** In trial 1 a third of episodes
+  came within range at some point but only a tenth ended there. Trial 3: horizon 8 blocks (32 tics) instead of 22,
+  for a nearer-sighted plan. Trial 4: learning rate 0.3 instead of 0.1, since 30 steps at 0.1 may move the plan
+  little. Everything else as trial 1.
