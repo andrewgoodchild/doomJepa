@@ -860,3 +860,10 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Flat tuning trials 5 and 6 of 10 (logged before they run, side by side).** Trial 5: `action_clip_sigma` 2, so
   the optimiser cannot push actions more than two standard deviations from the recordings' mean (unset until now).
   Trial 6: cost on the last predicted state only (`cost_last_n` 1). Everything else as trial 1.
+- **Flat tuning trials 5 and 6, read (06:03).** Trial 5 (action clip at 2 sigma): success 0.000, ever within 0.267.
+  Trial 6 (cost on the last state only): success 0.033, ever within 0.233. Trial 1 (0.100) remains the best of six.
+- **Cost to training.** With twelve planner processes beside it, training fell to about 0.16 steps a second
+  (700 steps in 73 minutes). From here at most four planner processes run beside training.
+- **Flat tuning trials 7 and 8 of 10 (logged before they run, one after the other, four processes).** Trial 7:
+  horizon 4 blocks (16 tics, the horizon of this repo's own planner). Trial 8: button threshold 0.3 instead of 0.5,
+  so a button the plan half-presses is pressed. Everything else as trial 1.
