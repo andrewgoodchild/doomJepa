@@ -816,3 +816,14 @@ Newest last. Anything changed after seeing a result is logged here as such.
 - **Flat tuning trial 1 of 10 (logged before it runs).** Model `doom_lewm_idm` (chosen for tuning because its
   latent responds more to the action; the frozen settings then apply to both flat models), the 30 tuning pairs,
   samples 50, steps 30, everything else at the four-room values.
+- **The training slowdown explained (22:00).** The two-level training fills memory with GPU buffers: 56 GB of
+  footprint after about 900 steps, 53 GB of it graphics memory, then swap, which is the fall from 0.6 to 0.03 steps
+  a second seen all day (so the hang at 21:05 was probably the same thing and not my pause). The flat models never
+  showed it; the likely difference is that the two-level model encodes a different number of frames each step.
+  `train9.sh` now sets `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.75` and `PYTORCH_MPS_LOW_WATERMARK_RATIO=0.6` (0.35
+  was too low: out of memory in the first minute). Resumed from step 2,000 at 22:09: footprint steady at 32 GB,
+  about 0.85 steps a second. No change to H-JEPA's code or the model's settings.
+- **Flat tuning trial 1, read.** Success 0.100 (3 of 30), ever within 0.333, median 8.7 s a solver call
+  (`results/j9_tune_flat1.json`).
+- **Flat tuning trial 2 of 10 (logged before it runs).** The four-room settings unchanged (samples 200, steps 90),
+  same model and pairs, to see what the cut in trial 1 cost.
