@@ -202,13 +202,46 @@ and read in detail. Five tests were registered.
 - **T4, planning with the trained model:** a miss. On the 60 pairs T2 reaches 0.033 with either search and T3
   0.083 and 0.067 (an arm added after T3's reading), against 0.300 for arm A. All four intervals are wholly
   under zero.
-- **T5, the published two-level hierarchy:** not run, by the stop rule.
+- **T5, the published two-level hierarchy:** not run in J8, by the stop rule (J9 runs it).
 - **Reading:** a better score on the triplet measure did not make a better planner. LeWM's single latent moves
   little in a 4-tic step, so the differences between action sequences are small beside the model's error.
 - **Limits of T2 to T4:** one seed and six epochs; T2's predictor barely beat copying the last latent (0.0262
   against 0.0282); the planner is this repo's discrete search, not LeWM's own solver, and its wiring was
   checked only by a one-step test and a traced-copy test; the comparison with arm A changes the encoder, the
   predictor and the context together. It is a small-budget port, not a test of the LeWM or H-JEPA papers.
+
+## J9: the published H-JEPA planners on Doom — all four runs far below the first planner
+
+J8 planned its trained LeWM with this repo's discrete search and never ran the published two-level planner. J9
+reopened the project, at the author's decision and over J8's stop rule, to run H-JEPA's own code end to end:
+its `GradientSolver` (flat) and `HierarchicalSolver` (two levels), on J8's two LeWM models and on a two-level
+model trained for 7 epochs with the four-room configuration (`docs/j9/doom_hjepa_l2.yaml`). The episode, the
+success rule and the 60 development pairs are J3's. Settings were tuned on 30 other pairs, within a registered
+allowance of 10 trials a planner, and frozen in dated notes before each run on the 60 pairs.
+
+| Registered run | Success | Ever within | Minus arm A (0.300), 95 % interval |
+|---|---|---|---|
+| 1. Flat planner, LeWM | 0.083 | 0.233 | −0.217 (−0.350 to −0.100) |
+| 2. Flat planner, LeWM with inverse dynamics | 0.017 | 0.200 | −0.283 (−0.400 to −0.183) |
+| 3. Two-level planner, two-level model | 0.067 | 0.133 | −0.233 (−0.367 to −0.117) |
+| 4. Level 1 of the two-level model, planned flat | 0.050 | 0.100 | −0.250 (−0.383 to −0.133) |
+
+- **Main line (run 3 above 0.300): missed.** Every interval against arm A is wholly under zero. No confirmation
+  on the 300 test pairs was run, as registered.
+- **Does the hierarchy help (run 3 minus run 4): not shown.** +0.017, interval −0.050 to +0.084.
+- **Tuning moved nothing.** Eight flat trials scored 0 to 3 successes in 30 and seven two-level trials 0 to 2
+  (horizon, sample and step counts, learning rate, action clip, cost on the last state, button threshold). The
+  published four-room settings scored 0.067 flat and 0.033 two-level on the tuning pairs.
+- **Reading:** the result of J8's T4 was not an artefact of the search. With the published gradient planners,
+  flat or hierarchical, a LeWM-style model trained on these recordings reaches goal images in Doom far less often
+  than the frozen-DINOv2 planner, and about as often as it passes near them by chance (ever within 0.10 to 0.23).
+- **Limits:** one seed a model and a small training budget (6 or 7 epochs of 857 thousand frames); the frozen
+  settings use 50 samples and 30 gradient steps where the four-room ones use 200 to 800 and 90, chosen for cost
+  after the published values did no better on the tuning pairs; buttons are thresholded from a continuous plan,
+  a mapping the four-room task does not need; the two-level model's first epoch repeated some batches after
+  restarts; the training step carries one change to H-JEPA's code, a periodic garbage collection
+  (`docs/j9/hjepa_mac.diff`). It is still a port to one machine and one game, not a test of the paper's claims
+  on its own tasks.
 
 ## What the project shows
 

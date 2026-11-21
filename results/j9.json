@@ -1,0 +1,102 @@
+{
+ "what": "J9 (docs/PREREG.md): H-JEPA's planners on the 60 development pairs, beside arm A",
+ "runs": {
+  "reg_flat_lewm": {
+   "episodes": 60,
+   "success": 0.083,
+   "ever_within": 0.233
+  },
+  "reg_flat_lewm_idm": {
+   "episodes": 60,
+   "success": 0.017,
+   "ever_within": 0.2
+  },
+  "reg_l1flat": {
+   "episodes": 60,
+   "success": 0.05,
+   "ever_within": 0.1
+  },
+  "reg_two": {
+   "episodes": 60,
+   "success": 0.067,
+   "ever_within": 0.133
+  },
+  "arm_A": {
+   "episodes": 60,
+   "success": 0.3,
+   "ever_within": 0.4
+  }
+ },
+ "paired": {
+  "reg_flat_lewm minus arm_A": {
+   "difference": -0.217,
+   "interval": [
+    -0.35,
+    -0.1
+   ]
+  },
+  "reg_flat_lewm_idm minus arm_A": {
+   "difference": -0.283,
+   "interval": [
+    -0.4,
+    -0.183
+   ]
+  },
+  "reg_l1flat minus arm_A": {
+   "difference": -0.25,
+   "interval": [
+    -0.383,
+    -0.133
+   ]
+  },
+  "reg_two minus arm_A": {
+   "difference": -0.233,
+   "interval": [
+    -0.367,
+    -0.117
+   ]
+  },
+  "reg_flat_lewm minus reg_flat_lewm_idm": {
+   "difference": 0.067,
+   "interval": [
+    0.017,
+    0.133
+   ]
+  },
+  "reg_flat_lewm minus reg_l1flat": {
+   "difference": 0.033,
+   "interval": [
+    -0.033,
+    0.1
+   ]
+  },
+  "reg_flat_lewm minus reg_two": {
+   "difference": 0.017,
+   "interval": [
+    -0.05,
+    0.1
+   ]
+  },
+  "reg_flat_lewm_idm minus reg_l1flat": {
+   "difference": -0.033,
+   "interval": [
+    -0.083,
+    0.0
+   ]
+  },
+  "reg_flat_lewm_idm minus reg_two": {
+   "difference": -0.05,
+   "interval": [
+    -0.117,
+    0.017
+   ]
+  },
+  "reg_l1flat minus reg_two": {
+   "difference": -0.017,
+   "interval": [
+    -0.084,
+    0.05
+   ]
+  }
+ }
+}

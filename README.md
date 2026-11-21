@@ -143,7 +143,7 @@ lies unless it is nearly in view, and the levels stacked here did not fix that.
 
 J5 ended by its stop rule before any test run.
 
-### The follow-ups (J6 to J8)
+### The follow-ups (J6 to J9)
 
 | Question | Reading |
 |---|---|
@@ -153,6 +153,7 @@ J5 ended by its stop rule before any test run.
 | Is the planner under-searching? (J8, 320 samples × 30 iterations against 64 × 3) | Not shown: 0.333 against 0.367 with the real engine as the model; 0.417 against 0.300 with the learned predictor, interval −0.017 to +0.250 |
 | Is an encoder trained on Doom a better cost than frozen DINOv2? (J8, LeWM through H-JEPA's code) | On recorded frames, yes: far-band agreement 0.651 against 0.564 |
 | Does planning with that trained model beat the first planner? (J8) | No: 0.033 against 0.300, and 0.083 with an inverse-dynamics loss (an arm added after its reading) |
+| Do H-JEPA's own planners do better on Doom? (J9, its flat and two-level gradient planners) | No: 0.083 and 0.017 flat, 0.067 two-level, 0.050 for that model's level 1 alone, all against 0.300 with intervals wholly under zero |
 
 The hand-off fails for the same reason as everything else: the short planner cannot reach a subgoal image any
 better than it reaches a goal image.
@@ -162,6 +163,12 @@ in `kevinghst/H-JEPA`, with the changes in `docs/j8/`, for six epochs and one se
 repo's discrete search, not LeWM's own solver. Its predictor barely beat copying the last latent on held-out
 frames (error 0.0262 against 0.0282). The published two-level H-JEPA planner (T5) was registered and not run,
 because its gate was missed. This is a small-budget port, not a test of those papers' claims.
+
+**J9 ran the published planners after all.** The project was reopened to run H-JEPA's own flat and two-level
+gradient planners, with a two-level model trained for 7 epochs on its four-room configuration. On the same 60
+pairs they reach 0.017 to 0.083 against 0.300, and the two-level planner is not shown to beat its own level 1
+(+0.017, interval −0.050 to +0.084). Fifteen tuning trials on separate pairs moved nothing. The limits are the
+same: one seed, a small budget, and one change to H-JEPA's training step (`docs/j9/`).
 
 ### Why the published results may not carry over to Doom
 

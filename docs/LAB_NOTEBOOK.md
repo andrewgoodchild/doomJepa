@@ -930,3 +930,20 @@ count: **trial 5** (level 2: horizon 12, 200 samples, learning rate 0.3; level 1
 rate 0.24; 30 steps; cost on the last 2 states; no action clip; threshold 0.5). The three unused trials are given
 up. Run 3 uses these settings. Run 4 (level 1 of `doom_hjepa_l2` planned flat) uses the flat settings frozen on
 2026-11-21 07:20. Both are queued in pueue, run 3 first.
+
+## 2026-11-22 07:35: J9 read, and ended
+
+On the 60 development pairs (`results/j9.json`; arm A 0.300, ever within 0.400):
+
+| Run | Success | Ever within | Minus arm A (95 % interval) |
+|---|---|---|---|
+| 1. flat, `doom_lewm` | 0.083 | 0.233 | −0.217 (−0.350 to −0.100) |
+| 2. flat, `doom_lewm_idm` | 0.017 | 0.200 | −0.283 (−0.400 to −0.183) |
+| 3. two-level, `doom_hjepa_l2` | 0.067 | 0.133 | −0.233 (−0.367 to −0.117) |
+| 4. level 1 of `doom_hjepa_l2`, flat | 0.050 | 0.100 | −0.250 (−0.383 to −0.133) |
+
+- **Main line: missed** (run 3 is 0.067 against 0.300). **Hierarchy helps: not shown** (run 3 minus run 4 is
+  +0.017, interval −0.050 to +0.084). No confirmation run on the test pairs, as registered.
+- Run 1 minus run 2 is +0.067 (interval +0.017 to +0.133), an unregistered comparison of two weak arms.
+- By the stop rule J9 ends here. No reserve training run was used; 8 of 10 flat and 7 of 10 two-level tuning
+  trials were used. Write-up: `docs/WRITEUP.md` (J9) and `README.md`.
