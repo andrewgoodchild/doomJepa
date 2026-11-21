@@ -900,3 +900,11 @@ Runs 1 and 2 start now, four CPU processes each, one after the other.
   plain model; with counts this small that is within noise, and no setting is changed.
 - **Jobs.** From here every doomJepa job goes through `pueue`, group `doomjepa`, one at a time (the author's
   request: the machine is shared with other projects' runs and was at load 61 on 18 cores).
+
+## 2026-11-21 21:25: J9, the two-level model trained; two-level tuning trial 1 logged before it runs
+
+- **`doom_hjepa_l2` finished** its 7 epochs at 21:20 (exit 0), 19 hours after the restart with the fix; live GPU
+  memory was 0.38 GB to the end. No reserve training run has been used.
+- **Two-level tuning trial 1 of 10 (logged before it runs).** The four-room two-level settings unchanged: level 2
+  horizon 12, 800 samples, learning rate 0.1; level 1 horizon 2, 100 samples, learning rate 0.08; 90 steps. The
+  30 tuning pairs, six CPU processes, one pueue task.
