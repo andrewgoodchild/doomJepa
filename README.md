@@ -243,7 +243,8 @@ the subject of a separate follow-on project.
   (J4's first design).
 - **Later stages:** `jepa/j5.py`, `jepa/bakeoff.py`, `jepa/headtest.py` and `jepa/j5_actcheck.py` (J5 and J7),
   `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
-  `jepa/j8_measure.py` and `jepa/j8_export.py` (J8). Each file's docstring gives its command.
+  `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
+  (J9). Each file's docstring gives its command.
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
