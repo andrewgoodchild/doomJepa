@@ -908,3 +908,9 @@ Runs 1 and 2 start now, four CPU processes each, one after the other.
 - **Two-level tuning trial 1 of 10 (logged before it runs).** The four-room two-level settings unchanged: level 2
   horizon 12, 800 samples, learning rate 0.1; level 1 horizon 2, 100 samples, learning rate 0.08; 90 steps. The
   30 tuning pairs, six CPU processes, one pueue task.
+- **Two-level tuning trial 1, read (2026-11-22 00:36).** The four-room two-level settings: success 0.033 (1 of
+  30), ever within 0.200, median 41 s a solver call, about 35 minutes an episode (`results/j9_tune_two1.json`).
+- **Two-level tuning trials 2, 3 and 4 of 10 (logged before they run, queued one after another in pueue).**
+  Trial 2: level 2 samples 200, level 1 samples 50, steps 30, the same cut as the flat planner's. Trial 3: trial 2
+  with level 2 horizon 6 instead of 12. Trial 4: trial 2 with level 1 horizon 4 instead of 2, so the low level has
+  16 tics to reach each subgoal.
