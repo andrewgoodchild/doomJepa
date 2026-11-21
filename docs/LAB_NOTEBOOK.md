@@ -919,3 +919,14 @@ Runs 1 and 2 start now, four CPU processes each, one after the other.
 - **Two-level tuning trials 5, 6 and 7 of 10 (logged before they run, queued in pueue).** Each is trial 2 with one
   change. Trial 5: learning rates tripled (level 2 0.3, level 1 0.24). Trial 6: action clip at 2 sigma. Trial 7:
   button threshold 0.3.
+- **Two-level tuning trials 5 to 7, read (04:32).** Trial 5 (tripled learning rates): success 0.067, ever within
+  0.200. Trial 6 (action clip 2 sigma): 0.000, 0.100. Trial 7 (button threshold 0.3): 0.000, 0.200.
+
+## 2026-11-22 04:35: J9, two-level planner settings frozen (before runs 3 and 4 on the 60 development pairs)
+
+Seven of the ten allowed two-level tuning trials were run, all with `doom_hjepa_l2` on the 30 tuning pairs. The
+successes run from 0 to 2 in 30 and no trial stands out, so as for the flat planner the choice is the highest
+count: **trial 5** (level 2: horizon 12, 200 samples, learning rate 0.3; level 1: horizon 2, 50 samples, learning
+rate 0.24; 30 steps; cost on the last 2 states; no action clip; threshold 0.5). The three unused trials are given
+up. Run 3 uses these settings. Run 4 (level 1 of `doom_hjepa_l2` planned flat) uses the flat settings frozen on
+2026-11-21 07:20. Both are queued in pueue, run 3 first.
