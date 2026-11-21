@@ -914,3 +914,8 @@ Runs 1 and 2 start now, four CPU processes each, one after the other.
   Trial 2: level 2 samples 200, level 1 samples 50, steps 30, the same cut as the flat planner's. Trial 3: trial 2
   with level 2 horizon 6 instead of 12. Trial 4: trial 2 with level 1 horizon 4 instead of 2, so the low level has
   16 tics to reach each subgoal.
+- **Two-level tuning trials 2 to 4, read (02:32).** Trial 2 (reduced samples and steps): success 0.033, ever within
+  0.267. Trial 3 (level 2 horizon 6): 0.000, 0.167. Trial 4 (level 1 horizon 4): 0.000, 0.133.
+- **Two-level tuning trials 5, 6 and 7 of 10 (logged before they run, queued in pueue).** Each is trial 2 with one
+  change. Trial 5: learning rates tripled (level 2 0.3, level 1 0.24). Trial 6: action clip at 2 sigma. Trial 7:
+  button threshold 0.3.
