@@ -890,3 +890,13 @@ near-equals, the settings closest to the published ones at an affordable cost: *
 steps 30, learning rate 0.1, cost on the last 2 states, no action clip, threshold 0.5). The two unused trials are
 given up. Registered runs 1 (`doom_lewm`) and 2 (`doom_lewm_idm`) and the flat arm of run 4 use these settings.
 Runs 1 and 2 start now, four CPU processes each, one after the other.
+
+## 2026-11-21 11:05: J9, registered runs 1 and 2 read (flat planner, 60 development pairs)
+
+- **Run 1, flat `doom_lewm`:** success 0.083 (5 of 60), ever within 0.233 (`results/j9_reg_flat_lewm.json`).
+- **Run 2, flat `doom_lewm_idm`:** success 0.017 (1 of 60), ever within 0.200 (`results/j9_reg_flat_lewm_idm.json`).
+- Arm A on the same pairs is 0.300. Paired intervals come with `summary` once runs 3 and 4 are in.
+- The model used for tuning (`doom_lewm_idm`) did worse here than on the tuning pairs (0.100) and worse than the
+  plain model; with counts this small that is within noise, and no setting is changed.
+- **Jobs.** From here every doomJepa job goes through `pueue`, group `doomjepa`, one at a time (the author's
+  request: the machine is shared with other projects' runs and was at load 61 on 18 cores).
