@@ -983,3 +983,27 @@ and checkpoints (about 6 GB), and LeWM's public data and checkpoints as needed.
   at about 4.7 minutes a task beside training, so about 4 hours a checkpoint.
 - **Part D smoke test (not a reading):** one engine-arm episode with the `doom_lewm` encoder ran in 98 s;
   `jepa/j10.py` holds the arm, which reuses `j3.run_oracle` with only the encoder changed.
+
+## 2026-11-22 (night): J10 part C set-up, and a disagreement between LeWM's config and its paper
+
+- **Set-up (no reading):** `lucas-maes/le-wm` at commit 8edfeb3 needs the released `stable-worldmodel` (0.1.1)
+  and `stable-pretraining` (0.1.8), which H-JEPA's bundled copy is not, so it has its own environment on Scratch
+  (`venv_lewm`, Python 3.11). `hdf5plugin` had to be added before the package would read HDF5 files. No file
+  of the repository is edited; one data config is added (`docs/j10/lewm_doom_data.yaml`: the J8 Doom file, one
+  row a tic, `frameskip: 4` as in J8, so a sample is 4 frames 4 tics apart with 4 blocks of 4 tics' actions).
+- **Overrides to `lewm.yaml`, all forced by the machine:** `trainer.accelerator=mps`; `trainer.precision=32-true`
+  in place of `bf16`, which the Mac GPU does not support; `wandb.enabled=false`.
+- **Frame shape:** the recordings are 96 × 128. The repository resizes the shorter side to `img_size`, so "224"
+  here means 224 × 299 (16 × 21 patches of 14), not a square crop. Nothing is cropped.
+- **Smoke test (not a reading):** 20 batches ran end to end, taking 63 minutes beside the seed-43 training, which
+  says nothing about speed. **My mistake:** `stable-pretraining` wrote its run folder (414 MB) to `~/.cache` on
+  the main disk, against the storage rule. Deleted, and `SPT_CACHE_DIR` now points at Scratch in `env.sh`.
+- **Timing test queued** (pueue 1301, next after the running training, alone on the GPU): 40 batches at 224 and
+  40 at 96 × 128, 14 minutes each at most.
+- **Config against paper, found while working out the step count:** `lewm.yaml` says `max_epochs: 100`; the
+  paper (arXiv 2603.19312, appendix) says each world model is trained for 10 epochs, on a Push-T set of 20,000
+  episodes of 196 steps on average. That is about 3.5 million windows, 24,900 batches an epoch at 128 after the
+  0.9 split: about 249,000 steps for 10 epochs and 2.49 million for 100. On the Doom data (about 5,950 batches
+  an epoch) those are 42 and 418 epochs. The registration says 100 epochs' worth of steps capped at 5 days; it
+  was written from the config before I read the appendix. Not changed here: the choice is the author's and is
+  put to them before the run is queued.
