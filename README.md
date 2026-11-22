@@ -54,6 +54,22 @@ picture, not as the picture itself. The agent here has three parts:
 The appeal is that nothing has to draw pixels and nothing needs a reward signal. This follows the published
 DINO-WM recipe.
 
+### What this does and does not test
+
+**It tests one way of using a JEPA world model, not everything such a model could do.**
+
+- **The part that is JEPA** is the encoder and the predictor: a summary of what the camera sees, and a guess at how
+  it changes when you act. That says nothing about what the agent should want.
+- **The part that sets the goal** is the planner's score for an imagined future. Here, as in the planning papers
+  this follows, the score is "how close is this to a picture of the goal". That choice, not JEPA itself, is what
+  limits the task to getting to a place.
+- **Other scores were not tried.** The same world model could be given heads that predict reward and long-run
+  return, as Dreamer and TD-MPC2 do, or a learned estimate of how many steps separate two states. Either could
+  express "survive" or "finish the level". LeCun's own proposal includes a trainable cost of this kind.
+- **So a failure here is a failure of goal-picture planning in Doom.** The one finding that reaches further is
+  that the learned predictor became too inaccurate over longer look-aheads, which would also hurt any other
+  score built on it.
+
 ### Words used below
 
 | Word | Meaning |
@@ -143,8 +159,9 @@ route to agents that act in the world.
 - **Not shown here:** acting over long distances in a first-person view. Papers report it in mazes and
   manipulation; this project could not get that kind of gain in Doom, with its own designs or with the published
   H-JEPA code.
-- **Missing from the method:** any account of what to want. There is no reward or curiosity, so anything beyond
-  "make the camera see this picture" has to come from elsewhere.
+- **Missing from what was tested:** any account of what to want. Goal-picture planning has no reward or
+  curiosity, so anything beyond "make the camera see this picture" needs a different score on top of the world
+  model, which this project did not build.
 - **The likely role:** one ingredient inside a system that also has goals, memory and exploration.
 
 This is evidence about one way of planning toward a goal picture, not a verdict on the whole idea.
