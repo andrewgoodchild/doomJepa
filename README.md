@@ -15,8 +15,13 @@ attempts that succeeded, so 0.33 means 33 in 100.
 |---|---|
 | Random button presses | 0.02 (2 in 100) |
 | This project's planner | 0.33 (33 in 100) |
-| The same planner with the real game as its simulator, still judging by how alike the pictures look | 0.40 |
+| The planner with a trained cost in place of latent distance | 0.33 |
+| The planner with the real game as its simulator, still judging by how alike the pictures look | 0.40 |
 | The same again, but judging by true distance to the goal | 0.89 |
+| Replaying the buttons that were actually pressed in the recording | 0.75 |
+
+Measured on 300 pairs of start and goal from three levels (MAP01–03); the two real-game rows use 120 of them and
+the replay row 150.
 
 **What that shows.** The planner is far better than chance, but it succeeds mostly when the goal is nearby.
 Giving it a perfect simulator barely helps (0.33 to 0.40). Giving it a perfect way to judge progress more than
@@ -67,18 +72,7 @@ DINO-WM recipe.
   This is most of JEPA's track record, and it is not what this project tested.
 - **V-JEPA 2 showed robot planning.** Its authors report moving a real robot arm to goal images with no reward.
 
-## The main result
-
-Measured on 300 pairs from three levels (MAP01–03), with success judged at the end of the 10 seconds.
-
-| Who is playing | Success rate |
-|---|---|
-| Random button presses | 0.023 |
-| The planner | 0.330 |
-| The planner with a trained cost in place of latent distance | 0.330 |
-| The real engine as simulator, latent-distance cost (120 pairs) | 0.400 |
-| The real engine as simulator, cost on the true position (120 pairs) | 0.892 |
-| Replaying the buttons that were actually pressed in the recording (150 pairs) | 0.753 |
+## A closer look at the result
 
 - **It works nearby and fails far away.** Success is 0.46 when the goal is under 256 units away, 0.24 at 256 to
   512 units and 0.05 beyond that.
