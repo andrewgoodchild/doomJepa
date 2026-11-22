@@ -1,22 +1,30 @@
-# doomJepa: project write-up (2026-11-17, extended to 2026-11-20)
+# doomJepa: project write-up (2026-11-17, extended to 2026-11-22)
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
-Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, and J5 to J8 from 2026-11-17 to 2026-11-20. It was designed, coded, run and written up by Claude (Anthropic's coding assistant) working with the author; the notebook records whose each choice was. Every stage was pre-registered
-(`docs/PREREG.md`); the day-by-day record, with the mistakes, is `docs/LAB_NOTEBOOK.md`. Every number is from one
-Mac Studio (M5 Max, 64 GB).
+Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, and J5 to J9 from 2026-11-17 to
+2026-11-22. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
+`docs/LAB_NOTEBOOK.md`. Every number is from one Mac (M5 Max, 64 GB).
 
 ## Summary
 
+- **The task is navigation to a nearby goal image, not playing Doom.** The goal is the view a recording showed 2
+  to 5 seconds after the start, a median of about 230 units away in the same level. There are no monsters and
+  no reward.
 - **The world model works.** A predictor on frozen DINOv2 latents learns where actions lead and plans in 162 ms.
-- **The planner works at short range only.** It reaches a goal image on 0.33 of pairs against 0.02 for random
-  actions, and on 0.05 when the goal is more than 512 units away.
-- **The cost is the limit.** With the real engine as the model, latent distance reaches 0.40 and a pose cost 0.89.
-- **A map memory helps on known maps.** Routing over remembered frames lifts success to about 0.44, replicated on
-  fresh pairs, and hurts on maps the predictor was not trained on.
-- **The follow-ups did not change that (J6 to J8).** A pose probe as the cost, a subgoal hand-off, an
-  inverse-dynamics loss, a search with 50 times the evaluations and an encoder trained end to end on Doom with the published
-  LeWM code all ended at or below the first planner.
-- **Nothing here plays Doom.** The next step needs reward and value, which is a different project.
+- **The planner works at short range only.** It reaches the goal on 0.33 of pairs against 0.02 for random
+  actions: 0.46 under 256 units and 0.05 beyond 512.
+- **The cost is the limit at this horizon.** With the real engine as the model, latent distance reaches 0.40 and
+  a pose cost 0.89.
+- **Most failures are not hidden goals.** The goal spot was in a clear line of sight on 78 % of pairs, and there
+  the planner scores 0.40 (a reading added after the close).
+- **A map memory helps on known maps.** Routing over remembered frames lifts success to 0.42 and 0.44 (gains of
+  +0.090 and +0.150 with intervals above zero, both under the 0.50 line), and hurts on maps without recordings.
+  It is the only repair that beat the first planner.
+- **The other follow-ups did not (J5 to J9).** A longer horizon, a pose probe as the cost, a subgoal hand-off, an
+  inverse-dynamics loss, a search with 50 times the evaluations, an encoder trained end to end on Doom with the
+  published LeWM code, and the published H-JEPA planners all ended at or below the first planner.
+- **This tests goal-image planning, not everything a JEPA world model could do.** Reward and value on the same
+  latents were not tried; that is a different project.
 
 ## Set-up
 
@@ -243,19 +251,6 @@ allowance of 10 trials a planner, and frozen in dated notes before each run on t
   (`docs/j9/hjepa_mac.diff`). It is still a port to one machine and one game, not a test of the paper's claims
   on its own tasks.
 
-## What the project shows
-
-- **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
-  rendering pixels and without reward.
-- **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
-  that is out of view, and a trained head on the same pair of frames does not fix that.
-- **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
-  separated the model's error from the cost's, for the price of two more arms.
-- **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
-  gains from 128 tics; with either learned predictor it falls below the 16-tic planner (J5).
-- **The memory result is real but narrow.** It turns the problem into graph search plus short-range control, and
-  it depends on having recordings of the map.
-
 ## Line of sight (added after the close)
 
 A reading made on 2026-11-22 from the maps' geometry (`jepa/sight.py`, `results/j3_sight.json`), not registered
@@ -275,9 +270,25 @@ level's walls, closed doors and height changes, with doors as at the level's sta
 - **Limits:** the line is to the goal's position, not to what the goal image shows; objects are not modelled;
   the split by sight was chosen after the results, so it describes them and tests nothing.
 
+## What the project shows
+
+- **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
+  rendering pixels and without reward.
+- **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
+  at range, even one in a clear line of sight, and a trained head on the same pair of frames does not fix that.
+- **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
+  separated the model's error from the cost's, for the price of two more arms.
+- **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
+  gains from 128 tics; with either learned predictor it falls below the 16-tic planner (J5).
+- **The memory result is real but narrow.** It turns the problem into graph search plus short-range control, and
+  it depends on having recordings of the map.
+
 ## Limits of the evidence
 
 - **One seed** of each network, one machine, three training maps.
+- **Only one way of setting the goal was tested:** closeness to a goal image. Nothing here bears on reward- or
+  value-based planning over the same kind of world model.
+- **The line-of-sight reading is after the fact** and was not registered.
 - **"The cost is the limit" is a reading at the 16-tic horizon.** It rests on the gap between the two engine
   arms (+0.492, interval 0.400 to 0.583), not on J3's registered rule, which needed the latent engine arm to
   fall under 0.25. The engine's gain over the learned predictor is +0.075 (−0.008 to +0.158). The engine arms
@@ -289,7 +300,8 @@ level's walls, closed doors and height changes, with doors as at the level's sta
 - **The git history shows registration before reading from J1 onward.** For J2a and J1a the pass lines and the
   first results are in the same commit, and the chip was chosen on numbers measured beside other jobs.
 - **Statements about other people's work** come from reading papers, abstracts and code, and may be wrong in
-  detail. None of the published planners was reproduced here.
+  detail. None of the published results was reproduced here; J8 and J9 run published code on Doom as ports,
+  with the limits given in their sections.
 - **The DINOv2 weights were loaded into a ViT written here;** it differs from Meta's code only by the
   position-embedding offset (J8). The V-JEPA 2.1 port was not checked.
 - **No monsters** in any planning run, and the player could not die.

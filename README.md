@@ -36,10 +36,6 @@ the game.
 **Status.** The project is closed (2026-11-22). Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
-**How it was made:** the experiments were designed, coded, run and written up by Claude (Anthropic's coding
-assistant) working with the author, who set the direction and took the decisions. The lab notebook records
-which choices were whose. No hosted model was used for data, labels, judging or evaluation.
-
 ## How hard were the tests?
 
 ### How near is "nearby"
@@ -122,16 +118,6 @@ DINO-WM recipe.
 | Real engine | The actual game, used in some tests as a perfect simulator in place of the learned predictor |
 | Test, or pair | One start position and one goal image. Experiments use 60 to 300 of them |
 
-### Why JEPA gets attention
-
-- **The argument is appealing.** Predicting every pixel wastes effort on things that cannot be predicted, such as
-  texture and noise. Predicting a summary lets the model ignore them.
-- **Yann LeCun put his weight behind it.** His 2022 paper framed JEPA as a path to machine intelligence that
-  language models cannot reach. Much of the noise is that debate, not the results.
-- **It learns good image and video features.** I-JEPA and V-JEPA compete with the best methods of their kind.
-  This is most of JEPA's track record, and it is not what this project tested.
-- **V-JEPA 2 showed robot planning.** Its authors report moving a real robot arm to goal images with no reward.
-
 ## A closer look at the result
 
 - **It works nearby and fails far away.** Success is 0.46 when the goal is under 256 units away, 0.24 at 256 to
@@ -198,17 +184,12 @@ Two things stand out:
 An opinion, written at the close of the project: probably yes as a way to learn features, and not yet as a
 route to agents that act in the world.
 
-- **Holds up:** the feature-learning results, and short-range control from pictures with no reward, which worked
-  here and which V-JEPA 2 reports on a real robot arm.
+- **Holds up:** the feature-learning results (I-JEPA, V-JEPA), and short-range control from pictures with no
+  reward, which worked here and which V-JEPA 2 reports on a real robot arm.
 - **Not shown here:** acting over long distances in a first-person view. Papers report it in mazes and
   manipulation; this project could not get that kind of gain in Doom, with its own designs or with the published
   H-JEPA code.
-- **Missing from what was tested:** any account of what to want. Goal-picture planning has no reward or
-  curiosity, so anything beyond "make the camera see this picture" needs a different score on top of the world
-  model, which this project did not build.
 - **The likely role:** one ingredient inside a system that also has goals, memory and exploration.
-
-This is evidence about one way of planning toward a goal picture, not a verdict on the whole idea.
 
 ## Where the approach does work
 
