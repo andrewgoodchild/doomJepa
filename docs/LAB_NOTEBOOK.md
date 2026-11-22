@@ -947,3 +947,14 @@ On the 60 development pairs (`results/j9.json`; arm A 0.300, ever within 0.400):
 - Run 1 minus run 2 is +0.067 (interval +0.017 to +0.133), an unregistered comparison of two weak arms.
 - By the stop rule J9 ends here. No reserve training run was used; 8 of 10 flat and 7 of 10 two-level tuning
   trials were used. Write-up: `docs/WRITEUP.md` (J9) and `README.md`.
+
+## 2026-11-22: line of sight for the J3 pairs (a reading added after the close, at the author's question)
+
+Not registered, and made with every result known. `jepa/sight.py` reads each map's sectors from the engine and
+checks the straight line from start to goal against one-sided lines (walls), two-sided lines with no opening
+(closed doors) and openings the eye line misses (ledges). Doors are as at the level's start, which is the state
+each J3 episode runs in. On the 300 test pairs of MAP01–03 (`results/j3_sight.json`): clear 234 (arm A 0.402),
+wall 41 (0.098), closed door 14 (0.000), ledge 11 (0.091). With a clear line arm A scores 0.507 under 256 units
+and 0.233 beyond. The goal was within the 90° view at the start in 35 % of pairs. So about a fifth of the pairs
+had the goal out of sight, and most failures (140 of 201) had a clear line. Sanity checks: every line has one or
+two owning sectors; the clear share falls with distance (0.97 under 128 units to 0.43 over 512).

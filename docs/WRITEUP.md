@@ -256,6 +256,25 @@ allowance of 10 trials a planner, and frozen in dated notes before each run on t
 - **The memory result is real but narrow.** It turns the problem into graph search plus short-range control, and
   it depends on having recordings of the map.
 
+## Line of sight (added after the close)
+
+A reading made on 2026-11-22 from the maps' geometry (`jepa/sight.py`, `results/j3_sight.json`), not registered
+and made after every result was known. A straight line from each start to its goal spot was checked against the
+level's walls, closed doors and height changes, with doors as at the level's start (each episode resets the level).
+
+| Between start and goal (300 test pairs, MAP01–03) | Pairs | Arm A at goal |
+|---|---|---|
+| Clear | 234 | 0.402 |
+| A wall | 41 | 0.098 |
+| A closed door | 14 | 0.000 |
+| A ledge | 11 | 0.091 |
+
+- **With a clear line:** 0.507 under 256 units (144 pairs) and 0.233 beyond (90 pairs).
+- **Clear share by distance:** 0.97 under 128 units, 0.79 at 128–256, 0.77 at 256–512, 0.43 beyond.
+- **Goal within the 90° view at the start:** 35 % of pairs; clear and in view, 0.430 (79 pairs).
+- **Limits:** the line is to the goal's position, not to what the goal image shows; objects are not modelled;
+  the split by sight was chosen after the results, so it describes them and tests nothing.
+
 ## Limits of the evidence
 
 - **One seed** of each network, one machine, three training maps.

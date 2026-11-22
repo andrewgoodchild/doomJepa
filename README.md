@@ -24,8 +24,26 @@ in a few seconds, in the same level.
 
 The median is about 230 units and the longest about 1,100. For scale, the player is 32 units wide, a door is
 typically 64 to 128 and a room a few hundred across, so most goals are in the same room or the one next door.
-Whether the goal was in sight from the start was not measured. Nothing here crosses a whole level, and nothing
-crosses between levels.
+Nothing here crosses a whole level, and nothing crosses between levels.
+
+**Was the goal in line of sight?** Usually. This was worked out from the level geometry after the project closed
+(`jepa/sight.py`), by drawing a straight line from the start to the goal spot and checking what it crosses.
+
+| Between start and goal | Share of the 300 tests | Planner's success rate |
+|---|---|---|
+| Nothing: a clear line of sight | 78% (234) | 0.40 |
+| A wall, so the goal is around a corner | 14% (41) | 0.10 |
+| A closed door | 5% (14) | 0.00 |
+| A ledge or drop that hides it | 4% (11) | 0.09 |
+
+- **Out of sight is close to hopeless:** 5 successes in the 66 tests where something was in the way, and none
+  through a closed door.
+- **In sight is not enough:** with a clear line the planner succeeds 0.51 of the time under 256 units and 0.23
+  beyond. Most failures (140 of 201) happened with nothing between the agent and the goal.
+- **Facing the goal barely matters:** the goal lay within the agent's field of view at the start in only 35% of
+  tests, and where it was both in view and unobstructed the success rate was 0.43.
+- **What "in sight" means here:** the spot is visible, not the picture. The goal image is the view *from* that
+  spot, which may show a different part of the room from what the agent sees on the way there.
 
 **This is navigation, not playing Doom.** Monsters are switched off, the agent never fires, and nothing asks it
 to finish a level. Planning of this kind needs a picture of the goal, and "win the level" is not a picture, so
@@ -120,8 +138,8 @@ DINO-WM recipe.
 
 ## Why it fell short
 
-**Comparing pictures only tells you which way to go when the goal is nearly in view.** In a first-person game it
-almost never is.
+**Comparing pictures only tells you which way to go when what you see already looks like the goal picture.** In
+a first-person game it rarely does, even when the goal spot itself is in plain sight a room away.
 
 - **Two places a corridor apart share nothing on screen.** Their latents are simply "different", and the size of
   the difference says nothing about direction.
