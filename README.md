@@ -13,8 +13,21 @@ where the picture was taken, facing within 30° of the same way. Every score in 
 attempts that succeeded, so 0.33 means 33 in 100.
 
 **This is navigation, not playing Doom.** Monsters are switched off, the agent never fires, and nothing asks it
-to finish a level. Planning of this kind needs a picture of the goal, and "win the level" is not a picture, so
-the project tested the part that can be posed that way: getting to a place.
+to finish a level.
+
+**Why the bar was set this low.** It was meant as the first rung, not the goal.
+
+- **The method needs a picture of the goal.** "Win the level" is not a picture. Getting to a place is the part of
+  Doom that can be posed this way, and "reach a goal image" is the standard test in the JEPA planning papers this
+  project follows.
+- **The planner imagines only half a second ahead,** so goals a few seconds of walking away are the range it could
+  be expected to cover.
+- **Every goal is known to be reachable.** Start and goal come from the same recording, 2 to 5 seconds apart, so
+  the recorded player did walk from one to the other in that time. A failure cannot be blamed on an impossible
+  test.
+- **Harder tests were planned and never earned.** The plan was to raise the bar once this worked: longer ranges,
+  and scoring the movement choices of a real Doom-playing agent in fights. Because the planner reached even
+  these goals on only a third of attempts, the rest of the project went into finding out why.
 
 | Who is playing | Success rate |
 |---|---|
