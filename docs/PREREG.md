@@ -784,6 +784,11 @@ solver and settings of its own evaluation configs through `stable_worldmodel`, i
 - **Training length:** the number of gradient steps its recipe gives on its own Push-T data (100 epochs of that
   dataset at batch 128), capped at 5 days of training on this Mac. The step count and the cap that applied are
   logged before the run starts, after a timing test of at most 30 minutes.
+  - **Changed 2026-11-23, before the timing test or any part C training (the author's decision):** the length
+    is the paper's, not the config's. `lewm.yaml` says 100 epochs; the paper's appendix says each model was
+    trained for 10, on 20,000 Push-T episodes of 196 steps on average. That is about 249,000 steps, which is
+    42 epochs of the Doom data (about 5,950 batches an epoch), so `trainer.max_epochs=42`. The 5-day cap and
+    the resolution rule below stand as written.
 - **Resolution:** 224 pixels as in its config. If the timing test shows that the capped run would then cover
   fewer than 20 epochs of the Doom data, the run uses 96 × 128 instead and says so.
 - **Planner settings:** its two-room evaluation config's (the nearest task: navigation between rooms), with the

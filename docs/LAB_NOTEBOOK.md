@@ -1007,3 +1007,10 @@ and checkpoints (about 6 GB), and LeWM's public data and checkpoints as needed.
   an epoch) those are 42 and 418 epochs. The registration says 100 epochs' worth of steps capped at 5 days; it
   was written from the config before I read the appendix. Not changed here: the choice is the author's and is
   put to them before the run is queued.
+
+## 2026-11-23: part C training length changed to the paper's (the author's decision, before any part C result)
+
+Put to the author with both step counts; the answer was "Follow the paper". Part C trains for the steps of 10
+Push-T epochs (about 249,000), which is 42 epochs of the Doom data, in place of the config's 100 epochs' worth
+capped at 5 days. Logged in `docs/PREREG.md` under part C. The timing test had not yet run and no part C model
+exists. The cap and the resolution rule are unchanged.
