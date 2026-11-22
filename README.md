@@ -226,8 +226,8 @@ the subject of a separate follow-on project.
 
 ## Reproducing it
 
-- **Machine:** every number is from a Mac Studio (M5 Max, 64 GB). The paths in `CLAUDE.md` point at an external
-  volume, `/Volumes/Scratch`, through symlinks under `ext/`, which is not committed.
+- **Machine:** every number is from a Mac Studio (M5 Max, 64 GB). Everything large lives on an external volume,
+  `/Volumes/Scratch`, through symlinks under `ext/`, which is not committed.
 - **Environment:** Python 3.13 with the pinned packages in `requirements.txt`. J8's training ran in a second
   environment (Python 3.11 with H-JEPA's own requirements); see `docs/j8/README.md`.
 - **Data that is not in this repo:** the 1 million MAP01–03 frames were recorded by a companion

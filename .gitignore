@@ -10,3 +10,4 @@ results/coreml/compiled
 *.npz
 *.gif
 _vizdoom.ini
+CLAUDE.md
