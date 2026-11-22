@@ -11,6 +11,10 @@ to walk there. An attempt counts as a success if the agent ends within 64 map un
 where the picture was taken, facing within 30° of the same way. Every score in this README is the share of
 attempts that succeeded, so 0.33 means 33 in 100.
 
+**This is navigation, not playing Doom.** Monsters are switched off, the agent never fires, and nothing asks it
+to finish a level. Planning of this kind needs a picture of the goal, and "win the level" is not a picture, so
+the project tested the part that can be posed that way: getting to a place.
+
 | Who is playing | Success rate |
 |---|---|
 | Random button presses | 0.02 (2 in 100) |
