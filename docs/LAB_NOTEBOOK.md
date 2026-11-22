@@ -968,3 +968,18 @@ recipe; (D) the trained encoders as the cost with the real engine; (E) a draft n
 scoping: H-JEPA's own configs train 5 to 9 epochs, so J9's 7 matched its recipe, while LeWM's own repository
 trains 100 epochs at 224 pixels, which J8 did not. Downloads agreed by the author: the four-room dataset, tasks
 and checkpoints (about 6 GB), and LeWM's public data and checkpoints as needed.
+
+## 2026-11-22 (evening): J10 queued; two changes to H-JEPA's evaluation code, logged before the reruns
+
+- **Queued in pueue (`doomjepa`):** the part A download (done, checksums passed by the script), the six
+  published-checkpoint evaluations (A1), seed-43 training of `doom_lewm` and `doom_hjepa_l2` with their planner
+  runs (B), four-room training from scratch (A2), and the three encoder tests with the real engine (D). Part C
+  is not built yet.
+- **A1 failed at first, all six, before any task was played:** `planning_eval.py` moves the model to `cuda`
+  unconditionally, and the gradient solver passes float64 state tensors to the device, which the Mac GPU does
+  not support. Two changes, both only reached on a machine without CUDA: the model goes to `mps` when CUDA is
+  absent, and float64 tensors are cast to float32 when the solver's device is `mps`. The full diff is
+  `docs/j10/hjepa_mac.diff`. A two-task smoke test then ran end to end (not a reading; its output was deleted),
+  at about 4.7 minutes a task beside training, so about 4 hours a checkpoint.
+- **Part D smoke test (not a reading):** one engine-arm episode with the `doom_lewm` encoder ran in 98 s;
+  `jepa/j10.py` holds the arm, which reuses `j3.run_oracle` with only the encoder changed.
