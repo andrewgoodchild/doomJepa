@@ -202,6 +202,26 @@ route to agents that act in the world.
 Playing a whole level needs a learned long-range signal, such as an estimate of how good each situation is. That
 is the subject of a separate follow-on project.
 
+## How this compares with doomANE
+
+[doomANE](https://github.com/andrewgoodchild/doomANE) is a sibling project that does play Doom, by a very
+different route. The figures below are from its README.
+
+| | doomANE | doomJepa |
+|---|---|---|
+| Task | Finish the level, with monsters | Walk to a spot a few seconds away, no monsters |
+| How it decides | A 421M language model picks a command, target, weapon and movement from menus that code builds | A planner picks the button presses whose imagined ending looks most like the goal picture |
+| What it is given | The level's geometry, its own position, and the list of objectives | Pictures only |
+| Result | Finishes MAP01–03 in 10, 8 and 4 games of 10; none of 18 on maps it was not developed on | Reaches the goal on 0.33 of attempts |
+| From pixels | With enemies and items read from the screen by a detector, 1 game of 4 on MAP01 at best (4 of 4 from the engine) | Everything is from pixels |
+
+- **doomANE gets further because code does the navigation.** Its routes come from the level's geometry and a
+  table of Doom's door and lift rules, and code lists what is worth doing. This project tried to get both from
+  pictures and failed at a room's distance.
+- **Reading the world from pixels was the weak link in both.** doomANE's detector saw monsters and keys that
+  were not there; this project's cost could not tell which way a goal lay.
+- **Neither result carried to new maps.**
+
 ## The stages, for readers of the documents
 
 | Stage | Question | Outcome |
