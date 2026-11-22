@@ -742,3 +742,65 @@ tuned or trained after the 60-pair runs are seen.
 **What a miss will and will not mean.** It will mean that H-JEPA's code and four-room settings, with one
 seed, a week's budget on one Mac and a rule for Doom's buttons that its authors did not design, did not beat
 arm A on this task. It will not show that the method cannot work in a first-person game.
+
+## J10: due diligence on the published code (written 2026-11-22, before any J10 download, training or run)
+
+**Status of this entry.** J9 ended the project by its stop rule. The author does not expect J10 to change the
+result and asked for it so the record shows the published methods were given a fair run; this overrides J9's
+stop rule and is logged as such. The scope below was proposed by the assistant and agreed by the author
+("Yes. Queue it up in pueue"). The assistant's estimate before the run: parts A and B reproduce and confirm, and
+no Doom arm in parts B to D comes within 0.10 of arm A.
+
+**Seen before writing.** Everything above. H-JEPA's `docs/RESULTS.md` (paper-reported, 3 seeds, 50 fixed tasks):
+FourRoom Distractors 40.7 ± 6.8 for LeWM planned flat, 81.3 ± 6.7 for two-level H-JEPA, 9.3 ± 0.7 for the
+two-level model's level 1 planned flat. H-JEPA's own configs train 5 to 9 epochs on its simulated tasks (7 on
+four-room); LeWM's own repository (`lucas-maes/le-wm`) trains 100 epochs at 224 pixels and evaluates with a CEM
+solver on goals 25 steps away. Nothing of J10 has been downloaded or run.
+
+**Jobs.** Every job runs through `pueue`, group `doomjepa`, one at a time. Logs go in `ext/runs/j10/`.
+
+**Part A, does this Mac reproduce the published numbers on the authors' own task?**
+- **A1, published checkpoints.** Download the four-room checkpoints of `fourroom_lewm` and `fourroom_hjepa_l2`
+  (seeds 42, 43, 44), the four-room dataset and the 50 fixed tasks from Hugging Face. Evaluate with H-JEPA's
+  `eval.py` and its own configs (`fourroom_flat` for LeWM, `fourroom_l2` for H-JEPA), unchanged apart from the
+  device and whatever `docs/j9/hjepa_mac.diff` already changes.
+- **A2, trained here.** Train `fourroom_hjepa_l2` seed 42 with H-JEPA's config unchanged (7 epochs) and evaluate
+  it the same way.
+- **Line for A1:** the 3-seed mean is within 10 points of the published mean for each model (LeWM 30.7 to 50.7,
+  H-JEPA 71.3 to 91.3). **Line for A2:** at least 60. A miss on either is reported as "this set-up does not
+  reproduce the published result", and the Doom results of J8 and J9 are then marked as coming from a set-up
+  that failed that check.
+- If a job cannot run on this Mac without a further change to H-JEPA's code, the change is logged with its
+  reason before the job is rerun, and added to the saved diff.
+
+**Part B, a second training run on Doom.** Train `doom_lewm` and `doom_hjepa_l2` again with seed 43 and no other
+change (6 and 7 epochs). Run J9's registered runs 1, 3 and 4 on the 60 development pairs with J9's frozen planner
+settings. **Reading:** each seed-43 run beside its seed-42 run and arm A (0.300), with paired intervals. No line:
+this part measures how much one training run varies.
+
+**Part C, LeWM from its own repository.** Train LeWM on the Doom recordings with `lucas-maes/le-wm`'s `train.py`
+and `jepa.py`, its `lewm.yaml` unchanged except the data, the device, and the items below, and plan with the CEM
+solver and settings of its own evaluation configs through `stable_worldmodel`, in J3's episode on the 60 pairs.
+- **Training length:** the number of gradient steps its recipe gives on its own Push-T data (100 epochs of that
+  dataset at batch 128), capped at 5 days of training on this Mac. The step count and the cap that applied are
+  logged before the run starts, after a timing test of at most 30 minutes.
+- **Resolution:** 224 pixels as in its config. If the timing test shows that the capped run would then cover
+  fewer than 20 epochs of the Doom data, the run uses 96 × 128 instead and says so.
+- **Planner settings:** its two-room evaluation config's (the nearest task: navigation between rooms), with the
+  action rule of J9. No tuning.
+- **Line:** success above arm A's 0.300 with the paired interval above zero. Otherwise a miss.
+
+**Part D, the trained encoders as a cost with the real engine.** J3's engine arm (rollouts in the real game, 120
+pairs) with the cost changed from DINOv2 latent distance to the distance in the latent of each trained encoder:
+`doom_lewm`, `doom_lewm_idm`, level 1 of `doom_hjepa_l2`, and part C's model when it exists. **Reading:** each
+beside 0.400 (DINOv2 latents) and 0.892 (pose), paired. This is the most any predictor could reach with that
+encoder and this search. **Line:** an encoder "could support a better planner" if it scores above 0.400 with the
+paired interval above zero.
+
+**Part E.** A draft note to the authors of H-JEPA and stable-worldmodel describing the Doom set-up and asking
+whether it is a fair use of their code. Drafted for the author; not posted by the assistant.
+
+**Not in J10:** tuning of any planner, new architectures, held-out maps, more than one extra seed.
+
+**Stop rule.** J10 ends when parts A to D are read. Nothing in J10 reopens J1 to J9's readings; if part A
+misses, that is added to their limits.

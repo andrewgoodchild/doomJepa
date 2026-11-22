@@ -958,3 +958,13 @@ wall 41 (0.098), closed door 14 (0.000), ledge 11 (0.091). With a clear line arm
 and 0.233 beyond. The goal was within the 90° view at the start in 35 % of pairs. So about a fifth of the pairs
 had the goal out of sight, and most failures (140 of 201) had a clear line. Sanity checks: every line has one or
 two owning sectors; the clear share falls with distance (0.97 under 128 units to 0.43 over 512).
+
+## 2026-11-22: J10 registered, the project reopened for due diligence (the author's decision)
+
+The author expects no change to the result and wants the record to show the published methods had a fair run.
+J10 is in `docs/PREREG.md`: (A) reproduce H-JEPA's four-room numbers on this Mac, from its published checkpoints
+and from a run trained here; (B) a second seed of the Doom models; (C) LeWM from its own repository at its own
+recipe; (D) the trained encoders as the cost with the real engine; (E) a draft note to the authors. Found while
+scoping: H-JEPA's own configs train 5 to 9 epochs, so J9's 7 matched its recipe, while LeWM's own repository
+trains 100 epochs at 224 pixels, which J8 did not. Downloads agreed by the author: the four-room dataset, tasks
+and checkpoints (about 6 GB), and LeWM's public data and checkpoints as needed.
