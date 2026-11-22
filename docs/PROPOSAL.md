@@ -107,7 +107,7 @@ cross-map test. This tests generalisation to unseen layouts without touching a h
 3. **J3 goal reaching**, then J4.
 4. **Stop:** two failed runs on a stage end the project with the negative result written up, as in a companion project.
 
-## Rules (as a companion project and doomANE)
+## Rules (shared with a companion project and doomANE)
 
 - **Maps:** development maps only. Held-out maps are never recorded, trained on or looked at.
 - **Models:** no hosted model anywhere. Local pretrained weights (DINOv2, LPIPS) are fine.
