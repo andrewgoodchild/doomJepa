@@ -1,15 +1,31 @@
 # doomJepa
 
-Can an agent find its way around a Doom level just by imagining what its next few moves would look like? This
-project built one that tries, on one Mac, with no reward and no map. **The result is mostly negative:** it works
-over short distances and fails over long ones, and nothing tried afterwards fixed that.
+Can an agent in a Doom level walk to a nearby spot it has only been shown a picture of, just by imagining what
+its next few moves would look like? This project built one that tries, on one Mac, with no reward and no map.
+**The result is mostly negative:** it gets there under half the time even when the spot is a room or less away,
+almost never beyond that, and nothing tried afterwards fixed it.
 
 ## In short
 
-**The task.** The agent is shown a picture taken somewhere else in the level (the goal image) and has 10 seconds
+**The task.** The agent is shown a picture of a nearby spot in the same level (the goal image) and has 10 seconds
 to walk there. An attempt counts as a success if the agent ends within 64 map units (about two player-widths) of
 where the picture was taken, facing within 30° of the same way. Every score in this README is the share of
 attempts that succeeded, so 0.33 means 33 in 100.
+
+**How near is "nearby".** Each test starts from a moment in a recording of play, and the goal is the view that
+same recording showed 2 to 5 seconds later. So the goal is always a place that was just reached from the start
+in a few seconds, in the same level.
+
+| Straight-line distance from start to goal | Share of the 300 tests |
+|---|---|
+| Under 256 units (eight player-widths) | 55% |
+| 256 to 512 units | 31% |
+| Over 512 units | 15% |
+
+The median is about 230 units and the longest about 1,100. For scale, the player is 32 units wide, a door is
+typically 64 to 128 and a room a few hundred across, so most goals are in the same room or the one next door.
+Whether the goal was in sight from the start was not measured. Nothing here crosses a whole level, and nothing
+crosses between levels.
 
 **This is navigation, not playing Doom.** Monsters are switched off, the agent never fires, and nothing asks it
 to finish a level. Planning of this kind needs a picture of the goal, and "win the level" is not a picture, so
