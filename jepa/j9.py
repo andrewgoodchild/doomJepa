@@ -44,8 +44,8 @@ def solver_for(model, s, level, device):
 
 
 class Planner:
-    def __init__(self, run, flat, settings, device, epoch=None):
-        folder = HOME / f'ckpts/doom/{run}/seed42'
+    def __init__(self, run, flat, settings, device, epoch=None, seed=42):
+        folder = HOME / f'ckpts/doom/{run}/seed{seed}'
         name = f'{run}_epoch_{epoch}_object.ckpt' if epoch else f'{run}_object.ckpt'
         self.model = torch.load(folder / name, map_location='cpu', weights_only=False).to(device).eval()
         self.model.interpolate_pos_encoding = True
@@ -129,7 +129,7 @@ def run(a):
         torch.set_num_threads(a.threads)
     out_path = (ROOT / 'ext/runs/j9' if a.shard else ROOT / 'results') / f'j9_{a.tag}.json'
     out_path.parent.mkdir(exist_ok=True)
-    planner = Planner(a.model, a.flat, settings, a.device, a.epoch)
+    planner = Planner(a.model, a.flat, settings, a.device, a.epoch, a.seed)
     rows, envs, t0 = [], {}, time.time()
     if a.resume and out_path.exists():
         rows = json.loads(out_path.read_text())['episodes']
@@ -144,7 +144,7 @@ def run(a):
         rows.append({**{k: pair[k] for k in ('source', 'cross', 't', 'k', 'start_distance')}, **row, 'seconds': round(time.time() - t1, 1)})
         print(f'{a.tag}: {i + 1}/{len(pairs)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, '
               f'ever {np.mean([r["ever"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
-        out_path.write_text(json.dumps({'what': 'J9', 'config': {'model': a.model, 'epoch': a.epoch, 'two_level': planner.two, 'pairs': a.pairs, 'settings': settings},
+        out_path.write_text(json.dumps({'what': 'J9', 'config': {'model': a.model, 'seed': a.seed, 'epoch': a.epoch, 'two_level': planner.two, 'pairs': a.pairs, 'settings': settings},
                                         'episodes': rows}, indent=1))
     for env in envs.values():
         env.close()
@@ -194,6 +194,7 @@ def main():
     p.add_argument('--resume', action='store_true')
     p.add_argument('--shard', type=int, nargs=2)
     p.add_argument('--threads', type=int)
+    p.add_argument('--seed', type=int, default=42, help='the model\'s training seed (J10)')
     a = p.parse_args()
     summary() if a.cmd == 'summary' else merge(a.tag) if a.cmd == 'merge' else run(a)
 
