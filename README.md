@@ -1,6 +1,6 @@
 # doomJepa
 
-A JEPA-style latent world model and planner for Freedoom, built and measured on one Mac Studio. **The result is
+A JEPA-style latent world model and planner for Freedoom, built and measured on one Mac. **The result is
 mostly negative:** the planner reaches a goal image on 0.33 of attempts against 0.02 for random actions, and
 only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
 only 0.40, while a cost on the true position reaches 0.89. At the planner's half-second horizon the limit is the
@@ -226,7 +226,7 @@ the subject of a separate follow-on project.
 
 ## Reproducing it
 
-- **Machine:** every number is from a Mac Studio (M5 Max, 64 GB). Everything large lives on an external volume,
+- **Machine:** every number is from a Mac (M5 Max, 64 GB). Everything large lives on an external volume,
   `/Volumes/Scratch`, through symlinks under `ext/`, which is not committed.
 - **Environment:** Python 3.13 with the pinned packages in `requirements.txt`. J8's training ran in a second
   environment (Python 3.11 with H-JEPA's own requirements); see `docs/j8/README.md`.
