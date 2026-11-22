@@ -1,15 +1,31 @@
 # doomJepa
 
 A JEPA-style latent world model and planner for Freedoom, built and measured on one Mac. **The result is
-mostly negative:** the planner reaches a goal image on 0.33 of attempts against 0.02 for random actions, and
-only when the goal is nearby. With a perfect simulator in place of the learned one, the same cost still reaches
-only 0.40, while a cost on the true position reaches 0.89. At the planner's half-second horizon the limit is the
-cost, not the world model.
+mostly negative.**
 
-The project is closed (2026-11-20). A two-level planner over a longer horizon (J5) ended at its development
-gates. Three follow-ups (J6 to J8, below) tested the remaining explanations, including a LeWM model trained on
-Doom for a small budget, and did not change the result. Every pass line was written before its run
-(`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
+**The task.** The agent is shown a picture taken somewhere else in the level (the goal image) and has 10 seconds
+to walk there, with no reward, map or position to help. An attempt counts as a success if the agent ends within
+64 map units (about two player-widths) of where the picture was taken, facing within 30° of the same way. Every
+score below is the share of attempts that succeeded, so 0.33 means 33 in 100.
+
+| Who is playing | Success rate |
+|---|---|
+| Random button presses | 0.02 (2 in 100) |
+| This project's planner | 0.33 (33 in 100) |
+| The same planner with the real game as its simulator, still judging by how alike the pictures look | 0.40 |
+| The same again, but judging by true distance to the goal | 0.89 |
+
+**What that shows.** The planner is far better than chance, but it succeeds mostly when the goal is nearby. Giving
+it a perfect simulator barely helps (0.33 to 0.40), while giving it a perfect way to judge progress more than
+doubles the score (0.40 to 0.89). So at the planner's half-second look-ahead, the weak part is how it judges
+progress (the "cost": similarity between the predicted picture and the goal picture), not the learned world
+model.
+
+The project is closed (2026-11-22). A two-level planner over a longer horizon (J5) ended at its development
+gates. Four follow-ups (J6 to J9, below) tested the remaining explanations, including a LeWM model trained on
+Doom for a small budget and the published H-JEPA planners run on it, and did not change the result. Every pass
+line was written before its run (`docs/PREREG.md`), and the misses are reported as misses. The full account is
+`docs/WRITEUP.md`.
 
 **How it was made:** the experiments were designed, coded, run and written up by Claude (Anthropic's coding
 assistant) working with the author, who set the direction and took the decisions. The lab notebook records
