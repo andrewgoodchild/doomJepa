@@ -1040,3 +1040,6 @@ answer to the proposal was "Go". J11 is in `docs/PREREG.md`: J3's engine arm at 
 J3's 128 × 96, through one code path, no training. Two small code changes make it possible, both with the old
 value as the default: `record.make_game(resolution=...)` and `model.load_dinov2(size=...)`. Before any episode:
 one frame was encoded in each arm to time it (0.022 s and 0.054 s on one CPU thread; not a reading).
+After registration, one high-arm episode was run to time it (329 s; its output was deleted and the pair is
+replayed in the run, with the same seed). Queued as pueue task `j11-resolution`, next after the evaluation now
+running: about 2.5 hours for the high arm and less for the low, on six CPU threads.
