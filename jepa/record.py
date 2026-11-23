@@ -47,13 +47,13 @@ PATTERNS = [('fwd', 22), ('fwd_turn', 20), ('turn', 20), ('strafe', 10), ('back'
             ('turn_attack', 6), ('use', 4), ('fwd_use', 3), ('weapon', 2), ('idle', 5)]
 
 
-def make_game(doom_map, seed, skill=3, buttons=AGENT_BUTTONS, sectors=False, extra_args=(), always_run=True):
+def make_game(doom_map, seed, skill=3, buttons=AGENT_BUTTONS, sectors=False, extra_args=(), always_run=True, resolution='RES_256X192'):
     game = vzd.DoomGame()
     game.set_doom_game_path(str(Path(vzd.__file__).parent / 'freedoom2.wad'))
     game.set_doom_map(doom_map)
     game.set_doom_skill(skill)
     game.set_seed(seed)
-    game.set_screen_resolution(vzd.ScreenResolution.RES_256X192)
+    game.set_screen_resolution(getattr(vzd.ScreenResolution, resolution))
     game.set_screen_format(vzd.ScreenFormat.RGB24)
     game.set_sectors_info_enabled(sectors)
     game.set_render_hud(False)

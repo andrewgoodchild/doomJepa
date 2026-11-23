@@ -202,13 +202,13 @@ def n_params(module):
 DINOV2_S14 = 'ext/cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth'
 
 
-def load_dinov2(path=DINOV2_S14, pool=1):
+def load_dinov2(path=DINOV2_S14, pool=1, size=(168, 224)):
     """VitEncoder with the pretrained DINOv2 ViT-S/14 weights, read from the state-dict file alone (no repo code).
 
     The position embedding is stored for a 37x37 grid and is resized to this encoder's 12x16 grid with bicubic
     interpolation, as DINOv2 does for other input sizes."""
     state = torch.load(path, map_location='cpu', weights_only=True)
-    enc = VitEncoder(pool=pool)
+    enc = VitEncoder(size=size, pool=pool)
     own = {}
     for key, value in state.items():
         if key == 'mask_token':

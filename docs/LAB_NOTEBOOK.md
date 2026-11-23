@@ -1032,3 +1032,11 @@ exists. The cap and the resolution rule are unchanged.
 - **A1, published LeWM checkpoint, seed 42:** success 36.0 on the 50 four-room tasks (published mean of three
   seeds: 40.7 ± 6.8). The evaluation took 7.8 hours, not the 4 estimated, so the five still queued need about
   39 hours. The line is read when all three seeds are in.
+
+## 2026-11-23 (evening): J11 registered (the author's question: would more pixels help?)
+
+The author asked how many pixels the models see (128 × 96) and whether to test nearer what players saw; the
+answer to the proposal was "Go". J11 is in `docs/PREREG.md`: J3's engine arm at 320 × 240 beside the same arm at
+J3's 128 × 96, through one code path, no training. Two small code changes make it possible, both with the old
+value as the default: `record.make_game(resolution=...)` and `model.load_dinov2(size=...)`. Before any episode:
+one frame was encoded in each arm to time it (0.022 s and 0.054 s on one CPU thread; not a reading).

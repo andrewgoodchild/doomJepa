@@ -809,3 +809,28 @@ whether it is a fair use of their code. Drafted for the author; not posted by th
 
 **Stop rule.** J10 ends when parts A to D are read. Nothing in J10 reopens J1 to J9's readings; if part A
 misses, that is added to their limits.
+
+## J11: does a sharper picture lift the ceiling of the picture cost? (written 2026-11-23, before any J11 episode)
+
+The author's question: the models see 128 × 96 pixels, less than a player of the original game saw (320 × 200).
+J3's engine arm reached 0.400 with the DINOv2 latent cost and 0.892 with the pose cost, so the cost is the limit,
+and success fell with distance even with a clear line of sight. A coarse picture is an untested cause. J11 tests
+it without training anything: the engine arm again, with the game drawn larger.
+
+- **Arms (`jepa/j11.py`), identical but for the picture:** J3's engine arm (`j3.run_oracle`: real-game rollouts,
+  CEM 64 × 3 over 13 primitives, 350 tics) on its 160 test pairs (20 from each source), cost the mean squared
+  distance between frozen DINOv2 ViT-S/14 patch tokens averaged 2 × 2 and scaled by `pred2`'s statistics, as
+  in J3. Both run in torch on one CPU thread.
+  - **low:** the game at 256 × 192 averaged to 128 × 96, the encoder at 224 × 168 (48 tokens). J3's pixels.
+  - **high:** the game at 320 × 240, not reduced, the encoder at 336 × 252 (108 tokens).
+- **Line:** a sharper picture "lifts the ceiling" if high minus low on the 160 pairs is above zero with the
+  paired bootstrap interval (10,000 resamples) above zero. Otherwise a miss, and resolution is ruled out as a
+  cause at this size and with this encoder.
+- **Check of the code path:** low minus J3's stored engine arm (0.3625 on the 160; 0.400 on MAP01-03), paired.
+  J3 ran the encoder in Core ML at 16 bits; if the interval excludes zero, that is said and the high arm is read
+  against low only.
+- **Also reported, no line:** MAP01-03 and MAP04/06 apart, and pairs starting under and over 256 units.
+- **Not in J11:** any training, any recording, other sizes, other encoders, held-out maps. The 13 tic-level
+  primitives and the 30° and 64-unit success rule are unchanged.
+- **What follows:** on a pass, re-recording and retraining at the larger size is put to the author as a separate
+  decision. On a miss, nothing follows.
