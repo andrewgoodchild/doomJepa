@@ -1043,3 +1043,19 @@ one frame was encoded in each arm to time it (0.022 s and 0.054 s on one CPU thr
 After registration, one high-arm episode was run to time it (329 s; its output was deleted and the pair is
 replayed in the run, with the same seed). Queued as pueue task `j11-resolution`, next after the evaluation now
 running: about 2.5 hours for the high arm and less for the low, on six CPU threads.
+
+## 2026-11-24: J11 hung twice before any episode; the cause and the fix. More A1 numbers
+
+- **What happened:** the J11 job started at 00:10 and played nothing for 7.7 hours; a restart with staggered
+  shard starts hung the same way. Sampling the engine process showed it blocked opening a folder inside
+  `DLoadSaveMenu::ReadSaveStrings`: after every save the engine lists its save folder, which by default is
+  under `~/Documents`, and opening `~/Documents` was blocking on this Mac this morning (a shell glob of it
+  hung too). The timing episode on 2026-11-23 did not hit it. I did not look into why that folder blocks.
+- **Fix:** `j3.Env` and `j11.Env` now pass `-savedir ext/runs/j3` (Scratch) to the engine, so it lists that
+  folder. It changes where the engine looks for save files and nothing in the game. Part D's jobs use the same
+  `Env` and would have hung the same way.
+- **Cost:** about 8 hours of queue time, no data. No J11 episode had been played before the fix.
+- **A slip in the restart:** my clean-up of the hung processes also killed shard 0 of the new job. It was
+  started again by hand, outside pueue (one CPU thread); the job's own merge may run before it ends, in which
+  case the merge and summary are rerun by hand.
+- **A1 so far:** published LeWM seed 42: 36.0, seed 43: 50.0; published two-level seed 42: 88.0.

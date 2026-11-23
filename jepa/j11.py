@@ -29,7 +29,7 @@ ARMS = {'low': {'resolution': 'RES_256X192', 'reduce': True, 'size': (168, 224)}
 
 class Env(j3.Env):
     def __init__(self, doom_map, tag, arm):
-        self.game = make_game(doom_map, 1, extra_args=('-nomonsters',), resolution=ARMS[arm]['resolution'])
+        self.game = make_game(doom_map, 1, extra_args=j3.ENGINE_ARGS, resolution=ARMS[arm]['resolution'])
         self.path, self.tics, self.reduce = str(j3.SAVE / f'{doom_map}_{tag}.zds'), 0, ARMS[arm]['reduce']
 
     def frame(self):

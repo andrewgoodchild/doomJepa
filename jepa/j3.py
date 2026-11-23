@@ -72,11 +72,15 @@ def pose_distance(pose, goal):
     return max(np.hypot(pose[0] - goal[0], pose[1] - goal[1]) / POS_OK, abs(wrap(pose[2] - goal[2])) / ANG_OK)
 
 
+# -savedir: after each save the engine lists its save folder, by default under ~/Documents, which can block (J11, 2026-11-24)
+ENGINE_ARGS = ('-nomonsters', f'-savedir {SAVE}')
+
+
 class Env:
     """A no-monsters game on one map, with warps to recorded poses and exact state restores."""
 
     def __init__(self, doom_map, tag):
-        self.game = make_game(doom_map, 1, extra_args=('-nomonsters',))
+        self.game = make_game(doom_map, 1, extra_args=ENGINE_ARGS)
         self.path = str(SAVE / f'{doom_map}_{tag}.zds')
         self.tics = 0
 
