@@ -1,17 +1,20 @@
 """J10 part C (docs/PREREG.md): LeWM trained by its own repository, planned with stable-worldmodel's CEM solver.
 
-Runs in the LeWM environment, from the le-wm folder (its jepa.py and module.py are needed to rebuild the model):
+Runs in the LeWM environment, from this repo:
 
-    cd ext/cache/repos/le-wm && PYTHONPATH=.:<this repo> <venv_lewm>/bin/python <this repo>/jepa/j10c.py \
-        run --ckpt lewm_doom/weights_epoch_10.pt --img 224 --tag c_lewm [--shard i n]
-    ... jepa/j10c.py merge --tag c_lewm                     # -> results/j10_c_lewm.json
-    ... jepa/j10c.py summary --tag c_lewm                   # -> results/j10_c.json, paired with arm A
+    <venv_lewm>/bin/python -m jepa.j10c run --ckpt lewm_doom/weights_epoch_42.pt --img 96 --tag c_lewm [--shard i n]
+    <venv_lewm>/bin/python -m jepa.j10c merge --tag c_lewm       # -> results/j10_c_lewm.json
+    <venv_lewm>/bin/python -m jepa.j10c summary --tag c_lewm     # -> results/j10_c.json, paired with arm A
+
+le-wm's model file is also called jepa.py, the name of this repo's package, and its checkpoint config builds
+`jepa.JEPA`. So that file is loaded under another name and its class is attached to this package for the run.
 
 The model and CEMSolver are theirs, with the settings of le-wm's two-room evaluation config (300 samples, 30
 iterations, top 30, horizon 5 blocks, all 5 executed before planning again). The episode (j3.Env, j3.Track), the 60
 pairs and the rule that turns a planned action into buttons are this repo's, the last as in J9.
 """
 import argparse
+import importlib.util
 import json
 import sys
 import time
@@ -31,6 +34,13 @@ from stable_worldmodel.solver import CEMSolver                                # 
 from stable_worldmodel.wm.utils import load_pretrained                        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+LEWM = ROOT / 'ext/cache/repos/le-wm'
+sys.path.append(str(LEWM))                                                    # module.py (the predictor) for the checkpoint config
+_spec = importlib.util.spec_from_file_location('lewm_jepa', LEWM / 'jepa.py')
+_lewm = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lewm)
+import jepa as _package                                                       # noqa: E402
+_package.JEPA = _lewm.JEPA                                                    # what `_target_: jepa.JEPA` resolves to
 HOME = ROOT / 'ext/runs/j8/home'
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 BLOCK = 4                                  # tics an action block, the frameskip of the training config

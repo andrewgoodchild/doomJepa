@@ -1014,3 +1014,21 @@ Put to the author with both step counts; the answer was "Follow the paper". Part
 Push-T epochs (about 249,000), which is 42 epochs of the Doom data, in place of the config's 100 epochs' worth
 capped at 5 days. Logged in `docs/PREREG.md` under part C. The timing test had not yet run and no part C model
 exists. The cap and the resolution rule are unchanged.
+
+## 2026-11-23 (afternoon): part C timing read, resolution and length fixed before the run; first A1 number
+
+- **Timing test (alone on the GPU, 40 batches each, start-up included):** 224 pixels (224 × 299): 298 s, about
+  7.5 s a batch. 96 × 128: 13.7 s, about 0.34 s a batch.
+- **What that fixes, by the registered rules:** at 224 the 5-day cap gives about 58,000 steps, under 10 epochs of
+  the Doom data and under the 20 the rule needs, and the paper's 249,000 steps would take about three weeks. So
+  the run is at **96 × 128, 42 epochs, about 250,000 steps, about one day expected; the cap does not apply.**
+  `img_size=96` leaves the recorded frame unresized (6 × 9 patches of 14, as the encoder floors the edge).
+  The comparison with LeWM's recipe is therefore at its training length and settings but not its resolution.
+- **Queued:** pueue 1304 (training, `ext/runs/j10/train_c.sh`) and 1305 after it (planner run, six CPU shards,
+  merge and pairing with arm A), behind the remaining A1 evaluations.
+- **Planner hook smoke test (not a reading; output deleted):** `jepa/j10c.py` ran one episode with the
+  40-batch timing checkpoint: 18 plans of about 5 s each on two CPU threads, 94 s an episode. le-wm's model
+  file is named `jepa.py` like this repo's package, so the script loads it under another name.
+- **A1, published LeWM checkpoint, seed 42:** success 36.0 on the 50 four-room tasks (published mean of three
+  seeds: 40.7 ± 6.8). The evaluation took 7.8 hours, not the 4 estimated, so the five still queued need about
+  39 hours. The line is read when all three seeds are in.
