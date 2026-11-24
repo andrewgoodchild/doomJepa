@@ -25,6 +25,10 @@ to finish a level.
 - **Every goal is known to be reachable.** Start and goal come from the same recording, 2 to 5 seconds apart, so
   the recorded player did walk from one to the other in that time. A failure cannot be blamed on an impossible
   test.
+- **Published first-person tests set a similar bar.** InJePA (2026), the nearest published task, navigates
+  scanned buildings to a goal picture 5 to 10 m away. Its tasks are chosen so that the goal point is inside the
+  first view with a clear line of sight and the path is nearly straight. Here only about a third of goals were
+  in the starting view, and a fifth were behind a wall, a door or a ledge.
 - **Harder tests were planned and never earned.** The plan was to raise the bar once this worked: longer ranges,
   and scoring the movement choices of a real Doom-playing agent in fights. Because the planner reached even
   these goals on only a third of attempts, the rest of the project went into finding out why.
@@ -46,7 +50,8 @@ Giving it a perfect simulator barely helps (0.33 to 0.40). Giving it a perfect w
 doubles the score (0.40 to 0.89). So the weak part is how the planner judges progress, not its learned model of
 the game.
 
-**Status.** The project is closed (2026-11-22). Every pass mark was written down before its run
+**Status.** The project closed on 2026-11-22. Two things were added afterwards: a test of picture size (J11,
+no gain) and checks of the published code on its own tasks (J10, still running). Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
 ## How hard were the tests?
@@ -205,6 +210,11 @@ route to agents that act in the world.
 - **Not shown here:** acting over long distances in a first-person view. Papers report it in mazes and
   manipulation; this project could not get that kind of gain in Doom, with its own designs or with the published
   H-JEPA code.
+- **Others now report the same weak point.** Since mid-2026 several papers argue that distance to a goal
+  picture is the wrong thing to plan by, and learn a steps-to-goal cost in its place (Temporal-Distance JEPA
+  and others in the references). Their gains on navigation are small so far and on top-down rooms. Updating
+  the model while it plans, the other current repair, did not help on the one navigation task its authors
+  tried (OpTTA).
 - **The likely role:** one ingredient inside a system that also has goals, memory and exploration.
 
 ## Where the approach does work
@@ -237,6 +247,9 @@ different route. The figures below are from its README.
 - **Reading the world from pixels was the weak link in both.** doomANE's detector saw monsters and keys that
   were not there; this project's cost could not tell which way a goal lay.
 - **Neither result carried to new maps.**
+- **doomANE's split of the work has since been published as a pattern.** LeJudge (2026) has code describe
+  imagined states in a fixed set of words, a small model make a typed choice from them, and code act on it,
+  on a tabletop pushing task. It also found its world model, not its judge, was the limit.
 
 ## The stages, for readers of the documents
 
@@ -299,6 +312,11 @@ Paper identifiers are as recorded in the lab notebook when each was read; severa
 - **Trained end to end:** LeWorldModel (arXiv 2603.19312, `lucas-maes/le-wm`); EB-JEPA (`facebookresearch/eb_jepa`).
 - **Hierarchies:** HWM (arXiv 2604.03208, `kevinghst/HWM_PLDM`); H-JEPA (arXiv 2610.06805, `kevinghst/H-JEPA`).
   In this repo "H-JEPA" means LeCun's proposed hierarchy in J5 and J7, and that codebase in J8 and J9.
+- **The planning cost (read after the close):** Temporal-Distance JEPA (arXiv 2607.25337); OpTTA (arXiv
+  2610.35636); both read in full. "Predictive but Not Plannable" (arXiv 2605.07278), "Decision-Metric
+  Alignment" (arXiv 2608.18746) and value-guided planning (arXiv 2601.00844): abstracts only.
+- **First-person navigation:** InJePA (arXiv 2610.23896), read in full.
+- **Words and a small judge:** LeJudge (`AbdelStark/lejudge-jev-jepa`), README only.
 - **Game:** Freedoom, played through ViZDoom. Neither the game data nor any model weights are in this repo.
 
 ## Licence
