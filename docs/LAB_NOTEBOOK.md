@@ -1106,3 +1106,40 @@ rerun on the stored episodes. Shard 0 of the high arm, restarted by hand, had fi
   registered. The same pairs, search and seeds; the encoder is torch at 32 bits here and Core ML at 16 in J3,
   and the engine's tie-breaks in CEM can differ from that alone. The high arm is read against low.
 - **What follows, as registered:** nothing. Re-recording and retraining at the larger size is not proposed.
+
+## 2026-11-25: reading notes, InJePA and Temporal-Distance JEPA (full text; no experiment)
+
+Found by a web search for work since mid-2026 on the planning cost and on first-person navigation. Both read in
+full from arXiv's HTML; their code was not opened.
+
+- **InJePA (arXiv 2610.23896), image-goal navigation in Habitat MP3D, first person.**
+  - Method: not a search over actions scored by distance to the goal picture. A goal-conditioned model proposes
+    the next desired latent state, an inverse model turns it into one of four actions (forward, left, right,
+    stop), a forward model predicts the result, which feeds the next proposal. 8 candidates, 4 steps. Frozen
+    V-JEPA 2.1, DINOv3 or CroCo encoder; trained on expert shortest-path trajectories from 50 buildings on
+    four RTX 4090s.
+  - Result on 150 tasks in 11 unseen buildings: 65.3 % (V-JEPA), 61.8 % (CroCo), 53.1 % (DINOv3); the strongest
+    baseline, LWM with CroCo, 70.2 %; a goal-conditioned diffusion policy 28.2 %; a CEM-with-goal-feature
+    world model 13.3 %. Lookahead beyond 4 steps hurt.
+  - **How its tasks were chosen:** 5 to 10 m to the goal, within 1 m to succeed, 200 steps. Paths nearly
+    straight (geodesic over Euclidean at most 1.3, total turning at most 120°). **The goal point must lie in
+    the first view with an unobstructed line of sight.** Tasks with "uninformative close views" were removed
+    by hand.
+- **Temporal-Distance JEPA (arXiv 2607.25337).**
+  - Method: LeWM's backbone plus a head giving a directed (asymmetric) cost between two latents, regressed to
+    the number of steps between frames of the same demonstration, with pairs from different demonstrations
+    pushed above a margin, and a rollout-consistency term. CEM ranks by that head in place of latent distance.
+  - Result: TwoRoom 100.0 against LeWM's 97.4; Reacher 97.0 against 96.0. On Push-T and Cube the learned cost
+    is worse than latent distance when deployed (69 against 86; 77 against 82) although it ranks time gaps
+    better; there it helps only as a training signal. A symmetric version of the head fell from 85 to 57 on
+    Push-T: the asymmetric form mattered more than the labels.
+  - Needs demonstrations (step order along expert trajectories is the label).
+- **Bearing on this project:**
+  - The nearest published first-person task excludes by construction the cases where ours fails (goal out of
+    view, behind a wall or door, round a corner), and its best methods are not picture-distance planners.
+    A CEM planner scored on goal features, the kind tested here, is its weakest baseline at 13 %.
+  - A steps-to-goal head has not been tried here. J3's head B and J4's design 1 were trained heads on the
+    frame pair, and J6 read pose; none was regressed to time between frames with a directed form. The
+    recordings here are random walks and replays, not expert routes, so time between frames is a loose
+    proxy for distance; that is a real difference from the paper's setting.
+  - The gain it reports on navigation is 2.6 points on a task LeWM already nearly solves.
