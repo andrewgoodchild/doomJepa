@@ -1059,3 +1059,36 @@ running: about 2.5 hours for the high arm and less for the low, on six CPU threa
   started again by hand, outside pueue (one CPU thread); the job's own merge may run before it ends, in which
   case the merge and summary are rerun by hand.
 - **A1 so far:** published LeWM seed 42: 36.0, seed 43: 50.0; published two-level seed 42: 88.0.
+
+## 2026-11-24 (evening): reading notes, four papers the author sent (no experiment; nothing here is a result of ours)
+
+Read from arXiv: abstracts of all four, the full text of OpTTA. The demo and code links were not read.
+
+- **AdaJEPA (arXiv 2606.32026):** fine-tunes the world model inside the planning loop, using each observed
+  transition as the training signal. Repairs prediction error.
+- **JEPA-TTT (arXiv 2610.00722):** keeps training the predictor across test episodes under changed dynamics;
+  encoder frozen. Repairs prediction error.
+- **Counterfactual World Models (arXiv 2611.24778):** estimates what another action would have done under the
+  same hidden disturbance. Our episodes have no hidden disturbance.
+- **OpTTA (arXiv 2610.35636), read in full:**
+  - Method: AdaJEPA's loop with a second term in the update, the mean goal distance of CEM's final-iteration
+    candidate rollouts, weighted so its gradient is a scheduled fraction of the prediction gradient. The model
+    is reset after each task. The goal term is differentiated through predictor parameters only; with the
+    encoder also adapted, the encoder moves through the prediction loss alone. The latent distance used as the
+    cost is never changed.
+  - Reported: higher final success than AdaJEPA in 14 of 15 shifted settings (abstract: +13.5 points over
+    frozen against +6.9). In distribution, LeWM Push-T 80.0 to 92.0; DINO-WM Push-T (frozen DINOv2 encoder)
+    76.7 to 81.3.
+  - **Navigation is its exception:** LeWM TwoRoom frozen 93.6, AdaJEPA 93.2, OpTTA 91.2; under visual
+    corruptions 61.0, 57.6, 57.2. Listed by the authors as an open limitation.
+  - Some numbers (mostly the joint encoder-and-predictor panel) were lost in the HTML conversion and are not
+    noted here.
+- **Bearing on this project:** three of the four repair the predictor. J3 found the predictor was not the limit
+  (real engine with the latent cost 0.400, with the pose cost 0.892), so none is expected to lift that ceiling.
+  OpTTA's own navigation result points the same way. Use: a citation for the README's section on JEPA's future.
+  Not proposed as an experiment.
+- **Correction to what I first told the author from the abstract:** I said OpTTA was the only one touching the
+  cost and the encoder. The full text shows it does not change the cost and applies the goal term to the
+  predictor only.
+- **Also sent:** Tolman (1948), cognitive maps, the idea behind J5's map memory; Held and Hein (1963), not
+  checked against a source.
