@@ -268,7 +268,7 @@ def main():
                 f.write(json.dumps(row) + '\n')
             print(name, units, row.get('plan', row.get('failed')), row.get('placement'), f"{row['wall_s']} s", flush=True)
     rows = [json.loads(l) for l in log.open()]
-    summary = {'what': 'J2a planning latency, untrained weights (docs/PREREG.md)', 'machine': 'Mac Studio M5 Max 64 GB',
+    summary = {'what': 'J2a planning latency, untrained weights (docs/PREREG.md)', 'machine': 'Mac M5 Max 64 GB',
                'planning_call': {'samples': SAMPLES, 'iterations': ITERATIONS, 'horizon_tics': HORIZON, 'context': CONTEXT},
                'pass_line_ms': 250, 'engine_baseline': baseline, 'measurements': rows}
     (ROOT / 'results' / f"j2a_latency{'' if a.log == 'measurements.jsonl' else '_' + Path(a.log).stem}.json").write_text(json.dumps(summary, indent=1))

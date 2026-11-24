@@ -2,7 +2,7 @@
 
 J4 asked whether the J3 planner's limit, its cost, could be lifted. It ran three registered designs
 (`docs/PREREG.md`). The second was registered as J4's last run; a third was then registered and run, on the reasoning that a weak reading is not a fail (`docs/LAB_NOTEBOOK.md`). The result is one failed run and two weak readings.
-Every number is from the one Mac Studio (M5 Max, 64 GB); the full log is `docs/LAB_NOTEBOOK.md`.
+Every number is from the one Mac (M5 Max, 64 GB); the full log is `docs/LAB_NOTEBOOK.md`.
 
 ## Where J4 started (J3, `results/j3_test_summary.json`)
 

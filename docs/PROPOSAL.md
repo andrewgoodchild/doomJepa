@@ -114,7 +114,7 @@ cross-map test. This tests generalisation to unseen layouts without touching a h
 - **Core ML:** loaded only through `coreml_cache`.
 - **Pre-registration:** pass lines go in `docs/PREREG.md` before each run, and changes made after seeing results are
   logged in `docs/LAB_NOTEBOOK.md`.
-- **Hardware:** every number comes from the one Mac Studio (M5 Max, 64 GB). Latency is reported as median and p95,
+- **Hardware:** every number comes from the one Mac (M5 Max, 64 GB). Latency is reported as median and p95,
   always beside the trivial baselines.
 
 ## Open questions for the author

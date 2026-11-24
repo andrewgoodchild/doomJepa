@@ -1,6 +1,6 @@
 {
  "what": "J2a planning latency, untrained weights (docs/PREREG.md)",
- "machine": "Mac Studio M5 Max 64 GB",
+ "machine": "Mac M5 Max 64 GB",
  "planning_call": {
   "samples": 64,
   "iterations": 3,

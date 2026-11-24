@@ -1143,3 +1143,13 @@ full from arXiv's HTML; their code was not opened.
     recordings here are random walks and replays, not expert routes, so time between frames is a loose
     proxy for distance; that is a real difference from the paper's setting.
   - The gain it reports on navigation is 2.6 points on a task LeWM already nearly solves.
+
+## 2026-11-25: tidying before publication (the author's request)
+
+- "Mac Studio" changed to "Mac" where it remained: two documents, `jepa/latency.py`, and the `machine` label
+  in the three J2a latency result files. Only that label changed in the result files; no number did.
+- README: reproduction notes for J10 and J11 added.
+- `j10-diligence` merged into `main` and pushed (the remote is private). J10 is still running; its section
+  in the write-up waits for it.
+- Left for the author: whether the registration's "drafted by Claude" lines stay, the two history backups on
+  Scratch, and the repository's private setting.

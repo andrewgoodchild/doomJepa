@@ -298,6 +298,12 @@ different route. The figures below are from its README.
   `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
   `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
   (J9), `jepa/sight.py` (the line-of-sight reading). Each file's docstring gives its command.
+- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j10.py` (J10's
+  encoder tests) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
+  J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
+  `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
+  evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
+  `docs/j10/lewm_doom_data.yaml`.
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
