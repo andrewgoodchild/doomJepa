@@ -16,6 +16,7 @@ pairs and the rule that turns a planned action into buttons are this repo's, the
 import argparse
 import importlib.util
 import json
+import os
 import sys
 import time
 import types
@@ -34,7 +35,8 @@ from stable_worldmodel.solver import CEMSolver                                # 
 from stable_worldmodel.wm.utils import load_pretrained                        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-LEWM = ROOT / 'ext/cache/repos/le-wm'
+# J12 runs the same script on the Temporal-Distance-JEPA fork of le-wm: J10C_REPO=tdjepa in the environment
+LEWM = ROOT / 'ext/cache/repos' / os.environ.get('J10C_REPO', 'le-wm')
 sys.path.append(str(LEWM))                                                    # module.py (the predictor) for the checkpoint config
 _spec = importlib.util.spec_from_file_location('lewm_jepa', LEWM / 'jepa.py')
 _lewm = importlib.util.module_from_spec(_spec)
@@ -50,8 +52,10 @@ THRESHOLD, TURN_RANGE = 0.5, 1.0           # J9's action rule
 
 
 class Planner:
-    def __init__(self, ckpt, img, device):
+    def __init__(self, ckpt, img, device, cost=None):
         self.model = load_pretrained(ckpt, cache_dir=str(HOME)).to(device).eval()
+        if cost:                                                               # J12: 'td_jepa' (the learned directed distance) or 'mse'
+            self.model.set_planning_cost(mode=cost)
         self.model.requires_grad_(False)
         with h5py.File(HOME / 'doom_train.h5') as f:                          # the normaliser train.py fits: per channel, all rows
             a = torch.from_numpy(f['action'][:])
@@ -118,7 +122,7 @@ def run(a):
     if a.threads:
         torch.set_num_threads(a.threads)
     out_path = ROOT / 'ext/runs/j10' / f'{tag}.json'
-    planner = Planner(a.ckpt, a.img, a.device)
+    planner = Planner(a.ckpt, a.img, a.device, a.cost)
     rows, envs, t0 = [], {}, time.time()
     for i, pair in enumerate(pairs):
         if pair['map'] not in envs:
@@ -129,7 +133,7 @@ def run(a):
         rows.append({**{k: pair[k] for k in ('source', 'cross', 't', 'k', 'start_distance')}, **row, 'seconds': round(time.time() - t1, 1)})
         print(f'{tag}: {i + 1}/{len(pairs)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, '
               f'ever {np.mean([r["ever"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
-        out_path.write_text(json.dumps({'what': 'J10 part C', 'config': {'ckpt': a.ckpt, 'img': a.img, 'cem': CEM, 'plan': PLAN, 'block': BLOCK},
+        out_path.write_text(json.dumps({'what': 'J10 part C', 'config': {'ckpt': a.ckpt, 'img': a.img, 'repo': LEWM.name, 'cost': a.cost, 'cem': CEM, 'plan': PLAN, 'block': BLOCK},
                                         'episodes': rows}, indent=1))
     for env in envs.values():
         env.close()
@@ -169,6 +173,7 @@ def main():
     p.add_argument('--tag', default='c_lewm')
     p.add_argument('--shard', type=int, nargs=2)
     p.add_argument('--threads', type=int)
+    p.add_argument('--cost', choices=['td_jepa', 'mse'], help='J12: the planning cost of a Temporal-Distance-JEPA model')
     a = p.parse_args()
     summary(a.tag) if a.cmd == 'summary' else merge(a.tag) if a.cmd == 'merge' else run(a)
 

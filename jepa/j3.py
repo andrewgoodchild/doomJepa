@@ -417,7 +417,7 @@ def run_subgoal(env, pair, models, rng, memory, cfg):
 
 def run_oracle(env, pair, models, rng, cost_kind):
     goal_frame = setup(env, pair)
-    goal = models.encode(goal_frame) if cost_kind in ('latent', 'C') else None
+    goal = models.encode(goal_frame) if cost_kind in ('latent', 'C', 'model') else None
     track = Track(env, pair['goal'])
     cem = Cem(rng)
 
@@ -433,6 +433,8 @@ def run_oracle(env, pair, models, rng, cost_kind):
                     seen[key] = float('inf')
                 elif cost_kind == 'pose':
                     seen[key] = pose_distance(env.pose(), pair['goal'])
+                elif cost_kind == 'model':            # J12: the model's own cost between two of its latents
+                    seen[key] = float(models.cost(models.encode(env.frame()), goal))
                 elif cost_kind == 'C':
                     with torch.no_grad():
                         seen[key] = float(models.head(torch.from_numpy(models.encode(env.frame())).float(), torch.from_numpy(goal).float())[0])

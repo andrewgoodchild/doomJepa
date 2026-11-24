@@ -834,3 +834,38 @@ it without training anything: the engine arm again, with the game drawn larger.
   primitives and the 30° and 64-unit success rule are unchanged.
 - **What follows:** on a pass, re-recording and retraining at the larger size is put to the author as a separate
   decision. On a miss, nothing follows.
+
+## J12: Temporal-Distance-JEPA's learned cost on Doom (written 2026-11-25, before any J12 training or run)
+
+J3 put the limit at the cost: with the real engine as the model, latent distance to the goal image reached
+0.400 and the pose 0.892. Temporal-Distance-JEPA (arXiv 2607.25337, `HKBU-KnowComp/Temporal-Distance-JEPA` at
+commit b4c17ca, MIT) keeps LeWM's model and trains a directed distance head to the number of steps between
+frames of the same recording, then plans by that head. It is a fork of `lucas-maes/le-wm`, so it runs in J10
+part C's environment with part C's data config. The author asked for it to be run ("Queue it", "Run the code").
+
+- **Training:** its `train.py` with `variant=td_jepa` (its canonical recipe: 8 frames a sample, the head, the
+  rollout term), on the Doom recordings, with part C's settings and overrides: 96 × 128, 42 epochs, the Mac
+  GPU, 32-bit precision. Cap: 5 days; if the cap would cut the run short, the number of epochs that fit is
+  logged before the run and used. No file of the repository is edited; part C's data config is added.
+- **Run 1, planner (60 development pairs, `jepa/j10c.py`, part C's CEM settings and action rule):** the trained
+  model planning by the learned distance (`td_jepa`), and the same model planning by squared latent distance
+  (`mse`). The paper's two-room runs use iCEM; part C's plain CEM is kept so that only the model and the cost
+  differ from part C.
+- **Run 2, real engine (the 160 test pairs of J11, `jepa/j12.py`):** J3's engine arm with the cost between the
+  model's latent of the frame a rollout ends on and of the goal image, by the learned distance and by squared
+  latent distance.
+- **Lines:**
+  - **Planner:** the learned cost "helps on Doom" if `td_jepa` minus part C's LeWM is above zero with the paired
+    interval above zero. It "beats the first planner" if it is above arm A's 0.300 with the interval above zero.
+  - **Engine:** the learned cost "lifts the ceiling" if `td_jepa` is above J11's low arm (DINOv2 latent
+    distance, 0.406) with the paired interval above zero.
+  - Otherwise misses, reported as such.
+- **Also reported, no line:** `td_jepa` minus `mse` in both runs (what deploying the head adds on the same
+  model), and `mse` minus part C's LeWM (what the training signal adds).
+- **Known differences from the paper's setting, said before the run:** the recordings are random walks and
+  replays, not expert routes, so steps between frames are a loose measure of distance; two samples from
+  different recordings of one map can show the same place and are still pushed apart; the head is calibrated
+  to gaps of at most 7 steps (28 tics) and the goals are 70 to 175 tics away; 96 × 128, not 224.
+- **Not in J12:** tuning of any setting, a second seed, iCEM, other variants of the repository, held-out maps.
+- **Stop rule:** J12 ends when both runs are read. One training run; a failed or crashed training may be
+  restarted from its checkpoint, and a restart from scratch is logged.

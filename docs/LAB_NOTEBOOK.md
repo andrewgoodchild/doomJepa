@@ -1153,3 +1153,24 @@ full from arXiv's HTML; their code was not opened.
   in the write-up waits for it.
 - Left for the author: whether the registration's "drafted by Claude" lines stay, the two history backups on
   Scratch, and the repository's private setting.
+
+## 2026-11-25: J12 registered and queued (Temporal-Distance-JEPA on Doom; the author's go-ahead)
+
+- **How it came about:** the author asked whether any of the newer repositories was worth digging into; this
+  one was, because it replaces the cost and is a fork of the repository part C already runs. After I read the
+  code I tried a three-batch test; the permission system refused to run the freshly cloned code and I stopped
+  and asked. The author answered "Queue it" and "Run the code".
+- **The repository:** `HKBU-KnowComp/Temporal-Distance-JEPA`, commit b4c17ca (2026-07-29), MIT, cloned to
+  `ext/cache/repos/tdjepa`. No file edited; `config/train/data/doom.yaml` added, a copy of part C's
+  (`docs/j10/lewm_doom_data.yaml`).
+- **Smoke tests before registration (throwaway model of 3 batches of 8 on the CPU; outputs deleted; not
+  readings):** its `train.py` with `variant=td_jepa` ran on the Doom data and reported its distance losses;
+  `jepa/j10c.py` played one episode under each cost; `jepa/j12.py` played one engine-arm episode under each
+  cost (74 s and 63 s).
+- **Code:** `jepa/j10c.py` takes the repository from `J10C_REPO` and the cost from `--cost`; `j3.run_oracle`
+  has a `model` cost kind that asks the model for the cost between two of its latents (the other kinds are
+  unchanged); `jepa/j12.py` holds the engine arm and both summaries.
+- **Registered** in `docs/PREREG.md` (J12) before any training. **Queued:** pueue 1325 (training) and 1326
+  (both runs), after part C's training and run. Training time is not measured; part C's is about a day and
+  this loads twice the frames a sample, so about two days is the guess. If it looks like passing the 5-day
+  cap, that is logged and the epochs cut before it does, as registered.
