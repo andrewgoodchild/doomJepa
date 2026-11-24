@@ -270,6 +270,29 @@ level's walls, closed doors and height changes, with doors as at the level's sta
 - **Limits:** the line is to the goal's position, not to what the goal image shows; objects are not modelled;
   the split by sight was chosen after the results, so it describes them and tests nothing.
 
+## J11: a sharper picture — no gain (added 2026-11-25)
+
+Registered in `docs/PREREG.md` before any episode. The models see 128 × 96 pixels; a player of the original game
+saw 320 × 200. J11 repeats J3's engine arm (real-game rollouts, DINOv2 latent cost, 160 test pairs) with the
+game drawn at 320 × 240 and the encoder at 336 × 252, beside the same arm at J3's 128 × 96, through one code
+path (`jepa/j11.py`, `results/j11.json`). Nothing was trained.
+
+| Pairs | 128 × 96 | 320 × 240 | Difference (95 % interval) | Pose cost (J3) |
+|---|---|---|---|---|
+| All 160 | 0.406 | 0.381 | −0.025 (−0.087 to +0.037) | 0.881 |
+| MAP01–03 (120) | 0.442 | 0.400 | −0.042 (−0.108 to +0.025) | 0.892 |
+| MAP04/06 (40) | 0.300 | 0.325 | +0.025 (−0.125 to +0.175) | 0.850 |
+| Start under 256 units (100) | 0.52 | 0.51 | −0.01 (−0.10 to +0.08) | 0.94 |
+| Start 256 units or more (60) | 0.217 | 0.167 | −0.050 (−0.150 to +0.050) | 0.783 |
+
+- **Line missed.** Six and a half times the pixels did not raise the ceiling of the picture cost, near or far.
+- **Check of the code path:** the 128 × 96 arm here scored 0.406 against J3's stored 0.362 on the same pairs
+  (+0.044, interval 0.000 to +0.087), a difference at the edge of noise. J3 ran the encoder in Core ML at 16
+  bits and this arm runs it in torch at 32. The high arm is read against the low arm here, not against J3's.
+- **Limits:** one encoder (frozen DINOv2 ViT-S/14, tokens averaged 2 × 2), one larger size, the real engine as
+  the model. It says nothing about a predictor trained at the larger size, or about an encoder trained on Doom
+  at that size.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without

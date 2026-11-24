@@ -189,6 +189,9 @@ Two things stand out:
   cut-down settings where the published ones were too slow. They do not test those papers' own claims.
 - **The published tasks are a different setting.** They are mostly tabletop robot arms and top-down mazes, where
   the goal usually shares something with the current view. None of those papers claims first-person results.
+- **Picture size was tested and did not matter.** The models see 128 × 96 pixels. Drawing the game at
+  320 × 240, close to what players of the original saw, did not raise the score of the real-engine test
+  (0.38 against 0.41 on the same 160 pairs). Nothing was retrained at the larger size.
 - **Six published codebases were read** for comparison. Statements here about them come from reading code and
   abstracts, and may be out of date or wrong in detail.
 
@@ -247,6 +250,7 @@ different route. The figures below are from its README.
 | J4 | Can a better cost close the gap? | One failed run and two weak results; the map memory helped on known maps |
 | J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
 | J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (the last five rows of "What was tried to fix it") |
+| J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
 
 ## Layout
 

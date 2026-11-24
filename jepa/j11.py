@@ -86,7 +86,7 @@ def merge(a):
     print(a.arm, len(rows), 'episodes, success', round(float(np.mean([r['success'] for r in rows])), 3))
 
 
-def summary():
+def summary(_=None):
     rng = np.random.default_rng(0)
 
     def load(path):

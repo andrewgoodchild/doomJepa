@@ -1092,3 +1092,17 @@ Read from arXiv: abstracts of all four, the full text of OpTTA. The demo and cod
   predictor only.
 - **Also sent:** Tolman (1948), cognitive maps, the idea behind J5's map memory; Held and Hein (1963), not
   checked against a source.
+
+## 2026-11-25: J11 read — a miss; resolution ruled out at this size
+
+Both arms finished at 02:13 (the queue's workers ran at about a quarter of the speed of a hand-started one).
+The job's summary step crashed on a wrong call signature in my script (`summary()` given an argument); fixed and
+rerun on the stored episodes. Shard 0 of the high arm, restarted by hand, had finished before the merge.
+
+- **High (320 × 240) 0.381, low (128 × 96) 0.406 on the 160 pairs: −0.025 (−0.087 to +0.037). Line missed.**
+- By group, all intervals include zero: MAP01-03 0.400 against 0.442; MAP04/06 0.325 against 0.300; starts
+  under 256 units 0.51 against 0.52; 256 or more 0.167 against 0.217.
+- **Code-path check:** low 0.406 against J3's stored 0.362, +0.044 (0.000 to +0.087). At the edge; said as
+  registered. The same pairs, search and seeds; the encoder is torch at 32 bits here and Core ML at 16 in J3,
+  and the engine's tie-breaks in CEM can differ from that alone. The high arm is read against low.
+- **What follows, as registered:** nothing. Re-recording and retraining at the larger size is not proposed.

@@ -1,0 +1,120 @@
+{
+ "what": "J11 (docs/PREREG.md): engine rollouts with the DINOv2 latent cost at two picture sizes",
+ "groups": {
+  "all": {
+   "pairs": 160,
+   "success": {
+    "j3_latent": 0.362,
+    "j3_pose": 0.881,
+    "low": 0.406,
+    "high": 0.381
+   },
+   "high minus low": {
+    "difference": -0.025,
+    "interval": [
+     -0.087,
+     0.037
+    ]
+   },
+   "low minus j3_latent": {
+    "difference": 0.044,
+    "interval": [
+     0.0,
+     0.087
+    ]
+   }
+  },
+  "MAP01-03": {
+   "pairs": 120,
+   "success": {
+    "j3_latent": 0.4,
+    "j3_pose": 0.892,
+    "low": 0.442,
+    "high": 0.4
+   },
+   "high minus low": {
+    "difference": -0.042,
+    "interval": [
+     -0.108,
+     0.025
+    ]
+   },
+   "low minus j3_latent": {
+    "difference": 0.042,
+    "interval": [
+     -0.008,
+     0.1
+    ]
+   }
+  },
+  "MAP04/06": {
+   "pairs": 40,
+   "success": {
+    "j3_latent": 0.25,
+    "j3_pose": 0.85,
+    "low": 0.3,
+    "high": 0.325
+   },
+   "high minus low": {
+    "difference": 0.025,
+    "interval": [
+     -0.125,
+     0.175
+    ]
+   },
+   "low minus j3_latent": {
+    "difference": 0.05,
+    "interval": [
+     0.0,
+     0.125
+    ]
+   }
+  },
+  "start under 256 units": {
+   "pairs": 100,
+   "success": {
+    "j3_latent": 0.47,
+    "j3_pose": 0.94,
+    "low": 0.52,
+    "high": 0.51
+   },
+   "high minus low": {
+    "difference": -0.01,
+    "interval": [
+     -0.1,
+     0.08
+    ]
+   },
+   "low minus j3_latent": {
+    "difference": 0.05,
+    "interval": [
+     -0.01,
+     0.12
+    ]
+   }
+  },
+  "start 256 units or more": {
+   "pairs": 60,
+   "success": {
+    "j3_latent": 0.183,
+    "j3_pose": 0.783,
+    "low": 0.217,
+    "high": 0.167
+   },
+   "high minus low": {
+    "difference": -0.05,
+    "interval": [
+     -0.15,
+     0.05
+    ]
+   },
+   "low minus j3_latent": {
+    "difference": 0.033,
+    "interval": [
+     0.0,
+     0.083
+    ]
+   }
+  }
+ }
+}
