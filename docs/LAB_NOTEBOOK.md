@@ -1174,3 +1174,17 @@ full from arXiv's HTML; their code was not opened.
   (both runs), after part C's training and run. Training time is not measured; part C's is about a day and
   this loads twice the frames a sample, so about two days is the guess. If it looks like passing the 5-day
   cap, that is logged and the epochs cut before it does, as registered.
+
+## 2026-11-25: J10 part A1 read — a pass for both published models
+
+- **What ran:** H-JEPA's `eval.py` on the published four-room checkpoints, seeds 42, 43 and 44, 50 fixed tasks
+  each, on this Mac.
+- **LeWM (flat):** 36.0, 50.0, 44.0. Mean 43.3. Published 40.7 ± 6.8; the registered band is 30.7 to 50.7.
+  **Pass.**
+- **H-JEPA two-level:** 88.0, 70.0, 82.0. Mean 80.0. Published 81.3 ± 6.7; the registered band is 71.3 to 91.3.
+  **Pass.**
+- **Reading:** this set-up (the Mac, the device change, the saved diff) reproduces the published evaluation of
+  the published weights. It says nothing yet about training here; that is A2, still queued.
+- **Spread:** single seeds range over 14 points (LeWM) and 18 points (two-level) on 50 tasks, so one seed alone
+  would not have settled it.
+- **Next in the queue:** part C's training started at 14:42 when the last evaluation finished.
