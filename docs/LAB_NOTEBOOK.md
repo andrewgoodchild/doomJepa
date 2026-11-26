@@ -1188,3 +1188,20 @@ full from arXiv's HTML; their code was not opened.
 - **Spread:** single seeds range over 14 points (LeWM) and 18 points (two-level) on 50 tasks, so one seed alone
   would not have settled it.
 - **Next in the queue:** part C's training started at 14:42 when the last evaluation finished.
+
+## 2026-11-26: J10 part C read — a miss; LeWM from its own repository does not beat arm A
+
+- **Training:** `le-wm`'s `train.py`, 96 × 128, 42 epochs, as registered. 20.9 hours (14:42 on the 25th to
+  11:36 on the 26th), well inside the 5-day cap.
+- **Run:** 60 development pairs, its CEM (300 samples, 30 iterations, top 30, horizon 5), J9's action rule, no
+  tuning. One hour on six CPU shards; a plan takes 18.4 s at the median.
+- **Result:** success **0.083** (5 of 60), ever within the goal 0.233. Arm A on the same pairs: 0.300.
+  Difference −0.217 (−0.350 to −0.083). **Miss.**
+- **Beside J9:** LeWM trained through H-JEPA's repository scored 0.083 on the same pairs with the same action
+  rule. Two repositories, two planners, the same number.
+- **Reading:** the low Doom numbers of J8 and J9 were not caused by training through H-JEPA's code instead of
+  LeWM's own. With A1 (the published weights reproduce here), what is left is the task: pixel-trained LeWM
+  with its own planner, untuned, on these recordings and these goals.
+- **Not tested:** 224 pixels (the timing test ruled it out: 7.5 s a batch), tuning of the planner, expert
+  recordings.
+- **Queue:** J12's training (pueue 1325) started at 12:36.

@@ -1,0 +1,14 @@
+{
+ "what": "J10 part C (docs/PREREG.md): LeWM from its own repository on the 60 development pairs, beside arm A",
+ "episodes": 60,
+ "success": 0.083,
+ "ever_within": 0.233,
+ "arm_A": 0.3,
+ "minus_arm_A": {
+  "difference": -0.217,
+  "interval": [
+   -0.35,
+   -0.083
+  ]
+ }
+}
