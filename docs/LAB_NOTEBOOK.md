@@ -1205,3 +1205,9 @@ full from arXiv's HTML; their code was not opened.
 - **Not tested:** 224 pixels (the timing test ruled it out: 7.5 s a batch), tuning of the planner, expert
   recordings.
 - **Queue:** J12's training (pueue 1325) started at 12:36.
+
+## 2026-11-26: J12 training timed — inside the cap, no change
+
+- Epoch 1 ended at 14:01 and epoch 2 at 15:27: about 85 minutes an epoch (11,748 steps an epoch at 2.5 a
+  second; its variant's batch is half part C's). 42 epochs is then about 60 hours, against the 5-day cap. The
+  run continues as registered and should end early on the 29th.
