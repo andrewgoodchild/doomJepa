@@ -50,8 +50,17 @@ Giving it a perfect simulator barely helps (0.33 to 0.40). Giving it a perfect w
 doubles the score (0.40 to 0.89). So the weak part is how the planner judges progress, not its learned model of
 the game.
 
-**Status.** The project closed on 2026-11-22. Two things were added afterwards: a test of picture size (J11,
-no gain) and checks of the published code on its own tasks (J10, still running). Every pass mark was written down before its run
+**Status.** The project closed on 2026-11-22. Three things were added afterwards:
+
+- **Picture size (J11):** no gain from a sharper picture.
+- **Checks of the published code (J10, partly read):** this Mac reproduces the published four-room scores from
+  the authors' checkpoints (LeWM 43.3 against 40.7, two-level H-JEPA 80.0 against 81.3). LeWM trained by its own
+  repository on the Doom recordings scored 0.08 against the first planner's 0.30. The second-seed runs, the
+  encoder tests and a four-room training run are still queued.
+- **A learned steps-to-goal cost (J12, training):** Temporal-Distance JEPA's published code on the Doom
+  recordings. No reading yet.
+
+Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
 
 ## How hard were the tests?
@@ -177,6 +186,7 @@ note under the table). The stage codes (J4 to J9) match the documents in `docs/`
 | **A much bigger search**, about 50 times as many imagined sequences (J8) | Not clearly better: 0.42 against 0.30, with an interval of −0.02 to +0.25 that includes zero |
 | **An encoder trained on Doom** in place of DINOv2, using the published LeWorldModel design (J8) | Better at ranking recorded frames by distance, much worse at planning: 0.03 against 0.30 |
 | **The published H-JEPA planners themselves**, single-level and two-level, run from their authors' code (J9) | Worse: 0.02 to 0.08 against 0.30. The two-level planner did not beat its own lower level |
+| **LeWorldModel from its own repository**, with its own planner and settings, untuned (J10) | Worse: 0.08 against 0.30, the same score as LeWM trained through H-JEPA's code. The published checkpoints do reproduce their four-room scores on this Mac, so the set-up is not the cause |
 
 Two things stand out:
 
@@ -264,6 +274,8 @@ different route. The figures below are from its README.
 | J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
 | J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (the last five rows of "What was tried to fix it") |
 | J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
+| J10 | Does the published code reproduce its own results here, and does LeWM's own repository do better on Doom? | Partly read: the published checkpoints reproduce (43.3 and 80.0 against 40.7 and 81.3); LeWM's own repository scores 0.08 on Doom against 0.30. Other parts still queued |
+| J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | Training; no reading yet |
 
 ## Layout
 
@@ -298,7 +310,8 @@ different route. The figures below are from its README.
   `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
   `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
   (J9), `jepa/sight.py` (the line-of-sight reading). Each file's docstring gives its command.
-- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j10.py` (J10's
+- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j12.py` (J12; runs
+  in the le-wm environment against a clone of `HKBU-KnowComp/Temporal-Distance-JEPA`, with `J10C_REPO=tdjepa`). `jepa/j10.py` (J10's
   encoder tests) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
   `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
