@@ -1211,3 +1211,22 @@ full from arXiv's HTML; their code was not opened.
 - Epoch 1 ended at 14:01 and epoch 2 at 15:27: about 85 minutes an epoch (11,748 steps an epoch at 2.5 a
   second; its variant's batch is half part C's). 42 epochs is then about 60 hours, against the 5-day cap. The
   run continues as registered and should end early on the 29th.
+
+## 2026-11-27: a navigator as teacher — reading, a probe and a draft (J13 not registered)
+
+- **The author's question:** does JEPA need a better teacher, as doomANE had, and could pictures of doomANE
+  playing be the training data.
+- **Already the case, in part:** half of the MAP01–03 frames are replays of doomANE's games (500,000 frames, 107
+  long games with monsters). Every model here, J12's included, trains on them. In conversation I had said the
+  recordings were all random walks; that was wrong, and the documents (which say "random walks and replays")
+  were right.
+- **What is missing:** many short purposeful walks between varied places with no monsters. doomANE's
+  route-finder is doomLaya's `Navigator` (`ext/doomLaya-dev/doomlib/navigation.py` in doomANE, Apache 2.0):
+  `observe(state, tick)` then `steer(state, tick, goal_xy)` returns forward, back, left, right, turn, attack,
+  use, the order of this repo's buttons. It does not press USE; doomANE's executor does that.
+- **Probe (not a result; nothing in doomANE written or changed; run from the scratch folder in doomLaya's
+  venv):** 12 random pairs on MAP01, no monsters, USE pressed when pushing forward without moving. 9 arrived
+  in 24 to 364 tics; 3 never left the start region (cause not looked into). Script kept at
+  `ext/runs/j13/probe.py`.
+- **Draft:** `docs/J13_DRAFT.md`. Not binding and not in `docs/PREREG.md`; it waits for J12's reading and the
+  author's answers to its four open points.
