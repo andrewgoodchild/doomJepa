@@ -16,8 +16,14 @@ steers along a shortest path. The recorder adds one rule: press USE when pushing
 **Recording (`jepa/j13_record.py`, to be written).**
 - MAP01–03, no monsters, the game configuration, picture size (256 × 192 halved to 128 × 96) and 8-channel
   action of `jepa/record.py`.
-- Each episode: warp to a random grid cell reachable from the level's start without keys, pick another such cell
-  as the goal, walk there. An episode that has not arrived within 2,100 tics is dropped whole.
+- The player is given all keys (`give keys`) and god mode, and the navigator is told so. Switch-operated doors
+  are left as the level starts them.
+- Each episode: warp to a random walkable grid cell anywhere on the map, pick as the goal a random cell the
+  navigator can reach from there (at least 200 reachable cells, or draw again), walk there. Arrival is within
+  48 units.
+- Two rules beside the navigator's steering, both as doomANE's executor does: press USE every 12 tics while
+  pushing forward without moving, and after 36 such tics block that grid edge and plan again (`reject`).
+- An episode that has not arrived within 2,100 tics is dropped whole.
 - 500,000 frames kept, split across the three maps as the replays are (170,000 / 165,000 / 165,000), written to
   `ext/data_jepa`. The first 90 % of each source is for training, as elsewhere.
 
@@ -43,7 +49,8 @@ costs, and the real-engine arm on J11's 160 pairs under both costs.
   familiar to the model; goals elsewhere more.
 - The walker runs forward and turns (the navigator caps its turn output at 6 a tic), with brief braking
   moves, so sideways and backward walking comes almost only from the random half.
-- Cells behind key doors are not visited. MAP01: 7,795 of 12,005 cells are reachable without keys.
+- Walks stay inside the area the navigator can reach from their start. Areas joined only by a switch or a
+  lift are covered by separate walks and never linked by one (MAP03 falls into several such areas).
 
 **Open, to settle before registration.**
 1. **Whether to run it at all** if J12 passes all its lines (then the cost was the problem and this becomes an
@@ -56,7 +63,13 @@ costs, and the real-engine arm on J11's 160 pairs under both costs.
 4. **MAP04/06.** Not recorded in this draft; the engine arm's MAP04/06 pairs then test the cost on maps the
    model never saw, as in J12.
 
-**Probe (2026-11-27, seen before this draft; not a result).** `ext/runs/j13/probe.py`, run in doomLaya's venv:
-12 random pairs on MAP01 with no monsters, straight-line distance 225 to 1,697 units. 9 arrived, in 24 to 364
-tics. 3 never left the start region in 2,100 tics (cause not looked into; such episodes would be dropped). The
-navigator's seven outputs are in the same order as this repo's first seven buttons.
+**Probes (2026-11-27 and 28, seen before this draft's rules were fixed; not results).** `ext/runs/j13/probe.py`,
+run in doomLaya's venv, nothing in doomANE changed. The navigator's seven outputs are in the order of this
+repo's first seven buttons.
+- First probe, 12 pairs on MAP01 among cells reachable from the level's start: 9 arrived. The 3 failures were
+  one player death in the probe (no god mode) and two walks stuck against something the grid does not know.
+- With the block-and-replan rule and god mode: MAP01 29 of 30. MAP02 and MAP03 then failed mostly because the
+  probe drew spots behind locked or switch doors; with those excluded 25 of 30 and 30 of 30, but only 2,972 of
+  MAP03's 21,891 cells were in play.
+- With keys given: 29, 26 and 17 of 30, the MAP03 failures being goals across one-way drops and switches.
+- With starts anywhere and goals reachable from the start (the rules above): **27, 30 and 29 of 30**.

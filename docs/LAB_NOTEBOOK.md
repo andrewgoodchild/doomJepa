@@ -1230,3 +1230,16 @@ full from arXiv's HTML; their code was not opened.
   `ext/runs/j13/probe.py`.
 - **Draft:** `docs/J13_DRAFT.md`. Not binding and not in `docs/PREREG.md`; it waits for J12's reading and the
   author's answers to its four open points.
+
+## 2026-11-28: J13 probe failures looked into (the author's go-ahead; still not registered)
+
+- **Why 3 of 12 failed in the first probe:** one player death (the probe had no god mode) and two walks pushing
+  against something the navigator's grid does not hold. doomANE's executor handles the second by blocking the
+  grid edge and planning again; with that rule and god mode MAP01 gives 29 of 30.
+- **MAP02 and MAP03 needed more:** the probe drew starts and goals before telling the navigator which doors
+  were locked, so many were unreachable. Excluding them left MAP03 with 14 % of its cells. Giving all keys
+  raised that to 35 % but only 17 of 30 arrived (one-way drops, switches).
+- **Rule that works:** start anywhere walkable, goal anywhere the navigator can reach from that start, all keys
+  given. 27, 30 and 29 of 30 arrive on MAP01, MAP02 and MAP03. MAP03 is then covered as several separate areas.
+- **Draft updated** (`docs/J13_DRAFT.md`) with these rules. They were chosen by looking at arrival counts of the
+  teacher, not at any model. No frames were recorded.
