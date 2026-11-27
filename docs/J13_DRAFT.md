@@ -41,8 +41,8 @@ costs, and the real-engine arm on J11's 160 pairs under both costs.
   geometry during recording". No position or geometry is given to the model in training or at test.
 - The test pairs were drawn from the old recordings. Goals lying on the replays' routes may now be less
   familiar to the model; goals elsewhere more.
-- The walker only runs forward and turns (at most 60° a tic-block in the action's units), so sideways and
-  backward moves come only from the random half.
+- The walker runs forward and turns (the navigator caps its turn output at 6 a tic), with brief braking
+  moves, so sideways and backward walking comes almost only from the random half.
 - Cells behind key doors are not visited. MAP01: 7,795 of 12,005 cells are reachable without keys.
 
 **Open, to settle before registration.**
