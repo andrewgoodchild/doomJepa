@@ -1243,3 +1243,15 @@ full from arXiv's HTML; their code was not opened.
   given. 27, 30 and 29 of 30 arrive on MAP01, MAP02 and MAP03. MAP03 is then covered as several separate areas.
 - **Draft updated** (`docs/J13_DRAFT.md`) with these rules. They were chosen by looking at arrival counts of the
   teacher, not at any model. No frames were recorded.
+
+## 2026-11-30: J12 training paused for two days and now slow — the cap is in sight
+
+- **Pause (the author needed the machine):** the queue was paused at 04:25 on the 28th, in epoch 28, and resumed
+  at 07:00 on the 30th. The process was frozen, not restarted; no step was lost.
+- **Pace since:** epochs 29 and 30 took 5.8 and 5.5 hours against 1.4 to 1.7 before the pause. Other projects'
+  jobs are using the machine (not looked into further; not this repo's to stop).
+- **The cap:** 5 days of training. I count time the process was running, not the pause: 39.8 hours before it
+  and 12.2 since, 52 hours at 19:15 on the 30th. Twelve epochs remain. At the old pace that is 18 more hours;
+  at today's it is about 68, which lands on the cap (120 hours).
+- **Not changed yet.** As registered, the epochs are cut before the cap is passed, and that is logged first.
+  The point of decision is when the remaining epochs at the pace of the day no longer fit in the hours left.
