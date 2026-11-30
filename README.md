@@ -207,6 +207,10 @@ Two things stand out:
 - **Picture size was tested and did not matter.** The models see 128 × 96 pixels. Drawing the game at
   320 × 240, close to what players of the original saw, did not raise the score of the real-engine test
   (0.38 against 0.41 on the same 160 pairs). Nothing was retrained at the larger size.
+- **What a bigger machine would have bought.** Mainly training at the published picture size. LeWorldModel
+  trains at 224 pixels; on this Mac that took 7.5 seconds a batch against 0.34 at 96 × 128, so J10 and J12
+  trained at 96 × 128. It would also have bought more than one training run of each model and the published
+  settings where J8 and J9 used cut-down ones. The misses themselves were clear at the sizes that were run.
 - **Six published codebases were read** for comparison. Statements here about them come from reading code and
   abstracts, and may be out of date or wrong in detail.
 
