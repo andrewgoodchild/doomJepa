@@ -1291,3 +1291,26 @@ full from arXiv's HTML; their code was not opened.
   door rule and the stalled-episode drop, both from the smoke runs above.
 - **Also in today:** J10 part D's first two engine tests finished (`results/j10_oracle_doom_lewm*.json`); read
   with the third.
+
+## 2026-12-03: J13 recorded; J10 part D read for three encoders
+
+- **J13 recording** (`jepa/j13_record.py`, 04:38 to 05:32 with the data files): 170,000, 165,000 and 165,000
+  frames on MAP01, MAP02 and MAP03. Episodes kept 924, 1,031 and 1,194; dropped 133, 23 and 152; median walk
+  161, 145 and 72 tics; stalled share 6.4 %, 8.4 % and 15.6 %. `doom13_train.h5` holds 856,406 frames in 3,424
+  episodes. Training (pueue 1444) started 05:32.
+- **J10 part D, engine arm with each trained encoder's latent distance as the cost** (`results/j10_oracle.json`):
+
+  | Cost | MAP01–03 (120) | MAP04/06 (40) |
+  |---|---|---|
+  | DINOv2 latent (J3) | 0.400 | 0.250 |
+  | `doom_lewm` | 0.425 | 0.300 |
+  | `doom_hjepa_l2`, level 1 | 0.358 | 0.250 |
+  | `doom_lewm_idm` | 0.283 | 0.200 |
+  | pose | 0.892 | 0.850 |
+
+  Minus DINOv2 on MAP01–03: `doom_lewm` +0.025 (−0.067 to +0.117), `doom_hjepa_l2` −0.042 (−0.125 to +0.042),
+  `doom_lewm_idm` −0.117 (−0.208 to −0.025). **Line ("could support a better planner"): missed by all three.**
+  The inverse-dynamics encoder is worse than DINOv2 as a cost.
+- **Still owed in part D:** part C's encoder. Queued as pueue 1446 after the J13 runs: `jepa.j12 oracle` with
+  `J12_STAGE=j10d`, the le-wm repo and plain squared distance, the same code path as J12's `mse` arm. One smoke
+  episode ran in 65 s and was deleted.

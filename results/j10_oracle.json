@@ -1,0 +1,71 @@
+{
+ "what": "J10 part D (docs/PREREG.md): engine rollouts with each encoder's latent distance as the cost; MAP01-03 and MAP04/06 apart",
+ "groups": {
+  "MAP01-03": {
+   "pairs": 120,
+   "success": {
+    "dinov2_latent": 0.4,
+    "pose": 0.892,
+    "doom_hjepa_l2": 0.358,
+    "doom_lewm": 0.425,
+    "doom_lewm_idm": 0.283
+   },
+   "minus_dinov2_latent": {
+    "doom_hjepa_l2": {
+     "difference": -0.042,
+     "interval": [
+      -0.125,
+      0.042
+     ]
+    },
+    "doom_lewm": {
+     "difference": 0.025,
+     "interval": [
+      -0.067,
+      0.117
+     ]
+    },
+    "doom_lewm_idm": {
+     "difference": -0.117,
+     "interval": [
+      -0.208,
+      -0.025
+     ]
+    }
+   }
+  },
+  "MAP04/06": {
+   "pairs": 40,
+   "success": {
+    "dinov2_latent": 0.25,
+    "pose": 0.85,
+    "doom_hjepa_l2": 0.25,
+    "doom_lewm": 0.3,
+    "doom_lewm_idm": 0.2
+   },
+   "minus_dinov2_latent": {
+    "doom_hjepa_l2": {
+     "difference": 0.0,
+     "interval": [
+      -0.175,
+      0.175
+     ]
+    },
+    "doom_lewm": {
+     "difference": 0.05,
+     "interval": [
+      -0.1,
+      0.2
+     ]
+    },
+    "doom_lewm_idm": {
+     "difference": -0.05,
+     "interval": [
+      -0.175,
+      0.075
+     ]
+    }
+   }
+  }
+ }
+}
