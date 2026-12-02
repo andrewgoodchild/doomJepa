@@ -1,0 +1,44 @@
+{
+ "what": "J12 (docs/PREREG.md): Temporal-Distance-JEPA on Doom, planner runs on the 60 development pairs",
+ "pairs": 60,
+ "success": {
+  "td_jepa": 0.117,
+  "mse": 0.117,
+  "part_c_lewm": 0.083,
+  "arm_A": 0.3
+ },
+ "ever_within": {
+  "td_jepa": 0.333,
+  "mse": 0.35,
+  "part_c_lewm": 0.233,
+  "arm_A": 0.4
+ },
+ "td_jepa minus part_c_lewm": {
+  "difference": 0.033,
+  "interval": [
+   -0.067,
+   0.133
+  ]
+ },
+ "td_jepa minus arm_A": {
+  "difference": -0.183,
+  "interval": [
+   -0.317,
+   -0.067
+  ]
+ },
+ "td_jepa minus mse": {
+  "difference": 0.0,
+  "interval": [
+   -0.083,
+   0.083
+  ]
+ },
+ "mse minus part_c_lewm": {
+  "difference": 0.033,
+  "interval": [
+   -0.067,
+   0.133
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "what": "J12 (docs/PREREG.md): engine rollouts with the Temporal-Distance-JEPA model's costs",
+ "pairs": 160,
+ "success": {
+  "td_jepa": 0.338,
+  "mse": 0.425,
+  "dinov2_low": 0.406,
+  "j3_pose": 0.881
+ },
+ "td_jepa minus mse": {
+  "difference": -0.087,
+  "interval": [
+   -0.163,
+   -0.013
+  ]
+ },
+ "td_jepa minus dinov2_low": {
+  "difference": -0.069,
+  "interval": [
+   -0.15,
+   0.013
+  ]
+ },
+ "mse minus dinov2_low": {
+  "difference": 0.019,
+  "interval": [
+   -0.062,
+   0.1
+  ]
+ }
+}

@@ -1255,3 +1255,18 @@ full from arXiv's HTML; their code was not opened.
   at today's it is about 68, which lands on the cap (120 hours).
 - **Not changed yet.** As registered, the epochs are cut before the cap is passed, and that is logged first.
   The point of decision is when the remaining epochs at the pace of the day no longer fit in the hours left.
+
+## 2026-12-02: J12 read — three misses; the learned cost does not help on Doom
+
+- **Training:** ended 10:54 on 2 December, exit 0, 42 epochs. Running time about 92 hours (39.8 before the
+  pause, 51.9 after), inside the 120-hour cap as counted on 30 November. No restart.
+- **Planner, 60 pairs:** `td_jepa` 0.117, `mse` 0.117, part C's LeWM 0.083, arm A 0.300. `td_jepa` minus part
+  C +0.033 (−0.067 to +0.133): "helps on Doom" **missed**. Minus arm A −0.183 (−0.317 to −0.067): "beats the
+  first planner" **missed**. A plan took 225 s at the median on the loaded machine.
+- **Engine arm, 160 pairs:** `td_jepa` 0.338, `mse` 0.425, DINOv2 (J11 low) 0.406, pose 0.881. `td_jepa` minus
+  DINOv2 −0.069 (−0.150 to +0.013): "lifts the ceiling" **missed**.
+- **No-line readings:** `td_jepa` minus `mse` on the engine arm −0.087 (−0.163 to −0.013), so the head is worse
+  than the distance it replaces; on MAP04/06 0.150 against 0.325. `mse` minus DINOv2 +0.019 (−0.062 to +0.100).
+- **After the fact, not registered:** the split by start distance. From 256 units the three picture costs
+  score 0.183, 0.200 and 0.217.
+- Written up in `docs/WRITEUP.md` and the README.

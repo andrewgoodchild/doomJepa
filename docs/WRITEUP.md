@@ -293,6 +293,50 @@ path (`jepa/j11.py`, `results/j11.json`). Nothing was trained.
   the model. It says nothing about a predictor trained at the larger size, or about an encoder trained on Doom
   at that size.
 
+## J12: a learned steps-to-goal cost — no gain (added 2026-12-02)
+
+Registered in `docs/PREREG.md` before any training. Temporal-Distance JEPA (arXiv listing in the README; code
+`HKBU-KnowComp/Temporal-Distance-JEPA`, commit b4c17ca) adds to LeWorldModel a head trained to give the number
+of steps between two frames, and plans by it. Its own training script ran unedited on the MAP01–03 recordings
+at J10 part C's settings (96 × 128, 42 epochs; 92 hours of running time, inside the 5-day cap, with a two-day
+pause in the middle). One training run. Two tests, each under the learned cost (`td_jepa`) and under plain
+squared latent distance on the same model (`mse`).
+
+**Planner, 60 development pairs** (its predictor, the CEM settings of part C; `results/j12_plans.json`):
+
+| | Success | Ever within range |
+|---|---|---|
+| Learned cost | 0.117 | 0.333 |
+| Plain distance, same model | 0.117 | 0.350 |
+| LeWM from its own repository (J10 part C) | 0.083 | 0.233 |
+| First planner (arm A) | 0.300 | 0.400 |
+
+- Learned cost minus part C's LeWM: +0.033 (−0.067 to +0.133). **"Helps on Doom" missed.**
+- Learned cost minus arm A: −0.183 (−0.317 to −0.067). **"Beats the first planner" missed.**
+- Learned cost minus plain distance: 0.000 (−0.083 to +0.083).
+
+**Real engine as the simulator, 160 pairs** (J11's pairs and code path; `results/j12_oracle.json`):
+
+| Pairs | Learned cost | Plain distance, same model | DINOv2 distance (J11) | Pose cost (J3) |
+|---|---|---|---|---|
+| All 160 | 0.338 | 0.425 | 0.406 | 0.881 |
+| MAP01–03 (120) | 0.400 | 0.458 | 0.442 | |
+| MAP04/06 (40) | 0.150 | 0.325 | 0.300 | |
+| Start under 256 units (100) | 0.43 | 0.56 | 0.52 | |
+| Start 256 units or more (60) | 0.183 | 0.200 | 0.217 | |
+
+- Learned cost minus DINOv2 distance: −0.069 (−0.150 to +0.013). **"Lifts the ceiling" missed.**
+- Learned cost minus plain distance on the same model: −0.087 (−0.163 to −0.013). The head made the cost worse.
+- Plain distance on this model minus DINOv2 distance: +0.019 (−0.062 to +0.100). An encoder trained from
+  scratch on Doom at 96 × 128 is as good a cost as frozen DINOv2 here, and no better.
+
+- **Reading:** the learned steps-to-goal cost did not help in either test, and with a perfect simulator it was
+  worse than the distance it replaces, most of all on the two maps it was not trained on. All three picture
+  costs stop at about 0.2 once the start is 256 units or more away.
+- **Limits, said before the run:** the recordings are random walks and replays of full games, not expert
+  routes; the head is calibrated to gaps of at most 28 tics and the goals are 70 to 175 tics away; 96 × 128,
+  not 224; no tuning; one seed.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
