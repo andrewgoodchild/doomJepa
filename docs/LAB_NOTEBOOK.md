@@ -1270,3 +1270,24 @@ full from arXiv's HTML; their code was not opened.
 - **After the fact, not registered:** the split by start distance. From 256 units the three picture costs
   score 0.183, 0.200 and 0.217.
 - Written up in `docs/WRITEUP.md` and the README.
+
+## 2026-12-03: J13 built and registered (the author's go-ahead of 28 November)
+
+- **Environment:** `shapely` 2.1.2 added to `ext/venv`; doomLaya's `doomlib` imports there from doomANE's
+  folder, with this repo's ViZDoom 1.3.2.
+- **Recorder (`jepa/j13_record.py`), smoke runs into a scratch folder, all deleted:**
+  - First version (USE every 12 tics while stalled, block the edge after 36): the walker stood pushing for 11 %,
+    27 % and 48 % of the kept frames on MAP01, MAP02 and MAP03. Every cluster of stalled tics was at a door.
+  - Cause, mine: a second USE on a door that is opening shuts it, and the edge was blocked before a door could
+    finish opening. New rule: USE after 6 stalled tics, not again for 70; block after 140. Stalled share 11 %,
+    6 % and 18 %.
+  - Added: an episode with more than 210 stalled tics is dropped. Stalled share 7 %, 7 % and 16 %; 18 of 111,
+    1 of 95 and 25 of 136 episodes dropped; median walk 131, 131 and 69 tics. What is left is mostly waiting for
+    doors to open.
+- **Code for the runs:** `jepa/j12.py` takes the stage from `J12_STAGE` (file names and two more comparisons
+  for J13); `jepa/j10c.py` reads the action normaliser from `J10C_DATA`. J12's two summaries were rebuilt with
+  the changed code and came out byte-identical.
+- **Registered** in `docs/PREREG.md` (J13); `docs/J13_DRAFT.md` removed. The rules differ from the draft in the
+  door rule and the stalled-episode drop, both from the smoke runs above.
+- **Also in today:** J10 part D's first two engine tests finished (`results/j10_oracle_doom_lewm*.json`); read
+  with the third.

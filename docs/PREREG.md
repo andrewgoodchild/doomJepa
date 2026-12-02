@@ -869,3 +869,70 @@ part C's environment with part C's data config. The author asked for it to be ru
 - **Not in J12:** tuning of any setting, a second seed, iCEM, other variants of the repository, held-out maps.
 - **Stop rule:** J12 ends when both runs are read. One training run; a failed or crashed training may be
   restarted from its checkpoint, and a restart from scratch is logged.
+
+## J13: purposeful walks from a code navigator as training data (written 2026-12-03, after J12 was read and before any J13 recording that is kept, training or run)
+
+**Why.** J12 missed all three lines. Its registration named the recordings as a difference from the paper's
+setting: half random walks, half replays of doomANE's full games (107 long games with monsters, each following
+much the same route). The papers that report goal-reaching train on many short purposeful routes between varied
+places. J13 changes the recordings and nothing else. The author agreed to run it whichever way J12 read.
+
+**Seen before this was written.** J12's results. Probes of the navigator on 27 and 28 November
+(`docs/LAB_NOTEBOOK.md`) and smoke recordings on 3 December (4,000 and then 15,000 frames a map, three times,
+into a scratch folder, since deleted). The recording rules below were chosen from how often the walker arrived
+and how long it stood pushing at doors in those. No model was trained on or shown any of those frames.
+
+**The teacher.** doomLaya's `Navigator` (Apache 2.0), read from doomANE's copy at
+`~/code/doomANE/ext/doomLaya-dev` (commit 3a1e514 with doomANE's working changes). Nothing there is edited and
+none of it is copied into this repo. `shapely` 2.1.2 was added to this repo's venv for it.
+
+**Recording (`jepa/j13_record.py`).**
+- MAP01–03, `-nomonsters`, god mode, all keys given. The game configuration, the frame (256 × 192 halved to
+  128 × 96) and the 8-channel action are `jepa/record.py`'s. Seed 13.
+- Each episode: warp to a random walkable cell of the navigator's 16-unit grid, face a random direction, pick as
+  the goal a random cell the navigator can reach from there (drawn again if fewer than 200 cells are reachable),
+  walk to within 48 units of it.
+- Beside the navigator's steering: USE after 6 tics of pushing forward without moving and not again for 70
+  tics; after 140 such tics the grid edge is blocked and the route planned again.
+- Dropped whole: an episode that has not arrived in 2,100 tics, that spent more than 210 tics stalled, or that
+  is shorter than 8 tics.
+- 170,000 / 165,000 / 165,000 frames kept for MAP01 / MAP02 / MAP03, the sizes of the replay sources, written
+  to `ext/data_jepa` as `*_nav`.
+
+**Training file (`jepa/j13_data.py`).** J12's, with the three replay sources swapped for the three `nav`
+sources: `j8_data`'s writer, the first 90 % of each source, episodes that never leave a 16-unit box dropped.
+
+**Training.** J12's, unchanged: Temporal-Distance-JEPA commit b4c17ca, `variant=td_jepa`, 96 × 128, 42 epochs,
+the Mac's device settings, `data=doom13` (`docs/j10/tdjepa_doom13_data.yaml`). One run. The 5-day cap of
+running time applies as in J12; pauses the author asks for do not count.
+
+**Runs.** J12's two, through the same code with `J12_STAGE=j13`: the planner on the 60 development pairs under
+`td_jepa` and `mse` (the action normaliser read from the J13 training file), and the engine arm on J11's 160
+pairs under both costs.
+
+**Lines.**
+- **Planner:** the recordings "help" if J13's `td_jepa` minus J12's `td_jepa` (0.117) on the same 60 pairs is
+  above zero with the paired interval above zero. J13 "beats the first planner" if `td_jepa` minus arm A (0.300)
+  is above zero with the interval above zero.
+- **Engine arm:** the learned cost "lifts the ceiling" if J13's `td_jepa` minus J11's low arm (0.406) is above
+  zero with the paired interval above zero. It is "better than J12's" if J13's `td_jepa` minus J12's (0.338) is
+  above zero with the interval above zero.
+- Otherwise misses, reported as such.
+- **Also reported, no line:** the same differences for `mse`; `td_jepa` minus `mse` within J13; the split by
+  start distance (under 256 units, 256 or more) and by map group, as in J12's write-up.
+
+**Said before the run.**
+- The claim becomes "pictures at test time, a code teacher that knows the level's geometry during recording".
+  No position or geometry is given to the model in training or at test.
+- The test pairs were drawn from the old recordings, replays included. Goals on the replays' routes may now be
+  less familiar to the model.
+- The replays had monsters, fights and weapons in view; the walks have none. The tests have no monsters.
+- The walker runs forward and turns; sideways and backward walking comes almost only from the random half.
+- A walk stays inside the area the navigator can reach from its start. Areas joined only by a switch or a lift
+  are covered by separate walks.
+- MAP04 and MAP06 are not recorded, so the engine arm's 40 pairs there are maps the model never saw, as in J12.
+- The head is still calibrated to gaps of at most 28 tics; 96 × 128; no tuning; one seed.
+
+**Stop rule.** J13 ends when both runs are read. No second recording, no change of rules after the first kept
+frame. If both J12 and J13 have missed, no further cost or data variant is run without a new decision by the
+author.

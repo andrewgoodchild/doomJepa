@@ -1,0 +1,11 @@
+# doomJepa J13: the random sources and the navigator walks (MAP01-03), one row a tic, 8 action channels a tic
+dataset:
+  num_steps: ${eval:'${num_preds} + ${history_size}'}
+  frameskip: 4
+  name: /Volumes/Scratch/doomJepa/runs/j8/home/doom13_train.h5
+  keys_to_load:
+    - pixels
+    - action
+  keys_to_cache:
+    - action
+  format: hdf5

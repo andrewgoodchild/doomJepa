@@ -12,6 +12,7 @@ rollout ends on and its latent of the goal image: 'td_jepa' is the trained direc
 """
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -22,7 +23,8 @@ from . import j10c
 from . import j3
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'ext/runs/j12'
+STAGE = os.environ.get('J12_STAGE', 'j12')        # J13 reruns both tests on its own model: J12_STAGE=j13
+OUT = ROOT / 'ext/runs' / STAGE
 
 
 class Model:
@@ -61,10 +63,10 @@ def oracle(a):
         if i < len(rows):
             continue
         if pair['map'] not in envs:
-            envs[pair['map']] = j3.Env(pair['map'], f'j12_{tag}')
+            envs[pair['map']] = j3.Env(pair['map'], f'{STAGE}_{tag}')
         row = j3.run_oracle(envs[pair['map']], pair, model, np.random.default_rng([7, pair['t'], pair['k']]), 'model')
         rows.append({**{k: pair[k] for k in ('source', 'cross', 't', 'k', 'start_distance')}, **row})
-        out.write_text(json.dumps({'what': 'J12', 'ckpt': a.ckpt, 'cost': a.cost, 'episodes': rows}, indent=1))
+        out.write_text(json.dumps({'what': STAGE.upper(), 'ckpt': a.ckpt, 'cost': a.cost, 'episodes': rows}, indent=1))
         print(f'{tag}: {i + 1}/{len(todo)} episodes, success {np.mean([r["success"] for r in rows]):.3f}, {time.time() - t0:.0f} s', flush=True)
     for env in envs.values():
         env.close()
@@ -73,7 +75,7 @@ def oracle(a):
 def merge(a):
     parts = [json.loads(p.read_text()) for p in sorted(OUT.glob(f'oracle_{a.cost}_s*.json'))]
     rows = [r for part in parts for r in part['episodes']]
-    (ROOT / f'results/j12_oracle_{a.cost}.json').write_text(json.dumps({'what': 'J12: engine rollouts, the Temporal-Distance-JEPA model\'s cost',
+    (ROOT / f'results/{STAGE}_oracle_{a.cost}.json').write_text(json.dumps({'what': f'{STAGE.upper()}: engine rollouts, the Temporal-Distance-JEPA model\'s cost',
                                                                         'ckpt': parts[0]['ckpt'], 'cost': a.cost, 'episodes': rows}, indent=1))
     print(a.cost, len(rows), 'episodes, success', round(float(np.mean([r['success'] for r in rows])), 3))
 
@@ -83,16 +85,22 @@ def summary(_=None):
 
     def load(path):
         return {(r['source'], r['t'], r['k']): r for r in json.loads(Path(path).read_text())['episodes']}
-    arms = {'td_jepa': load(ROOT / 'results/j12_oracle_td_jepa.json'), 'mse': load(ROOT / 'results/j12_oracle_mse.json'),
+    arms = {'td_jepa': load(ROOT / f'results/{STAGE}_oracle_td_jepa.json'), 'mse': load(ROOT / f'results/{STAGE}_oracle_mse.json'),
             'dinov2_low': load(ROOT / 'results/j11_oracle_low.json'), 'j3_pose': load(ROOT / 'results/j3_test_oracle_pose.json')}
     keys = sorted(set.intersection(*(set(v) for v in arms.values())))
     idx = rng.integers(0, len(keys), (10000, len(keys)))
-    out = {'what': 'J12 (docs/PREREG.md): engine rollouts with the Temporal-Distance-JEPA model\'s costs', 'pairs': len(keys),
+    out = {'what': f'{STAGE.upper()} (docs/PREREG.md): engine rollouts with the Temporal-Distance-JEPA model\'s costs', 'pairs': len(keys),
            'success': {a: round(float(np.mean([v[k]['success'] for k in keys])), 3) for a, v in arms.items()}}
-    for x, y in (('td_jepa', 'mse'), ('td_jepa', 'dinov2_low'), ('mse', 'dinov2_low')):
+    compare = [('td_jepa', 'mse'), ('td_jepa', 'dinov2_low'), ('mse', 'dinov2_low')]
+    if STAGE != 'j12':                          # the same model family trained on J12's recordings
+        arms['j12_td_jepa'], arms['j12_mse'] = load(ROOT / 'results/j12_oracle_td_jepa.json'), load(ROOT / 'results/j12_oracle_mse.json')
+        compare += [('td_jepa', 'j12_td_jepa'), ('mse', 'j12_mse')]
+        keys = sorted(set.intersection(*(set(v) for v in arms.values())))
+        out['success'] = {a: round(float(np.mean([v[k]['success'] for k in keys])), 3) for a, v in arms.items()}
+    for x, y in compare:
         d = np.array([float(arms[x][k]['success']) - float(arms[y][k]['success']) for k in keys])
         out[f'{x} minus {y}'] = {'difference': round(float(d.mean()), 3), 'interval': [round(float(v), 3) for v in np.percentile(d[idx].mean(1), [2.5, 97.5])]}
-    (ROOT / 'results/j12_oracle.json').write_text(json.dumps(out, indent=1))
+    (ROOT / f'results/{STAGE}_oracle.json').write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
@@ -102,17 +110,24 @@ def plans(_=None):
 
     def load(path):
         return {(r['source'], r['t'], r['k']): r for r in json.loads(Path(path).read_text())['episodes']}
-    arms = {'td_jepa': load(ROOT / 'results/j10_j12_td.json'), 'mse': load(ROOT / 'results/j10_j12_mse.json'),
+    arms = {'td_jepa': load(ROOT / f'results/j10_{STAGE}_td.json'), 'mse': load(ROOT / f'results/j10_{STAGE}_mse.json'),
             'part_c_lewm': load(ROOT / 'results/j10_c_lewm.json'), 'arm_A': load(ROOT / 'results/j3_deva_A.json')}
     keys = sorted(set.intersection(*(set(v) for v in arms.values())))
     idx = rng.integers(0, len(keys), (10000, len(keys)))
-    out = {'what': 'J12 (docs/PREREG.md): Temporal-Distance-JEPA on Doom, planner runs on the 60 development pairs', 'pairs': len(keys),
+    out = {'what': f'{STAGE.upper()} (docs/PREREG.md): Temporal-Distance-JEPA on Doom, planner runs on the 60 development pairs', 'pairs': len(keys),
            'success': {a: round(float(np.mean([v[k]['success'] for k in keys])), 3) for a, v in arms.items()},
            'ever_within': {a: round(float(np.mean([v[k]['ever'] for k in keys])), 3) for a, v in arms.items()}}
-    for x, y in (('td_jepa', 'part_c_lewm'), ('td_jepa', 'arm_A'), ('td_jepa', 'mse'), ('mse', 'part_c_lewm')):
+    compare = [('td_jepa', 'part_c_lewm'), ('td_jepa', 'arm_A'), ('td_jepa', 'mse'), ('mse', 'part_c_lewm')]
+    if STAGE != 'j12':
+        arms['j12_td_jepa'], arms['j12_mse'] = load(ROOT / 'results/j10_j12_td.json'), load(ROOT / 'results/j10_j12_mse.json')
+        compare += [('td_jepa', 'j12_td_jepa'), ('mse', 'j12_mse')]
+        keys = sorted(set.intersection(*(set(v) for v in arms.values())))
+        for name in ('success', 'ever'):
+            out['success' if name == 'success' else 'ever_within'] = {a: round(float(np.mean([v[k][name] for k in keys])), 3) for a, v in arms.items()}
+    for x, y in compare:
         d = np.array([float(arms[x][k]['success']) - float(arms[y][k]['success']) for k in keys])
         out[f'{x} minus {y}'] = {'difference': round(float(d.mean()), 3), 'interval': [round(float(v), 3) for v in np.percentile(d[idx].mean(1), [2.5, 97.5])]}
-    (ROOT / 'results/j12_plans.json').write_text(json.dumps(out, indent=1))
+    (ROOT / f'results/{STAGE}_plans.json').write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 

@@ -57,7 +57,7 @@ class Planner:
         if cost:                                                               # J12: 'td_jepa' (the learned directed distance) or 'mse'
             self.model.set_planning_cost(mode=cost)
         self.model.requires_grad_(False)
-        with h5py.File(HOME / 'doom_train.h5') as f:                          # the normaliser train.py fits: per channel, all rows
+        with h5py.File(HOME / os.environ.get('J10C_DATA', 'doom_train.h5')) as f:   # J13 trains on doom13_train.h5                          # the normaliser train.py fits: per channel, all rows
             a = torch.from_numpy(f['action'][:])
         self.mean, self.std = a.mean(0).numpy(), a.std(0).numpy()
         self.img, self.device = img, device
