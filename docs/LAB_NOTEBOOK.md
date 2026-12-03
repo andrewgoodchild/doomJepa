@@ -1314,3 +1314,5 @@ full from arXiv's HTML; their code was not opened.
 - **Still owed in part D:** part C's encoder. Queued as pueue 1446 after the J13 runs: `jepa.j12 oracle` with
   `J12_STAGE=j10d`, the le-wm repo and plain squared distance, the same code path as J12's `mse` arm. One smoke
   episode ran in 65 s and was deleted.
+- **Part E drafted:** `docs/j10/NOTE_DRAFT.md`, a note to the H-JEPA and LeWM authors. Not posted; for the
+  author to edit and send. Lines waiting on parts B and A2 are marked pending.
