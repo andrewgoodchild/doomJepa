@@ -40,7 +40,7 @@ to finish a level.
 | The planner with a trained scoring network in place of plain picture similarity | 0.33 |
 | The planner with the real game as its simulator, still judging by how alike the pictures look | 0.40 |
 | The same again, but judging by true distance to the goal | 0.89 |
-| Replaying the buttons that were actually pressed in the recording (the replay does not reproduce it exactly) | 0.75 |
+| Replaying the buttons that were actually pressed in the recording (not exact: each test starts with a warp to the recorded spot in a game without monsters, not in the recorded game's state) | 0.75 |
 
 Measured on 300 tests from three levels (MAP01–03). The two real-game rows use 120 of them and the replay row
 150. How near and how visible the goals were is in "How hard were the tests?" below.
@@ -105,6 +105,12 @@ Usually. This was worked out from the level geometry after the project closed
   through a closed door.
 - **In sight is not enough:** with a clear line the planner succeeds 0.51 of the time under 256 units and 0.23
   beyond. Most failures (140 of 201) happened with nothing between the agent and the goal.
+- **The cost is nearly flat until the goal is close.** Along 300 walks that do reach their goal, the picture
+  cost falls by 8 % on the way down to 256 units from the goal, and by about 60 % inside the last 128. Between
+  walks it varies by more than that 8 %. A planner looking 16 tics ahead has almost nothing to rank until it is
+  within one or two hundred units (a diagnostic added on 2026-12-05, `results/costpath.json`).
+
+  ![Picture cost along walks that reach their goal](results/costpath.png)
 - **Facing the goal barely matters:** the goal lay within the agent's field of view at the start in only 35% of
   tests, and where it was both in view and unobstructed the success rate was 0.43.
 - **What "in sight" means here:** the spot is visible, not the picture. The goal image is the view *from* that

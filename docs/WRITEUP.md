@@ -337,6 +337,35 @@ squared latent distance on the same model (`mse`).
   routes; the head is calibrated to gaps of at most 28 tics and the goals are 70 to 175 tics away; 96 × 128,
   not 224; no tuning; one seed.
 
+## Cost along a path: flat until the goal is close (added 2026-12-05)
+
+A diagnostic with no pass line, registered before it was computed. Along 300 of J13's navigator walks that
+each reach their goal (100 a map, starting 256 units or more away), the DINOv2 picture cost of each frame
+against the walk's last frame, divided by the cost at the first frame (`results/costpath.json`, `jepa/costpath.py`).
+
+![Picture cost along walks that reach their goal](../results/costpath.png)
+
+| Straight-line distance left (units) | Median relative cost (quartiles) |
+|---|---|
+| 512 or more | 0.995 (0.921 to 1.077) |
+| 384–448 | 0.970 (0.866 to 1.066) |
+| 256–320 | 0.920 (0.824 to 1.039) |
+| 128–192 | 0.835 (0.706 to 0.987) |
+| 64–128 | 0.715 (0.591 to 0.840) |
+| under 64 (the success radius) | 0.365 (0.294 to 0.471) |
+
+- **The cost falls by 8 % over the walk down to 256 units, and by about 60 % inside the last 128.** Its spread
+  between walks at any distance beyond 256 units (about ±10 %) is larger than that fall.
+- **The cost last stood at 0.9 of its starting value at a median of 174 units from the goal** (quartiles 109
+  to 287). At half the starting distance only 35 % of walks were under 0.9.
+- **Within a walk the cost follows distance weakly:** median Spearman correlation 0.29 (quartiles 0.10 to 0.58).
+- **As said before:** I expected the cost within 10 % of its start until about 128 units. The slow fall begins
+  somewhat earlier, near 250 to 300 units; the steep part is where expected.
+- **Reading:** a planner that looks 16 tics ahead and ranks futures by this cost has almost nothing to rank
+  until it is within one or two hundred units. This is J3's split by start distance seen from the other side.
+- **Limits:** straight-line distance, not route length; the goal picture faces the way the walker arrived,
+  which is kinder to a picture cost than J3's goals; no monsters; three training maps; DINOv2 only.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without

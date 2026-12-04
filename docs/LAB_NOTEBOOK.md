@@ -1316,3 +1316,22 @@ full from arXiv's HTML; their code was not opened.
   episode ran in 65 s and was deleted.
 - **Part E drafted:** `docs/j10/NOTE_DRAFT.md`, a note to the H-JEPA and LeWM authors. Not posted; for the
   author to edit and send. Lines waiting on parts B and A2 are marked pending.
+
+## 2026-12-05: a reader's four suggestions; the cost-along-a-path diagnostic
+
+The author passed on four suggestions from a read of the README.
+
+- **Finish only what the note needs; limits at the top of the note:** the queue holds only J13 and J10's
+  remaining parts, so nothing was dropped. `docs/j10/NOTE_DRAFT.md` now opens with the three limits (one run
+  each, 96 × 128 against 224, untuned or cut-down settings).
+- **One diagnostic:** registered in `docs/PREREG.md` before it was computed, then run (`jepa/costpath.py`, CPU,
+  300 walks). Median relative cost 0.995 at 512 units or more, 0.920 at 256–320, 0.835 at 128–192, 0.715 at
+  64–128 and 0.365 inside 64. Last at 0.9 of its start at a median of 174 units. Median within-walk Spearman
+  0.29. My expectation (within 10 % until about 128 units) was close; the slow fall starts a little earlier.
+  Written into `docs/WRITEUP.md` and the README with the figure. `matplotlib` added to `ext/venv`.
+- **Replay ceiling (0.75):** not taken up. The replay arm warps to a recorded mid-episode pose in a
+  no-monsters game and plays the recorded buttons; it is inexact because the game is not in the recorded state.
+  Replaying each source episode from its own start with its seed would be exact, and would then score 1.00 by
+  construction, which says nothing about a planner. The README's wording of the row was made plainer. Not
+  checked: which part of the state (speed, doors, monsters) accounts for the misses.
+- **Publish:** the author's decision; the repository is still private.
