@@ -936,3 +936,28 @@ pairs under both costs.
 **Stop rule.** J13 ends when both runs are read. No second recording, no change of rules after the first kept
 frame. If both J12 and J13 have missed, no further cost or data variant is run without a new decision by the
 author.
+
+## Cost along a path: a diagnostic, no pass line (written 2026-12-05, before any of it was computed)
+
+Suggested to the author by a reader of the README. Not a new method and not a cost or data variant, so J13's
+stop rule does not cover it. Nothing is trained and no episode is run.
+
+- **Question:** along a path that does reach a goal, when does the picture cost start to fall?
+- **Paths:** J13's navigator walks (`ext/data_jepa/*_nav`), which each end within 48 units of a chosen place.
+  From each of MAP01, MAP02 and MAP03, up to 100 kept walks whose first frame is 256 units or more in a straight
+  line from the last, drawn with seed 14. The goal picture is the walk's last frame.
+- **Cost:** arm A's and the engine arm's: mean squared difference between the normalised DINOv2 latents
+  (`pred2`'s mean and deviation, 8 × 6 tokens) of a frame and of the goal picture. Each walk's cost is divided
+  by its cost at the first frame.
+- **Reported** (`results/costpath.json`, `results/costpath.png`), per map and together:
+  - median and quartiles of the relative cost in bins of 64 units of straight-line distance left, to 512;
+  - per walk, the Spearman correlation of cost with distance left (median, quartiles);
+  - per walk, the distance left when the cost last stood at 0.9 of its starting value or more (median, quartiles);
+  - the share of walks whose cost at half the starting distance is under 0.9 of its start.
+- **Said before:** I expect the cost to stay within about 10 % of its starting value until under roughly 128
+  units, then fall. If it falls steadily from the start, the "cost is flat until the goal is in view" account
+  of J3 to J12 is wrong for purposeful paths.
+- **Limits:** distance left is a straight line, not the route; the goal picture faces the way the walker
+  arrived, which is kinder to a picture cost than J3's goals (any heading); no monsters; three training maps;
+  the walks were chosen after their recording was seen in summary (frame counts, lengths, stalled share) but
+  no cost on them has been computed.
