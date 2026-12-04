@@ -50,17 +50,23 @@ Giving it a perfect simulator barely helps (0.33 to 0.40). Giving it a perfect w
 doubles the score (0.40 to 0.89). So the weak part is how the planner judges progress, not its learned model of
 the game.
 
-**Status.** The project closed on 2026-11-22. Three things were added afterwards:
+**Status (2026-12-05).** The project closed on 2026-11-22. Three things were added afterwards and a fourth is
+running:
 
 - **Picture size (J11):** no gain from a sharper picture.
 - **Checks of the published code (J10, partly read):** this Mac reproduces the published four-room scores from
   the authors' checkpoints (LeWM 43.3 against 40.7, two-level H-JEPA 80.0 against 81.3). LeWM trained by its own
-  repository on the Doom recordings scored 0.08 against the first planner's 0.30. The second-seed runs, the
-  encoder tests and a four-room training run are still queued.
+  repository on the Doom recordings scored 0.08 against the first planner's 0.30. With the real game as the
+  simulator, the three encoders trained on Doom score 0.43, 0.36 and 0.28 as a cost against 0.40 for DINOv2:
+  none is better. The second-seed runs, one more encoder test and a four-room training run are still queued.
 - **A learned steps-to-goal cost (J12):** no gain. Temporal-Distance JEPA's published code, trained on the Doom
   recordings, scored 0.12 as a planner against 0.08 for plain LeWM and 0.30 for the first planner. With the
   real game as the simulator its learned cost scored 0.34, below plain distance on the same model (0.43) and
   below DINOv2 distance (0.41).
+- **Better training walks (J13, running):** the same training as J12 with the replays swapped for 500,000
+  frames of purposeful walks between random places, steered by doomLaya's code navigator. Recorded on
+  2026-12-03; training ends today and the two tests follow. Registered in `docs/PREREG.md`, with a stop rule:
+  if it misses, no further cost or data variant runs without the author's decision.
 
 Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
@@ -189,6 +195,7 @@ note under the table). The stage codes (J4 to J9) match the documents in `docs/`
 | **An encoder trained on Doom** in place of DINOv2, using the published LeWorldModel design (J8) | Better at ranking recorded frames by distance, much worse at planning: 0.03 against 0.30 |
 | **The published H-JEPA planners themselves**, single-level and two-level, run from their authors' code (J9) | Worse: 0.02 to 0.08 against 0.30. The two-level planner did not beat its own lower level |
 | **LeWorldModel from its own repository**, with its own planner and settings, untuned (J10) | Worse: 0.08 against 0.30, the same score as LeWM trained through H-JEPA's code. The published checkpoints do reproduce their four-room scores on this Mac, so the set-up is not the cause |
+| **The Doom-trained encoders as the cost, with the real game as the simulator** (J10) | No better than DINOv2: LeWM's encoder 0.43, the two-level model's 0.36 and the inverse-dynamics one 0.28, against 0.40 (120 pairs; true position 0.89) |
 | **A learned steps-to-goal cost** in place of latent distance, from the published Temporal-Distance JEPA code (J12) | No help: 0.12 as a planner against 0.30. With the real engine as simulator 0.34, against 0.43 for plain distance on the same model and 0.41 for DINOv2 distance |
 
 Two things stand out:
@@ -283,7 +290,8 @@ different route. The figures below are from its README.
 | J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
 | J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (the last five rows of "What was tried to fix it") |
 | J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
-| J10 | Does the published code reproduce its own results here, and does LeWM's own repository do better on Doom? | Partly read: the published checkpoints reproduce (43.3 and 80.0 against 40.7 and 81.3); LeWM's own repository scores 0.08 on Doom against 0.30. Other parts still queued |
+| J10 | Does the published code reproduce its own results here, and does LeWM's own repository do better on Doom? | Partly read: the published checkpoints reproduce (43.3 and 80.0 against 40.7 and 81.3); LeWM's own repository scores 0.08 on Doom against 0.30; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator. Other parts still queued |
+| J13 | Do purposeful training walks, in place of replays, help the learned cost? | Running; recorded 2026-12-03, no reading yet |
 | J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
 
 ## Layout
@@ -319,7 +327,7 @@ different route. The figures below are from its README.
   `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
   `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
   (J9), `jepa/sight.py` (the line-of-sight reading). Each file's docstring gives its command.
-- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j12.py` (J12; runs
+- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j13_record.py` and `jepa/j13_data.py` (J13's walks and training file; the recorder needs `shapely` and a copy of doomLaya's `doomlib`). `jepa/j12.py` (J12, and J13 with `J12_STAGE=j13`; runs
   in the le-wm environment against a clone of `HKBU-KnowComp/Temporal-Distance-JEPA`, with `J10C_REPO=tdjepa`). `jepa/j10.py` (J10's
   encoder tests) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
