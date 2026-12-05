@@ -50,6 +50,13 @@ Giving it a perfect simulator barely helps (0.33 to 0.40). Giving it a perfect w
 doubles the score (0.40 to 0.89). So the weak part is how the planner judges progress, not its learned model of
 the game.
 
+![Picture cost along 300 walks that reach their goal](results/costpath.png)
+
+**The same thing in one picture.** Each grey line is a walk that does reach its goal, read right to left. The
+blue line is how alike the current view and the goal picture are judged to be (lower is more alike); the red
+dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
+units, so from far away it gives the planner nothing to follow.
+
 **Status (2026-12-05).** The project closed on 2026-11-22. Three things were added afterwards and a fourth is
 running:
 
@@ -108,9 +115,8 @@ Usually. This was worked out from the level geometry after the project closed
 - **The cost is nearly flat until the goal is close.** Along 300 walks that do reach their goal, the picture
   cost falls by 8 % on the way down to 256 units from the goal, and by about 60 % inside the last 128. Between
   walks it varies by more than that 8 %. A planner looking 16 tics ahead has almost nothing to rank until it is
-  within one or two hundred units (a diagnostic added on 2026-12-05, `results/costpath.json`).
-
-  ![Picture cost along walks that reach their goal](results/costpath.png)
+  within one or two hundred units (the figure in "In short"; a diagnostic added on 2026-12-05,
+  `results/costpath.json`).
 - **Facing the goal barely matters:** the goal lay within the agent's field of view at the start in only 35% of
   tests, and where it was both in view and unobstructed the success rate was 0.43.
 - **What "in sight" means here:** the spot is visible, not the picture. The goal image is the view *from* that
