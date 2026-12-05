@@ -1364,3 +1364,21 @@ writing" statement was changed; `git diff` of this commit shows every edit.
   not" and now opens with the size of the evidence behind it.
 - **Not done:** the commit history still carries a Claude co-author line on each commit. Removing it would mean
   rewriting and force-pushing all history.
+
+## 2026-12-06: J13 read — all four lines missed
+
+- **Training:** ended 2026-12-05 18:13, exit 0, 61 hours of running time (cap: 5 days). It ran beside the
+  author's other GPU jobs at 1.2 to 4 iterations a second.
+- **Runs:** J12's two, started as registered with nothing changed, ended 2026-12-06 08:31. Planner configs in
+  the result files match J12's except for the checkpoint.
+- **Planner (60 pairs):** learned cost 0.000, plain distance 0.033; J12 scored 0.117 on both. Learned cost
+  minus J12's −0.117 (−0.200 to −0.050); minus arm A −0.300 (−0.417 to −0.183). Both lines missed.
+- **Engine arm (160 pairs):** learned cost 0.331, plain distance 0.481; J12 0.338 and 0.425; DINOv2 0.406.
+  Learned cost minus DINOv2 −0.075 (−0.163 to +0.006); minus J12's −0.006 (−0.087 to +0.075). Both lines missed.
+- **Seen and not claimed:** plain distance on J13's encoder is the highest picture cost so far in the engine
+  arm (0.481; 0.317 from 256 units or more against about 0.2 for the others). No line was set on it, both
+  intervals against DINOv2 and J12 reach zero, one seed.
+- **Not investigated:** why the planner fell to zero while the engine arm held. No follow-up run was made.
+- **Stop rule now applies:** J12 and J13 have both missed; no further cost or data variant without the
+  author's decision.
+- **Queue:** part C's encoder test (pueue 1446) started when J13's runs ended; J10 parts B and A2 follow.

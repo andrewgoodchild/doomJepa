@@ -366,6 +366,61 @@ against the walk's last frame, divided by the cost at the first frame (`results/
 - **Limits:** straight-line distance, not route length; the goal picture faces the way the walker arrived,
   which is kinder to a picture cost than J3's goals; no monsters; three training maps; DINOv2 only.
 
+## J13: purposeful training walks in place of replays — no gain (added 2026-12-06)
+
+Registered in `docs/PREREG.md` before any kept recording. J12's training, unchanged, on a file in which the
+three replay sources are swapped for 500,000 frames of walks between random places, steered by doomLaya's code
+navigator with no monsters (3,149 walks kept; `jepa/j13_record.py`). The random-walk half is J12's. Training
+took 61 hours of running time, inside the 5-day cap. One training run. The two tests are J12's, through the
+same code.
+
+**Planner, 60 development pairs** (`results/j13_plans.json`):
+
+| | Success | Ever within range |
+|---|---|---|
+| Learned cost, J13 | 0.000 | 0.217 |
+| Plain distance, same model | 0.033 | 0.333 |
+| Learned cost, J12 | 0.117 | 0.333 |
+| Plain distance, J12's model | 0.117 | 0.350 |
+| First planner (arm A) | 0.300 | 0.400 |
+
+- J13's learned cost minus J12's: −0.117 (−0.200 to −0.050). **"The recordings help" missed**, and the
+  difference is below zero.
+- Learned cost minus arm A: −0.300 (−0.417 to −0.183). **"Beats the first planner" missed.**
+- No line: plain distance minus J12's plain distance −0.083 (−0.183 to +0.017); learned cost minus plain
+  distance within J13 −0.033 (−0.083 to 0.000).
+
+**Real engine as the simulator, 160 pairs** (`results/j13_oracle.json`):
+
+| Pairs | Learned cost, J13 | Plain distance, J13 | Learned cost, J12 | Plain distance, J12 | DINOv2 distance (J11) | Pose cost (J3) |
+|---|---|---|---|---|---|---|
+| All 160 | 0.331 | 0.481 | 0.338 | 0.425 | 0.406 | 0.881 |
+| MAP01–03 (120) | 0.383 | 0.500 | 0.400 | 0.458 | 0.442 | |
+| MAP04/06 (40) | 0.175 | 0.425 | 0.150 | 0.325 | 0.300 | |
+| Start under 256 units (100) | 0.42 | 0.58 | 0.43 | 0.56 | 0.52 | |
+| Start 256 units or more (60) | 0.183 | 0.317 | 0.183 | 0.200 | 0.217 | |
+
+- Learned cost minus DINOv2 distance: −0.075 (−0.163 to +0.006). **"Lifts the ceiling" missed.**
+- Learned cost minus J12's learned cost: −0.006 (−0.087 to +0.075). **"Better than J12's" missed.**
+- No line: learned cost minus plain distance on the same model −0.150 (−0.237 to −0.062); plain distance minus
+  DINOv2 distance +0.075 (−0.013 to +0.163); plain distance minus J12's plain distance +0.056 (−0.025 to
+  +0.138).
+
+- **Reading:** all four lines missed. Purposeful walks did not make the learned steps-to-goal cost any better
+  with a perfect simulator (0.331 against 0.338), and as a planner the model trained on them was worse than
+  J12's, with no success in 60 under the learned cost.
+- **Where the planner got worse is not shown by these runs.** The engine test uses only the encoder and the
+  cost, and there J13's model is no worse than J12's, so the loss is on the side of the predictor or its fit
+  to the search's actions. One candidate, said before the run: the walker runs forward and turns, so half the
+  training frames have almost no sideways or backward steps. Not tested.
+- **The encoder's plain distance scored highest of any picture cost so far with the real engine** (0.481, and
+  0.317 from 256 units or more), but both intervals against DINOv2 and against J12's reach zero, there was no
+  line on it, and it is one seed. Reported, not claimed.
+- **Stop rule:** J12 and J13 have both missed. No further cost or data variant runs without a new decision by
+  the author.
+- **Limits, said before the run:** the test pairs were drawn from the old recordings, replays included; the
+  head is calibrated to gaps of at most 28 tics; 96 × 128; no tuning; one seed.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
