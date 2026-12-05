@@ -244,12 +244,14 @@ Two things stand out:
 - **Six published codebases were read** for comparison. Statements here about them come from reading code and
   abstracts, and may be out of date or wrong in detail.
 
-## Does JEPA have a future?
+## What this says about JEPA, and what it does not
 
-An opinion, written at the close of the project: probably yes as a way to learn features, and not yet as a
-route to agents that act in the world.
+This section is opinion. The evidence behind it is one game, one Mac and mostly one training run a model, so it
+is a view on one use of JEPA, planning to a goal picture in a first-person scene, and not a verdict on the
+approach. In short: JEPA looks sound as a way to learn features, and this project did not find it enough, used
+this way, to get an agent across a level.
 
-- **Holds up:** the feature-learning results (I-JEPA, V-JEPA), and short-range control from pictures with no
+- **Not in question here:** the feature-learning results (I-JEPA, V-JEPA), and short-range control from pictures with no
   reward, which worked here and which V-JEPA 2 reports on a real robot arm.
 - **Not shown here:** acting over long distances in a first-person view. Papers report it in mazes and
   manipulation; this project could not get that kind of gain in Doom, with its own designs or with the published
@@ -261,7 +263,8 @@ route to agents that act in the world.
   the simulator it was worse than plain distance. Updating
   the model while it plans, the other current repair, did not help on the one navigation task its authors
   tried (OpTTA).
-- **The likely role:** one ingredient inside a system that also has goals, memory and exploration.
+- **A guess at the role:** one ingredient inside a system that also has goals, memory and exploration. Nothing
+  here tests that.
 
 ## Where the approach does work
 

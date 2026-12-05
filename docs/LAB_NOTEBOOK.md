@@ -1,6 +1,8 @@
 # Lab notebook
 
-Newest last. Anything changed after seeing a result is logged here as such.
+Newest last. Anything changed after seeing a result is logged here as such. "The assistant" is Claude, the AI
+assistant that drafted the registrations, wrote the code and ran the jobs; "I" in later entries is the same.
+The author made the decisions (see the note at the top of `docs/PREREG.md`).
 
 ## 2026-11-10
 
@@ -54,7 +56,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
 
   Real engine stepping the same 3,072 tics: 127 ms. Every operation was placed on the Neural Engine in the NE
   runs, so this is the chip's speed on this graph, not a fallback.
-- **Decision (the author delegated it: "switch chips if you think it is worth it"): the planner moves to the GPU through
+- **Decision (delegated by the author): the planner moves to the GPU through
   Core ML (CPU_AND_GPU).** The training run beside the measurements can only have slowed the GPU, and it still won
   by 2–3x, with the gap growing with size; Neural Engine compiles of 5–19 minutes per graph would also slow every
   iteration of the predictor. The Neural Engine stays free for the doomANE agent. This was decided before the clean
@@ -135,7 +137,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     replays; angle error 22–51 degrees against 34–61. On MAP04/06 it is 97–100 against 110–112, worse than dead
     reckoning (91–92).
   - **1 tic:** 2.4–3.7 units against 3.9–5.3; better than copy-last, worse than the physics dead reckoner.
-  - **Reading of it (Claude's):** the registered head's weakness at 8 tics was the readout. At 35 tics a better
+  - **Reading of it (the assistant's):** the registered head's weakness at 8 tics was the readout. At 35 tics a better
     readout still cannot recover displacement from two true frames, so a pair of frames a second apart is not a
     usable instrument at that horizon: after a second of the random policy the mean turn is about 60 degrees and
     the two views share little. This says the 35-tic pair probe is a poor measure, not that the latent is poor; the
@@ -144,7 +146,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     confirm):** read the probe on predicted latents one step (4 tics) and two steps (8 tics) ahead, and get the
     35-tic displacement by composing the 4-tic readings along the rollout, beside dead reckoning composed the same
     way; keep the registered J1a reading ("weak") as it stands.
-- **The author: "commit and continue"** after the J1a report. Work is on branch `stage1-gpu-planner`.
+- **The author's go-ahead** after the J1a report. Work is on branch `stage1-gpu-planner`.
 - **Seen before the J1 pre-registration** (1,500 MAP01 replay training frames): in per-channel normalised latent
   space the mean squared distance between a frame and the one k tics later is 0.54 at 1 tic, 1.37 at 4, 1.59 at 8,
   1.40 at 16, 1.71 at 20 and 1.91 at 40, where 2.0 is two unrelated frames. So the tokens decorrelate within a few
@@ -205,7 +207,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     ratio 1.28: weaker than on the training maps, mainly because the readout's own ceiling is worse there.
   - **Where it loses to dead reckoning:** on the replay sources, where the player mostly runs forward and dead
     reckoning is at 13–24 units at 8 tics; the readout's ceiling on true latents (11–15) leaves little room.
-- **The author: "Ok sounds good"** to: `pred1` counts as failed run one, the J1 lines stay as written, launch `pred2`
+- **The author agreed** to: `pred1` counts as failed run one, the J1 lines stay as written, launch `pred2`
   as drafted. `pred2` launched after the pre-registration was committed (`ext/runs/pred2/train.log`); it uses the
   same two frozen readouts as `pred1` (copied into its run directory).
 
@@ -248,7 +250,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
   Angles taken from it: a learned cost beside raw latent distance (J3 arm B), a coarser second level if the horizon
   is the limit, and a shallower predictor if latency is. The author asked for J3 to be registered and for code readings
   of facebookresearch/jepa-wms, kevinghst/HWM_PLDM and LeWorldModel (read only; none of their code is run here).
-- **J3 pre-registered (draft, Claude's lines)** in `docs/PREREG.md`, before any planner code was run.
+- **J3 pre-registered (the assistant's lines)** in `docs/PREREG.md`, before any planner code was run.
 - **Code readings (read only, nothing run; three subagent reports, 2026-11-12):**
   - **facebookresearch/jepa-wms (commit 13cf1d9):** CEM 300 samples x 30 iterations, 10 elites, horizon 6 steps at
     frameskip 5, mean kept as a sample, the mean returned, no warm start. Cost is the final frame's token MSE on raw
@@ -265,7 +267,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     47 s for DINO-WM (hardware not stated). It loses to DINO-WM on its one 3D task (74 against 86, random 48) and
     on its one navigation task (87 against 100), and its latent loses orientation there (yaw linear r 0.12 against
     0.83 for DINO). No first-person environment and no unseen-layout test.
-  - **Reading (Claude's):** nothing published plans to goals beyond the horizon in a first-person view, so J3 as
+  - **Reading (the assistant's):** nothing published plans to goals beyond the horizon in a first-person view, so J3 as
     registered is the new part, not a replication. Arm B (cost) and the ceilings stay as registered. One amendment
     made before any planner code ran: the best sequence so far is kept among the samples. LeWorldModel is not a
     good second arm for Doom on this evidence; a 6-block predictor on the current latent is the cheaper speed-up.
@@ -281,9 +283,9 @@ Newest last. Anything changed after seeing a result is logged here as such.
     about 100 % of a core each, the same kind of load as during J2a's reading. The first measurement (275 ms beside
     GPU work) stays in `results/j2_pred2_beside_other_gpu_work.json` and shows the budget is lost when the GPU is
     shared.
-- **The author: "Go"** to the request to build the J3 planner, engine wrapper and cost head and to confirm the J3 lines
-  (25 % success, read at the last tic). Claude reads this as both; if only the build was meant, the lines are still
-  Claude's.
+- **The author's go-ahead** to the request to build the J3 planner, engine wrapper and cost head and to confirm the J3 lines
+  (25 % success, read at the last tic). The assistant read this as both; if only the build was meant, the lines are still
+  the assistant's.
 - **J3 build (`jepa/j3.py`, `jepa/costhead.py`), development only (pairs from the training split of MAP01–03,
   `results/j3_pairs_dev.json`; no part-b or MAP04/06 pair drawn yet):**
   - **Engine restores:** ViZDoom's `load` does not return the saved state as is: it repeats the last action for
@@ -306,7 +308,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
   A and arm B alone on the GPU, then the random floor, the replay and both oracle ceilings in parallel.
 - **Registered J3 run, first pass: two crashes, fixed after seeing results (2026-11-13).** Arm A stopped at episode
   470 of 500 and the latent oracle before its tenth episode, both with the engine returning no frame. Cause: a use
-  press on an exit switch ends the engine's episode, and the code did not handle it. Claude's earlier status
+  press on an exit switch ends the engine's episode, and the code did not handle it. The assistant's earlier status
   message that arm A had finished was wrong: it had crashed with 30 MAP06 pairs to go.
   - **Change, made after the first pass:** an episode in which the agent leaves the level ends there and counts as a
     failure (`left_level` in the rows); in the oracles a simulated sequence that leaves the level gets infinite cost
@@ -333,8 +335,8 @@ Newest last. Anything changed after seeing a result is logged here as such.
     −0.040 (−0.100 to 0.020). Pose oracle 0.85, latent oracle 0.25 (40 pairs), replay 0.605.
   - **Planning call:** 168 ms median and p95 for both arms, alone on the GPU.
   - **Rerun check:** the pose oracle's rerun matches the first pass on all 160 rows; no oracle episode left the level.
-- **2026-11-14. The author: "Ok do that"** to registering a new stage aimed at a better cost. J4 is written in
-  `docs/PREREG.md` before any of its code; the design and lines are Claude's. Noted while writing it: the shared
+- **2026-11-14. The author agreed** to registering a new stage aimed at a better cost. J4 is written in
+  `docs/PREREG.md` before any of its code; the design and lines are the assistant's. Noted while writing it: the shared
   recordings were made with monsters on, so arm B's head was trained on frames unlike J3's no-monsters goal frames.
 - **J4 build (`jepa/j4.py`).** What-if set made in the engine: 12,000 training situations (2,000 per source,
   training split), 600 validation (part a), 200 on MAP04/06; about 12 minutes to make and 25 to encode. Arm C's
@@ -355,12 +357,12 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **MAP04/06 (200):** A 0.225, B 0.242, C 0.242; neither head is ahead of latent distance there (C minus A
     +0.017, −0.042 to 0.074). B and C agree to three decimals on all three measures; the per-distance rows differ
     and sum to those figures, so it is a coincidence, not a shared computation.
-  - **Reading (Claude's):** both guesses in the registration were wrong or minor. The planner's question is hard
+  - **Reading (the assistant's):** both guesses in the registration were wrong or minor. The planner's question is hard
     for any cost that sees only the candidate frame and a far goal frame; B, trained on 900,000 recorded frames,
     does it as well as C trained on 192,000 branch ends made for the purpose.
-- **2026-11-15. The author: "Sub goals"** (of the two options: subgoals, or stop and write up). J4's second design is
+- **2026-11-15. The author chose subgoals** (of the two options: subgoals, or stop and write up). J4's second design is
   registered in `docs/PREREG.md` before any of its code: a pose-labelled memory of each map supplies a near frame
-  to plan towards. The design and lines are Claude's.
+  to plan towards. The design and lines are the assistant's.
 - **J4 second design, build and development (2026-11-15; no test pair used).**
   - **Memory (`jepa/memory.py`):** 35,400–36,100 nodes per map on MAP01–03 (no warp missed), about 35,000 recorded
     steps and 200,000–216,000 near edges each; 21,250 nodes each on MAP04 and MAP06. From a random goal node a
@@ -464,7 +466,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
   - **Seven runs launched together** on the first 10 pairs of each source (60 pairs), `ext/runs/j5/gate1.sh`.
 - **Encoder check (registered in J5's entry; `jepa/bakeoff.py`, `results/j5_encoders.json`).**
   - **Download:** `vjepa2_1_vitb_dist_vitG_384.pt` from Meta's public file host to `ext/cache/vjepa2/`,
-    1,664,223,428 bytes, sha256 `848a77c3…c2959ddf4d`. The author approved the download ("proceed with steps 1 to 9").
+    1,664,223,428 bytes, sha256 `848a77c3…c2959ddf4d`. The author approved the download.
     DINOv3's files returned 401 (gated); the access request is the author's, so DINOv3 is not in this check.
   - **Port (`jepa/vjepa21.py`):** the encoder was written here from a reading of Meta's source; none of Meta's
     code was run. Every weight loads with no missing or unexpected key. **Not compared number-for-number with
@@ -485,7 +487,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     where every cost has failed, it is slightly worse (0.52 against 0.56). The clip is worse than the single
     frame. A new encoder would therefore help a memory or a top level that has to recognise places, and would
     not by itself fix the planner's cost.
-  - **Decision (Claude's, after seeing these numbers):** the line allows a retrain; it is not started now. The
+  - **Decision (the assistant's, after seeing these numbers):** the line allows a retrain; it is not started now. The
     GPU is taken by gate 1, re-encoding 1M frames is about 2 hours at 96×128 or 5 at 192×256, and gate 1 decides
     which part of arm H would use the features. Revisited when gate 1 is read.
 - **J5 gate 1 read (`results/j5_gate1.json`; 60 development pairs, the engine as the model of both levels).**
@@ -503,7 +505,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
   | Arm A on the same pairs (learned predictor) | 0.300 | 0.400 | 0.441 | 0.176 | 0.000 |
 
   - **Against the thresholds:** the best learned cost at 8 steps is 0.583: between 0.50 and 0.60, so the call
-    is Claude's.
+    is the assistant's.
   - **Paired differences (bootstrap 95 %):** head B at 8 steps minus at 2 steps +0.167 (0.033 to 0.300); minus
     arm A +0.283 (0.100 to 0.450); minus arm D +0.150 (−0.017 to 0.317); pose minus head B +0.250 (0.117 to
     0.383).
@@ -515,7 +517,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     head test on V-JEPA 2.1 features, already registered, is its first step.
   - **Seconds an episode** (230 to 250 for the 8-step learned-cost runs) were taken with seven runs sharing the
     machine and are not timing figures.
-- **Head test registered and started** (the author: "ok do the cheap test first"; `jepa/headtest.py`).
+- **Head test registered and started** (the author's choice, the cheap test first; `jepa/headtest.py`).
 - **Gate 2 registered** (the existing predictor rolled 32 steps as the top model; `jepa/j5.py model`). Its
   two-pair smoke test did not finish: after 12 minutes it was still waiting on the GPU. The machine had 19 of
   20 GB of swap in use, with two other projects' jobs holding about 40 GB (an evaluation at 24 GB and
@@ -646,7 +648,7 @@ Newest last. Anything changed after seeing a result is logged here as such.
     position embedding to the 12×16 grid without Meta's 0.1 offset, so the project's latents are DINOv2's
     with a slightly different position embedding, not the reference output token for token. Nothing was
     re-encoded and no result changes.
-- **J8 registered and started (the author: "Install the dependencies and get on with t1 to t5").**
+- **J8 registered and started (on the author's go-ahead).**
   - **Code review before registration:** three read-only passes over the six codebases. What differs from this
     project: LeWM and H-JEPA train the encoder (one 192-number latent a frame, SIGReg against collapse);
     H-JEPA's upper levels plan in their own latent space with learned latent actions and a gradient planner
@@ -1010,7 +1012,7 @@ and checkpoints (about 6 GB), and LeWM's public data and checkpoints as needed.
 
 ## 2026-11-23: part C training length changed to the paper's (the author's decision, before any part C result)
 
-Put to the author with both step counts; the answer was "Follow the paper". Part C trains for the steps of 10
+Put to the author with both step counts; the answer was to follow the paper. Part C trains for the steps of 10
 Push-T epochs (about 249,000), which is 42 epochs of the Doom data, in place of the config's 100 epochs' worth
 capped at 5 days. Logged in `docs/PREREG.md` under part C. The timing test had not yet run and no part C model
 exists. The cap and the resolution rule are unchanged.
@@ -1151,7 +1153,7 @@ full from arXiv's HTML; their code was not opened.
 - README: reproduction notes for J10 and J11 added.
 - `j10-diligence` merged into `main` and pushed (the remote is private). J10 is still running; its section
   in the write-up waits for it.
-- Left for the author: whether the registration's "drafted by Claude" lines stay, the two history backups on
+- Left for the author: whether the registrations' per-entry authorship lines stay (settled 2026-12-05), the two history backups on
   Scratch, and the repository's private setting.
 
 ## 2026-11-25: J12 registered and queued (Temporal-Distance-JEPA on Doom; the author's go-ahead)
@@ -1159,7 +1161,7 @@ full from arXiv's HTML; their code was not opened.
 - **How it came about:** the author asked whether any of the newer repositories was worth digging into; this
   one was, because it replaces the cost and is a fork of the repository part C already runs. After I read the
   code I tried a three-batch test; the permission system refused to run the freshly cloned code and I stopped
-  and asked. The author answered "Queue it" and "Run the code".
+  and asked. The author said to run it.
 - **The repository:** `HKBU-KnowComp/Temporal-Distance-JEPA`, commit b4c17ca (2026-07-29), MIT, cloned to
   `ext/cache/repos/tdjepa`. No file edited; `config/train/data/doom.yaml` added, a copy of part C's
   (`docs/j10/lewm_doom_data.yaml`).
@@ -1346,3 +1348,19 @@ The author passed on four suggestions from a read of the README.
 - **Reruns do not always repeat:** in a first cut (all MAP01) one recorded success failed on the rerun, and in
   the final cut the first MAP03 candidate did too, so the next was used. 6 of 7 reruns matched the recorded
   outcome in the final cut. The planner runs on the GPU, which was shared with J13's training.
+
+## 2026-12-05: documents tidied for release (wording only, after all results to date)
+
+At the author's request, before the repository is made public. No number, pass line, reading or "seen before
+writing" statement was changed; `git diff` of this commit shows every edit.
+
+- **Registrations:** each entry's status line said it was drafted by Claude and not yet confirmed by the author.
+  That is now said once, in a note at the top of `docs/PREREG.md`, which also records that the author adopted
+  the entries as written on this date. "Claude's" became "the assistant's" throughout.
+- **Quoted chat messages** from the author in the registrations and this notebook were replaced by plain
+  statements of the decision ("the author agreed", "the author's go-ahead").
+- **Kept as they were:** every record of a mistake, a failed run or a changed plan.
+- **README:** the section "Does JEPA have a future?" is retitled "What this says about JEPA, and what it does
+  not" and now opens with the size of the evidence behind it.
+- **Not done:** the commit history still carries a Claude co-author line on each commit. Removing it would mean
+  rewriting and force-pushing all history.

@@ -2,10 +2,16 @@
 
 Pass lines and readings, written before each run. Changes made after seeing results go in `docs/LAB_NOTEBOOK.md`.
 
+**Who wrote what.** The project was run by its author with an AI assistant (Claude). The author chose what to
+study, decided what was run and when, and made each decision to continue, stop or reopen. The assistant
+drafted the entries below, pass lines included, wrote the code and ran the jobs. "The assistant" in these
+documents means Claude. On 2026-12-05, preparing the repository for release, the author adopted the entries as
+written, and the per-entry status lines were reworded to say this once here; no question, pass line, reading or
+"seen before writing" statement was changed (logged in the notebook under that date).
+
 ## J2a: does the planner fit the Neural Engine? Untrained weights (written 2026-11-10, before any measured run)
 
-**Status of this entry:** drafted by Claude from the draft line in `docs/PROPOSAL.md`; the author has not yet confirmed
-it. One smoke test was seen before writing (see the notebook, 2026-11-10); it is the reason the ANE-layout variant is
+**Status of this entry:** written from the draft line in `docs/PROPOSAL.md`. One smoke test was seen before writing (see the notebook, 2026-11-10); it is the reason the ANE-layout variant is
 in the grid.
 
 **Why now:** latency does not depend on the weights, so the planning budget can be measured before anything is
@@ -55,7 +61,7 @@ configuration once a predictor exists), and whether a pooled latent still locali
 
 ## J1a (stage 1): does the frozen latent carry displacement, and is its distance a usable cost? (written 2026-11-11, before any probe was trained)
 
-**Status of this entry:** drafted by Claude; the thresholds are Claude's and the author has not confirmed them. Seen
+**Status of this entry:** the thresholds are the assistant's. Seen
 before writing: the model-free baselines on part a (`results/j1_baselines.json`) and a seven-frame sanity check of
 the encoder (notebook, 2026-11-11). No probe output and no latent distance against pose had been looked at.
 
@@ -102,8 +108,8 @@ says.
 
 ## J1 (stage 2): does the predictor know where an action leads? (written 2026-11-11, before the predictor was trained)
 
-**Status of this entry:** drafted by Claude after J1a; the lines are Claude's. The author said "continue" after the
-J1a report, which proposed reading the probe at 4 and 8 tics and chaining it; he has not seen these numbers.
+**Status of this entry:** written after J1a; the lines are the assistant's. The author gave the go-ahead after the
+J1a report, which proposed reading the probe at 4 and 8 tics and chaining it.
 Seen before writing: J1a and its exploration (notebook), a 300-step speed test of the training loop (loss only),
 and the normalised latent distance against time gap on 1,500 MAP01 replay training frames (notebook).
 
@@ -148,7 +154,7 @@ shuffled-action ratio is below 1.1.
 
 ## J1, second run `pred2` (written 2026-11-11 after `pred1` failed, before `pred2` was launched)
 
-**Status of this entry:** drafted by Claude; the author agreed ("Ok sounds good", 2026-11-11) to the recommendation
+**Status of this entry:** the author agreed (2026-11-11) to the recommendation
 to count `pred1` as a failed run, keep the lines as written and launch `pred2` as drafted. Seen before writing: the failed `pred1` reading on part b (so part b of
 MAP01–03 has been read once, with 5,000 windows per source), the float16 overflow diagnosis, and the float32
 exploration to step 6,000 on part a (notebook). Because the exploration is the same configuration and seed, its
@@ -164,7 +170,7 @@ on part b and MAP04/06.
 
 ## J2 (trained weights): does the planner fit the budget on the GPU, and does Core ML compute the same costs? (written 2026-11-12, before any export of `pred2`)
 
-**Status of this entry:** drafted by Claude; the lines are Claude's and the author has not confirmed them. The latency
+**Status of this entry:** the lines are the assistant's; the latency
 line is the proposal's. Seen before writing: J2a (random weights: 162 ms on CPU_AND_GPU for this configuration) and
 the float16 overflow that broke `pred1`'s training, which is the reason a fidelity check is added.
 
@@ -189,8 +195,8 @@ both; **fail** otherwise (the predictor must shrink or be made float16-safe befo
 
 ## J3: goal reaching in the real engine (written 2026-11-12, before any planner code was run)
 
-**Status of this entry:** drafted by Claude at the author's request ("ok register j3"); the lines are Claude's and
-the author has not confirmed the numbers. It may be amended before the first J3 run (three code readings of published
+**Status of this entry:** written at the author's request; the lines are the assistant's.
+It may be amended before the first J3 run (three code readings of published
 planners are in progress); any amendment is dated here, and nothing is changed after a J3 episode has been run.
 Seen before writing: J1 on `pred2` (pass on MAP01–03, weak on MAP04/06), the J1a cost check (latent distance agrees
 with pose distance on 0.68–0.72 of triplets), J2's fidelity check and its report that the recorded action sequence
@@ -281,8 +287,8 @@ run, since the engine waits, but its planning times are reported against it.
 
 ## J4: a cost trained for the planner's choice (written 2026-11-14, before any J4 code was written or run)
 
-**Status of this entry:** drafted by Claude after the author's "Ok do that" to "register a new stage aimed at a better
-cost"; the design and the lines are Claude's and the author has not seen the numbers. Seen before writing: the whole J3
+**Status of this entry:** written after the author agreed to a new stage aimed at a better
+cost; the design and the lines are the assistant's. Seen before writing: the whole J3
 reading (A 0.330, B 0.330, latent oracle 0.400, pose oracle 0.892, replay 0.753 on MAP01–03), including every
 breakdown in `results/j3_test_summary.json`. Nothing about the new cost has been measured.
 
@@ -339,8 +345,8 @@ runs end the stage with the result written up.
 
 ## J4, second design: subgoals from a memory of the map (written 2026-11-15, before any of its code)
 
-**Status of this entry:** The author chose "Sub goals" from the two options offered after the gate failed; the design
-and lines below are Claude's and the author has not seen them. Seen before writing: all of J3 and the failed J4 gate,
+**Status of this entry:** the author chose subgoals from the two options offered after the gate failed (the other was
+to stop and write up); the design and lines below are the assistant's. Seen before writing: all of J3 and the failed J4 gate,
 including that every cost orders 16-tic branches well when the goal is within the success test (rank correlation
 0.54–0.64), poorly at 1–4 units of pose distance (0.20–0.33) and not at all beyond (0.06–0.12). This is J4's second
 and last run under the stop rule.
@@ -398,8 +404,8 @@ Everything else, including the lines, is unchanged.
 
 ## J4, third design: arriving and staying (written 2026-11-15, before any of its code or development runs)
 
-**Status of this entry:** The author asked for "one more registered run" after the weak reading of the second design;
-the design and lines are Claude's and the author has not seen them. Seen before writing: everything above, including
+**Status of this entry:** the author asked for one more registered run after the weak reading of the second design;
+the design and lines are the assistant's. Seen before writing: everything above, including
 arm D on the J3 test pairs (0.420; goal place found on 0.763 of pairs; 77 of 300 episodes arrive and leave).
 Because those test pairs have now informed the design, **this run uses new test pairs**.
 
@@ -437,7 +443,7 @@ on them with the same seeds.
 
 **Status of this entry:** the project was parked on 2026-11-17 and reopened the same day, when the author chose to
 push the hierarchy as far as it would go. The assistant had advised that the measured limit was the cost and not
-the horizon. The design and lines are the assistant's and the author had not seen them when they were written. Seen before writing: everything above.
+the horizon. The design and lines are the assistant's. Seen before writing: everything above.
 
 **Question.** Does a second, slower level of prediction let the planner reach goals that the 16-tic planner cannot,
 using only learned networks while it plays?
@@ -460,7 +466,7 @@ every run is logged. The gates decide what is built next; none is a registered r
     is trained next and gate 2 measures how much of the ceiling it keeps.
   - **If it is below 0.50:** a longer horizon does not help these costs even with a perfect model. The top level
     then needs a cost trained for range (time or route length to the goal), and gate 1 is repeated with it.
-  - **Between:** Claude's call, logged with its reasons.
+  - **Between:** the assistant's call, logged with its reasons.
 - **Amendment to gate 1, 2026-11-17, after smoke tests on 2 pairs and before any gate run:** a third reading is
   added, the mean of the score over the steps, and is the main one. With the pose cost read only at the last step
   the agent ended 1 unit from one goal but 36 degrees off and 96 units from the other: a plan scored only at its
@@ -481,7 +487,7 @@ every run is logged. The gates decide what is built next; none is a registered r
     trained only if needed for planning time.
   - **If it is at most 0.35:** the model does not hold over 32 steps. A top predictor with a 16-tic step
     (8 steps for the same horizon) is trained and the gate repeated.
-  - **Between:** Claude's call, logged with its reasons.
+  - **Between:** the assistant's call, logged with its reasons.
 - **Gate 3, a top predictor with a 16-tic step (written 2026-11-17, after gate 2 was read at 0.150 and before
   the predictor is trained).** `pred2`'s architecture with one step of 16 tics: four context latents 16 tics
   apart, the 16 recorded actions of the step as its action, trained on the training split rolled 8 steps
@@ -493,7 +499,7 @@ every run is logged. The gates decide what is built next; none is a registered r
   - **If it is at most 0.30** (arm A on these pairs): a learned model does not keep the horizon's gain, at
     either step length. No arm H that plans over the long horizon with a learned model beats arm A, the stop
     rule's condition for ending J5 without a registered run.
-  - **Between:** Claude's call, logged with its reasons.
+  - **Between:** the assistant's call, logged with its reasons.
 - **Encoder check (written 2026-11-17, before any other encoder's features were computed; the author asked for it).**
   Do newer frozen encoders give a better cost than DINOv2 ViT-S/14? Candidates: V-JEPA 2.1 ViT-B/16 (weights
   file loaded into a model written here; single frames, and clips of four frames 4 tics apart) and DINOv3 ViT-S/16
@@ -508,7 +514,7 @@ every run is logged. The gates decide what is built next; none is a registered r
     mean cost agreement or by at least 0.10 on place recall. Otherwise the encoder stays.
 
 - **Head test (written 2026-11-17, after the encoder check was read and before any head was trained on V-JEPA
-  features; the author: "ok do the cheap test first").** Raw V-JEPA 2.1 distance was no better a cost than DINOv2's.
+  features; the author chose to run the cheap test first).** Raw V-JEPA 2.1 distance was no better a cost than DINOv2's.
   Does a cost head trained on V-JEPA 2.1 features learn range better than the same head on DINOv2 features?
   - **Features:** V-JEPA 2.1 ViT-B/16, single frames at 96×128 (48 tokens of 768), against the stored DINOv2
     latents (48 tokens of 384). Both standardised per channel on the training frames.
@@ -545,7 +551,7 @@ arm H can be built that beats arm A on the development pairs; that is then writt
 ## J6: is the pose in the latents? (written 2026-11-18, before the probe is trained or any J6 run)
 
 The author asked for this as a closing measurement; the project stays closed otherwise. The design and lines are
-Claude's.
+the assistant's.
 
 **Question.** J3's ceilings on 120 test pairs: with the engine's own rollouts the latent-distance cost reaches
 0.400 and the true-pose cost 0.892. Is the gap a property of the cost, or do the frozen latents not hold the
@@ -579,8 +585,8 @@ episodes; and the encoders against Meta's reference code, if that code may be ru
 
 ## J7: exploration after reopening (written 2026-11-18, before any J7 run)
 
-The author reopened the project: "Open the project and queue up some exploration". The queue and its lines are
-Claude's. Everything is on the 60 development pairs of J5's gates; none of it is a registered run, and a
+The author reopened the project and asked for a queue of exploration. The queue and its lines are
+the assistant's. Everything is on the 60 development pairs of J5's gates; none of it is a registered run, and a
 registered test follows only if a line below says so.
 
 **E1, the subgoal hand-off with a perfect top level.** The top level plans 8 macro steps with the engine as
@@ -612,8 +618,8 @@ the author.
 
 ## J8: the published code on Doom (written 2026-11-18, before any J8 code is written, installed or run)
 
-The author, 2026-11-18: "Install the dependencies and get on with t1 to t5". The public repos were cloned to
-`ext/cache/repos/` with his permission the same evening and read; none of their code has been run except
+The author gave the go-ahead for T1 to T5 on 2026-11-18. The public repos were cloned to
+`ext/cache/repos/` with the author's permission the same evening and read; none of their code has been run except
 DINOv2's model for the fidelity check. What the reading found is in `docs/LAB_NOTEBOOK.md`.
 
 **Question.** Do the pieces of the published JEPA planners that this project did not have (a larger search, a
@@ -747,8 +753,7 @@ arm A on this task. It will not show that the method cannot work in a first-pers
 
 **Status of this entry.** J9 ended the project by its stop rule. The author does not expect J10 to change the
 result and asked for it so the record shows the published methods were given a fair run; this overrides J9's
-stop rule and is logged as such. The scope below was proposed by the assistant and agreed by the author
-("Yes. Queue it up in pueue"). The assistant's estimate before the run: parts A and B reproduce and confirm, and
+stop rule and is logged as such. The scope below was proposed by the assistant and agreed by the author. The assistant's estimate before the run: parts A and B reproduce and confirm, and
 no Doom arm in parts B to D comes within 0.10 of arm A.
 
 **Seen before writing.** Everything above. H-JEPA's `docs/RESULTS.md` (paper-reported, 3 seeds, 50 fixed tasks):
@@ -841,7 +846,7 @@ J3 put the limit at the cost: with the real engine as the model, latent distance
 0.400 and the pose 0.892. Temporal-Distance-JEPA (arXiv 2607.25337, `HKBU-KnowComp/Temporal-Distance-JEPA` at
 commit b4c17ca, MIT) keeps LeWM's model and trains a directed distance head to the number of steps between
 frames of the same recording, then plans by that head. It is a fork of `lucas-maes/le-wm`, so it runs in J10
-part C's environment with part C's data config. The author asked for it to be run ("Queue it", "Run the code").
+part C's environment with part C's data config. The author asked for it to be run.
 
 - **Training:** its `train.py` with `variant=td_jepa` (its canonical recipe: 8 frames a sample, the head, the
   rollout term), on the Doom recordings, with part C's settings and overrides: 96 × 128, 42 epochs, the Mac
