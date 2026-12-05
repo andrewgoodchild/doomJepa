@@ -364,19 +364,24 @@ Paper identifiers are as recorded in the lab notebook when each was read; severa
 
 - **JEPA:** Y. LeCun, "A Path Towards Autonomous Machine Intelligence" (2022). I-JEPA and V-JEPA (Meta AI).
 - **Encoders:** DINOv2 (`facebookresearch/dinov2`); V-JEPA 2 (arXiv 2506.09985) and V-JEPA 2.1 (`facebookresearch/vjepa2`).
-- **Planning on frozen features:** DINO-WM (arXiv 2411.04983); the JEPA-WM study (arXiv 2512.24497, `facebookresearch/jepa-wms`).
+- **Planning on frozen features:** DINO-WM (arXiv 2411.04983); the JEPA-WM study, "What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?" (arXiv 2512.24497, `facebookresearch/jepa-wms`).
 - **Trained end to end:** LeWorldModel (arXiv 2603.19312, `lucas-maes/le-wm`); EB-JEPA (`facebookresearch/eb_jepa`).
 - **Hierarchies:** HWM (arXiv 2604.03208, `kevinghst/HWM_PLDM`); H-JEPA (arXiv 2610.06805, `kevinghst/H-JEPA`).
   In this repo "H-JEPA" means LeCun's proposed hierarchy in J5 and J7, and that codebase in J8 and J9.
-- **The planning cost (read after the close):** Temporal-Distance JEPA (arXiv 2607.25337); OpTTA (arXiv
-  2610.35636); both read in full. "Predictive but Not Plannable" (arXiv 2605.07278), "Decision-Metric
+- **The planning cost (read after the close):** Temporal-Distance JEPA (arXiv 2607.25337, where the paper is titled "Progress-JEPA"; its
+  repository, `HKBU-KnowComp/Progress-JEPA`, calls the method Temporal-Distance-JEPA, the name used here); OpTTA
+  (arXiv 2610.35636, "Adapt for Planning, Not just Prediction"); both read in full. "Predictive but Not Plannable" (arXiv 2605.07278), "Decision-Metric
   Alignment" (arXiv 2608.18746) and value-guided planning (arXiv 2601.00844): abstracts only.
 - **First-person navigation:** InJePA (arXiv 2610.23896), read in full.
 - **Words and a small judge:** LeJudge (`AbdelStark/lejudge-jev-jepa`), README only.
 - **Game:** Freedoom, played through ViZDoom. Neither the game data nor any model weights are in this repo.
+  The clip and stills in `docs/media/` show Freedoom's levels and art (© the Freedoom contributors, BSD
+  3-clause licence).
 
 ## Licence
 
-The code is under the Apache 2.0 licence. The files in `docs/j8/` and `docs/j9/` are derived from H-JEPA and carry
-its MIT licence (`docs/j8/LICENSE-H-JEPA`). `jepa/model.py` is a ViT written here to load Meta's DINOv2
+The code is under the Apache 2.0 licence. The files in `docs/j8/`, `docs/j9/` and `docs/j10/hjepa_mac.diff` are derived from H-JEPA and carry
+its MIT licence (`docs/j8/LICENSE-H-JEPA`). The two data configs in `docs/j10/` follow the layout of le-wm's and
+Temporal-Distance-JEPA's own (both MIT). The J13 recorder imports doomLaya's navigator (Apache 2.0) from a
+separate checkout; none of it is copied here. `jepa/model.py` is a ViT written here to load Meta's DINOv2
 weights, and `jepa/vjepa21.py` is re-implemented from the text of `facebookresearch/vjepa2` (MIT licence).
