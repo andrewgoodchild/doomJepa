@@ -7,6 +7,14 @@ almost never beyond that, and nothing tried afterwards fixed it.
 
 ## In short
 
+![Six attempts by the planner to reach a goal picture; two arrive](docs/media/planner.gif)
+
+*Six attempts by the first planner, at game speed, 10 seconds each. Large view: what the agent sees. Bottom
+left: the goal picture it was given. Bottom right: its path on the map, with the goal as a green circle. Two
+arrive and four do not, close to the measured rate of 1 in 3; the misses are the far ones. The six were picked
+to show that rate and are an illustration, not a result (`jepa/demo.py`; a sharper copy is
+`docs/media/planner.mp4`).*
+
 **The task.** The agent is shown a picture of a nearby spot in the same level (the goal image) and has 10 seconds
 to walk there. An attempt counts as a success if the agent ends within 64 map units (about two player-widths) of
 where the picture was taken, facing within 30° of the same way. Every score in this README is the share of

@@ -1335,3 +1335,14 @@ The author passed on four suggestions from a read of the README.
   construction, which says nothing about a planner. The README's wording of the row was made plainer. Not
   checked: which part of the state (speed, doors, monsters) accounts for the misses.
 - **Publish:** the author's decision; the repository is still private.
+
+## 2026-12-05: a clip for the README (illustration, not a reading)
+
+- **What:** `jepa/demo.py` reruns six of J3's test episodes of arm A on MAP01–03 with the frames kept, and draws
+  them side by side with the goal picture and a map (`docs/media/planner.gif`, 7.3 MB, and `planner.mp4`).
+- **How the six were picked:** two a map; a success and a failure starting 64 to 256 units away, a success and
+  a failure from 256 to 512, two failures beyond 512. Each slot takes the first test pair with that recorded
+  outcome. Chosen to show about 1 in 3, so the clip is not evidence of the rate.
+- **Reruns do not always repeat:** in a first cut (all MAP01) one recorded success failed on the rerun, and in
+  the final cut the first MAP03 candidate did too, so the next was used. 6 of 7 reruns matched the recorded
+  outcome in the final cut. The planner runs on the GPU, which was shared with J13's training.
