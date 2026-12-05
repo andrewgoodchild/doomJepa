@@ -5,9 +5,10 @@ Pass lines and readings, written before each run. Changes made after seeing resu
 **Who wrote what.** The project was run by its author with an AI assistant (Claude). The author chose what to
 study, decided what was run and when, and made each decision to continue, stop or reopen. The assistant
 drafted the entries below, pass lines included, wrote the code and ran the jobs. "The assistant" in these
-documents means Claude. On 2026-12-05, preparing the repository for release, the author adopted the entries as
-written, and the per-entry status lines were reworded to say this once here; no question, pass line, reading or
-"seen before writing" statement was changed (logged in the notebook under that date).
+documents means Claude. The author did not review each entry line by line; the decisions recorded are the author's,
+and the wording is the assistant's. On 2026-12-05, preparing the repository for release, the per-entry status
+lines were reworded to say this once here; no question, pass line, reading or "seen before writing" statement
+was changed (logged in the notebook under that date).
 
 ## J2a: does the planner fit the Neural Engine? Untrained weights (written 2026-11-10, before any measured run)
 
@@ -966,3 +967,32 @@ stop rule does not cover it. Nothing is trained and no episode is run.
   arrived, which is kinder to a picture cost than J3's goals (any heading); no monsters; three training maps;
   the walks were chosen after their recording was seen in summary (frame counts, lengths, stalled share) but
   no cost on them has been computed.
+
+## J14: is the plain-distance cost of J13's encoder better than DINOv2's? (written 2026-12-06, after J13 was read and before any J14 episode)
+
+**Why, and what was seen.** In J13's engine arm the plain squared latent distance of J13's encoder scored 0.481
+on the 160 pairs, against 0.406 for DINOv2 distance (+0.075, −0.013 to +0.163) and 0.425 for J12's encoder
+(+0.056, −0.025 to +0.138); from 256 units or more, 0.317 against 0.217 and 0.200. No line was set on it and
+both intervals reach zero. J13's stop rule asks for the author's decision before any further cost or data
+variant; the author decided on 2026-12-06 to run this one check. Nothing is trained.
+
+- **Question:** does that difference hold on pairs that were not used to see it?
+- **Pairs:** the 340 pairs of `results/j3_pairs_test.json` that no engine arm has used (each source's pairs
+  after its first 20): 180 on MAP01–03 and 160 on MAP04/06; 149 start 256 units or more from the goal. They
+  were used once, in J3's test of the planners.
+- **Arms** (`jepa/j14.py`, which calls the earlier code with only the pair list changed): the engine arm with
+  plain distance on J13's encoder and on J12's encoder (`jepa/j12.py`, cost `mse`, the checkpoints of J13 and
+  J12), and with DINOv2 distance (`jepa/j11.py`, arm `low`). Same search, seeds by pair, 350 tics.
+- **Lines, on the 340 pairs:**
+  - "J13's encoder is a better cost than DINOv2" if J13 minus DINOv2 is above zero with the paired interval
+    above zero.
+  - "The walks improved the encoder as a cost" if J13 minus J12 is above zero with the interval above zero.
+  - Otherwise misses, reported as such.
+- **Also reported, no line:** J12 minus DINOv2; each difference by start distance (under 256, 256 or more) and
+  by map group; the three arms pooled over all 500 pairs, which include the 160 that prompted the question.
+- **What follows:** if the first line passes, a second training seed of J13 is proposed to the author, not
+  started. If it misses, the thread closes. Neither outcome changes the planner results or the comparison with
+  the pose cost (0.88).
+- **Limits:** one training run of each encoder; the pairs come from the old recordings, replays included;
+  MAP04 and MAP06 were in neither model's training; the engine arm says nothing about a learned predictor, and
+  J13's planner scored 0.000.

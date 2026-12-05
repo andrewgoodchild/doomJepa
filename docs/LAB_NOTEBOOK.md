@@ -1391,3 +1391,7 @@ writing" statement was changed; `git diff` of this commit shows every edit.
   sent. It stays on disk, and in the commits before this one.
 - **README:** "Reproducing it" now says what cannot be rerun without the two projects that are not public.
 - **Co-author lines** on commits stay.
+- **Who wrote what:** the author chose the plainer sentence for the top of `docs/PREREG.md` ("did not review
+  each entry line by line") in place of "adopted the entries as written".
+- **J14:** the author decided to check the one unregistered observation from J13 (plain distance on its
+  encoder, 0.481 in the engine arm) on the 340 unused test pairs. Registered before any episode.
