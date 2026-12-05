@@ -1382,3 +1382,12 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 - **Stop rule now applies:** J12 and J13 have both missed; no further cost or data variant without the
   author's decision.
 - **Queue:** part C's encoder test (pueue 1446) started when J13's runs ended; J10 parts B and A2 follow.
+
+## 2026-12-06: author's decisions after J13
+
+- **Queue:** J10 part B (second seed) stays; A2 (four-room training, pueue 1291) is stashed, not deleted.
+- **Publishing:** not before the kept jobs are done.
+- **Draft note (part E):** `docs/j10/NOTE_DRAFT.md` is taken out of the repository and git-ignored until it is
+  sent. It stays on disk, and in the commits before this one.
+- **README:** "Reproducing it" now says what cannot be rerun without the two projects that are not public.
+- **Co-author lines** on commits stay.

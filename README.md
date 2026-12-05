@@ -338,6 +338,11 @@ different route. The figures below are from its README.
   environment (Python 3.11 with H-JEPA's own requirements); see `docs/j8/README.md`.
 - **Data that is not in this repo:** the 1 million MAP01–03 frames were recorded by a companion
   project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
+- **What cannot be rerun from this repo alone:** the companion project that recorded those frames is not
+  public, and neither is doomLaya, whose navigator steered J13's walks. So training from scratch needs your
+  own recordings in the format `jepa/record.py` writes, and J13's recorder needs your own navigator. The
+  result files in `results/` and the analysis that reads them (summaries, intervals, the cost-along-a-path
+  figure's statistics) are all here.
 - **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
   into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
   ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Against
