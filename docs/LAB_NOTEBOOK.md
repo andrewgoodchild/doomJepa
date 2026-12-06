@@ -1410,3 +1410,12 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 - **How it ran:** through `jepa.j12 oracle --cost mse` with `J12_STAGE=j10d`, because the checkpoint is le-wm's
   format; the merged file was copied to the part D name.
 - **J14** started when this ended (pueue 1516).
+
+## 2026-12-07: J14 interrupted by a system restart and resumed
+
+- **What happened:** the Mac had system problems and was rebooted. J14 (pueue 1516) stopped at about 19:42 on
+  2026-12-06 with 198 of 340 episodes of its first arm (J13's encoder) saved; the other two arms had not started.
+- **Resumed** 2026-12-07 06:21 as pueue 1524, the same script. Saved episodes are kept and the rest run; each
+  episode's search is seeded by its pair, so the order and the restart do not enter the result. No episode
+  was rerun and none was looked at for a reading in between.
+- **Queue:** part B still queued behind it, A2 still stashed.
