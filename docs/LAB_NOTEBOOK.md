@@ -1398,3 +1398,6 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 - **Authorship wording, again:** the author asked that it say plainly that most of the experiments were done by
   Claude on long tasks, trying research papers, with the author steering. `docs/PREREG.md`, this notebook's
   header and the README now say so.
+- **Authorship wording, tightened:** it now also says that Claude proposed most of the next steps, that the
+  author set the rules and approved, redirected or stopped them, and, in the author's words, that after weak
+  first results this was a back-burner project kept going to see where it went.

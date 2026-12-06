@@ -4,9 +4,11 @@ Pass lines and readings, written before each run. Changes made after seeing resu
 
 **Who did what.** Most of the experiments here were done by Claude, an AI model, working on long tasks: reading
 a research paper or its published code, turning it into an experiment on Doom, writing the entry below with its
-pass lines, writing the code, running the jobs and writing up the result. The author steered: chose the
-question, picked which papers and repairs to try, and made each decision to continue, stop or reopen. The
-author did not review each entry line by line, so the wording is Claude's and the decisions are the author's.
+pass lines, writing the code, running the jobs and writing up the result. Claude also proposed most of the next
+steps. The author set the question and the rules (development maps only, no hosted models, pass lines before
+each run) and approved, redirected or stopped what was proposed, often with no more than a go-ahead. The first
+results were weak; after that the author kept the project on the back burner, mainly to see what would happen
+if it simply kept going. The author did not review each entry line by line, so the wording is Claude's.
 "The assistant" in these documents means Claude. On 2026-12-05, preparing the repository for release, the
 per-entry status lines were reworded to say this once here; no question, pass line, reading or "seen before
 writing" statement was changed (logged in the notebook under that date).

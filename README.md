@@ -7,8 +7,10 @@ almost never beyond that, and nothing tried afterwards fixed it.
 
 **Who did the work.** Most of the experiments were done by Claude, an AI model, working on long tasks: taking
 a research paper or its published code, turning it into an experiment on Doom, running it and writing it up.
-The author steered: chose the question, picked what to try next and decided when to stop. Details are at the
-top of `docs/PREREG.md`.
+Claude also proposed most of the next steps. The author set the question and the rules (development maps
+only, no hosted models, pass lines before each run) and approved, redirected or stopped what was proposed.
+The first results were weak, and after that this was a back-burner project kept going mainly to see where it
+would lead. Details are at the top of `docs/PREREG.md`.
 
 ## In short
 
