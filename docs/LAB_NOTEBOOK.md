@@ -1,8 +1,8 @@
 # Lab notebook
 
 Newest last. Anything changed after seeing a result is logged here as such. "The assistant" is Claude, the AI
-assistant that drafted the registrations, wrote the code and ran the jobs; "I" in later entries is the same.
-The author made the decisions (see the note at the top of `docs/PREREG.md`).
+model that did most of the experiments (registrations, code, jobs and write-ups); "I" in later entries is the
+same. The author steered and made the decisions (see the note at the top of `docs/PREREG.md`).
 
 ## 2026-11-10
 
@@ -1395,3 +1395,6 @@ writing" statement was changed; `git diff` of this commit shows every edit.
   each entry line by line") in place of "adopted the entries as written".
 - **J14:** the author decided to check the one unregistered observation from J13 (plain distance on its
   encoder, 0.481 in the engine arm) on the 340 unused test pairs. Registered before any episode.
+- **Authorship wording, again:** the author asked that it say plainly that most of the experiments were done by
+  Claude on long tasks, trying research papers, with the author steering. `docs/PREREG.md`, this notebook's
+  header and the README now say so.

@@ -2,13 +2,14 @@
 
 Pass lines and readings, written before each run. Changes made after seeing results go in `docs/LAB_NOTEBOOK.md`.
 
-**Who wrote what.** The project was run by its author with an AI assistant (Claude). The author chose what to
-study, decided what was run and when, and made each decision to continue, stop or reopen. The assistant
-drafted the entries below, pass lines included, wrote the code and ran the jobs. "The assistant" in these
-documents means Claude. The author did not review each entry line by line; the decisions recorded are the author's,
-and the wording is the assistant's. On 2026-12-05, preparing the repository for release, the per-entry status
-lines were reworded to say this once here; no question, pass line, reading or "seen before writing" statement
-was changed (logged in the notebook under that date).
+**Who did what.** Most of the experiments here were done by Claude, an AI model, working on long tasks: reading
+a research paper or its published code, turning it into an experiment on Doom, writing the entry below with its
+pass lines, writing the code, running the jobs and writing up the result. The author steered: chose the
+question, picked which papers and repairs to try, and made each decision to continue, stop or reopen. The
+author did not review each entry line by line, so the wording is Claude's and the decisions are the author's.
+"The assistant" in these documents means Claude. On 2026-12-05, preparing the repository for release, the
+per-entry status lines were reworded to say this once here; no question, pass line, reading or "seen before
+writing" statement was changed (logged in the notebook under that date).
 
 ## J2a: does the planner fit the Neural Engine? Untrained weights (written 2026-11-10, before any measured run)
 

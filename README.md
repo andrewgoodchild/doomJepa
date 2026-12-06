@@ -5,6 +5,11 @@ its next few moves would look like? This project built one that tries, on one Ma
 **The result is mostly negative:** it gets there under half the time even when the spot is a room or less away,
 almost never beyond that, and nothing tried afterwards fixed it.
 
+**Who did the work.** Most of the experiments were done by Claude, an AI model, working on long tasks: taking
+a research paper or its published code, turning it into an experiment on Doom, running it and writing it up.
+The author steered: chose the question, picked what to try next and decided when to stop. Details are at the
+top of `docs/PREREG.md`.
+
 ## In short
 
 ![Six attempts by the planner to reach a goal picture; two arrive](docs/media/planner.gif)
