@@ -1401,3 +1401,12 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 - **Authorship wording, tightened:** it now also says that Claude proposed most of the next steps, that the
   author set the rules and approved, redirected or stopped them, and, in the author's words, that after weak
   first results this was a back-burner project kept going to see where it went.
+
+## 2026-12-06: J10 part D, fourth encoder (part C's LeWM) read
+
+- **Result** (`results/j10_oracle_lewm_c.json`, `results/j10_oracle.json` rerun): as the engine arm's cost,
+  0.367 on MAP01–03 (120 pairs) against DINOv2's 0.400: −0.033 (−0.125 to +0.058). On MAP04/06 (40 pairs)
+  0.175 against 0.250: −0.075 (−0.200 to +0.050). Line missed, as for the other three encoders.
+- **How it ran:** through `jepa.j12 oracle --cost mse` with `J12_STAGE=j10d`, because the checkpoint is le-wm's
+  format; the merged file was copied to the part D name.
+- **J14** started when this ended (pueue 1516).

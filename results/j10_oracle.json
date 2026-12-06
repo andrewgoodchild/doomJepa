@@ -8,7 +8,8 @@
     "pose": 0.892,
     "doom_hjepa_l2": 0.358,
     "doom_lewm": 0.425,
-    "doom_lewm_idm": 0.283
+    "doom_lewm_idm": 0.283,
+    "lewm_c": 0.367
    },
    "minus_dinov2_latent": {
     "doom_hjepa_l2": {
@@ -31,6 +32,13 @@
       -0.208,
       -0.025
      ]
+    },
+    "lewm_c": {
+     "difference": -0.033,
+     "interval": [
+      -0.125,
+      0.058
+     ]
     }
    }
   },
@@ -41,7 +49,8 @@
     "pose": 0.85,
     "doom_hjepa_l2": 0.25,
     "doom_lewm": 0.3,
-    "doom_lewm_idm": 0.2
+    "doom_lewm_idm": 0.2,
+    "lewm_c": 0.175
    },
    "minus_dinov2_latent": {
     "doom_hjepa_l2": {
@@ -63,6 +72,13 @@
      "interval": [
       -0.175,
       0.075
+     ]
+    },
+    "lewm_c": {
+     "difference": -0.075,
+     "interval": [
+      -0.2,
+      0.05
      ]
     }
    }
