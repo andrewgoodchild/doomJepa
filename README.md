@@ -5,12 +5,9 @@ its next few moves would look like? This project built one that tries, on one Ma
 **The result is mostly negative:** it gets there under half the time even when the spot is a room or less away,
 almost never beyond that, and nothing tried afterwards fixed it.
 
-**Who did the work.** Most of the experiments were done by Claude, an AI model, working on long tasks: taking
-a research paper or its published code, turning it into an experiment on Doom, running it and writing it up.
-Claude also proposed most of the next steps. The author set the question and the rules (development maps
-only, no hosted models, pass lines before each run) and approved, redirected or stopped what was proposed.
-The first results were weak, and after that this was a back-burner project kept going mainly to see where it
-would lead. Details are at the top of `docs/PREREG.md`.
+**Who did the work.** After weak first results this became a back-burner project: Claude, an AI model, kept
+trying ideas from different research papers on long unattended runs, and the author steered, to see where it
+would go. Details are at the top of `docs/PREREG.md`.
 
 ## In short
 
