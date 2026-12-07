@@ -69,7 +69,8 @@ blue line is how alike the current view and the goal picture are judged to be (l
 dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
 units, so from far away it gives the planner nothing to follow.
 
-**Status (2026-12-08).** The project closed on 2026-11-22. Four things were added afterwards:
+**Status (2026-12-08).** The project closed on 2026-11-22. Five stages (J10 to J14) and one diagnostic (the
+cost along a path, in the figure above) were added afterwards. No job is running and none is planned:
 
 - **Picture size (J11):** no gain from a sharper picture.
 - **Checks of the published code (J10):** this Mac reproduces the published four-room scores from
@@ -128,7 +129,8 @@ Usually. This was worked out from the level geometry after the project closed
 - **In sight is not enough:** with a clear line the planner succeeds 0.51 of the time under 256 units and 0.23
   beyond. Most failures (140 of 201) happened with nothing between the agent and the goal.
 - **The cost is nearly flat until the goal is close.** Along 300 walks that do reach their goal, the picture
-  cost falls by 8 % on the way down to 256 units from the goal, and by about 60 % inside the last 128. Between
+  cost falls by 8 % on the way down to 256 units from the goal, and reaches about 60 % below its start only inside
+  the success radius (still 0.84 of its start at 128 to 192 units). Between
   walks it varies by more than that 8 %. A planner looking 16 tics ahead has almost nothing to rank until it is
   within one or two hundred units (the figure in "In short"; a diagnostic added on 2026-12-05,
   `results/costpath.json`).
@@ -161,9 +163,10 @@ DINO-WM recipe.
 - **The part that sets the goal** is the planner's score for an imagined future. Here, as in the planning papers
   this follows, the score is "how close is this to a picture of the goal". That choice, not JEPA itself, is what
   limits the task to getting to a place.
-- **Other scores were not tried.** The same world model could be given heads that predict reward and long-run
-  return, as Dreamer and TD-MPC2 do, or a learned estimate of how many steps separate two states. Either could
-  express "survive" or "finish the level". LeCun's own proposal includes a trainable cost of this kind.
+- **Reward and value were not tried.** The same world model could be given heads that predict reward and
+  long-run return, as Dreamer and TD-MPC2 do, which could express "survive" or "finish the level". LeCun's own
+  proposal includes a trainable cost of this kind. A learned estimate of how many steps separate two states
+  was tried later, still toward a goal picture, and did not help (J12, J13).
 - **So a failure here is a failure of goal-picture planning in Doom.** The one finding that reaches further is
   that the learned predictor became too inaccurate over longer look-aheads, which would also hurt any other
   score built on it.
@@ -207,9 +210,9 @@ The reasons below are the project's reading of its results, not separate measure
 
 ## What was tried to fix it
 
-Each row was a separate experiment with its pass mark set in advance. Only one, the memory of the map, beat the
+Each row was a separate experiment with its pass mark set in advance (the second-seed runs of J10 had none). Only one, the memory of the map, beat the
 first planner by a margin clearly different from zero, and it did so by a different route from the rest (see the
-note under the table). The stage codes (J4 to J9) match the documents in `docs/`.
+note under the table). The stage codes (J3 to J13) match the documents in `docs/`.
 
 | Attempt | Outcome |
 |---|---|
@@ -236,7 +239,8 @@ Two things stand out:
 
 ### How far these results reach
 
-- **Small budgets.** One training run of each model, on one machine, three levels, and short training times. The
+- **Small budgets.** One training run of each model (two for the H-JEPA models, J10), on one machine, three
+  levels, and short training times. The
   models trained from scratch (J8, J9) had six or seven passes over the data.
 - **J8 and J9 are ports, not replications.** They run published code on a game its authors never tried, with
   cut-down settings where the published ones were too slow. They do not test those papers' own claims.
@@ -246,10 +250,11 @@ Two things stand out:
   320 × 240, close to what players of the original saw, did not raise the score of the real-engine test
   (0.38 against 0.41 on the same 160 pairs). Nothing was retrained at the larger size.
 - **What a bigger machine would have bought.** Mainly training at the published picture size. LeWorldModel
-  trains at 224 pixels; on this Mac that took 7.5 seconds a batch against 0.34 at 96 × 128, so J10 and J12
+  trains at 224 pixels; on this Mac that took 7.5 seconds a batch against 0.34 at 96 × 128, so J10, J12 and J13
   trained at 96 × 128. It would also have bought more than one training run of each model and the published
   settings where J8 and J9 used cut-down ones. The misses themselves were clear at the sizes that were run.
-- **Six published codebases were read** for comparison. Statements here about them come from reading code and
+- **Six published codebases were read** for comparison at J8, and two more were run later (le-wm in J10,
+  Temporal-Distance JEPA in J12). Statements here about them come from reading code and
   abstracts, and may be out of date or wrong in detail.
 
 ## What this says about JEPA, and what it does not
@@ -319,12 +324,12 @@ different route. The figures below are from its README.
 | J3 | Does it reach goal images in the real game? | 0.33 against 0.02 for random presses: a pass on its mark, far below what the real-engine tests show is possible |
 | J4 | Can a better cost close the gap? | One failed run and two weak results; the map memory helped on known maps |
 | J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
-| J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (the last five rows of "What was tried to fix it") |
-| J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
+| J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (rows four to eight of "What was tried to fix it") |
 | J10 | Does the published code reproduce its own results here, and does it do better on Doom from its own repository or a second seed? | It reproduces (43.3 and 80.0 against 40.7 and 81.3). On Doom: LeWM from its own repository 0.08 against 0.30; a second training seed 0.05 to 0.07; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator |
+| J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
+| J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
 | J13 | Do purposeful training walks, in place of replays, help the learned cost? | No: 0.00 as a planner against J12's 0.12; with the real game as the simulator 0.33 against J12's 0.34 |
 | J14 | Was the one better-looking number in J13 (its encoder as a plain-distance cost) real? | No: on 340 fresh pairs 0.38, the same as DINOv2 (0.38) and J12's encoder (0.40) |
-| J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
 
 ## Layout
 
@@ -335,8 +340,8 @@ different route. The figures below are from its README.
 | `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan and the pass lines, written before the runs |
 | `docs/LAB_NOTEBOOK.md` | what happened, in order, including the mistakes |
 | `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
-| `docs/j8/`, `docs/j9/` | the changes and configs used to train LeWM and the two-level model on Doom through H-JEPA's code |
-| `results/` | the JSON behind every number |
+| `docs/j8/`, `docs/j9/`, `docs/j10/` | the changes and configs used to train LeWM and the two-level model on Doom through H-JEPA's code, and the data configs for le-wm and Temporal-Distance JEPA |
+| `results/` | the JSON behind the numbers (the two four-room scores of J10 are in the notebook) |
 
 ## Reproducing it
 

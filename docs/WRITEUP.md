@@ -1,8 +1,8 @@
-# doomJepa: project write-up (2026-11-17, extended to 2026-11-22)
+# doomJepa: project write-up (2026-11-17, extended to 2026-12-08)
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
-Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, and J5 to J9 from 2026-11-17 to
-2026-11-22. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
+Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, J5 to J9 from 2026-11-17 to
+2026-11-22, and J10 to J14 with one diagnostic, after the close, from 2026-11-23 to 2026-12-08. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
 `docs/LAB_NOTEBOOK.md`. Every number is from one Mac (M5 Max, 64 GB).
 
 ## Summary
@@ -23,6 +23,11 @@ Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15,
 - **The other follow-ups did not (J5 to J9).** A longer horizon, a pose probe as the cost, a subgoal hand-off, an
   inverse-dynamics loss, a search with 50 times the evaluations, an encoder trained end to end on Doom with the
   published LeWM code, and the published H-JEPA planners all ended at or below the first planner.
+- **Nor did the stages after the close (J10 to J14).** The published code reproduces its own four-room scores
+  here, and on Doom does no better from its own repository or a second seed. No encoder trained on Doom is a
+  better cost than DINOv2, a sharper picture does not help, and a learned steps-to-goal cost does not help,
+  on replays or on purposeful walks. Along walks that reach their goal the picture cost is nearly flat until
+  the last one or two hundred units.
 - **This tests goal-image planning, not everything a JEPA world model could do.** Reward and value on the same
   latents were not tried; that is a different project.
 
@@ -285,7 +290,7 @@ path (`jepa/j11.py`, `results/j11.json`). Nothing was trained.
 | Start under 256 units (100) | 0.52 | 0.51 | −0.01 (−0.10 to +0.08) | 0.94 |
 | Start 256 units or more (60) | 0.217 | 0.167 | −0.050 (−0.150 to +0.050) | 0.783 |
 
-- **Line missed.** Six and a half times the pixels did not raise the ceiling of the picture cost, near or far.
+- **Line missed.** Six and a quarter times the pixels did not raise the ceiling of the picture cost, near or far.
 - **Check of the code path:** the 128 × 96 arm here scored 0.406 against J3's stored 0.362 on the same pairs
   (+0.044, interval 0.000 to +0.087), a difference at the edge of noise. J3 ran the encoder in Core ML at 16
   bits and this arm runs it in torch at 32. The high arm is read against the low arm here, not against J3's.
@@ -295,7 +300,7 @@ path (`jepa/j11.py`, `results/j11.json`). Nothing was trained.
 
 ## J10: checks of the published code — it reproduces, and it does no better on Doom (added 2026-12-08)
 
-Registered in `docs/PREREG.md`. Five parts; four were run. One training run a model except where part B
+Registered in `docs/PREREG.md`. Parts A1, B, C and D were run; A2 was not; E is a note, drafted and not sent. One training run a model except where part B
 repeats one.
 
 **Part A1, the authors' checkpoints on their own task.** With the published four-room checkpoints and
@@ -406,7 +411,8 @@ against the walk's last frame, divided by the cost at the first frame (`results/
 | 64–128 | 0.715 (0.591 to 0.840) |
 | under 64 (the success radius) | 0.365 (0.294 to 0.471) |
 
-- **The cost falls by 8 % over the walk down to 256 units, and by about 60 % inside the last 128.** Its spread
+- **The cost falls by 8 % over the walk down to 256 units, and is about 60 % below its start only inside the
+  success radius** (0.835 at 128 to 192 units, 0.715 at 64 to 128, 0.365 under 64). Its spread
   between walks at any distance beyond 256 units (about ±10 %) is larger than that fall.
 - **The cost last stood at 0.9 of its starting value at a median of 174 units from the goal** (quartiles 109
   to 287). At half the starting distance only 35 % of walks were under 0.9.
@@ -507,6 +513,10 @@ DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had use
   rendering pixels and without reward.
 - **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
   at range, even one in a clear line of sight, and a trained head on the same pair of frames does not fix that.
+  Nor does a learned steps-to-goal cost (J12, J13), an encoder trained on Doom (J8, J10, J14) or a sharper
+  picture (J11). Along walks that reach their goal the cost is nearly flat until the goal is close.
+- **With a perfect simulator a picture cost reaches the goal about 0.4 of the time** (0.386 for DINOv2 over
+  500 pairs, J14) against 0.88 for true position, and about one time in six from 256 units or more.
 - **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
   separated the model's error from the cost's, for the price of two more arms.
 - **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
@@ -516,7 +526,12 @@ DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had use
 
 ## Limits of the evidence
 
-- **One seed** of each network, one machine, three training maps.
+- **One seed** of each network, except the two H-JEPA models, which had a second (J10 part B); one machine,
+  three training maps.
+- **The stages after the close ran published models below their published sizes:** 96 × 128 where the papers
+  use 224, short training, planner settings untuned or cut down. Training the four-room model from scratch
+  on this Mac (J10 part A2) was not run, so only the published checkpoints, not the training, were
+  reproduced here.
 - **Only one way of setting the goal was tested:** closeness to a goal image. Nothing here bears on reward- or
   value-based planning over the same kind of world model.
 - **The line-of-sight reading is after the fact** and was not registered.
@@ -531,8 +546,9 @@ DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had use
 - **The git history shows registration before reading from J1 onward.** For J2a and J1a the pass lines and the
   first results are in the same commit, and the chip was chosen on numbers measured beside other jobs.
 - **Statements about other people's work** come from reading papers, abstracts and code, and may be wrong in
-  detail. None of the published results was reproduced here; J8 and J9 run published code on Doom as ports,
-  with the limits given in their sections.
+  detail. The one published result reproduced here is the four-room score of the authors' own checkpoints
+  (J10 part A1); no model was retrained to reproduce a result. J8, J9, J10 and J12 run published code on
+  Doom as ports, with the limits given in their sections.
 - **The DINOv2 weights were loaded into a ViT written here;** it differs from Meta's code only by the
   position-embedding offset (J8). The V-JEPA 2.1 port was not checked.
 - **No monsters** in any planning run, and the player could not die.
