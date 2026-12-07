@@ -1,0 +1,177 @@
+{
+ "what": "J14 (docs/PREREG.md): plain latent distance of the J13 and J12 encoders and DINOv2 distance, engine arm, 340 unused pairs",
+ "all": {
+  "pairs": 340,
+  "success": {
+   "j13": 0.379,
+   "j12": 0.403,
+   "dinov2": 0.376
+  },
+  "j13 minus dinov2": {
+   "difference": 0.003,
+   "interval": [
+    -0.05,
+    0.056
+   ]
+  },
+  "j13 minus j12": {
+   "difference": -0.024,
+   "interval": [
+    -0.071,
+    0.026
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.026,
+   "interval": [
+    -0.024,
+    0.076
+   ]
+  }
+ },
+ "start_under_256": {
+  "pairs": 191,
+  "success": {
+   "j13": 0.55,
+   "j12": 0.571,
+   "dinov2": 0.55
+  },
+  "j13 minus dinov2": {
+   "difference": 0.0,
+   "interval": [
+    -0.079,
+    0.079
+   ]
+  },
+  "j13 minus j12": {
+   "difference": -0.021,
+   "interval": [
+    -0.094,
+    0.052
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.021,
+   "interval": [
+    -0.052,
+    0.094
+   ]
+  }
+ },
+ "start_256_or_more": {
+  "pairs": 149,
+  "success": {
+   "j13": 0.161,
+   "j12": 0.188,
+   "dinov2": 0.154
+  },
+  "j13 minus dinov2": {
+   "difference": 0.007,
+   "interval": [
+    -0.047,
+    0.06
+   ]
+  },
+  "j13 minus j12": {
+   "difference": -0.027,
+   "interval": [
+    -0.087,
+    0.034
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.034,
+   "interval": [
+    -0.034,
+    0.101
+   ]
+  }
+ },
+ "MAP01-03": {
+  "pairs": 180,
+  "success": {
+   "j13": 0.394,
+   "j12": 0.422,
+   "dinov2": 0.383
+  },
+  "j13 minus dinov2": {
+   "difference": 0.011,
+   "interval": [
+    -0.056,
+    0.078
+   ]
+  },
+  "j13 minus j12": {
+   "difference": -0.028,
+   "interval": [
+    -0.094,
+    0.039
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.039,
+   "interval": [
+    -0.033,
+    0.111
+   ]
+  }
+ },
+ "MAP04_06": {
+  "pairs": 160,
+  "success": {
+   "j13": 0.362,
+   "j12": 0.381,
+   "dinov2": 0.369
+  },
+  "j13 minus dinov2": {
+   "difference": -0.006,
+   "interval": [
+    -0.087,
+    0.075
+   ]
+  },
+  "j13 minus j12": {
+   "difference": -0.019,
+   "interval": [
+    -0.087,
+    0.05
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.013,
+   "interval": [
+    -0.062,
+    0.087
+   ]
+  }
+ },
+ "pooled_with_the_first_160 (no line)": {
+  "pairs": 500,
+  "success": {
+   "j13": 0.412,
+   "j12": 0.41,
+   "dinov2": 0.386
+  },
+  "j13 minus dinov2": {
+   "difference": 0.026,
+   "interval": [
+    -0.02,
+    0.07
+   ]
+  },
+  "j13 minus j12": {
+   "difference": 0.002,
+   "interval": [
+    -0.04,
+    0.044
+   ]
+  },
+  "j12 minus dinov2": {
+   "difference": 0.024,
+   "interval": [
+    -0.02,
+    0.068
+   ]
+  }
+ }
+}

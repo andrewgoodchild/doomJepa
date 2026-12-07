@@ -69,7 +69,7 @@ blue line is how alike the current view and the goal picture are judged to be (l
 dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
 units, so from far away it gives the planner nothing to follow.
 
-**Status (2026-12-06).** The project closed on 2026-11-22. Four things were added afterwards:
+**Status (2026-12-07).** The project closed on 2026-11-22. Four things were added afterwards:
 
 - **Picture size (J11):** no gain from a sharper picture.
 - **Checks of the published code (J10, partly read):** this Mac reproduces the published four-room scores from
@@ -84,8 +84,9 @@ units, so from far away it gives the planner nothing to follow.
 - **Better training walks (J13):** no gain. The same training as J12 with the replays swapped for 500,000
   frames of purposeful walks between random places, steered by doomLaya's code navigator. As a planner it
   scored 0.00 under the learned cost and 0.03 under plain distance, below J12's 0.12. With the real game as
-  the simulator the learned cost scored 0.33, the same as J12's 0.34. All four registered lines missed, so
-  by the stop rule no further cost or data variant runs without a new decision.
+  the simulator the learned cost scored 0.33, the same as J12's 0.34. All four registered lines missed. One
+  thing looked better, plain distance on the new encoder (0.48 against DINOv2's 0.41), so it was checked on
+  340 fresh pairs (J14): 0.38 against 0.38. It did not hold, and the line of work on costs and data is closed.
 
 Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
@@ -221,7 +222,7 @@ note under the table). The stage codes (J4 to J9) match the documents in `docs/`
 | **LeWorldModel from its own repository**, with its own planner and settings, untuned (J10) | Worse: 0.08 against 0.30, the same score as LeWM trained through H-JEPA's code. The published checkpoints do reproduce their four-room scores on this Mac, so the set-up is not the cause |
 | **The Doom-trained encoders as the cost, with the real game as the simulator** (J10) | No better than DINOv2: LeWM's encoder 0.43 (0.37 from its own repository), the two-level model's 0.36 and the inverse-dynamics one 0.28, against 0.40 (120 pairs; true position 0.89) |
 | **A learned steps-to-goal cost** in place of latent distance, from the published Temporal-Distance JEPA code (J12) | No help: 0.12 as a planner against 0.30. With the real engine as simulator 0.34, against 0.43 for plain distance on the same model and 0.41 for DINOv2 distance |
-| **Purposeful training walks** from a code navigator in place of replays, same training as J12 (J13) | No help: 0.00 as a planner against J12's 0.12. With the real engine as simulator the learned cost scored 0.33 against J12's 0.34; plain distance on the same model 0.48 |
+| **Purposeful training walks** from a code navigator in place of replays, same training as J12 (J13) | No help: 0.00 as a planner against J12's 0.12. With the real engine as simulator the learned cost scored 0.33 against J12's 0.34. Plain distance on the same model scored 0.48 there but 0.38 on 340 fresh pairs, the same as DINOv2 (J14) |
 
 Two things stand out:
 
@@ -320,6 +321,7 @@ different route. The figures below are from its README.
 | J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
 | J10 | Does the published code reproduce its own results here, and does LeWM's own repository do better on Doom? | Partly read: the published checkpoints reproduce (43.3 and 80.0 against 40.7 and 81.3); LeWM's own repository scores 0.08 on Doom against 0.30; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator. Other parts still queued |
 | J13 | Do purposeful training walks, in place of replays, help the learned cost? | No: 0.00 as a planner against J12's 0.12; with the real game as the simulator 0.33 against J12's 0.34 |
+| J14 | Was the one better-looking number in J13 (its encoder as a plain-distance cost) real? | No: on 340 fresh pairs 0.38, the same as DINOv2 (0.38) and J12's encoder (0.40) |
 | J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
 
 ## Layout

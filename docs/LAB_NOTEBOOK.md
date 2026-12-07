@@ -1419,3 +1419,12 @@ writing" statement was changed; `git diff` of this commit shows every edit.
   episode's search is seeded by its pair, so the order and the restart do not enter the result. No episode
   was rerun and none was looked at for a reading in between.
 - **Queue:** part B still queued behind it, A2 still stashed.
+
+## 2026-12-07: J14 read — both lines missed, thread closed
+
+- **Ran:** J13's encoder arm ended 06:53, DINOv2 10:50, J12's encoder 12:11; 340 episodes each.
+- **Result:** 0.379 / 0.403 / 0.376 (J13's encoder / J12's / DINOv2). J13 minus DINOv2 +0.003 (−0.050 to
+  +0.056); J13 minus J12 −0.024 (−0.071 to +0.026). Both lines missed. No split shows a difference.
+- **Pooled 500 pairs (no line):** 0.412 / 0.410 / 0.386.
+- **As registered:** the thread closes; no second seed of J13 is proposed. J13's stop rule stands.
+- **Queue:** J10 part B started (pueue 1287) when J14 ended.

@@ -421,6 +421,34 @@ same code.
 - **Limits, said before the run:** the test pairs were drawn from the old recordings, replays included; the
   head is calibrated to gaps of at most 28 tics; 96 × 128; no tuning; one seed.
 
+## J14: the 0.48 did not hold on fresh pairs (added 2026-12-07)
+
+Registered in `docs/PREREG.md` after J13 was read and before any J14 episode. J13's one unregistered
+observation was that plain latent distance on its encoder scored 0.481 in the engine arm against 0.406 for
+DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had used. Nothing was trained
+(`results/j14.json`, `jepa/j14.py`).
+
+| Pairs | J13's encoder | J12's encoder | DINOv2 distance |
+|---|---|---|---|
+| All 340 | 0.379 | 0.403 | 0.376 |
+| MAP01–03 (180) | 0.394 | 0.422 | 0.383 |
+| MAP04/06 (160) | 0.362 | 0.381 | 0.369 |
+| Start under 256 units (191) | 0.550 | 0.571 | 0.550 |
+| Start 256 units or more (149) | 0.161 | 0.188 | 0.154 |
+
+- J13's encoder minus DINOv2: +0.003 (−0.050 to +0.056). **"A better cost than DINOv2" missed.**
+- J13's encoder minus J12's: −0.024 (−0.071 to +0.026). **"The walks improved the encoder" missed.**
+- No line: J12's encoder minus DINOv2 +0.026 (−0.024 to +0.076). Pooled over all 500 pairs, which include
+  the 160 that prompted the question: 0.412, 0.410 and 0.386; J13's minus DINOv2 +0.026 (−0.020 to +0.070).
+
+- **Reading:** on fresh pairs the three picture costs are the same within the interval, overall and in every
+  split. From 256 units or more all three reach the goal about one time in six. The 0.481 in J13 was the
+  high end of chance on 160 pairs.
+- **The thread closes,** as registered: no second training seed of J13 is proposed.
+- **A side note on the engine arm's level:** DINOv2 scored 0.376 on these 340 pairs against 0.406 on the
+  first 160, so the "about 0.4" ceiling of a picture cost with a perfect simulator stands on 500 pairs (0.386).
+- **Interrupted once** by a system restart and resumed from its saved episodes (notebook, 2026-12-07).
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
