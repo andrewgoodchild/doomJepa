@@ -69,14 +69,16 @@ blue line is how alike the current view and the goal picture are judged to be (l
 dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
 units, so from far away it gives the planner nothing to follow.
 
-**Status (2026-12-07).** The project closed on 2026-11-22. Four things were added afterwards:
+**Status (2026-12-08).** The project closed on 2026-11-22. Four things were added afterwards:
 
 - **Picture size (J11):** no gain from a sharper picture.
-- **Checks of the published code (J10, partly read):** this Mac reproduces the published four-room scores from
+- **Checks of the published code (J10):** this Mac reproduces the published four-room scores from
   the authors' checkpoints (LeWM 43.3 against 40.7, two-level H-JEPA 80.0 against 81.3). LeWM trained by its own
   repository on the Doom recordings scored 0.08 against the first planner's 0.30. With the real game as the
   simulator, the four encoders trained on Doom score 0.43, 0.37, 0.36 and 0.28 as a cost against 0.40 for
-  DINOv2: none is better. The second-seed runs are still queued; the four-room training run is on hold.
+  DINOv2: none is better. A second training seed of the H-JEPA models scored 0.05 to 0.07 against 0.05 to
+  0.08 for the first, so the low scores are not one unlucky run. Training the four-room model from scratch
+  was not run.
 - **A learned steps-to-goal cost (J12):** no gain. Temporal-Distance JEPA's published code, trained on the Doom
   recordings, scored 0.12 as a planner against 0.08 for plain LeWM and 0.30 for the first planner. With the
   real game as the simulator its learned cost scored 0.34, below plain distance on the same model (0.43) and
@@ -319,7 +321,7 @@ different route. The figures below are from its README.
 | J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
 | J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (the last five rows of "What was tried to fix it") |
 | J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
-| J10 | Does the published code reproduce its own results here, and does LeWM's own repository do better on Doom? | Partly read: the published checkpoints reproduce (43.3 and 80.0 against 40.7 and 81.3); LeWM's own repository scores 0.08 on Doom against 0.30; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator. Other parts still queued |
+| J10 | Does the published code reproduce its own results here, and does it do better on Doom from its own repository or a second seed? | It reproduces (43.3 and 80.0 against 40.7 and 81.3). On Doom: LeWM from its own repository 0.08 against 0.30; a second training seed 0.05 to 0.07; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator |
 | J13 | Do purposeful training walks, in place of replays, help the learned cost? | No: 0.00 as a planner against J12's 0.12; with the real game as the simulator 0.33 against J12's 0.34 |
 | J14 | Was the one better-looking number in J13 (its encoder as a plain-distance cost) real? | No: on 340 fresh pairs 0.38, the same as DINOv2 (0.38) and J12's encoder (0.40) |
 | J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |

@@ -1428,3 +1428,15 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 - **Pooled 500 pairs (no line):** 0.412 / 0.410 / 0.386.
 - **As registered:** the thread closes; no second seed of J13 is proposed. J13's stop rule stands.
 - **Queue:** J10 part B started (pueue 1287) when J14 ended.
+
+## 2026-12-08: J10 part B read; J10 written up; the queue is empty
+
+- **Training:** `doom_hjepa_l2` seed 43 ended 04:11, exit 0, 7 epochs. `doom_lewm` seed 43 had been trained
+  earlier.
+- **Runs (60 development pairs, J9's settings; checked equal to seed 42's in the result files):** run 1
+  0.050 (seed 42: 0.083), run 3 0.067 (0.067), run 4 0.067 (0.050). Each minus arm A: −0.23 to −0.25 with
+  the interval under zero. No line was set.
+- **Summary file:** `results/j10_b.json` was computed with a short script in the session (paired bootstrap,
+  10,000 draws, seed 0, as elsewhere), not by a module in `jepa/`.
+- **Write-up:** `docs/WRITEUP.md` now has a J10 section (parts A1, B, C, D; A2 not run; E not sent).
+- **State:** no doomJepa job is running or queued. A2 (pueue 1291) remains stashed.

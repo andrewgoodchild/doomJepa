@@ -293,6 +293,58 @@ path (`jepa/j11.py`, `results/j11.json`). Nothing was trained.
   the model. It says nothing about a predictor trained at the larger size, or about an encoder trained on Doom
   at that size.
 
+## J10: checks of the published code — it reproduces, and it does no better on Doom (added 2026-12-08)
+
+Registered in `docs/PREREG.md`. Five parts; four were run. One training run a model except where part B
+repeats one.
+
+**Part A1, the authors' checkpoints on their own task.** With the published four-room checkpoints and
+`eval.py` unchanged, three seeds on this Mac: LeWM 43.3 % (band registered around the paper's 40.7: 30.7 to
+50.7) and the two-level model 80.0 % (band around 81.3: 71.3 to 91.3). **Both inside the band:** the code
+runs here as published.
+
+**Part A2, training the four-room model from scratch here: not run.** Put on hold by the author on
+2026-12-06 once A1 had reproduced; the job is stashed.
+
+**Part B, a second training run on Doom** (`results/j10_b.json`; no line, it measures how much one run varies).
+`doom_lewm` and `doom_hjepa_l2` trained again at seed 43, J9's runs 1, 3 and 4 with J9's frozen settings, 60
+development pairs:
+
+| J9 run | Seed 42 | Seed 43 | Seed 43 minus seed 42 | Seed 43 minus arm A (0.300) |
+|---|---|---|---|---|
+| 1. Flat planner, LeWM | 0.083 | 0.050 | −0.033 (−0.100 to +0.033) | −0.250 (−0.367 to −0.133) |
+| 3. Two-level planner | 0.067 | 0.067 | 0.000 (−0.083 to +0.083) | −0.233 (−0.350 to −0.117) |
+| 4. Its lower level alone | 0.050 | 0.067 | +0.017 (−0.067 to +0.100) | −0.233 (−0.367 to −0.117) |
+
+A second training run moves each score by 0.03 or less, and every run stays far below arm A. J9's result is
+not an accident of one seed. (Ever within range moved more in run 4: 0.100 to 0.350.)
+
+**Part C, LeWM from its own repository** (`results/j10_c.json`). `lucas-maes/le-wm` trained on the Doom
+recordings at 96 × 128 for 42 epochs, planned with its own CEM settings: 0.083 against arm A's 0.300, −0.217
+(−0.350 to −0.083). The same score as LeWM trained through H-JEPA's code.
+
+**Part D, each Doom-trained encoder as the cost, real engine as the simulator** (`results/j10_oracle.json`):
+
+| Cost | MAP01–03 (120) | Minus DINOv2 | MAP04/06 (40) |
+|---|---|---|---|
+| True position and heading | 0.892 | | 0.850 |
+| LeWM encoder (H-JEPA's code) | 0.425 | +0.025 (−0.067 to +0.117) | 0.300 |
+| DINOv2 | 0.400 | | 0.250 |
+| LeWM encoder (its own repository) | 0.367 | −0.033 (−0.125 to +0.058) | 0.175 |
+| Two-level model, level 1 | 0.358 | −0.042 (−0.125 to +0.042) | 0.250 |
+| LeWM with inverse dynamics | 0.283 | −0.117 (−0.208 to −0.025) | 0.200 |
+
+**Line missed by all four:** no encoder trained on Doom is a better cost than frozen DINOv2.
+
+**Part E, a note to the authors:** drafted, not sent, and kept out of the repository until it is.
+
+- **Reading:** the published code is sound on its own task on this machine, so the Doom scores are not a
+  set-up fault. On Doom the published planners score 0.05 to 0.08 across two training seeds and two code
+  bases, and with a perfect simulator their encoders give a cost no better than DINOv2's, at under half of
+  what true position gives.
+- **Limits:** 96 × 128 where the papers use 224; short training (6, 7 or 42 epochs); planner settings cut
+  down or untuned; continuous actions thresholded into buttons.
+
 ## J12: a learned steps-to-goal cost — no gain (added 2026-12-02)
 
 Registered in `docs/PREREG.md` before any training. Temporal-Distance JEPA (arXiv listing in the README; code
