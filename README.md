@@ -5,10 +5,6 @@ its next few moves would look like? This project built one that tries, on one Ma
 **The result is mostly negative:** it gets there under half the time even when the spot is a room or less away,
 almost never beyond that, and nothing tried afterwards fixed it.
 
-**Who did the work.** After weak first results this became a back-burner project: Claude, an AI model, kept
-trying ideas from different research papers on long unattended runs, and the author steered, to see where it
-would go. Details are at the top of `docs/PREREG.md`.
-
 ## In short
 
 ![Six attempts by the planner to reach a goal picture; two arrive](docs/media/planner.gif)
@@ -382,6 +378,12 @@ different route. The figures below are from its README.
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
+
+## Who did the work
+
+After weak first results this became a back-burner project: Claude, an AI model, kept
+trying ideas from different research papers on long unattended runs, and the author steered, to see where it
+would go. Details are at the top of `docs/PREREG.md`.
 
 ## References
 
