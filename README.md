@@ -416,6 +416,7 @@ Paper identifiers are as recorded in the lab notebook when each was read; severa
 Copyright 2026 the repository's author (GitHub: andrewgoodchild). The code is under the Apache 2.0 licence. The files in `docs/j8/`, `docs/j9/` and `docs/j10/hjepa_mac.diff` are derived from H-JEPA and carry
 its MIT licence (`docs/j8/LICENSE-H-JEPA`). The two data configs in `docs/j10/` follow the layout of le-wm's and
 Temporal-Distance-JEPA's own (both MIT; their notices are `docs/j10/LICENSE-le-wm` and
-`docs/j10/LICENSE-Temporal-Distance-JEPA`). The J13 recorder imports doomLaya's navigator (Apache 2.0) from a
+`docs/j10/LICENSE-Temporal-Distance-JEPA`). The J13 recorder imports doomLaya's navigator (doomLaya is not public; the checkout used carries an Apache 2.0
+licence file) from a
 separate checkout; none of it is copied here. A few geometry helpers in `jepa/record.py` come from doomANE, by the same author. `jepa/model.py` is a ViT
 written here to load Meta's DINOv2 weights (DINOv2's code and weights are Apache 2.0), and `jepa/vjepa21.py` is re-implemented from the text of `facebookresearch/vjepa2` (MIT licence).

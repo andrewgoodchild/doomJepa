@@ -2,7 +2,7 @@
 
     ext/venv/bin/python -m jepa.j13_record --maps MAP01 MAP02 MAP03 --frames 170000 165000 165000
 
-The navigator is doomLaya's (Apache 2.0), read from a local checkout (set DOOMLAYA to its path); nothing there
+The navigator is doomLaya's (not public; the checkout carries an Apache 2.0 licence file), read from a local checkout (set DOOMLAYA to its path); nothing there
 is edited and none of it is copied here. It needs `shapely` in this repo's venv. The game configuration, the frame
 (256x192 halved to 128x96) and the 8-channel action are jepa/record.py's, so the output reads like its sources:
 frames_<MAP>_nav.npy, meta_<MAP>_nav.npz and info_<MAP>_nav.json in ext/data_jepa.

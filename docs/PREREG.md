@@ -891,7 +891,7 @@ places. J13 changes the recordings and nothing else. The author agreed to run it
 into a scratch folder, since deleted). The recording rules below were chosen from how often the walker arrived
 and how long it stood pushing at doors in those. No model was trained on or shown any of those frames.
 
-**The teacher.** doomLaya's `Navigator` (Apache 2.0), read from a local checkout kept inside doomANE
+**The teacher.** doomLaya's `Navigator` (not public; the checkout carries an Apache 2.0 licence file), read from a local checkout kept inside doomANE
 (commit 3a1e514 with doomANE's working changes). Nothing there is edited and
 none of it is copied into this repo. `shapely` 2.1.2 was added to this repo's venv for it.
 

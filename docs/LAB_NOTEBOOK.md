@@ -1222,7 +1222,7 @@ full from arXiv's HTML; their code was not opened.
   recordings were all random walks; that was wrong, and the documents (which say "random walks and replays")
   were right.
 - **What is missing:** many short purposeful walks between varied places with no monsters. doomANE's
-  route-finder is doomLaya's `Navigator` (`ext/doomLaya-dev/doomlib/navigation.py` in doomANE, Apache 2.0):
+  route-finder is doomLaya's `Navigator` (`ext/doomLaya-dev/doomlib/navigation.py` in doomANE; the checkout carries an Apache 2.0 licence file):
   `observe(state, tick)` then `steer(state, tick, goal_xy)` returns forward, back, left, right, turn, attack,
   use, the order of this repo's buttons. It does not press USE; doomANE's executor does that.
 - **Probe (not a result; nothing in doomANE written or changed; run from the scratch folder in doomLaya's
