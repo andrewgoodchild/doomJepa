@@ -235,10 +235,16 @@ Two things stand out:
 
 ### How far these results reach
 
+- **What the authors of the published models could fairly object to.** Their models were run here at
+  96 × 128 where they publish 224, with short training and with planners untuned or cut down. Their
+  published checkpoints reproduce their own scores on this Mac, but training their model from scratch on
+  their own task was never reproduced here, so a fault in training on this machine is not ruled out. The low
+  Doom scores are a result about goal-picture planning in Doom under those conditions, not a verdict on
+  their methods.
 - **Small budgets.** One training run of each model (two for the H-JEPA models, J10), on one machine, three
   levels, and short training times. The
   models trained from scratch (J8, J9) had six or seven passes over the data.
-- **J8 and J9 are ports, not replications.** They run published code on a game its authors never tried, with
+- **J8, J9, J10 and J12 are ports, not replications.** They run published code on a game its authors never tried, with
   cut-down settings where the published ones were too slow. They do not test those papers' own claims.
 - **The published tasks are a different setting.** They are mostly tabletop robot arms and top-down mazes, where
   the goal usually shares something with the current view. None of those papers claims first-person results.
