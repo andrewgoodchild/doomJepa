@@ -309,7 +309,7 @@ repeats one.
 runs here as published.
 
 **Part A2, training the four-room model from scratch here: not run.** Put on hold by the author on
-2026-12-06 once A1 had reproduced; the job is stashed.
+2026-12-06 once A1 had reproduced. It was not run.
 
 **Part B, a second training run on Doom** (`results/j10_b.json`; no line, it measures how much one run varies).
 `doom_lewm` and `doom_hjepa_l2` trained again at seed 43, J9's runs 1, 3 and 4 with J9's frozen settings, 60
@@ -353,7 +353,7 @@ recordings at 96 × 128 for 42 epochs, planned with its own CEM settings: 0.083 
 ## J12: a learned steps-to-goal cost — no gain (added 2026-12-02)
 
 Registered in `docs/PREREG.md` before any training. Temporal-Distance JEPA (arXiv listing in the README; code
-`HKBU-KnowComp/Temporal-Distance-JEPA`, commit b4c17ca) adds to LeWorldModel a head trained to give the number
+`HKBU-KnowComp/Temporal-Distance-JEPA`, since renamed `Progress-JEPA`, commit b4c17ca) adds to LeWorldModel a head trained to give the number
 of steps between two frames, and plans by it. Its own training script ran unedited on the MAP01–03 recordings
 at J10 part C's settings (96 × 128, 42 epochs; 92 hours of running time, inside the 5-day cap, with a two-day
 pause in the middle). One training run. Two tests, each under the learned cost (`td_jepa`) and under plain
@@ -417,7 +417,7 @@ against the walk's last frame, divided by the cost at the first frame (`results/
 - **The cost last stood at 0.9 of its starting value at a median of 174 units from the goal** (quartiles 109
   to 287). At half the starting distance only 35 % of walks were under 0.9.
 - **Within a walk the cost follows distance weakly:** median Spearman correlation 0.29 (quartiles 0.10 to 0.58).
-- **As said before:** I expected the cost within 10 % of its start until about 128 units. The slow fall begins
+- **As said before:** the assistant expected the cost within 10 % of its start until about 128 units. The slow fall begins
   somewhat earlier, near 250 to 300 units; the steep part is where expected.
 - **Reading:** a planner that looks 16 tics ahead and ranks futures by this cost has almost nothing to rank
   until it is within one or two hundred units. This is J3's split by start distance seen from the other side.

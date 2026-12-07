@@ -3,6 +3,7 @@
     ext/venv/bin/python -m jepa.j10 oracle --run doom_lewm [--shard i n] [--limit n]   # -> ext/runs/j10/oracle_<run>_s<i>.json
     ext/venv/bin/python -m jepa.j10 merge --run doom_lewm                              # -> results/j10_oracle_<run>.json
     ext/venv/bin/python -m jepa.j10 summary                                            # -> results/j10_oracle.json
+    ext/venv/bin/python -m jepa.j10 seeds                                              # part B -> results/j10_b.json
 
 The episode, the search and the pairs are J3's engine arm (j3.run_oracle on the test split's first 20 pairs of each
 source); only the encoder changes, to the TorchScript encoder exported by jepa/j8_export.py.
@@ -89,14 +90,42 @@ def summary():
     print(json.dumps(out, indent=1))
 
 
+def seeds():
+    """Part B: J9's runs 1, 3 and 4 with the models trained again at seed 43, beside seed 42 and arm A, 60 pairs."""
+    def load(name):
+        return {(r['source'], r['t'], r['k']): r for r in json.loads((ROOT / f'results/{name}.json').read_text())['episodes']}
+
+    def config(name):
+        return json.loads((ROOT / f'results/{name}.json').read_text())['config']
+    arm, rng = load('j3_deva_A'), np.random.default_rng(0)
+    out = {'what': 'J10 part B (docs/PREREG.md): J9 runs 1, 3 and 4 with models trained again at seed 43, beside seed 42 and arm A; 60 development pairs', 'runs': {}}
+
+    def diff(x, y, keys):
+        d = np.array([float(x[k]['success']) - float(y[k]['success']) for k in keys])
+        idx = rng.integers(0, len(keys), (10000, len(keys)))
+        return {'difference': round(float(d.mean()), 3), 'interval': [round(float(v), 3) for v in np.percentile(d[idx].mean(1), [2.5, 97.5])]}
+    for run in ('flat_lewm', 'two', 'l1flat'):
+        new, old = load(f'j9_s43_{run}'), load(f'j9_reg_{run}')
+        c43, c42 = config(f'j9_s43_{run}'), config(f'j9_reg_{run}')
+        assert c43['settings'] == c42['settings'] and c43['model'] == c42['model']
+        keys = sorted(set(new) & set(old) & set(arm))
+        rate = lambda v, f: round(float(np.mean([v[k][f] for k in keys])), 3)
+        out['runs'][run] = {'model': c43['model'], 'pairs': len(keys),
+                            'success': {'seed43': rate(new, 'success'), 'seed42': rate(old, 'success'), 'arm_A': rate(arm, 'success')},
+                            'ever_within': {'seed43': rate(new, 'ever'), 'seed42': rate(old, 'ever'), 'arm_A': rate(arm, 'ever')},
+                            'seed43 minus seed42': diff(new, old, keys), 'seed43 minus arm_A': diff(new, arm, keys)}
+    (ROOT / 'results/j10_b.json').write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('cmd', choices=['oracle', 'merge', 'summary'])
+    p.add_argument('cmd', choices=['oracle', 'merge', 'summary', 'seeds'])
     p.add_argument('--run')
     p.add_argument('--shard', type=int, nargs=2)
     p.add_argument('--limit', type=int)
     a = p.parse_args()
-    {'oracle': oracle, 'merge': merge}.get(a.cmd, lambda _: summary())(a)
+    {'oracle': oracle, 'merge': merge, 'seeds': lambda _: seeds()}.get(a.cmd, lambda _: summary())(a)
 
 
 if __name__ == '__main__':

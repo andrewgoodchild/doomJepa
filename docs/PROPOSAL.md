@@ -1,5 +1,7 @@
 # doomJepa: planning Doom in a learned latent space on the Neural Engine (proposal, 2026-11-09)
 
+*Written by Claude, an AI model, for the author; who did what in this project is at the top of `docs/PREREG.md`.*
+
 **Revised 2026-11-10, before any result** (review of the same day; logged in `docs/LAB_NOTEBOOK.md`): J1 probes
 displacement instead of absolute position, J3's start and goal are rendered by warping and open-loop replay becomes a
 ceiling, and J2 is measured first with untrained weights (J2a in `docs/PREREG.md`).
@@ -117,7 +119,9 @@ cross-map test. This tests generalisation to unseen layouts without touching a h
 - **Hardware:** every number comes from the one Mac (M5 Max, 64 GB). Latency is reported as median and p95,
   always beside the trivial baselines.
 
-## Open questions for the author
+## Open questions at the time, for the author
+
+Answered before the first run: J3 first; DINOv2 accepted; navigation only, no monsters.
 
 1. **J3 or J4 first:** J3 (a clean navigation result) or J4 (direct use to the doomANE agent)?
 2. **Arm A:** is DINOv2 acceptable as a local pretrained encoder? It was trained on natural images, not Doom.

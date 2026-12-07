@@ -342,6 +342,8 @@ different route. The figures below are from its README.
 | `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
 | `docs/j8/`, `docs/j9/`, `docs/j10/` | the changes and configs used to train LeWM and the two-level model on Doom through H-JEPA's code, and the data configs for le-wm and Temporal-Distance JEPA |
 | `results/` | the JSON behind the numbers (the two four-room scores of J10 are in the notebook) |
+| `docs/media/` | the clip at the top of this page |
+| `doom/map_split.json` | which maps are development maps and which are held out |
 
 ## Reproducing it
 
@@ -369,13 +371,14 @@ different route. The figures below are from its README.
   `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
   `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
   (J9), `jepa/sight.py` (the line-of-sight reading). Each file's docstring gives its command.
-- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j13_record.py` and `jepa/j13_data.py` (J13's walks and training file; the recorder needs `shapely` and a copy of doomLaya's `doomlib`). `jepa/j12.py` (J12, and J13 with `J12_STAGE=j13`; runs
+- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j13_record.py` and `jepa/j13_data.py` (J13's walks and training file; the recorder needs `shapely` and a checkout of doomLaya, its path in `DOOMLAYA`). `jepa/j12.py` (J12, and J13 with `J12_STAGE=j13`; runs
   in the le-wm environment against a clone of `HKBU-KnowComp/Temporal-Distance-JEPA`, with `J10C_REPO=tdjepa`). `jepa/j10.py` (J10's
-  encoder tests) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
+  encoder tests; `seeds` for the second-seed summary) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
   `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
   evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
-  `docs/j10/lewm_doom_data.yaml`.
+  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/costpath.py` (the cost-along-a-path figure;
+  needs `matplotlib`) and `jepa/demo.py` (the clip; needs Pillow and `ffmpeg`).
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
 - **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
@@ -397,13 +400,14 @@ Paper identifiers are as recorded in the lab notebook when each was read; severa
 - **First-person navigation:** InJePA (arXiv 2610.23896), read in full.
 - **Words and a small judge:** LeJudge (`AbdelStark/lejudge-jev-jepa`), README only.
 - **Game:** Freedoom, played through ViZDoom. Neither the game data nor any model weights are in this repo.
-  The clip and stills in `docs/media/` show Freedoom's levels and art (© the Freedoom contributors, BSD
-  3-clause licence).
+  The clip in `docs/media/` shows Freedoom's levels and art (© the Freedoom contributors, BSD 3-clause
+  licence; the notice is in `docs/media/LICENSE-Freedoom`).
 
 ## Licence
 
-The code is under the Apache 2.0 licence. The files in `docs/j8/`, `docs/j9/` and `docs/j10/hjepa_mac.diff` are derived from H-JEPA and carry
+Copyright 2026 the repository's author (GitHub: andrewgoodchild). The code is under the Apache 2.0 licence. The files in `docs/j8/`, `docs/j9/` and `docs/j10/hjepa_mac.diff` are derived from H-JEPA and carry
 its MIT licence (`docs/j8/LICENSE-H-JEPA`). The two data configs in `docs/j10/` follow the layout of le-wm's and
-Temporal-Distance-JEPA's own (both MIT). The J13 recorder imports doomLaya's navigator (Apache 2.0) from a
-separate checkout; none of it is copied here. `jepa/model.py` is a ViT written here to load Meta's DINOv2
-weights, and `jepa/vjepa21.py` is re-implemented from the text of `facebookresearch/vjepa2` (MIT licence).
+Temporal-Distance-JEPA's own (both MIT; their notices are `docs/j10/LICENSE-le-wm` and
+`docs/j10/LICENSE-Temporal-Distance-JEPA`). The J13 recorder imports doomLaya's navigator (Apache 2.0) from a
+separate checkout; none of it is copied here. A few geometry helpers in `jepa/record.py` come from doomANE, by the same author. `jepa/model.py` is a ViT
+written here to load Meta's DINOv2 weights (DINOv2's code and weights are Apache 2.0), and `jepa/vjepa21.py` is re-implemented from the text of `facebookresearch/vjepa2` (MIT licence).

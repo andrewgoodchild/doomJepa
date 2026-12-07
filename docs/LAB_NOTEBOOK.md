@@ -601,8 +601,8 @@ same. The author steered and made the decisions (see the note at the top of `doc
     with a memory in place of a model.
   - **Encoders:** V-JEPA 2.1 ViT-B was no better as a cost, raw or under a trained head; much better at place
     recall. DINOv3 was not tested (gated files).
-- **J6 registered (the author asked for a pose-probe cost as a closing measurement) and J7 registered (the author:
-  "Open the project and queue up some exploration").** Branch `j6-pose-probe`.
+- **J6 registered (the author asked for a pose-probe cost as a closing measurement) and J7 registered (the author
+  asked to reopen the project and queue some exploration).** Branch `j6-pose-probe`.
   - **J3's identical 0.330 for arms A and B is a coincidence:** each succeeded on 99 of 300 pairs, 54 in
     common, 45 unique to each; final positions differ on 295 of 300 episodes.
   - **Encoder fidelity not checked:** loading Meta's DINOv2 code through `torch.hub` was denied by the session's
@@ -635,8 +635,7 @@ same. The author steered and made the decisions (see the note at the top of `doc
     true frame 32 tics away, and a nearer subgoal is worse than a farther one.
   - **`top2` (E2) is still training:** step 8,000 of 12,000 at 460 minutes; part-a error 0.74 to 0.78 against
     0.81 to 0.90 with shuffled actions, a wider gap than `top1`'s.
-- **Permission to fetch the public repos (the author, evening):** "I give you permission to fetch these repos and
-  Dino v2". Cloned at depth 1 into `ext/cache/repos/` on Scratch, nothing installed: `stable-worldmodel`
+- **Permission to fetch the public repos and DINOv2's code:** given by the author that evening. Cloned at depth 1 into `ext/cache/repos/` on Scratch, nothing installed: `stable-worldmodel`
   21446f1, `le-wm` 8edfeb3, `H-JEPA` 97054ec, `jepa-wms` 13cf1d9, `eb_jepa` 966e61e, `dinov2` 7764ea0, and the
   `pyjepa` 0.3.0 wheel. Only DINOv2's model code has been run.
 - **Encoder fidelity checked (`results/j6_fidelity.json`), 32 frames a source, same weights file, on the CPU:**
@@ -1230,7 +1229,7 @@ full from arXiv's HTML; their code was not opened.
   venv):** 12 random pairs on MAP01, no monsters, USE pressed when pushing forward without moving. 9 arrived
   in 24 to 364 tics; 3 never left the start region (cause not looked into). Script kept at
   `ext/runs/j13/probe.py`.
-- **Draft:** `docs/J13_DRAFT.md`. Not binding and not in `docs/PREREG.md`; it waits for J12's reading and the
+- **Draft:** `docs/J13_DRAFT.md` (a draft, removed once J13 was registered). Not binding and not in `docs/PREREG.md`; it waits for J12's reading and the
   author's answers to its four open points.
 
 ## 2026-11-28: J13 probe failures looked into (the author's go-ahead; still not registered)
@@ -1316,7 +1315,7 @@ full from arXiv's HTML; their code was not opened.
 - **Still owed in part D:** part C's encoder. Queued as pueue 1446 after the J13 runs: `jepa.j12 oracle` with
   `J12_STAGE=j10d`, the le-wm repo and plain squared distance, the same code path as J12's `mse` arm. One smoke
   episode ran in 65 s and was deleted.
-- **Part E drafted:** `docs/j10/NOTE_DRAFT.md`, a note to the H-JEPA and LeWM authors. Not posted; for the
+- **Part E drafted:** `docs/j10/NOTE_DRAFT.md` (taken out of the repository on 2026-12-06, until it is sent), a note to the H-JEPA and LeWM authors. Not posted; for the
   author to edit and send. Lines waiting on parts B and A2 are marked pending.
 
 ## 2026-12-05: a reader's four suggestions; the cost-along-a-path diagnostic
@@ -1356,7 +1355,7 @@ writing" statement was changed; `git diff` of this commit shows every edit.
 
 - **Registrations:** each entry's status line said it was drafted by Claude and not yet confirmed by the author.
   That is now said once, in a note at the top of `docs/PREREG.md`, which also records that the author adopted
-  the entries as written on this date. "Claude's" became "the assistant's" throughout.
+  the entries as written on this date (that sentence was replaced on 2026-12-06 and 2026-12-07; see below). "Claude's" became "the assistant's" throughout.
 - **Quoted chat messages** from the author in the registrations and this notebook were replaced by plain
   statements of the decision ("the author agreed", "the author's go-ahead").
 - **Kept as they were:** every record of a mistake, a failed run or a changed plan.
@@ -1440,3 +1439,28 @@ writing" statement was changed; `git diff` of this commit shows every edit.
   10,000 draws, seed 0, as elsewhere), not by a module in `jepa/`.
 - **Write-up:** `docs/WRITEUP.md` now has a J10 section (parts A1, B, C, D; A2 not run; E not sent).
 - **State:** no doomJepa job is running or queued. A2 (pueue 1291) remains stashed.
+
+## 2026-12-08: review of the documents before release (wording and housekeeping, after all results)
+
+Two independent read-throughs, one checking every quoted number against `results/` and one reading every
+tracked document. No result, pass line or reading was changed.
+
+- **Numbers:** every rate, difference, interval and pair count in the README and write-up matched its file.
+- **Brought up to date with J10 to J14:** the write-up's title, summary, "What the project shows" and "Limits";
+  the README's statement that a steps-to-goal cost was "not tried"; "one seed of each network"; "none of the
+  published results was reproduced"; the order of the stage table. "Six and a half times the pixels" (J11)
+  corrected to six and a quarter. The cost-along-a-path sentence no longer says the cost falls by 60 % "inside
+  the last 128 units": it is 0.835 at 128 to 192 units and 0.365 only inside the success radius.
+- **Wording:** two remaining quoted messages from the author replaced by plain statements; "I" in the
+  cost-along-a-path registration and its write-up changed to "the assistant"; a home-directory path to
+  doomLaya replaced by "a local checkout", and `jepa/j13_record.py` now reads the path from `DOOMLAYA` (same
+  default).
+- **Added:** `jepa.j10 seeds`, which regenerates `results/j10_b.json` (checked identical to the file made in
+  the session); the licence notices of Freedoom, le-wm and Temporal-Distance-JEPA beside the files that need
+  them; the missing packages in `requirements.txt`; an authorship line on `docs/PROPOSAL.md`.
+- **History:** the draft note to the H-JEPA and LeWM authors was removed from every commit that held it, which
+  rewrote the commits from 2026-12-03 onward (new hashes, same dates and content otherwise). Everything else
+  in the history is as it was, including earlier wordings of these documents. A bundle of the repository
+  before the rewrite is kept on Scratch.
+- **Left as they are:** the records of mistakes and corrections; the dated "private" and "not yet published"
+  lines above, which were true when written; branch names that no longer exist.

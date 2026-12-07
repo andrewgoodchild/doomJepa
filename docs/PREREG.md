@@ -891,8 +891,8 @@ places. J13 changes the recordings and nothing else. The author agreed to run it
 into a scratch folder, since deleted). The recording rules below were chosen from how often the walker arrived
 and how long it stood pushing at doors in those. No model was trained on or shown any of those frames.
 
-**The teacher.** doomLaya's `Navigator` (Apache 2.0), read from doomANE's copy at
-`~/code/doomANE/ext/doomLaya-dev` (commit 3a1e514 with doomANE's working changes). Nothing there is edited and
+**The teacher.** doomLaya's `Navigator` (Apache 2.0), read from a local checkout kept inside doomANE
+(commit 3a1e514 with doomANE's working changes). Nothing there is edited and
 none of it is copied into this repo. `shapely` 2.1.2 was added to this repo's venv for it.
 
 **Recording (`jepa/j13_record.py`).**
@@ -963,7 +963,7 @@ stop rule does not cover it. Nothing is trained and no episode is run.
   - per walk, the Spearman correlation of cost with distance left (median, quartiles);
   - per walk, the distance left when the cost last stood at 0.9 of its starting value or more (median, quartiles);
   - the share of walks whose cost at half the starting distance is under 0.9 of its start.
-- **Said before:** I expect the cost to stay within about 10 % of its starting value until under roughly 128
+- **Said before:** the assistant expects the cost to stay within about 10 % of its starting value until under roughly 128
   units, then fall. If it falls steadily from the start, the "cost is flat until the goal is in view" account
   of J3 to J12 is wrong for purposeful paths.
 - **Limits:** distance left is a straight line, not the route; the goal picture faces the way the walker

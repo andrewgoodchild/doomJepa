@@ -2,6 +2,7 @@
 
 Re-implemented from the text of facebookresearch/vjepa2 (app/vjepa_2_1/models/vision_transformer.py, utils/modules.py,
 utils/patch_embed.py, and src/hub/backbones.py::vjepa2_1_vit_base_384); none of that code is imported or run.
+V-JEPA 2 is copyright Meta Platforms, Inc. and affiliates, MIT licence.
 
 The architecture, as the hub entry builds it: ViT-B, width 768, depth 12, 12 heads, plain GELU MLP (ratio 4), qkv bias,
 pre-norm blocks, LayerNorm eps 1e-6, no CLS token, no registers, no layer scale, no absolute position embedding.
