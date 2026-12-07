@@ -786,7 +786,7 @@ same. The author steered and made the decisions (see the note at the top of `doc
 - **Decision:** asked whether H-JEPA had been pushed as far as it would go, the assistant answered no: T5 was
   never run, the solver was this repo's, and each model had one small training run. The author chose to reopen
   the project and run it. This overrides J8's stop rule. Branch `j9-hjepa`.
-- **Before this:** an adversarial review for publication was done on `main` (commits 96ad6a2 and c71b2c6).
+- **Before this:** an adversarial review for publication was done on `main` (two commits; their hashes changed in the later history rewrites).
   Publication waits for J9.
 - **Scratch:** J8's training file was deleted in the clean-up on 2026-11-20 and is being rebuilt with
   `jepa/j8_data.py`.
