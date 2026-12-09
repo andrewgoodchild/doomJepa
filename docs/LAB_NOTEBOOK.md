@@ -1464,3 +1464,12 @@ tracked document. No result, pass line or reading was changed.
   before the rewrite is kept on Scratch.
 - **Left as they are:** the records of mistakes and corrections; the dated "private" and "not yet published"
   lines above, which were true when written; branch names that no longer exist.
+
+## 2026-12-10: J15 registered and queued (does more time help?)
+
+- **Decision:** the author asked whether 10 seconds was enough to find the goal and chose to test it.
+- **Registered** in `docs/PREREG.md` before any episode: arms A, D and random at 1,050 tics on 120 test pairs
+  of MAP01–03, read at tics 350, 700 and 1,050 of the same episodes.
+- **Smoke test (not a reading):** one episode of each arm ran end to end, 35 to 47 seconds for the two
+  planners; its output was deleted.
+- **Queued** at the end of the `gpu` pueue group, behind the author's other jobs.

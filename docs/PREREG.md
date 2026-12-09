@@ -999,3 +999,35 @@ variant; the author decided on 2026-12-06 to run this one check. Nothing is trai
 - **Limits:** one training run of each encoder; the pairs come from the old recordings, replays included;
   MAP04 and MAP06 were in neither model's training; the engine arm says nothing about a learned predictor, and
   J13's planner scored 0.000.
+
+## J15: does more time help? (written 2026-12-10, after J14 and before any J15 episode)
+
+**Why.** Every planning test gave the agent 350 tics (10 seconds). The author asked whether that was enough
+time to find the goal, and decided on 2026-12-10 to test it. Nothing is trained; this is not a cost or data
+variant. Before writing, the assistant's view from the earlier results was that the first planner would not
+gain and the map memory would.
+
+- **Episode:** J3's, with 1,050 tics (30 seconds) in place of 350. Each episode also records what its result
+  would have been had it ended at tic 350 and at tic 700, so the three lengths are read from the same run.
+- **Pairs:** the first 20 test pairs of each MAP01–03 source, 120 in all (the map memory needs recordings of
+  the map). Their 350-tic results from J3 and J4 exist and are not used in any line.
+- **Arms** (`jepa/j15.py`, which calls J3's code): the first planner (arm A), the map memory with its frozen
+  settings (arm D, J4's second design), and random presses.
+- **Lines, each with a paired bootstrap interval over the 120 pairs:**
+  - "More time helps the first planner" if arm A's success at tic 1,050 minus its success at tic 350 is above
+    zero with the interval above zero.
+  - "More time helps it more than chance" if arm A's gain in ever-within-range from tic 350 to 1,050, minus
+    the same gain for random presses, is above zero with the interval above zero.
+  - "The memory turns time into progress" if arm D's success at tic 1,050 minus its success at tic 350 is
+    above zero with the interval above zero.
+  - Otherwise misses, reported as such.
+- **Also reported, no line:** all figures at tic 700; arm D's gain minus arm A's; D minus A at tic 1,050; each
+  by start distance (under 256 units, 256 or more); and how often tic 350 of these runs gives the same
+  outcome as the stored 350-tic runs (the planner runs on a shared GPU and does not always repeat).
+- **Said before the run:** I expect arm A's success at the last tic to stay flat or fall, since it does not
+  hold its place; ever-within-range to rise for A and for random presses by similar amounts; and arm D to
+  gain, mostly on goals 256 units or more away.
+- **Limits:** success is judged at the last tic, so an agent that arrives and leaves fails whatever the
+  length; the goals are still 2 to 5 seconds along a recording, so this tests more time for the same goals,
+  not farther goals; three training maps, no monsters; these test pairs were used in J3 and J4.
+- **Stop rule:** one run of each arm. No tuning for the longer episode.
