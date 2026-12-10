@@ -120,6 +120,7 @@ def main():
     p.add_argument('--chunk', type=int, default=CHUNK, help='tics a step (J5 top predictor: 16)')
     p.add_argument('--roll', type=int, default=ROLL, help='steps rolled in training')
     p.add_argument('--idm', type=float, default=0.0, help='weight of an inverse-dynamics loss on the predictions (J7)')
+    p.add_argument('--stats-from', type=Path, default=None, help='take the latent mean and std from this checkpoint (the rebuild of 2026-12)')
     p.add_argument('--stop-at', type=int, default=None, help='end early at this step, keeping the schedule of --steps')
     a = p.parse_args()
     CHUNK, ROLL = a.chunk, a.roll
@@ -131,6 +132,11 @@ def main():
     mean = torch.from_numpy(sample.mean((0, 1))).to(DEVICE)
     std = torch.from_numpy(sample.std((0, 1))).to(DEVICE) + 1e-6
     del sample
+    if a.stats_from:                                # so that stored pictures and heads normalised with the old numbers still fit
+        old = torch.load(a.stats_from, map_location='cpu', weights_only=True)
+        print(f'statistics from {a.stats_from}: mean differs from this sample by at most {float(((old["mean"] - mean.cpu()).abs() / std.cpu()).max()):.3f} std, '
+              f'std ratio {float((old["std"] / std.cpu()).min()):.3f} to {float((old["std"] / std.cpu()).max()):.3f}', flush=True)
+        mean, std = old['mean'].to(DEVICE), old['std'].to(DEVICE)
     eval_z, eval_a = fixed_set(sources, 'a', 3000, 1)
     model = Predictor(TOKENS, 384, CONTEXT, CHUNK).to(DEVICE)
     idm = None

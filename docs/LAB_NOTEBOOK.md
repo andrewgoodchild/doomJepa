@@ -1589,3 +1589,39 @@ tracked document. No result, pass line or reading was changed.
   committed unregistered and unrun. Nothing re-encoded or retrained yet; that is the author's decision.
 - **What a repair would take:** re-encode 1.36 million frames (about an hour on the GPU), retrain `pred2`
   and head B, then repeat arm A, B and D on the test pairs. J5 and J7 would be separate reruns.
+
+## 2026-12-11: the rebuild after the latent defect (R1) set up and queued; J19 registered
+
+- **Decision (the author):** repair the main line, repeat J5 and J7 as well, and allow publication with the
+  defect notice as long as a correction notice follows when the rebuild is read.
+- **Checked before queueing, which narrows the scope written above:**
+  - *J8's embedder (`jepa/j8_embed.py`) is clean.* LeWM's encoder in a batch of 512 on MPS against the CPU:
+    relative squared error 4e-13; the stored file against the CPU: 4e-8. J8 stands.
+  - *The V-JEPA 2.1 side of J5's encoder check is clean* (batch of 32 on MPS against the CPU: 7e-5). Its DINOv2
+    row read the stored latents and is repeated.
+  - *The fault does not show on random tensors.* The same pooling line on a random batch gives identical
+    output on MPS and the CPU. It appears only inside the encoder, after the transformer blocks. So "the
+    non-contiguous reshape" is where `.contiguous()` cures it, not a full account of the cause, and reading
+    code cannot clear another encoder: each was measured against the CPU.
+  - *The latent statistics barely moved.* The mean and standard deviation in the old `pred2` checkpoint
+    (384 channels, from scrambled latents) against 4,200 correctly encoded frames: mean within 0.04 standard
+    deviations, scale 0.91 to 1.00. The rebuilt predictors keep the old numbers (`jepa/train.py --stats-from`)
+    so the stored memory pictures, the arrival comparator and the engine arms already reported stay on the
+    same scale.
+- **Guard added:** `jepa/encode.py` (and J19's encoding) now compares 64 rows of each file with single-frame
+  CPU encoding and refuses to keep a file over 1e-4. On a fresh batch-256 encoding it reads 4.5e-8; on the old
+  stored file 1.49.
+- **Old artifacts kept, renamed:** `ext/runs/latents/dinov2s14_p2_scrambled_20261111`; `ext/runs/pred2_scrambled`,
+  `top1_scrambled`, `top2_scrambled`; `predicted_scrambled.npy` in J4's branch sets; 50 result files moved to
+  `results/scrambled/`. The new `ext/runs/pred2` starts with copies of the Core ML encoder and the arrival
+  head, which were not affected. `pred1` and the exploration runs are left as they were and are not rebuilt.
+- **Registered:** R1 (the rebuild) and J19 (the proposer with an inverse model) in `docs/PREREG.md`.
+- **Change to J17 and J18 after their registration, before any episode:** both now compare against the rebuilt
+  arms A and D, not the stored 0.33 and 0.42. Their entries are otherwise unchanged.
+- **Queue (pueue group `gpu`, at the end, each after the one before):** 1610 encoding and stage 1; 1611
+  `pred2`, its gate, J1, J2, head B, J4's head C; 1612 the two tests, line of sight, shift cost, J5's head test
+  and encoder row; 1613 J5 with `top1`; 1614 J6 and J7 with `top2`; 1615 J15; 1616 J17; 1617 J18; 1618 J19.
+  Scripts and logs in `ext/runs/r1/`. From the old logs this is about 45 to 55 hours of this project's time on
+  the GPU, after the other projects' jobs ahead of it.
+- **Mistake while queueing:** the first four entries were added without their dependencies (a shell quoting
+  error). They were removed within a minute, before any could start, and added again.

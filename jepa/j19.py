@@ -108,6 +108,8 @@ def encode(a):
             if i % 25600 == 0:
                 print(f'{m}: {i}/{len(frames)} frames, {time.time() - t0:.0f} s', flush=True)
         lat.flush(); del lat
+        from jepa.encode import check
+        check(net, frames, np.load(OUT / f'latents_{m}_nav.tmp.npy', mmap_mode='r'), f'{m}_nav')     # against single-frame CPU encoding
         (OUT / f'latents_{m}_nav.tmp.npy').rename(OUT / f'latents_{m}_nav.npy')
 
 

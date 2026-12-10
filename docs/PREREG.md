@@ -1158,3 +1158,100 @@ test it without those readings.
   not tested); MAP01–03 only; one setting tuned on 60 pairs; cost B is a head trained on pose distance, as in
   arm D; these test pairs have been used before.
 - **Stop rule:** three development runs, one test run. No further grid.
+
+## R1: the main line rebuilt on correctly encoded latents (written 2026-12-11, before any rebuilt number)
+
+**Why.** The latents stored on 2026-11-11 were scrambled by a pooling fault in batched GPU encoding
+(`docs/LAB_NOTEBOOK.md`, 2026-12-11). Every network trained from them, and every run that used those networks,
+is repeated here. The author asked for the full repeat, J5 and J7 included.
+
+- **What changes:** one thing. The frames are encoded again with the fixed encoder (`jepa/model.py`), and
+  `jepa/encode.py` now checks 64 rows of every file against single-frame CPU encoding before it keeps the file.
+- **What does not change:** the code of every stage, the commands, the seeds, the training lengths (`pred2`
+  20,000 steps; `top1` and `top2` 12,000), the planner, the test and development pairs, the frozen settings of
+  the map memory (`results/j4_subgoal_config.json`) and of the arrival rule (`results/j4_arrive_config.json`).
+  Those settings were chosen with the faulty models; they are not chosen again, so the rebuilt memory arms may
+  sit below what a fresh choice would give.
+- **Kept from before, with the reason:**
+  - *The latent mean and standard deviation* of the old `pred2` checkpoint (`--stats-from`). Measured before
+    writing this on 4,200 correctly encoded frames: the old mean is within 0.04 standard deviations and the old
+    scale within 0.91 to 1.00 of the correct one. Keeping them means the stored memory pictures, the arrival
+    comparator and every engine arm already reported use the same numbers as the rebuilt models.
+  - *The Core ML encoder, the memory pictures and the arrival comparator:* made one frame at a time through
+    Core ML, which agrees with the CPU.
+- **Repeated, in this order:** encoding (8 files, 1.36 million frames); the stage-1 probes; `pred2`; J1's probe
+  on `pred2` and J2's fidelity check; cost head B and its gate; J4's head C and gate; J3 arms A and B (500 test
+  pairs); arm D on the same pairs; J4's second test (arms A, D and E on the second 500 pairs); J5's head test
+  and the DINOv2 row of its encoder check; J5 gates 1 to 3 with `top1` retrained; J6's probe and both arms;
+  J7 with `top2` retrained; J15 arms A and D; the line-of-sight reading; the offline shift-cost check. Then
+  J17 and J18 as registered above, against the rebuilt arms A and D, and J19 once registered.
+- **Not repeated:** `pred1` and the early exploration runs (superseded before J3); the development runs that
+  chose the frozen settings; the latency measurements (they do not depend on the weights; the rebuilt J2 file
+  may be measured beside other jobs and is read for fidelity only).
+- **Old results:** kept unchanged in `results/scrambled/`; old models and latents kept on the Scratch volume
+  with `_scrambled` in their names.
+- **Lines:**
+  - *The fault is gone:* every encoded file passes the check at a relative squared error under 1e-4.
+  - *The predictor is real:* `pred2`'s error on the 3,000 watched part-a windows is below copying the last
+    frame at all four steps. If it is not, the rebuild stops there and the learned-planner results are
+    withdrawn, not repeated.
+  - *Every original line is read again* in its original words on the rebuilt numbers (J1a, J1, J3's head
+    gate, J3, J4, J5's gates, J6, J7, J15). Each is reported as: held before and holds now; held before and
+    fails now; failed before and holds now; failed before and fails now.
+  - *Old against new,* no line: for arms A, B, D and E, rebuilt success minus old success on the same pairs,
+    with a paired bootstrap interval (10,000 draws, seed 0).
+- **Said before the run:**
+  - The predictor will beat copy-last clearly (ratio 0.5 to 0.8 at step 4). On the scrambled latents a frame
+    and the next were nearly unrelated, which made copy-last look weak; on correct latents it is strong.
+  - Arm A rises a little, to 0.34–0.40 on MAP01–03 from 0.33: the engine arm with the same cost scores about
+    0.40, and that is the most this cost can give.
+  - Arm B rises more than A, to 0.36–0.45: its head was both trained on scrambled latents and run on correct ones.
+  - Arm D rises with B, to 0.44–0.52 from 0.42.
+  - J5's conclusion (longer horizons lose the gain with a learned model) I hold at about two to one to survive;
+    J5's engine arm was itself affected, so its ceiling numbers may move most.
+  - The project's headline (a picture cost tops out near 0.4, true position reaches 0.88) does not depend on
+    any of this and I expect it unchanged.
+- **Limits:** one seed, as before; the frozen settings carry choices made with the faulty models; the test
+  pairs have been used before; the rebuilt runs share the GPU with other projects' jobs, which does not change
+  results but does change latency readings.
+- **Stop rule:** one pass. A stage that fails for a reason other than its own result (a crash) is fixed and
+  rerun, and logged.
+
+## J19: a goal-conditioned proposer with an inverse model (written 2026-12-11, before any J19 training or episode that is kept)
+
+**Why.** Every planner here searches action sequences against a cost between pictures, and J11 to J16 put the
+ceiling of such a cost near 0.4. InJePA (arXiv 2610.23896) drops the search: one network proposes the next
+latent on the way to the goal, a second reads off the action that gets there. The author chose to test a
+reduced form of it.
+
+- **Arm (`jepa/j19.py`):** no search, no forward model, no positions read.
+  - *Proposer:* (current latents, goal latents) → the latents 8 tics on. Six transformer layers, width 256.
+  - *Inverse model:* (current latents, latents 8 tics on) → the buttons of those 8 tics, as two 4-tic chunks
+    (four movement keys and USE as probabilities, the turn in degrees a tic). Three layers, width 192.
+  - *Agent:* every 8 tics it proposes, inverts and presses. Frozen DINOv2 through Core ML, as every other arm.
+- **Training data:** J13's navigator walks on MAP01–03 (500,000 frames, 3,149 walks), encoded with the fixed
+  encoder and checked against single-frame CPU encoding. The goal is a later frame of the same walk (a quarter
+  of the time within 16 tics); past the goal the target is the goal frame and the buttons are idle. The last
+  tenth of each map's walks is held out. 20,000 steps, batch 256, one seed (19). Nothing is tuned.
+- **Seen before writing this:** a 60-step smoke run on 4,000 frames a map (in a scratch folder, deleted) showed
+  that the code runs end to end. No number from it is used.
+- **Parts check (held-out walks, `results/j19_check.json`), reported before the test is read:** "the parts
+  work" if the proposer's error is below copying the current frame and below its own error with another
+  sample's goal, and the inverse model's turn error is under half that of always answering zero.
+- **Test:** J3's 500 test pairs, 350 tics, against the rebuilt arms A and D (R1) and the stored random arm.
+- **Lines, on the 300 MAP01–03 pairs, each with a paired bootstrap interval (10,000 draws, seed 0):**
+  - "It works at all" if its success minus the random arm's is above zero with the interval above zero.
+  - "A proposer beats search on a picture cost" if its success minus arm A's is above zero with the interval
+    above zero.
+  - Its success minus arm D's is reported with its interval, no line.
+- **Also reported, no line:** MAP04/06 (maps it never trained on); by start distance; ever within range; ending
+  within 64 units at any heading; idle chunks.
+- **Said before the run:** the parts check passes. On MAP01–03 I expect 0.20 to 0.40: clearly above random,
+  about even odds against arm A. If it beats A it will be on goals 256 units or more away, because the walks
+  teach routes through these three maps. On MAP04/06 I expect it near the random arm.
+- **Limits:** trained and tested on the same three maps, so a gain may be knowledge of those maps and not a
+  better method; the walks came from a navigator that reads positions, so positions were used to make the
+  data though not to act; the walks have no monsters' damage to avoid and end at their goals, while the test
+  pairs come from other recordings; one seed; no tuning; the test pairs have been used before.
+- **Stop rule:** one training run, one test run. If the parts check fails the test still runs once and the
+  result is reported as that of a build whose parts did not work.
