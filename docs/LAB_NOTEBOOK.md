@@ -1503,3 +1503,13 @@ tracked document. No result, pass line or reading was changed.
     0.523; row shifts of up to two 0.537. The gain needs the wide column shifts and is not from comparing
     fewer cells.
 - **Not done:** no engine-arm run is registered or queued. That is the author's decision; J15 is still queued.
+
+## 2026-12-10: J16 registered and queued (the shift-tolerant cost in the engine arm)
+
+- **Decision:** the author said to queue the engine-arm run that the offline check justified.
+- **Registered** in `docs/PREREG.md` before any episode: J11's arm "low" with the pure column shift of up to
+  three as the cost, on J11's 160 pairs, against J11's stored 0.406.
+- **Smoke test (not a reading):** the cost is zero for a grid against a copy of itself moved two columns; one
+  episode cut to 24 tics ran end to end in 21 seconds; its output was deleted.
+- **Queued** in the `cpu` pueue group, not `gpu`: the engine arm uses no GPU (six single-thread processes), so
+  it does not need to wait behind J15 or hold up GPU jobs. About six hours, going by J11.

@@ -1066,3 +1066,32 @@ an offline check before spending engine time. Nothing is trained. J15 is queued 
   view, where the cost is flat whatever the comparison; a miss here does not rule the cost out in the engine,
   it only fails to justify the run.
 - **Stop rule:** one computation. No other shift range or grid of λ after seeing it.
+
+## J16: does the shift-tolerant comparison lift the ceiling of the picture cost? (written 2026-12-10, after the offline check and before any J16 episode)
+
+**Why.** The offline check above passed its line (pick success 0.774 against 0.535), so by that entry an
+engine-arm run is justified. The author approved it on 2026-12-10. Nothing is trained. J15 is queued and
+unread.
+
+- **Arm (`jepa/j16.py`):** J11's arm "low" unchanged (J3's engine arm: the real game as the simulator, the same
+  search, pixels and DINOv2 encoder, on the CPU) except for the cost. The cost between a rolled-out frame and
+  the goal is the smallest, over column shifts of −3 to +3 of the 6 × 8 token grid, of the mean squared
+  difference over the overlapping columns. This is the pure shift (weight 0), the setting the offline check
+  chose; no other setting is run.
+- **Pairs:** the same 160 test pairs as J11 (120 on MAP01–03, 40 on MAP04/06), 350 tics.
+- **Compared with:** J11's "low" on the same pairs (0.406, stored; not rerun).
+- **Line:** "the shifted comparison lifts the ceiling" if success with the shifted cost minus success with the
+  plain cost is above zero with the paired bootstrap interval (10,000 draws, seed 0) above zero. Otherwise a
+  miss, reported as such.
+- **Also reported, no line:** the same difference for ever-within-range; each by map group and by start
+  distance (under 256 units, 256 or more); how often an episode ends within 64 units but more than 30 degrees
+  off (the shifted cost has no slope in heading inside three columns, so it may stop facing the wrong way);
+  the pose-cost arm of J3 beside both.
+- **Said before the run:** I expect a gain, smaller than offline: between +0.03 and +0.10, with an interval
+  that may reach zero. I expect most of it under 256 units and more endings that face the wrong way. My
+  offline prediction was wrong, so this one carries little weight.
+- **Limits:** the engine arm has a perfect simulator, so a pass shows the cost could support a better planner,
+  not that the learned planner improves; one setting, chosen on recorded frames of MAP01–03; these 160 pairs
+  have been used by J3, J10, J11, J12 and J13; goals out of view are unaffected by design.
+- **Stop rule:** one run. If the line is passed, the next step (the same cost in arm A, on the learned
+  predictor) is registered separately; if missed, the cost is dropped.
