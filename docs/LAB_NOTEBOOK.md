@@ -1542,3 +1542,12 @@ tracked document. No result, pass line or reading was changed.
 - **Predictions:** right that A stays flat and D gains; wrong that ever-within rises equally for A and random
   (random rose more) and that D's gain would be mostly on far goals (0.111 near, 0.104 far).
 - **Written up** in `docs/WRITEUP.md` and `README.md`. No job is running or queued for this project.
+
+## 2026-12-11: J17 registered and queued (a stopping rule for the first planner)
+
+- **Decision:** the author chose the stopping-rule test from three options.
+- **Found before writing it:** a stopping rule was already tested on the map memory (J4's third design, arm E)
+  and did not help. J17 applies the same rule and thresholds to arm A, where it has not been tried.
+- **Registered** in `docs/PREREG.md` before any episode. **Smoke test (not a reading):** two episodes ran end to
+  end, 12 seconds each; output deleted.
+- **Queued** at the end of the `gpu` pueue group.

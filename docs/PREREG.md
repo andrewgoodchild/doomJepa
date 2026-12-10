@@ -1095,3 +1095,29 @@ unread.
   have been used by J3, J10, J11, J12 and J13; goals out of view are unaffected by design.
 - **Stop rule:** one run. If the line is passed, the next step (the same cost in arm A, on the learned
   predictor) is registered separately; if missed, the cost is dropped.
+
+## J17: does stopping on arrival help the first planner? (written 2026-12-11, after J15 and J16 and before any J17 episode)
+
+**Why.** In J15 the first planner had been within range of the goal in 0.483 of episodes and ended there in
+0.283. The author chose to test a stopping rule. For the map memory this was already tested and did not help
+(J4's third design, arm E: 0.437 against 0.443 for arm D). It has not been tested on the first planner, which
+has no hold rule at all.
+
+- **Arm (`jepa/j17.py`):** J3's arm A unchanged, plus arm E's rule with its frozen thresholds
+  (`results/j4_arrive_config.json`): at each replan J4's trained arrival comparator reads the current frame
+  against the goal frame; the agent stops when it reads at most 0.40 and stays stopped until it reads above
+  0.55. While stopped it idles until the next replan. No memory. Nothing is trained or tuned.
+- **Pairs:** J3's 500 test pairs (300 on MAP01–03, 200 on MAP04/06), 350 tics.
+- **Compared with:** the stored arm A on the same pairs (0.330 on MAP01–03; not rerun. J15 found a rerun of
+  arm A gives the same outcome on 0.875 of pairs, which adds noise to the paired difference but no bias).
+- **Line:** "stopping helps the first planner" if success with the rule minus success without is above zero on
+  the 300 MAP01–03 pairs with the paired bootstrap interval (10,000 draws, seed 0) above zero. Otherwise a miss.
+- **Also reported, no line:** MAP04/06 (the comparator was trained on MAP01–03 places only); by start
+  distance; ever within range; episodes that arrive and leave; how often the agent is stopped at the end and
+  outside the success test (a false stop).
+- **Said before the run:** I expect a small gain, +0.02 to +0.06, with an interval that may reach zero: arm E's
+  rule did nothing for the memory arm, and a false stop far from the goal costs the rest of the episode.
+- **Limits:** the comparator was trained on pose-labelled frames of MAP01–03, so this arm is no longer free of
+  labels; thresholds were tuned for arm D on development pairs, not for arm A; these test pairs have been used
+  by J3 and J4.
+- **Stop rule:** one run. No threshold search after seeing it.
