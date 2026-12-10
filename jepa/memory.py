@@ -121,6 +121,10 @@ class Memory:
     def near(self, pose_xy, radius):
         return np.asarray(self.tree.query_ball_point(pose_xy, radius), np.int64)
 
+    def around(self, node, radius):
+        """The nodes near a node: here by recorded position (J18's memory overrides this with graph distance)."""
+        return self.near(self.pose[node, :2], radius)
+
 
 def main():
     p = argparse.ArgumentParser()

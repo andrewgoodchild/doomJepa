@@ -367,7 +367,7 @@ def run_subgoal(env, pair, models, rng, memory, cfg):
         d = memory.distance_to(z[0, -1])
         best = int(d.argmin())
         if here is not None:                        # track: stay near the last place unless a node elsewhere is clearly better
-            local = memory.near(memory.pose[here, :2], cfg['radius'])
+            local = memory.around(here, cfg['radius'])
             near_best = int(local[d[local].argmin()])
             if d[best] < cfg['jump'] * d[near_best]:
                 jumps += best not in local

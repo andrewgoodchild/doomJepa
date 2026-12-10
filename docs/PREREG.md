@@ -1121,3 +1121,40 @@ has no hold rule at all.
   labels; thresholds were tuned for arm D on development pairs, not for arm A; these test pairs have been used
   by J3 and J4.
 - **Stop rule:** one run. No threshold search after seeing it.
+
+## J18: the map memory without pose labels (written 2026-12-11, before any J18 episode that is kept)
+
+**Why.** The map memory (arm D) is the project's one replicated gain, and J15 showed it is the only arm that
+turns time into success. Its weakness is that it reads the recorded position of every stored picture: to join
+pictures of the same place, and to say which pictures are near the agent's last place. The author chose to
+test it without those readings.
+
+- **Arm (`jepa/j18.py`):** arm D with its frozen settings (`results/j4_subgoal_config.json`: cost B, ahead 24,
+  jump 0.7, hold 8) and the same stored pictures, with two changes so that no recorded position is read when
+  the agent decides anything:
+  - *"Same place" edges* join each picture to its ten most alike pictures by latent distance, kept when the
+    distance is at most a percentile of the distance between recorded steps. Arm D used the 90th percentile
+    and also required 24 units and 30 degrees by recorded pose. Edge length 1 + 8 × distance / limit tics.
+  - *"Near the last place"* means within 32 tics along the graph, either way. Arm D took 192 units by pose.
+- **Seen before writing this (graph only, MAP01, no episode read):** at the 90th percentile 31 % of the new
+  edges join pictures over 64 units apart and 32 tics along the graph reaches a quarter of the map; at the
+  25th, 17 %; at the 10th, 6 %, with 1.3 edges a picture. Below about the 3rd the limit is zero. The grid
+  below was set from this. A two-episode smoke test ran end to end and was deleted.
+- **Setting chosen on development pairs:** the percentile, one of 25, 15, 10, by success on the first 60
+  part-a development pairs (ties to the looser). Frozen in `results/j18_config.json` before any test episode.
+  The 32 tics are not tuned.
+- **Test:** the 300 MAP01–03 pairs of J3's test set, 350 tics, against the stored arm D (0.42) and arm A (0.33).
+- **Lines, each with a paired bootstrap interval (10,000 draws, seed 0):**
+  - "The memory works without pose labels" if its success minus arm A's is above zero with the interval above zero.
+  - "Dropping the labels costs nothing measurable" if, as well, its success minus arm D's has an interval
+    whose lower end is above −0.05.
+  - Otherwise misses, reported as such.
+- **Also reported, no line:** by start distance; ever within range; how often the goal's place is found; the
+  share of false edges by setting (`results/j18_graph.json`, read from poses for analysis only).
+- **Said before the run:** I expect it between arm A and arm D, about 0.36 to 0.40: above A on far goals,
+  below D because false edges send some routes through walls. I give the first line about an even chance.
+- **Limits:** the stored pictures were made in J4 by warping to recorded positions in the game without
+  monsters, so positions were still used to collect them (an agent could collect its own by walking; that is
+  not tested); MAP01–03 only; one setting tuned on 60 pairs; cost B is a head trained on pose distance, as in
+  arm D; these test pairs have been used before.
+- **Stop rule:** three development runs, one test run. No further grid.
