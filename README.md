@@ -65,8 +65,9 @@ blue line is how alike the current view and the goal picture are judged to be (l
 dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
 units, so from far away it gives the planner nothing to follow.
 
-**Status (2026-12-08).** The project closed on 2026-11-22. Five stages (J10 to J14) and one diagnostic (the
-cost along a path, in the figure above) were added afterwards. No job is running and none is planned:
+**Status (2026-12-11).** The project closed on 2026-11-22. Stages J10 to J14, J16 and one diagnostic (the
+cost along a path, in the figure above) were added afterwards. One job is queued and unread (J15: the same
+tests with 30 seconds in place of 10). What the later stages found:
 
 - **Picture size (J11):** no gain from a sharper picture.
 - **Checks of the published code (J10):** this Mac reproduces the published four-room scores from
@@ -86,6 +87,11 @@ cost along a path, in the figure above) were added afterwards. No job is running
   the simulator the learned cost scored 0.33, the same as J12's 0.34. All four registered lines missed. One
   thing looked better, plain distance on the new encoder (0.48 against DINOv2's 0.41), so it was checked on
   340 fresh pairs (J14): 0.38 against 0.38. It did not hold, and the line of work on costs and data is closed.
+- **A comparison that tolerates turns (J16):** no gain. An outside review suggested matching the goal picture
+  with its columns shifted, so that a small turn does not hide a goal in view. On recorded frames it looked
+  strong (0.77 against 0.54 at picking a frame near the goal). With the real game as the simulator it scored
+  0.43 against 0.41 for the plain comparison (difference +0.03, interval −0.03 to 0.08), so the registered
+  line was missed.
 
 Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
@@ -332,6 +338,7 @@ different route. The figures below are from its README.
 | J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.30; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
 | J13 | Do purposeful training walks, in place of replays, help the learned cost? | No: 0.00 as a planner against J12's 0.12; with the real game as the simulator 0.33 against J12's 0.34 |
 | J14 | Was the one better-looking number in J13 (its encoder as a plain-distance cost) real? | No: on 340 fresh pairs 0.38, the same as DINOv2 (0.38) and J12's encoder (0.40) |
+| J16 | Does comparing the pictures with their columns shifted, to tolerate turns, lift the ceiling of the picture cost? | No: with the real game as the simulator 0.43 against 0.41 on 160 pairs, interval through zero, although it looked strong on recorded frames (0.77 against 0.54) |
 
 ## Layout
 
@@ -379,7 +386,7 @@ different route. The figures below are from its README.
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
   `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
   evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
-  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/costpath.py` (the cost-along-a-path figure;
+  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/costpath.py` (the cost-along-a-path figure;
   needs `matplotlib`) and `jepa/demo.py` (the clip; needs Pillow and `ffmpeg`).
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.

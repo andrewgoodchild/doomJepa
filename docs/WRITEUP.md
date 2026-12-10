@@ -508,6 +508,39 @@ DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had use
   first 160, so the "about 0.4" ceiling of a picture cost with a perfect simulator stands on 500 pairs (0.386).
 - **Interrupted once** by a system restart and resumed from its saved episodes (notebook, 2026-12-07).
 
+## J16: a comparison that tolerates turns — no gain in the engine arm (added 2026-12-11)
+
+An outside review pointed out that the picture cost compares the 6 × 8 grid of DINOv2 tokens cell by cell, so
+a turn of 15 to 20 degrees moves every wall one or two columns over and may hide a goal that is in view. Both
+steps were registered in `docs/PREREG.md` before they were computed. Nothing was trained.
+
+- **The cost:** the smallest, over column shifts of −3 to +3, of the mean squared difference over the columns
+  that overlap.
+- **Offline, on recorded frames (`results/shiftcost.json`), it looked strong.** Among frames 8 to 100 tics
+  from a goal frame in the same recording, the lowest-cost frame was inside the success test for 0.774 of 774
+  goals, against 0.535 for the plain cost: +0.239 (0.205 to 0.273). A graded form that penalises the shift
+  did worse than the pure shift at every weight tried. Checks made after the result showed the gain needed
+  the wide shifts, but did not show that the chosen shift follows the heading error (correlation −0.04).
+- **With the real game as the simulator (`results/j16.json`), 160 test pairs, it did not carry over:**
+
+| | Shifted cost | Plain cost (J11) | Difference (interval) |
+|---|---|---|---|
+| All 160 pairs | 0.431 | 0.406 | +0.025 (−0.025 to 0.075) |
+| MAP01–03 (120) | 0.442 | 0.442 | 0.000 (−0.050 to 0.050) |
+| MAP04/06 (40) | 0.400 | 0.300 | +0.100 (0.000 to 0.225) |
+| Start under 256 units (100) | 0.56 | 0.52 | +0.04 (−0.03 to 0.11) |
+| Start 256 units or more (60) | 0.217 | 0.217 | 0.000 (−0.067 to 0.067) |
+
+- **The registered line is missed:** the interval includes zero. By the stop rule the cost is dropped and no
+  run with the learned predictor is registered. True position as the cost scores 0.881 on the same pairs.
+- **The feared side effect did not appear:** episodes ending within 64 units but facing more than 30 degrees
+  off were 0.025 with the shifted cost and 0.037 with the plain one.
+- **My predictions:** I expected almost nothing offline and got +0.24; I then expected +0.03 to +0.10 in the
+  engine and got +0.025. The offline measure, which picks among recorded frames near in time, did not predict
+  the planner's result.
+- **Limits:** one setting, one run, 160 pairs; a gain under about 0.07 would not have been detected. The
+  +0.10 on MAP04/06 rests on 40 pairs and its interval touches zero.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without

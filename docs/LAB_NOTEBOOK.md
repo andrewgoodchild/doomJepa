@@ -1513,3 +1513,15 @@ tracked document. No result, pass line or reading was changed.
   episode cut to 24 tics ran end to end in 21 seconds; its output was deleted.
 - **Queued** in the `cpu` pueue group, not `gpu`: the engine arm uses no GPU (six single-thread processes), so
   it does not need to wait behind J15 or hold up GPU jobs. About six hours, going by J11.
+
+## 2026-12-11: J16 read (the shift-tolerant cost in the engine arm)
+
+- **Ran** 2026-12-10 21:35 to 2026-12-11 00:20 in the `cpu` group, six shards, no interruption; 160 episodes.
+- **Result (`results/j16.json`):** 0.431 against 0.406 for the plain cost, +0.025 (−0.025 to 0.075). **The
+  line is missed.** MAP01–03 0.442 against 0.442; MAP04/06 0.400 against 0.300, +0.100 (0.000 to 0.225), on
+  40 pairs; under 256 units 0.56 against 0.52; 256 or more 0.217 against 0.217. Ever within range 0.450
+  against 0.438. Ending within 64 units but over 30 degrees off: 0.025 against 0.037.
+- **By the stop rule** the cost is dropped; no run on the learned predictor is registered.
+- **Reading:** the offline measure overstated the gain about tenfold. Its candidates are recorded frames near
+  in time; the planner's candidates are end states of its own searches. The second is what matters.
+- **Written up** in `docs/WRITEUP.md` and `README.md`. J15 is still queued in the `gpu` group.

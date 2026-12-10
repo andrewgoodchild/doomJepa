@@ -1,0 +1,165 @@
+{
+ "what": "J16 (docs/PREREG.md): engine rollouts with the DINOv2 latent cost, column-shift-tolerant against plain (J11 low)",
+ "groups": {
+  "all": {
+   "pairs": 160,
+   "shift": {
+    "success": 0.431,
+    "ever_within": 0.45,
+    "ends_within_64_units_but_over_30_degrees": 0.025
+   },
+   "plain": {
+    "success": 0.406,
+    "ever_within": 0.438,
+    "ends_within_64_units_but_over_30_degrees": 0.037
+   },
+   "pose": {
+    "success": 0.881,
+    "ever_within": 0.887,
+    "ends_within_64_units_but_over_30_degrees": 0.006
+   },
+   "shift minus plain, success": {
+    "difference": 0.025,
+    "interval": [
+     -0.025,
+     0.075
+    ]
+   },
+   "shift minus plain, ever": {
+    "difference": 0.013,
+    "interval": [
+     -0.031,
+     0.056
+    ]
+   }
+  },
+  "MAP01-03": {
+   "pairs": 120,
+   "shift": {
+    "success": 0.442,
+    "ever_within": 0.458,
+    "ends_within_64_units_but_over_30_degrees": 0.025
+   },
+   "plain": {
+    "success": 0.442,
+    "ever_within": 0.467,
+    "ends_within_64_units_but_over_30_degrees": 0.033
+   },
+   "pose": {
+    "success": 0.892,
+    "ever_within": 0.9,
+    "ends_within_64_units_but_over_30_degrees": 0.008
+   },
+   "shift minus plain, success": {
+    "difference": 0.0,
+    "interval": [
+     -0.05,
+     0.05
+    ]
+   },
+   "shift minus plain, ever": {
+    "difference": -0.008,
+    "interval": [
+     -0.05,
+     0.033
+    ]
+   }
+  },
+  "MAP04/06": {
+   "pairs": 40,
+   "shift": {
+    "success": 0.4,
+    "ever_within": 0.425,
+    "ends_within_64_units_but_over_30_degrees": 0.025
+   },
+   "plain": {
+    "success": 0.3,
+    "ever_within": 0.35,
+    "ends_within_64_units_but_over_30_degrees": 0.05
+   },
+   "pose": {
+    "success": 0.85,
+    "ever_within": 0.85,
+    "ends_within_64_units_but_over_30_degrees": 0.0
+   },
+   "shift minus plain, success": {
+    "difference": 0.1,
+    "interval": [
+     0.0,
+     0.225
+    ]
+   },
+   "shift minus plain, ever": {
+    "difference": 0.075,
+    "interval": [
+     -0.025,
+     0.175
+    ]
+   }
+  },
+  "start under 256 units": {
+   "pairs": 100,
+   "shift": {
+    "success": 0.56,
+    "ever_within": 0.59,
+    "ends_within_64_units_but_over_30_degrees": 0.04
+   },
+   "plain": {
+    "success": 0.52,
+    "ever_within": 0.57,
+    "ends_within_64_units_but_over_30_degrees": 0.06
+   },
+   "pose": {
+    "success": 0.94,
+    "ever_within": 0.94,
+    "ends_within_64_units_but_over_30_degrees": 0.0
+   },
+   "shift minus plain, success": {
+    "difference": 0.04,
+    "interval": [
+     -0.03,
+     0.11
+    ]
+   },
+   "shift minus plain, ever": {
+    "difference": 0.02,
+    "interval": [
+     -0.04,
+     0.08
+    ]
+   }
+  },
+  "start 256 units or more": {
+   "pairs": 60,
+   "shift": {
+    "success": 0.217,
+    "ever_within": 0.217,
+    "ends_within_64_units_but_over_30_degrees": 0.0
+   },
+   "plain": {
+    "success": 0.217,
+    "ever_within": 0.217,
+    "ends_within_64_units_but_over_30_degrees": 0.0
+   },
+   "pose": {
+    "success": 0.783,
+    "ever_within": 0.8,
+    "ends_within_64_units_but_over_30_degrees": 0.017
+   },
+   "shift minus plain, success": {
+    "difference": 0.0,
+    "interval": [
+     -0.067,
+     0.067
+    ]
+   },
+   "shift minus plain, ever": {
+    "difference": 0.0,
+    "interval": [
+     -0.067,
+     0.067
+    ]
+   }
+  }
+ }
+}
