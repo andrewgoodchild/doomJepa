@@ -141,8 +141,9 @@ low level, with only learned networks at play time. It was developed in gates on
   read "between" and going on was a judgement. Raw latent distance scored 0.267 at 128 tics, but only with
   the cost averaged over the steps, a reading J8 later found to hurt the latent cost, so that number says little.
 - **A learned model loses that gain and more.** The longer the learned rollout, the worse the planner. The
-  16-tic predictor beats copy-last on recorded data (0.72 to 0.78 against 1.29 to 1.86) but depends little on
-  the action (0.80 to 0.92 with shuffled actions), and a planner needs exactly that dependence.
+  16-tic top predictor (`top1`, not the 4-tic predictor of J1, whose error rises 1.73 times with shuffled
+  actions) beats copy-last on recorded data (0.72 to 0.78 against 1.29 to 1.86) but depends little on the
+  action (0.80 to 0.92 with shuffled actions), and a planner needs exactly that dependence.
 - **Stop rule:** gate 3's line was arm A's score; 0.050 is under it, so J5 ended with no test run.
 - **Encoder check:** V-JEPA 2.1 ViT-B/16, ported here and not verified against Meta's code, matched DINOv2 as a
   cost (0.703 against 0.700 agreement) and under a trained head (far band 0.556 against 0.561), and was much

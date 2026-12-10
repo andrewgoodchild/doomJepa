@@ -1,0 +1,131 @@
+{
+ "what": "Shift-tolerant cost, offline (docs/PREREG.md, 2026-12-10): pick success of the lowest-cost candidate among frames 8-100 tics from the goal in the same episode",
+ "settings": {
+  "goals_per_source": 300,
+  "near": 8,
+  "far": 100,
+  "seed": 15,
+  "max_shift": 3,
+  "lambdas": [
+   0.0,
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "goals_kept": 1548,
+ "goals_dropped": 252,
+ "scale": 1.7737,
+ "choosing_half": {
+  "goals": 774,
+  "plain": 0.607,
+  "pick_success_by_lambda": {
+   "0.0": 0.774,
+   "0.02": 0.748,
+   "0.05": 0.685,
+   "0.1": 0.623,
+   "0.2": 0.607
+  },
+  "chosen_lambda": 0.0
+ },
+ "reading_half": {
+  "goals": 774,
+  "plain": {
+   "pick_success": 0.535,
+   "spearman_cost_pose_distance_quartiles": [
+    0.238,
+    0.472,
+    0.65
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.841,
+    "15-30": 0.884,
+    "30-45": 0.905,
+    "45-60": 0.936,
+    "60-180": 1.026
+   }
+  },
+  "lambda_0.0": {
+   "pick_success": 0.774,
+   "spearman_cost_pose_distance_quartiles": [
+    0.311,
+    0.543,
+    0.712
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.644,
+    "15-30": 0.76,
+    "30-45": 0.809,
+    "45-60": 0.855,
+    "60-180": 0.959
+   }
+  },
+  "lambda_0.02": {
+   "pick_success": 0.739,
+   "spearman_cost_pose_distance_quartiles": [
+    0.312,
+    0.536,
+    0.711
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.684,
+    "15-30": 0.798,
+    "30-45": 0.846,
+    "45-60": 0.89,
+    "60-180": 0.994
+   }
+  },
+  "lambda_0.05": {
+   "pick_success": 0.647,
+   "spearman_cost_pose_distance_quartiles": [
+    0.292,
+    0.524,
+    0.691
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.736,
+    "15-30": 0.839,
+    "30-45": 0.879,
+    "45-60": 0.921,
+    "60-180": 1.019
+   }
+  },
+  "lambda_0.1": {
+   "pick_success": 0.553,
+   "spearman_cost_pose_distance_quartiles": [
+    0.264,
+    0.484,
+    0.67
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.795,
+    "15-30": 0.871,
+    "30-45": 0.901,
+    "45-60": 0.935,
+    "60-180": 1.026
+   }
+  },
+  "lambda_0.2": {
+   "pick_success": 0.535,
+   "spearman_cost_pose_distance_quartiles": [
+    0.238,
+    0.472,
+    0.652
+   ],
+   "cost_over_scale_within_64_units_by_heading_error": {
+    "0-15": 0.834,
+    "15-30": 0.884,
+    "30-45": 0.905,
+    "45-60": 0.936,
+    "60-180": 1.026
+   }
+  },
+  "chosen_minus_plain": 0.239,
+  "interval": [
+   0.205,
+   0.273
+  ],
+  "reading": "worth an engine-arm run"
+ }
+}

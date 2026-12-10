@@ -1473,3 +1473,33 @@ tracked document. No result, pass line or reading was changed.
 - **Smoke test (not a reading):** one episode of each arm ran end to end, 35 to 47 seconds for the two
   planners; its output was deleted.
 - **Queued** at the end of the `gpu` pueue group, behind the author's other jobs.
+
+## 2026-12-10: an outside review, a correction, and the shift-tolerant cost checked offline
+
+- **Review:** the author pasted in a review of the repository and then the reviewer's reply to my checks. Its
+  code-level points were checked against the files; most were accurate.
+- **A correction to my reply:** I said the predictor barely uses the action. Those numbers (0.72 to 0.78
+  against 0.80 to 0.92 shuffled) are the 16-tic top predictor's (`top1`, J5). The 4-tic predictor's error
+  rises 1.73 times with shuffled actions (`results/j1_pred2.json`). The sentence in `docs/WRITEUP.md` now
+  names `top1`.
+- **Shift-tolerant cost, registered before it was computed, then run (`results/shiftcost.json`, 40 seconds,
+  CPU):** 1,548 goals kept, 252 dropped for having no candidate inside the success test.
+  - **Choosing half (774 goals):** pick success 0.607 plain; 0.774, 0.748, 0.685, 0.623, 0.607 for λ of 0,
+    0.02, 0.05, 0.1, 0.2. Chosen: λ = 0, the pure shift.
+  - **Reading half (774 goals):** 0.774 against 0.535 plain, a difference of +0.239 (0.205 to 0.273). **The
+    line is passed: "worth an engine-arm run".** Median rank correlation with pose distance 0.543 against
+    0.472. Within 64 units, cost relative to unrelated frames at a heading error of 0 to 15 degrees: 0.644
+    against 0.841.
+  - **My prediction was wrong:** I expected under 0.03 either way.
+  - **The reviewer's graded form did worse than the pure shift here:** every λ above zero lowered pick success.
+- **Checks made after seeing the result (not registered):**
+  - On single cases the shift does what was claimed: a 6-degree turn is matched best one column over (0.41
+    against 0.64), a 36-degree turn three columns over (0.97 against 1.30).
+  - Over all candidates the chosen shift does not follow the signed heading error (correlation −0.04 within
+    60 degrees; −0.02 for candidates within 16 units), and the two largest shifts are chosen about twice as
+    often as any other. So the gain is real on this measure, but I have not shown that it comes from undoing
+    turns.
+  - Controls on the reading half: shifts of at most one column 0.575; the four centre columns with no shift
+    0.523; row shifts of up to two 0.537. The gain needs the wide column shifts and is not from comparing
+    fewer cells.
+- **Not done:** no engine-arm run is registered or queued. That is the author's decision; J15 is still queued.
