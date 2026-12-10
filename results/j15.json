@@ -1,0 +1,374 @@
+{
+ "what": "J15 (docs/PREREG.md): arms A, D and random at 1,050 tics, read at tics 350, 700 and 1,050 of the same episodes; 120 test pairs on MAP01-03",
+ "all": {
+  "pairs": 120,
+  "success": {
+   "A": {
+    "350": 0.3,
+    "700": 0.267,
+    "1050": 0.283
+   },
+   "D": {
+    "350": 0.442,
+    "700": 0.517,
+    "1050": 0.55
+   },
+   "random": {
+    "350": 0.033,
+    "700": 0.0,
+    "1050": 0.008
+   }
+  },
+  "success: 1050 minus 350": {
+   "A": {
+    "difference": -0.017,
+    "interval": [
+     -0.083,
+     0.05
+    ]
+   },
+   "D": {
+    "difference": 0.108,
+    "interval": [
+     0.05,
+     0.175
+    ]
+   },
+   "random": {
+    "difference": -0.025,
+    "interval": [
+     -0.067,
+     0.008
+    ]
+   }
+  },
+  "success: gain of A minus gain of random": {
+   "difference": 0.008,
+   "interval": [
+    -0.075,
+    0.092
+   ]
+  },
+  "success: gain of D minus gain of A": {
+   "difference": 0.125,
+   "interval": [
+    0.033,
+    0.217
+   ]
+  },
+  "ever": {
+   "A": {
+    "350": 0.433,
+    "700": 0.475,
+    "1050": 0.483
+   },
+   "D": {
+    "350": 0.667,
+    "700": 0.742,
+    "1050": 0.742
+   },
+   "random": {
+    "350": 0.233,
+    "700": 0.308,
+    "1050": 0.375
+   }
+  },
+  "ever: 1050 minus 350": {
+   "A": {
+    "difference": 0.05,
+    "interval": [
+     0.017,
+     0.092
+    ]
+   },
+   "D": {
+    "difference": 0.075,
+    "interval": [
+     0.033,
+     0.125
+    ]
+   },
+   "random": {
+    "difference": 0.142,
+    "interval": [
+     0.083,
+     0.208
+    ]
+   }
+  },
+  "ever: gain of A minus gain of random": {
+   "difference": -0.092,
+   "interval": [
+    -0.167,
+    -0.017
+   ]
+  },
+  "ever: gain of D minus gain of A": {
+   "difference": 0.025,
+   "interval": [
+    -0.033,
+    0.083
+   ]
+  },
+  "success at 1050: D minus A": {
+   "difference": 0.267,
+   "interval": [
+    0.158,
+    0.375
+   ]
+  }
+ },
+ "start_under_256": {
+  "pairs": 72,
+  "success": {
+   "A": {
+    "350": 0.347,
+    "700": 0.292,
+    "1050": 0.278
+   },
+   "D": {
+    "350": 0.472,
+    "700": 0.556,
+    "1050": 0.583
+   },
+   "random": {
+    "350": 0.056,
+    "700": 0.0,
+    "1050": 0.014
+   }
+  },
+  "success: 1050 minus 350": {
+   "A": {
+    "difference": -0.069,
+    "interval": [
+     -0.153,
+     0.014
+    ]
+   },
+   "D": {
+    "difference": 0.111,
+    "interval": [
+     0.028,
+     0.194
+    ]
+   },
+   "random": {
+    "difference": -0.042,
+    "interval": [
+     -0.111,
+     0.014
+    ]
+   }
+  },
+  "success: gain of A minus gain of random": {
+   "difference": -0.028,
+   "interval": [
+    -0.153,
+    0.083
+   ]
+  },
+  "success: gain of D minus gain of A": {
+   "difference": 0.181,
+   "interval": [
+    0.056,
+    0.306
+   ]
+  },
+  "ever": {
+   "A": {
+    "350": 0.528,
+    "700": 0.569,
+    "1050": 0.569
+   },
+   "D": {
+    "350": 0.667,
+    "700": 0.722,
+    "1050": 0.722
+   },
+   "random": {
+    "350": 0.361,
+    "700": 0.444,
+    "1050": 0.514
+   }
+  },
+  "ever: 1050 minus 350": {
+   "A": {
+    "difference": 0.042,
+    "interval": [
+     0.0,
+     0.097
+    ]
+   },
+   "D": {
+    "difference": 0.056,
+    "interval": [
+     0.014,
+     0.111
+    ]
+   },
+   "random": {
+    "difference": 0.153,
+    "interval": [
+     0.069,
+     0.236
+    ]
+   }
+  },
+  "ever: gain of A minus gain of random": {
+   "difference": -0.111,
+   "interval": [
+    -0.208,
+    -0.014
+   ]
+  },
+  "ever: gain of D minus gain of A": {
+   "difference": 0.014,
+   "interval": [
+    -0.056,
+    0.083
+   ]
+  },
+  "success at 1050: D minus A": {
+   "difference": 0.306,
+   "interval": [
+    0.167,
+    0.444
+   ]
+  }
+ },
+ "start_256_or_more": {
+  "pairs": 48,
+  "success": {
+   "A": {
+    "350": 0.229,
+    "700": 0.229,
+    "1050": 0.292
+   },
+   "D": {
+    "350": 0.396,
+    "700": 0.458,
+    "1050": 0.5
+   },
+   "random": {
+    "350": 0.0,
+    "700": 0.0,
+    "1050": 0.0
+   }
+  },
+  "success: 1050 minus 350": {
+   "A": {
+    "difference": 0.062,
+    "interval": [
+     -0.042,
+     0.167
+    ]
+   },
+   "D": {
+    "difference": 0.104,
+    "interval": [
+     0.0,
+     0.208
+    ]
+   },
+   "random": {
+    "difference": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "success: gain of A minus gain of random": {
+   "difference": 0.062,
+   "interval": [
+    -0.042,
+    0.167
+   ]
+  },
+  "success: gain of D minus gain of A": {
+   "difference": 0.042,
+   "interval": [
+    -0.104,
+    0.188
+   ]
+  },
+  "ever": {
+   "A": {
+    "350": 0.292,
+    "700": 0.333,
+    "1050": 0.354
+   },
+   "D": {
+    "350": 0.667,
+    "700": 0.771,
+    "1050": 0.771
+   },
+   "random": {
+    "350": 0.042,
+    "700": 0.104,
+    "1050": 0.167
+   }
+  },
+  "ever: 1050 minus 350": {
+   "A": {
+    "difference": 0.062,
+    "interval": [
+     0.0,
+     0.146
+    ]
+   },
+   "D": {
+    "difference": 0.104,
+    "interval": [
+     0.021,
+     0.188
+    ]
+   },
+   "random": {
+    "difference": 0.125,
+    "interval": [
+     0.042,
+     0.229
+    ]
+   }
+  },
+  "ever: gain of A minus gain of random": {
+   "difference": -0.062,
+   "interval": [
+    -0.188,
+    0.062
+   ]
+  },
+  "ever: gain of D minus gain of A": {
+   "difference": 0.042,
+   "interval": [
+    -0.062,
+    0.146
+   ]
+  },
+  "success at 1050: D minus A": {
+   "difference": 0.208,
+   "interval": [
+    0.042,
+    0.375
+   ]
+  }
+ },
+ "repeat_check (tic 350 here against the 350-tic runs of J3 and J4, same pairs)": {
+  "A": {
+   "here": 0.3,
+   "then": 0.325,
+   "same_outcome": 0.875
+  },
+  "D": {
+   "here": 0.442,
+   "then": 0.433,
+   "same_outcome": 0.925
+  },
+  "random": {
+   "here": 0.033,
+   "then": 0.033,
+   "same_outcome": 1.0
+  }
+ }
+}

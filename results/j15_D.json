@@ -1,0 +1,5294 @@
+{
+ "what": "J15",
+ "arm": "D",
+ "tics": 1050,
+ "config": {
+  "cost": "B",
+  "ahead": 24,
+  "radius": 192,
+  "jump": 0.7,
+  "hold": 8
+ },
+ "episodes": [
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 166477,
+   "k": 70,
+   "start_distance": 509.4425354003906,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 37.234116025350154,
+   "final_angle_error": 0.10986325414336306,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 265.6565000070259,
+   "plan_ms_p95": 279.4599687535083,
+   "goal_found": true,
+   "goal_place_error": 17.134553209116756,
+   "replans": 132,
+   "replans_on_goal_frame": 124,
+   "jumps": 0,
+   "holds": 120,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165699,
+   "k": 74,
+   "start_distance": 18.115819931030273,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 496.70929990355535,
+   "final_angle_error": 157.64282221570522,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.78362500085495,
+   "plan_ms_p95": 277.62071873876266,
+   "goal_found": false,
+   "goal_place_error": 792.9737673841659,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 5,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 162002,
+   "k": 166,
+   "start_distance": 128.97157287597656,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 79.80696248468463,
+   "final_angle_error": 17.852783240900862,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 271.0744164942298,
+   "plan_ms_p95": 280.030569047085,
+   "goal_found": false,
+   "goal_place_error": 134.36291504218164,
+   "replans": 132,
+   "replans_on_goal_frame": 120,
+   "jumps": 1,
+   "holds": 119,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 168418,
+   "k": 87,
+   "start_distance": 153.02389526367188,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 4.853660216398799,
+   "final_angle_error": 26.087036105890036,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.4137294969987,
+   "plan_ms_p95": 279.9430998536991,
+   "goal_found": true,
+   "goal_place_error": 1.5393401551436314,
+   "replans": 132,
+   "replans_on_goal_frame": 72,
+   "jumps": 6,
+   "holds": 64,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165303,
+   "k": 122,
+   "start_distance": 235.0926513671875,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 616.3011590568522,
+   "final_angle_error": 81.60644532722745,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 268.4900415188167,
+   "plan_ms_p95": 278.3347546472214,
+   "goal_found": false,
+   "goal_place_error": 582.8464755683879,
+   "replans": 132,
+   "replans_on_goal_frame": 55,
+   "jumps": 2,
+   "holds": 50,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 169638,
+   "k": 90,
+   "start_distance": 203.39541625976562,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 38.37644092633208,
+   "final_angle_error": 0.2252197373979925,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.7776045135688,
+   "plan_ms_p95": 278.00069591903593,
+   "goal_found": true,
+   "goal_place_error": 15.10609983265341,
+   "replans": 132,
+   "replans_on_goal_frame": 82,
+   "jumps": 0,
+   "holds": 59,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 167512,
+   "k": 123,
+   "start_distance": 59.98473358154297,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 581.9828882981014,
+   "final_angle_error": 96.84448246899126,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 267.92827047756873,
+   "plan_ms_p95": 277.1675730677089,
+   "goal_found": false,
+   "goal_place_error": 613.2276225463766,
+   "replans": 132,
+   "replans_on_goal_frame": 57,
+   "jumps": 7,
+   "holds": 49,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165415,
+   "k": 105,
+   "start_distance": 336.22509765625,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 22.94675409401273,
+   "final_angle_error": 11.315917936526176,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 267.67770800506696,
+   "plan_ms_p95": 276.82979567034636,
+   "goal_found": true,
+   "goal_place_error": 53.4943600233347,
+   "replans": 132,
+   "replans_on_goal_frame": 66,
+   "jumps": 4,
+   "holds": 55,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 161599,
+   "k": 94,
+   "start_distance": 741.0746459960938,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 140.83882480779064,
+   "final_angle_error": 133.60473640135535,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 278.8592084834818,
+   "plan_ms_p95": 291.39525625214446,
+   "goal_found": true,
+   "goal_place_error": 16.51284509142276,
+   "replans": 132,
+   "replans_on_goal_frame": 2,
+   "jumps": 4,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165208,
+   "k": 90,
+   "start_distance": 202.9771728515625,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 319.76251181191145,
+   "final_angle_error": 166.73400873999458,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 272.50456251204014,
+   "plan_ms_p95": 278.65816234552767,
+   "goal_found": true,
+   "goal_place_error": 41.69980427181562,
+   "replans": 132,
+   "replans_on_goal_frame": 7,
+   "jumps": 3,
+   "holds": 1,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165042,
+   "k": 77,
+   "start_distance": 158.05540466308594,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 4.703120893119369,
+   "final_angle_error": 3.032226625198007,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.3945210194215,
+   "plan_ms_p95": 278.33403297991026,
+   "goal_found": true,
+   "goal_place_error": 7.624161558938888,
+   "replans": 132,
+   "replans_on_goal_frame": 122,
+   "jumps": 0,
+   "holds": 120,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 169433,
+   "k": 126,
+   "start_distance": 315.6094970703125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 0.050089796092886746,
+   "final_angle_error": 6.0919189331993095,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.70856248610653,
+   "plan_ms_p95": 275.6497562455479,
+   "goal_found": true,
+   "goal_place_error": 13.918409023258993,
+   "replans": 132,
+   "replans_on_goal_frame": 122,
+   "jumps": 1,
+   "holds": 120,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 161736,
+   "k": 142,
+   "start_distance": 313.0055236816406,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 24.741312615258312,
+   "final_angle_error": 6.135864336067982,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.1462080110796,
+   "plan_ms_p95": 277.4030251370277,
+   "goal_found": true,
+   "goal_place_error": 14.919305505524205,
+   "replans": 132,
+   "replans_on_goal_frame": 107,
+   "jumps": 2,
+   "holds": 102,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 168051,
+   "k": 87,
+   "start_distance": 335.9853210449219,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 25.28373786161232,
+   "final_angle_error": 3.004760770225232,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.50091700605117,
+   "plan_ms_p95": 278.80036234273575,
+   "goal_found": true,
+   "goal_place_error": 17.54094047517546,
+   "replans": 132,
+   "replans_on_goal_frame": 127,
+   "jumps": 0,
+   "holds": 123,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 166244,
+   "k": 134,
+   "start_distance": 247.38214111328125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 34.06117364707221,
+   "final_angle_error": 29.97070314016355,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.29406250221655,
+   "plan_ms_p95": 276.4282706368249,
+   "goal_found": true,
+   "goal_place_error": 13.177018102162755,
+   "replans": 132,
+   "replans_on_goal_frame": 123,
+   "jumps": 2,
+   "holds": 119,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 169681,
+   "k": 89,
+   "start_distance": 362.12335205078125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 41.87457058247349,
+   "final_angle_error": 8.915405344980911,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.30256247962825,
+   "plan_ms_p95": 276.8155286088586,
+   "goal_found": true,
+   "goal_place_error": 6.1971899474152226,
+   "replans": 132,
+   "replans_on_goal_frame": 128,
+   "jumps": 0,
+   "holds": 114,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 167734,
+   "k": 81,
+   "start_distance": 102.48579406738281,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 0.15328182736680798,
+   "final_angle_error": 12.315673859112053,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.9275209635962,
+   "plan_ms_p95": 276.45095191546716,
+   "goal_found": true,
+   "goal_place_error": 0.18056828821252666,
+   "replans": 132,
+   "replans_on_goal_frame": 105,
+   "jumps": 2,
+   "holds": 91,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 165586,
+   "k": 77,
+   "start_distance": 216.0725860595703,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 630.1212734420342,
+   "final_angle_error": 51.37756349198568,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.69372904952615,
+   "plan_ms_p95": 277.60232118016575,
+   "goal_found": false,
+   "goal_place_error": 618.1555743511392,
+   "replans": 132,
+   "replans_on_goal_frame": 91,
+   "jumps": 1,
+   "holds": 85,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 162222,
+   "k": 142,
+   "start_distance": 225.940185546875,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 34.61144515377794,
+   "final_angle_error": 1.7578124883881685,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.7027290016413,
+   "plan_ms_p95": 278.40397500258405,
+   "goal_found": true,
+   "goal_place_error": 22.423058639081226,
+   "replans": 132,
+   "replans_on_goal_frame": 7,
+   "jumps": 2,
+   "holds": 2,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_random",
+   "cross": false,
+   "t": 163631,
+   "k": 167,
+   "start_distance": 198.42601013183594,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 3.4018546962080114,
+   "final_angle_error": 0.016479559571678237,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.55714549310505,
+   "plan_ms_p95": 274.6418124937918,
+   "goal_found": true,
+   "goal_place_error": 30.42315475883295,
+   "replans": 132,
+   "replans_on_goal_frame": 107,
+   "jumps": 0,
+   "holds": 99,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 166870,
+   "k": 146,
+   "start_distance": 191.78297424316406,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 24.064831574781387,
+   "final_angle_error": 9.838256775145169,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 272.1271250047721,
+   "plan_ms_p95": 277.9414795048069,
+   "goal_found": true,
+   "goal_place_error": 5.1711546864337885,
+   "replans": 132,
+   "replans_on_goal_frame": 92,
+   "jumps": 4,
+   "holds": 90,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 166200,
+   "k": 169,
+   "start_distance": 269.79290771484375,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 1025.5145067557908,
+   "final_angle_error": 2.6641845770514294,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 271.8306669848971,
+   "plan_ms_p95": 279.666614785674,
+   "goal_found": false,
+   "goal_place_error": 1116.246380145335,
+   "replans": 132,
+   "replans_on_goal_frame": 18,
+   "jumps": 11,
+   "holds": 1,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 162354,
+   "k": 107,
+   "start_distance": 298.8271484375,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 27.096904345580835,
+   "final_angle_error": 9.371337938625004,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.74943798268214,
+   "plan_ms_p95": 275.7912126398878,
+   "goal_found": true,
+   "goal_place_error": 6.035144125978705,
+   "replans": 132,
+   "replans_on_goal_frame": 104,
+   "jumps": 0,
+   "holds": 70,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 164571,
+   "k": 160,
+   "start_distance": 194.14480590820312,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 7.011961291516102,
+   "final_angle_error": 57.23327639219278,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 271.7510625370778,
+   "plan_ms_p95": 278.5786163061857,
+   "goal_found": true,
+   "goal_place_error": 5.058209053714821,
+   "replans": 132,
+   "replans_on_goal_frame": 105,
+   "jumps": 0,
+   "holds": 105,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 169764,
+   "k": 132,
+   "start_distance": 562.0344848632812,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 27.478483854341786,
+   "final_angle_error": 5.668945230382008,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.346479508793,
+   "plan_ms_p95": 277.6984084426658,
+   "goal_found": true,
+   "goal_place_error": 15.6439514443233,
+   "replans": 132,
+   "replans_on_goal_frame": 113,
+   "jumps": 0,
+   "holds": 112,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 166076,
+   "k": 88,
+   "start_distance": 232.71324157714844,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 34.53799923050244,
+   "final_angle_error": 12.27172856864243,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.5630834894255,
+   "plan_ms_p95": 276.25076697731856,
+   "goal_found": true,
+   "goal_place_error": 1.3117724081667936,
+   "replans": 132,
+   "replans_on_goal_frame": 117,
+   "jumps": 0,
+   "holds": 113,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 168961,
+   "k": 154,
+   "start_distance": 659.2835693359375,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 496.33734143425653,
+   "final_angle_error": 73.02612302333799,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.1897915103473,
+   "plan_ms_p95": 277.47535402304493,
+   "goal_found": true,
+   "goal_place_error": 4.294338719727999,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 3,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 168957,
+   "k": 73,
+   "start_distance": 405.03704833984375,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 700.698412670945,
+   "final_angle_error": 104.47998038826398,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.7788130210247,
+   "plan_ms_p95": 276.6390269011026,
+   "goal_found": true,
+   "goal_place_error": 9.758524367679746,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 0,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 162646,
+   "k": 102,
+   "start_distance": 588.7609252929688,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 47.220726584511596,
+   "final_angle_error": 20.269775348266563,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.0148965048138,
+   "plan_ms_p95": 278.8264916773187,
+   "goal_found": true,
+   "goal_place_error": 23.016801424966232,
+   "replans": 132,
+   "replans_on_goal_frame": 125,
+   "jumps": 0,
+   "holds": 119,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 165497,
+   "k": 83,
+   "start_distance": 203.5908203125,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 64.43175002879084,
+   "final_angle_error": 15.820312424270469,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.1300210028421,
+   "plan_ms_p95": 276.1895079689566,
+   "goal_found": true,
+   "goal_place_error": 3.297581356639203,
+   "replans": 132,
+   "replans_on_goal_frame": 18,
+   "jumps": 2,
+   "holds": 1,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 162304,
+   "k": 148,
+   "start_distance": 189.5046844482422,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 15.416436711897596,
+   "final_angle_error": 13.309936480718392,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.7146664906759,
+   "plan_ms_p95": 275.8198016003007,
+   "goal_found": true,
+   "goal_place_error": 7.991078253181417,
+   "replans": 132,
+   "replans_on_goal_frame": 119,
+   "jumps": 0,
+   "holds": 114,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 165908,
+   "k": 154,
+   "start_distance": 388.8708190917969,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 939.9275680599136,
+   "final_angle_error": 66.1486815950704,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.43675002641976,
+   "plan_ms_p95": 279.082601913251,
+   "goal_found": false,
+   "goal_place_error": 936.6779314505277,
+   "replans": 132,
+   "replans_on_goal_frame": 15,
+   "jumps": 11,
+   "holds": 3,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 164418,
+   "k": 84,
+   "start_distance": 204.00555419921875,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 57.01784048446441,
+   "final_angle_error": 6.679687543882977,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.47979151736945,
+   "plan_ms_p95": 279.95845871337224,
+   "goal_found": true,
+   "goal_place_error": 34.25271326672354,
+   "replans": 132,
+   "replans_on_goal_frame": 108,
+   "jumps": 1,
+   "holds": 104,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 162674,
+   "k": 118,
+   "start_distance": 611.1268310546875,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 199.76914477906513,
+   "final_angle_error": 37.172241170153484,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.53100001649,
+   "plan_ms_p95": 276.1427748395363,
+   "goal_found": true,
+   "goal_place_error": 63.288166417219,
+   "replans": 132,
+   "replans_on_goal_frame": 10,
+   "jumps": 5,
+   "holds": 4,
+   "stops": 0,
+   "replans_off_the_graph": 2,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 169741,
+   "k": 82,
+   "start_distance": 162.98146057128906,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 25.170957714125713,
+   "final_angle_error": 8.448486247690141,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.04818751104176,
+   "plan_ms_p95": 276.67575176164974,
+   "goal_found": true,
+   "goal_place_error": 3.5406986732258807,
+   "replans": 132,
+   "replans_on_goal_frame": 129,
+   "jumps": 0,
+   "holds": 129,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 162957,
+   "k": 174,
+   "start_distance": 496.7463073730469,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 45.8232499512498,
+   "final_angle_error": 20.401611250459155,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.16670849500224,
+   "plan_ms_p95": 277.9355831531575,
+   "goal_found": true,
+   "goal_place_error": 28.05189783418269,
+   "replans": 132,
+   "replans_on_goal_frame": 75,
+   "jumps": 0,
+   "holds": 65,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 167517,
+   "k": 130,
+   "start_distance": 267.2157897949219,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 71.39322331083439,
+   "final_angle_error": 20.96740719744787,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.50583346094936,
+   "plan_ms_p95": 275.31858121510595,
+   "goal_found": true,
+   "goal_place_error": 57.5231948146962,
+   "replans": 132,
+   "replans_on_goal_frame": 11,
+   "jumps": 4,
+   "holds": 7,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 163442,
+   "k": 112,
+   "start_distance": 364.74713134765625,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 61.50799280985034,
+   "final_angle_error": 1.796264671821035,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.2222500122152,
+   "plan_ms_p95": 276.947406376712,
+   "goal_found": true,
+   "goal_place_error": 7.705519797475031,
+   "replans": 132,
+   "replans_on_goal_frame": 9,
+   "jumps": 0,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 165822,
+   "k": 119,
+   "start_distance": 124.82551574707031,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 30.079668453933024,
+   "final_angle_error": 1.8511963604204311,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.30533298966475,
+   "plan_ms_p95": 276.64664825133514,
+   "goal_found": true,
+   "goal_place_error": 3.286913715779384,
+   "replans": 132,
+   "replans_on_goal_frame": 126,
+   "jumps": 0,
+   "holds": 93,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP01_replay",
+   "cross": false,
+   "t": 168457,
+   "k": 175,
+   "start_distance": 920.1768188476562,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 1034.9020408014037,
+   "final_angle_error": 139.4769287053778,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 271.7975834966637,
+   "plan_ms_p95": 279.99326877179556,
+   "goal_found": true,
+   "goal_place_error": 9.845455037150574,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 7,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 162767,
+   "k": 91,
+   "start_distance": 358.2226257324219,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 122.16969729609644,
+   "final_angle_error": 48.16945651979387,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.2130210129544,
+   "plan_ms_p95": 276.8938546447316,
+   "goal_found": false,
+   "goal_place_error": 122.34311736646383,
+   "replans": 132,
+   "replans_on_goal_frame": 124,
+   "jumps": 0,
+   "holds": 124,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 163405,
+   "k": 166,
+   "start_distance": 82.05110168457031,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 295.6341657717056,
+   "final_angle_error": 64.11061102672363,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.15895798103884,
+   "plan_ms_p95": 275.9009203495225,
+   "goal_found": false,
+   "goal_place_error": 258.77253784586986,
+   "replans": 132,
+   "replans_on_goal_frame": 19,
+   "jumps": 9,
+   "holds": 4,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 157599,
+   "k": 154,
+   "start_distance": 223.93234252929688,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 45.429099832042674,
+   "final_angle_error": 5.927230786587472,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.971562480554,
+   "plan_ms_p95": 277.0177812635666,
+   "goal_found": true,
+   "goal_place_error": 19.791713438702935,
+   "replans": 132,
+   "replans_on_goal_frame": 126,
+   "jumps": 0,
+   "holds": 118,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 161891,
+   "k": 132,
+   "start_distance": 179.50119018554688,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 196.53866976349258,
+   "final_angle_error": 67.54383855800998,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 267.7304585231468,
+   "plan_ms_p95": 275.1373663195409,
+   "goal_found": true,
+   "goal_place_error": 14.930955709494128,
+   "replans": 132,
+   "replans_on_goal_frame": 1,
+   "jumps": 10,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 157731,
+   "k": 85,
+   "start_distance": 266.9856872558594,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 59.19242371215606,
+   "final_angle_error": 0.005393030533298315,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.09868749883026,
+   "plan_ms_p95": 276.4987145696068,
+   "goal_found": true,
+   "goal_place_error": 49.5267860987249,
+   "replans": 132,
+   "replans_on_goal_frame": 121,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 162553,
+   "k": 82,
+   "start_distance": 96.4955825805664,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 3.7975632481962545,
+   "final_angle_error": 2.9662094298196564,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.8940209627617,
+   "plan_ms_p95": 275.7585208310047,
+   "goal_found": true,
+   "goal_place_error": 3.921943695295019,
+   "replans": 132,
+   "replans_on_goal_frame": 132,
+   "jumps": 0,
+   "holds": 129,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 164043,
+   "k": 108,
+   "start_distance": 320.5533142089844,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 127.14863604394036,
+   "final_angle_error": 11.222633340461329,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.4631875017658,
+   "plan_ms_p95": 275.3757873637369,
+   "goal_found": true,
+   "goal_place_error": 1.3523815236285595,
+   "replans": 132,
+   "replans_on_goal_frame": 93,
+   "jumps": 5,
+   "holds": 80,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 162518,
+   "k": 142,
+   "start_distance": 192.04379272460938,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 11.00517756002175,
+   "final_angle_error": 5.943502431776238,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.54883348662406,
+   "plan_ms_p95": 276.51381279574707,
+   "goal_found": true,
+   "goal_place_error": 0.13242920092908012,
+   "replans": 132,
+   "replans_on_goal_frame": 126,
+   "jumps": 2,
+   "holds": 124,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 159551,
+   "k": 150,
+   "start_distance": 27.097177505493164,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 53.96352447956427,
+   "final_angle_error": 23.428436203548188,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.0058955233544,
+   "plan_ms_p95": 276.9447500439128,
+   "goal_found": true,
+   "goal_place_error": 2.0972575667029845,
+   "replans": 132,
+   "replans_on_goal_frame": 91,
+   "jumps": 5,
+   "holds": 80,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 161711,
+   "k": 153,
+   "start_distance": 0.0,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 275.2746126489104,
+   "final_angle_error": 136.24136355507312,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.07739602029324,
+   "plan_ms_p95": 275.58472689124756,
+   "goal_found": false,
+   "goal_place_error": 29.068883707497267,
+   "replans": 132,
+   "replans_on_goal_frame": 2,
+   "jumps": 0,
+   "holds": 2,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 157388,
+   "k": 73,
+   "start_distance": 34.62319564819336,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 517.0659332463434,
+   "final_angle_error": 17.506813034454694,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.3597920006141,
+   "plan_ms_p95": 276.2428565591108,
+   "goal_found": false,
+   "goal_place_error": 520.5700989102731,
+   "replans": 132,
+   "replans_on_goal_frame": 107,
+   "jumps": 14,
+   "holds": 92,
+   "stops": 0,
+   "replans_off_the_graph": 6,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 163950,
+   "k": 112,
+   "start_distance": 153.0946807861328,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 52.20785379019147,
+   "final_angle_error": 17.808937061319853,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.2427084916271,
+   "plan_ms_p95": 276.7844420392066,
+   "goal_found": true,
+   "goal_place_error": 17.04255118450471,
+   "replans": 132,
+   "replans_on_goal_frame": 115,
+   "jumps": 0,
+   "holds": 72,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 162722,
+   "k": 84,
+   "start_distance": 329.5291748046875,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 5.772706541588368,
+   "final_angle_error": 6.020408658417779,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.4785624917131,
+   "plan_ms_p95": 279.0787234232994,
+   "goal_found": true,
+   "goal_place_error": 3.4618761725026874,
+   "replans": 132,
+   "replans_on_goal_frame": 127,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 164151,
+   "k": 166,
+   "start_distance": 126.95188903808594,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 59.92857822118885,
+   "final_angle_error": 3.1806487545560174,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.80237499810755,
+   "plan_ms_p95": 277.4926774465712,
+   "goal_found": true,
+   "goal_place_error": 48.3033241854052,
+   "replans": 132,
+   "replans_on_goal_frame": 110,
+   "jumps": 0,
+   "holds": 59,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 157799,
+   "k": 140,
+   "start_distance": 502.4250793457031,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 39.15983340599098,
+   "final_angle_error": 26.90011590582293,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.89429150125943,
+   "plan_ms_p95": 275.68287484464236,
+   "goal_found": true,
+   "goal_place_error": 9.337539510575214,
+   "replans": 132,
+   "replans_on_goal_frame": 122,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 160364,
+   "k": 100,
+   "start_distance": 37.891937255859375,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 516.1952589827487,
+   "final_angle_error": 85.34719856951665,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.2563749917317,
+   "plan_ms_p95": 277.50985869497526,
+   "goal_found": false,
+   "goal_place_error": 1017.6593427668503,
+   "replans": 132,
+   "replans_on_goal_frame": 3,
+   "jumps": 8,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 3,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 159974,
+   "k": 152,
+   "start_distance": 52.85670471191406,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 0.6857853867505899,
+   "final_angle_error": 17.039896009416168,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 267.9798335011583,
+   "plan_ms_p95": 274.7680621861946,
+   "goal_found": true,
+   "goal_place_error": 0.044112375385046795,
+   "replans": 132,
+   "replans_on_goal_frame": 13,
+   "jumps": 2,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 158997,
+   "k": 106,
+   "start_distance": 33.74740982055664,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 46.177058469672495,
+   "final_angle_error": 12.079574541658616,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.23987501161173,
+   "plan_ms_p95": 276.8092668382451,
+   "goal_found": true,
+   "goal_place_error": 5.072032430501572,
+   "replans": 132,
+   "replans_on_goal_frame": 126,
+   "jumps": 0,
+   "holds": 122,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 157362,
+   "k": 91,
+   "start_distance": 36.75632095336914,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 352.4702344393992,
+   "final_angle_error": 10.991920454812828,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.2673755227588,
+   "plan_ms_p95": 274.22985813173,
+   "goal_found": false,
+   "goal_place_error": 784.3661137056429,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 8,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_random",
+   "cross": false,
+   "t": 159807,
+   "k": 97,
+   "start_distance": 68.33934020996094,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 60.77185876002826,
+   "final_angle_error": 3.1696548341076323,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.6059375011828,
+   "plan_ms_p95": 275.4343378008343,
+   "goal_found": true,
+   "goal_place_error": 7.704656757985501,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 0,
+   "holds": 129,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 163083,
+   "k": 83,
+   "start_distance": 256.21221923828125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 21.01581040358434,
+   "final_angle_error": 3.323364300270697,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.58691647066735,
+   "plan_ms_p95": 276.7836312530562,
+   "goal_found": true,
+   "goal_place_error": 20.588711672324575,
+   "replans": 132,
+   "replans_on_goal_frame": 125,
+   "jumps": 0,
+   "holds": 70,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 159493,
+   "k": 165,
+   "start_distance": 303.8511962890625,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 74.87882089848964,
+   "final_angle_error": 2.7026367878825113,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.5076874990482,
+   "plan_ms_p95": 278.7973732629325,
+   "goal_found": false,
+   "goal_place_error": 203.84300541958322,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 10,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 157037,
+   "k": 96,
+   "start_distance": 200.26170349121094,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 26.800733933743576,
+   "final_angle_error": 8.607788072027347,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.59381249616854,
+   "plan_ms_p95": 275.23273123661056,
+   "goal_found": true,
+   "goal_place_error": 61.360104780247816,
+   "replans": 132,
+   "replans_on_goal_frame": 86,
+   "jumps": 0,
+   "holds": 58,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 160138,
+   "k": 71,
+   "start_distance": 85.71529388427734,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 253.78250080306762,
+   "final_angle_error": 21.39038080439562,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.43533300072886,
+   "plan_ms_p95": 276.58232950489037,
+   "goal_found": false,
+   "goal_place_error": 251.99316921527796,
+   "replans": 132,
+   "replans_on_goal_frame": 117,
+   "jumps": 0,
+   "holds": 117,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 156958,
+   "k": 158,
+   "start_distance": 372.80010986328125,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 1191.5935154344968,
+   "final_angle_error": 6.020507833211752,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.6665209843777,
+   "plan_ms_p95": 278.090496029472,
+   "goal_found": false,
+   "goal_place_error": 1287.9264807537627,
+   "replans": 132,
+   "replans_on_goal_frame": 26,
+   "jumps": 10,
+   "holds": 6,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 162259,
+   "k": 119,
+   "start_distance": 102.22711181640625,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 23.444072646537307,
+   "final_angle_error": 14.007568330661968,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.2026034821756,
+   "plan_ms_p95": 276.3243312656414,
+   "goal_found": true,
+   "goal_place_error": 23.990483667959975,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 0,
+   "holds": 128,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 158926,
+   "k": 102,
+   "start_distance": 455.9288635253906,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 287.7038478155788,
+   "final_angle_error": 15.012817323849106,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.53452051384374,
+   "plan_ms_p95": 278.4371709480183,
+   "goal_found": false,
+   "goal_place_error": 272.87115653279596,
+   "replans": 132,
+   "replans_on_goal_frame": 108,
+   "jumps": 0,
+   "holds": 106,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 163130,
+   "k": 107,
+   "start_distance": 101.66451263427734,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 41.32003376901657,
+   "final_angle_error": 4.2357157781225396e-08,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.56558353756554,
+   "plan_ms_p95": 277.6628333085682,
+   "goal_found": true,
+   "goal_place_error": 7.492550593887486,
+   "replans": 132,
+   "replans_on_goal_frame": 132,
+   "jumps": 0,
+   "holds": 130,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 160274,
+   "k": 89,
+   "start_distance": 385.5998229980469,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 69.55626527307672,
+   "final_angle_error": 18.786621049887486,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.0931664730888,
+   "plan_ms_p95": 275.99583766714204,
+   "goal_found": true,
+   "goal_place_error": 42.69358646001595,
+   "replans": 132,
+   "replans_on_goal_frame": 37,
+   "jumps": 0,
+   "holds": 3,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 163828,
+   "k": 170,
+   "start_distance": 286.1554260253906,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 28.96246383852276,
+   "final_angle_error": 8.860473714276964,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.43364600790665,
+   "plan_ms_p95": 275.04306437040213,
+   "goal_found": true,
+   "goal_place_error": 26.649939268130776,
+   "replans": 132,
+   "replans_on_goal_frame": 118,
+   "jumps": 0,
+   "holds": 100,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 159302,
+   "k": 133,
+   "start_distance": 1136.2197265625,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 17.013533208166674,
+   "final_angle_error": 21.28051756277344,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.9360620279331,
+   "plan_ms_p95": 274.65962513233535,
+   "goal_found": true,
+   "goal_place_error": 2.168279042247988,
+   "replans": 132,
+   "replans_on_goal_frame": 105,
+   "jumps": 0,
+   "holds": 102,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 157408,
+   "k": 122,
+   "start_distance": 229.38900756835938,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 87.672515405997,
+   "final_angle_error": 6.954345640538236,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 267.75787500082515,
+   "plan_ms_p95": 275.2735015936196,
+   "goal_found": true,
+   "goal_place_error": 10.115917473368166,
+   "replans": 132,
+   "replans_on_goal_frame": 118,
+   "jumps": 0,
+   "holds": 114,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 162032,
+   "k": 126,
+   "start_distance": 73.05764770507812,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 222.12737368537873,
+   "final_angle_error": 54.26147460139035,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.9881045080256,
+   "plan_ms_p95": 277.5291339785326,
+   "goal_found": true,
+   "goal_place_error": 50.49484576966206,
+   "replans": 132,
+   "replans_on_goal_frame": 3,
+   "jumps": 8,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 161959,
+   "k": 145,
+   "start_distance": 556.32080078125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 61.01299047680706,
+   "final_angle_error": 12.282714888327462,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.8395000004675,
+   "plan_ms_p95": 276.43848346779123,
+   "goal_found": true,
+   "goal_place_error": 51.142874573683706,
+   "replans": 132,
+   "replans_on_goal_frame": 98,
+   "jumps": 1,
+   "holds": 95,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 164123,
+   "k": 90,
+   "start_distance": 95.50115203857422,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 37.08883347695954,
+   "final_angle_error": 0.7745361303504694,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.8076874949038,
+   "plan_ms_p95": 275.25375623372383,
+   "goal_found": true,
+   "goal_place_error": 13.310019329417145,
+   "replans": 132,
+   "replans_on_goal_frame": 130,
+   "jumps": 0,
+   "holds": 92,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 158233,
+   "k": 124,
+   "start_distance": 517.511474609375,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 434.30070013809336,
+   "final_angle_error": 155.29174807783903,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.7711039800197,
+   "plan_ms_p95": 277.46503287926316,
+   "goal_found": false,
+   "goal_place_error": 445.8720051653447,
+   "replans": 132,
+   "replans_on_goal_frame": 106,
+   "jumps": 6,
+   "holds": 74,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 157466,
+   "k": 165,
+   "start_distance": 881.3703002929688,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 196.83465015695415,
+   "final_angle_error": 60.661010673259625,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.2254789872095,
+   "plan_ms_p95": 276.4073253114475,
+   "goal_found": true,
+   "goal_place_error": 45.190908064762674,
+   "replans": 132,
+   "replans_on_goal_frame": 6,
+   "jumps": 13,
+   "holds": 1,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 160393,
+   "k": 123,
+   "start_distance": 106.63240051269531,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 42.90199457643221,
+   "final_angle_error": 6.481933674976517,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.8705004877411,
+   "plan_ms_p95": 275.3382022958249,
+   "goal_found": true,
+   "goal_place_error": 23.859328580549366,
+   "replans": 132,
+   "replans_on_goal_frame": 129,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 162835,
+   "k": 151,
+   "start_distance": 319.9642333984375,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 35.33582116878219,
+   "final_angle_error": 0.1922607300269874,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.32356200995855,
+   "plan_ms_p95": 276.3084480946418,
+   "goal_found": true,
+   "goal_place_error": 7.242990709770833,
+   "replans": 132,
+   "replans_on_goal_frame": 124,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP02_replay",
+   "cross": false,
+   "t": 162947,
+   "k": 96,
+   "start_distance": 252.96707153320312,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 54.77717116484047,
+   "final_angle_error": 66.6375732907899,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.16506252018735,
+   "plan_ms_p95": 278.73146845959127,
+   "goal_found": true,
+   "goal_place_error": 19.96474968714738,
+   "replans": 132,
+   "replans_on_goal_frame": 13,
+   "jumps": 2,
+   "holds": 5,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 164465,
+   "k": 100,
+   "start_distance": 28.14627456665039,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 0.497487152191077,
+   "final_angle_error": 3.2330627869991417,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 272.2530419996474,
+   "plan_ms_p95": 280.84906233707443,
+   "goal_found": false,
+   "goal_place_error": 230.31922877070394,
+   "replans": 132,
+   "replans_on_goal_frame": 121,
+   "jumps": 5,
+   "holds": 93,
+   "stops": 0,
+   "replans_off_the_graph": 28,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159313,
+   "k": 136,
+   "start_distance": 82.36068725585938,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 21.921427688433955,
+   "final_angle_error": 6.489509601376767,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.91816649003886,
+   "plan_ms_p95": 273.6203956475947,
+   "goal_found": true,
+   "goal_place_error": 27.462926059529394,
+   "replans": 132,
+   "replans_on_goal_frame": 73,
+   "jumps": 0,
+   "holds": 68,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 160594,
+   "k": 93,
+   "start_distance": 9.940766334533691,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 3.072969833836098,
+   "final_angle_error": 8.538780188861494,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.9451669759583,
+   "plan_ms_p95": 274.87152719695587,
+   "goal_found": false,
+   "goal_place_error": 279.53582891504254,
+   "replans": 132,
+   "replans_on_goal_frame": 128,
+   "jumps": 4,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 124,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 158248,
+   "k": 71,
+   "start_distance": 148.8837432861328,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 307.7650909776181,
+   "final_angle_error": 133.62570186520495,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.33972898405045,
+   "plan_ms_p95": 277.04052691406105,
+   "goal_found": false,
+   "goal_place_error": 138.2333304604625,
+   "replans": 132,
+   "replans_on_goal_frame": 5,
+   "jumps": 20,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 3,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 164736,
+   "k": 95,
+   "start_distance": 65.99337005615234,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 79.7069172523986,
+   "final_angle_error": 152.97054284174396,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 267.8026465000585,
+   "plan_ms_p95": 275.9155685896985,
+   "goal_found": false,
+   "goal_place_error": 162.27478678175962,
+   "replans": 132,
+   "replans_on_goal_frame": 119,
+   "jumps": 1,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 119,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 158357,
+   "k": 81,
+   "start_distance": 240.57115173339844,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 122.49382411177012,
+   "final_angle_error": 109.18312839460202,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.0397494880017,
+   "plan_ms_p95": 275.64811681804713,
+   "goal_found": true,
+   "goal_place_error": 63.28465549857061,
+   "replans": 132,
+   "replans_on_goal_frame": 3,
+   "jumps": 1,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159598,
+   "k": 101,
+   "start_distance": 248.33363342285156,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 183.48529440082243,
+   "final_angle_error": 14.948989925609311,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 268.61691652447917,
+   "plan_ms_p95": 274.9087517353473,
+   "goal_found": true,
+   "goal_place_error": 0.8349999671034553,
+   "replans": 132,
+   "replans_on_goal_frame": 127,
+   "jumps": 0,
+   "holds": 127,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 158237,
+   "k": 74,
+   "start_distance": 148.8534393310547,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 35.25503630037211,
+   "final_angle_error": 110.03805538093482,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 268.6980419966858,
+   "plan_ms_p95": 277.432292024605,
+   "goal_found": true,
+   "goal_place_error": 17.962398002168342,
+   "replans": 132,
+   "replans_on_goal_frame": 4,
+   "jumps": 13,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 161015,
+   "k": 128,
+   "start_distance": 202.58753967285156,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 51.251070903837636,
+   "final_angle_error": 58.70303345871116,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.4192705093883,
+   "plan_ms_p95": 276.189868588699,
+   "goal_found": true,
+   "goal_place_error": 1.5652345644615406,
+   "replans": 132,
+   "replans_on_goal_frame": 15,
+   "jumps": 4,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 157776,
+   "k": 148,
+   "start_distance": 25.28632354736328,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 31.979084135950643,
+   "final_angle_error": 73.52899175199701,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.2544794883579,
+   "plan_ms_p95": 275.0564545043744,
+   "goal_found": false,
+   "goal_place_error": 194.58654107727776,
+   "replans": 132,
+   "replans_on_goal_frame": 128,
+   "jumps": 0,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 124,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 160411,
+   "k": 159,
+   "start_distance": 7.959775447845459,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 8.237950832260639,
+   "final_angle_error": 14.829132133474133,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.7518124876078,
+   "plan_ms_p95": 276.260158297373,
+   "goal_found": false,
+   "goal_place_error": 1189.8438726590498,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 1,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 131,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 164747,
+   "k": 78,
+   "start_distance": 86.06712341308594,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 76.9902080643661,
+   "final_angle_error": 45.475502042516354,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.2373535139486,
+   "plan_ms_p95": 276.88352721743286,
+   "goal_found": false,
+   "goal_place_error": 228.59527797127197,
+   "replans": 132,
+   "replans_on_goal_frame": 119,
+   "jumps": 6,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 119,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 161896,
+   "k": 98,
+   "start_distance": 183.2861328125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 4.190832494220531,
+   "final_angle_error": 12.037933276178194,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.8770204917528,
+   "plan_ms_p95": 276.78125432576053,
+   "goal_found": true,
+   "goal_place_error": 62.46961001814655,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 0,
+   "holds": 130,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 158350,
+   "k": 168,
+   "start_distance": 347.4132995605469,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 296.0414361975428,
+   "final_angle_error": 4.805526701278211,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.3029585061595,
+   "plan_ms_p95": 275.829867151333,
+   "goal_found": false,
+   "goal_place_error": 747.7652722394249,
+   "replans": 132,
+   "replans_on_goal_frame": 9,
+   "jumps": 21,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 6,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 164791,
+   "k": 127,
+   "start_distance": 98.25465393066406,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 31.904993086566844,
+   "final_angle_error": 101.89579014859771,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 268.9057500101626,
+   "plan_ms_p95": 277.38652503758203,
+   "goal_found": false,
+   "goal_place_error": 195.57539311813622,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 3,
+   "holds": 126,
+   "stops": 0,
+   "replans_off_the_graph": 5,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159805,
+   "k": 167,
+   "start_distance": 158.01844787597656,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 515.2323615184285,
+   "final_angle_error": 53.792465177485155,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.1586044859141,
+   "plan_ms_p95": 278.3510267618112,
+   "goal_found": false,
+   "goal_place_error": 515.36485487374,
+   "replans": 132,
+   "replans_on_goal_frame": 103,
+   "jumps": 2,
+   "holds": 102,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159672,
+   "k": 112,
+   "start_distance": 0.034075554460287094,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 44.71564593794837,
+   "final_angle_error": 14.795166096840035,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.6029379731044,
+   "plan_ms_p95": 276.0957606136799,
+   "goal_found": true,
+   "goal_place_error": 10.525883164050823,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 0,
+   "holds": 130,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159277,
+   "k": 92,
+   "start_distance": 110.98670196533203,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 0.031807490230008395,
+   "final_angle_error": 14.97228998261869,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.29585452307947,
+   "plan_ms_p95": 277.43191702174954,
+   "goal_found": true,
+   "goal_place_error": 0.07499499701661623,
+   "replans": 132,
+   "replans_on_goal_frame": 124,
+   "jumps": 0,
+   "holds": 122,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 160600,
+   "k": 98,
+   "start_distance": 14.183806419372559,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 8.254666684497964,
+   "final_angle_error": 11.884803792587206,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.7019790066406,
+   "plan_ms_p95": 275.9794290323043,
+   "goal_found": true,
+   "goal_place_error": 4.379231989550577,
+   "replans": 132,
+   "replans_on_goal_frame": 132,
+   "jumps": 1,
+   "holds": 129,
+   "stops": 0,
+   "replans_off_the_graph": 3,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_random",
+   "cross": false,
+   "t": 159032,
+   "k": 74,
+   "start_distance": 291.7927551269531,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 19.97169922544475,
+   "final_angle_error": 11.57308951853372,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.3855209799949,
+   "plan_ms_p95": 275.87175597727764,
+   "goal_found": true,
+   "goal_place_error": 29.4807763398272,
+   "replans": 132,
+   "replans_on_goal_frame": 100,
+   "jumps": 2,
+   "holds": 85,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 161406,
+   "k": 171,
+   "start_distance": 328.97802734375,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 42.626208351979244,
+   "final_angle_error": 84.00146478863121,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.6430624744389,
+   "plan_ms_p95": 274.88251439353917,
+   "goal_found": false,
+   "goal_place_error": 925.804108201122,
+   "replans": 132,
+   "replans_on_goal_frame": 3,
+   "jumps": 10,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 3,
+   "candidates_found": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 161382,
+   "k": 149,
+   "start_distance": 516.21826171875,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 150.77124020570804,
+   "final_angle_error": 87.17651363258994,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.50772901182063,
+   "plan_ms_p95": 274.88167705887463,
+   "goal_found": true,
+   "goal_place_error": 1.5862077215756378,
+   "replans": 132,
+   "replans_on_goal_frame": 34,
+   "jumps": 19,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 160254,
+   "k": 96,
+   "start_distance": 78.33821868896484,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 32.07754195297162,
+   "final_angle_error": 12.75512689304378,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 272.0679584890604,
+   "plan_ms_p95": 280.3794580482645,
+   "goal_found": true,
+   "goal_place_error": 29.44331623134726,
+   "replans": 132,
+   "replans_on_goal_frame": 132,
+   "jumps": 0,
+   "holds": 130,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 161744,
+   "k": 72,
+   "start_distance": 394.1271667480469,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 36.73820721319309,
+   "final_angle_error": 0.14831535668861306,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.512645987561,
+   "plan_ms_p95": 275.6575725710718,
+   "goal_found": true,
+   "goal_place_error": 30.309142455252694,
+   "replans": 132,
+   "replans_on_goal_frame": 9,
+   "jumps": 0,
+   "holds": 2,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 161884,
+   "k": 112,
+   "start_distance": 223.56602478027344,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 134.90887292828629,
+   "final_angle_error": 81.5844726346404,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.7505834987387,
+   "plan_ms_p95": 276.992806524504,
+   "goal_found": true,
+   "goal_place_error": 11.573953835723824,
+   "replans": 132,
+   "replans_on_goal_frame": 0,
+   "jumps": 1,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 163436,
+   "k": 83,
+   "start_distance": 208.11721801757812,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 302.8106718439769,
+   "final_angle_error": 102.46948242937106,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.96256252843887,
+   "plan_ms_p95": 279.1626438818639,
+   "goal_found": true,
+   "goal_place_error": 8.911713771537768,
+   "replans": 132,
+   "replans_on_goal_frame": 11,
+   "jumps": 9,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 8,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 158793,
+   "k": 87,
+   "start_distance": 114.8770751953125,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 17.71381342931929,
+   "final_angle_error": 3.614501934894463,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.08668749476783,
+   "plan_ms_p95": 276.8649938952876,
+   "goal_found": true,
+   "goal_place_error": 3.8872534020244065,
+   "replans": 132,
+   "replans_on_goal_frame": 131,
+   "jumps": 0,
+   "holds": 129,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 164363,
+   "k": 134,
+   "start_distance": 154.17784118652344,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 49.63074519484503,
+   "final_angle_error": 2.4005126126151026,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.0856459958013,
+   "plan_ms_p95": 277.52925014065113,
+   "goal_found": true,
+   "goal_place_error": 15.4901902459759,
+   "replans": 132,
+   "replans_on_goal_frame": 127,
+   "jumps": 0,
+   "holds": 121,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 164409,
+   "k": 133,
+   "start_distance": 351.1196594238281,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 24.631701473591537,
+   "final_angle_error": 4.103393601578631,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.97731197136454,
+   "plan_ms_p95": 278.0275918339612,
+   "goal_found": true,
+   "goal_place_error": 11.824238961766149,
+   "replans": 132,
+   "replans_on_goal_frame": 120,
+   "jumps": 0,
+   "holds": 107,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 163110,
+   "k": 103,
+   "start_distance": 382.09637451171875,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 495.8634238239623,
+   "final_angle_error": 105.32043449010786,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.6178539956454,
+   "plan_ms_p95": 276.9087354710791,
+   "goal_found": true,
+   "goal_place_error": 1.8060681111251593,
+   "replans": 132,
+   "replans_on_goal_frame": 14,
+   "jumps": 16,
+   "holds": 3,
+   "stops": 0,
+   "replans_off_the_graph": 4,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 159539,
+   "k": 164,
+   "start_distance": 511.5510559082031,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 179.79304993437563,
+   "final_angle_error": 161.86157233135543,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 267.44729198981076,
+   "plan_ms_p95": 275.23260812158696,
+   "goal_found": true,
+   "goal_place_error": 26.02802048040558,
+   "replans": 132,
+   "replans_on_goal_frame": 3,
+   "jumps": 14,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 161621,
+   "k": 166,
+   "start_distance": 200.26173400878906,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 35.08181444964968,
+   "final_angle_error": 4.196777345081415,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 268.84302104008384,
+   "plan_ms_p95": 274.69403994618915,
+   "goal_found": true,
+   "goal_place_error": 4.076034719520304,
+   "replans": 132,
+   "replans_on_goal_frame": 120,
+   "jumps": 0,
+   "holds": 98,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 158757,
+   "k": 142,
+   "start_distance": 166.52069091796875,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 23.28090814545086,
+   "final_angle_error": 2.6202392554502296,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.2692709970288,
+   "plan_ms_p95": 280.310714544612,
+   "goal_found": true,
+   "goal_place_error": 7.965732865393131,
+   "replans": 132,
+   "replans_on_goal_frame": 107,
+   "jumps": 3,
+   "holds": 96,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 160063,
+   "k": 82,
+   "start_distance": 387.8199157714844,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 45.991142150592765,
+   "final_angle_error": 13.123169013378401,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 271.3607705081813,
+   "plan_ms_p95": 281.61612731637433,
+   "goal_found": true,
+   "goal_place_error": 8.950851723584641,
+   "replans": 132,
+   "replans_on_goal_frame": 84,
+   "jumps": 2,
+   "holds": 81,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 157147,
+   "k": 120,
+   "start_distance": 592.38720703125,
+   "success": false,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 179.4539225441279,
+   "final_angle_error": 9.827270531283006,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": true
+    },
+    "700": {
+     "success": false,
+     "ever": true
+    },
+    "1050": {
+     "success": false,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.7707289955579,
+   "plan_ms_p95": 276.48687891778536,
+   "goal_found": true,
+   "goal_place_error": 8.190438813081872,
+   "replans": 132,
+   "replans_on_goal_frame": 14,
+   "jumps": 16,
+   "holds": 2,
+   "stops": 0,
+   "replans_off_the_graph": 1,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 157682,
+   "k": 89,
+   "start_distance": 272.96295166015625,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 878.1821113871181,
+   "final_angle_error": 103.26049808835603,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 270.560042001307,
+   "plan_ms_p95": 278.78285626647994,
+   "goal_found": true,
+   "goal_place_error": 39.98398097228395,
+   "replans": 132,
+   "replans_on_goal_frame": 1,
+   "jumps": 4,
+   "holds": 0,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 160172,
+   "k": 105,
+   "start_distance": 348.0987854003906,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 34.65335361812166,
+   "final_angle_error": 14.172363328322746,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.0806460159365,
+   "plan_ms_p95": 276.3328478555195,
+   "goal_found": true,
+   "goal_place_error": 2.1258882967845647,
+   "replans": 132,
+   "replans_on_goal_frame": 129,
+   "jumps": 0,
+   "holds": 128,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 156826,
+   "k": 74,
+   "start_distance": 216.0628662109375,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 34.35269943199004,
+   "final_angle_error": 1.0931395767482854,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 270.3555835178122,
+   "plan_ms_p95": 277.48631891736295,
+   "goal_found": true,
+   "goal_place_error": 43.33575058635092,
+   "replans": 132,
+   "replans_on_goal_frame": 108,
+   "jumps": 1,
+   "holds": 108,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 156769,
+   "k": 136,
+   "start_distance": 208.65481567382812,
+   "success": true,
+   "ever": true,
+   "left_level": false,
+   "final_position_error": 9.884931265320429,
+   "final_angle_error": 21.45080559650819,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": true,
+     "ever": true
+    },
+    "700": {
+     "success": true,
+     "ever": true
+    },
+    "1050": {
+     "success": true,
+     "ever": true
+    }
+   },
+   "plan_ms_median": 269.91818752139807,
+   "plan_ms_p95": 275.3273748588981,
+   "goal_found": true,
+   "goal_place_error": 6.423761911999135,
+   "replans": 132,
+   "replans_on_goal_frame": 104,
+   "jumps": 0,
+   "holds": 102,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "source": "MAP03_replay",
+   "cross": false,
+   "t": 159286,
+   "k": 136,
+   "start_distance": 266.5478820800781,
+   "success": false,
+   "ever": false,
+   "left_level": false,
+   "final_position_error": 15.168948662577673,
+   "final_angle_error": 34.49707025488209,
+   "tics": 1050,
+   "at": {
+    "350": {
+     "success": false,
+     "ever": false
+    },
+    "700": {
+     "success": false,
+     "ever": false
+    },
+    "1050": {
+     "success": false,
+     "ever": false
+    }
+   },
+   "plan_ms_median": 269.7927709959913,
+   "plan_ms_p95": 274.46501236991026,
+   "goal_found": true,
+   "goal_place_error": 1.9299056686593707,
+   "replans": 132,
+   "replans_on_goal_frame": 130,
+   "jumps": 0,
+   "holds": 128,
+   "stops": 0,
+   "replans_off_the_graph": 0,
+   "candidates_found": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

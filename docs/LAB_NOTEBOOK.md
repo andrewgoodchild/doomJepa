@@ -1525,3 +1525,20 @@ tracked document. No result, pass line or reading was changed.
 - **Reading:** the offline measure overstated the gain about tenfold. Its candidates are recorded frames near
   in time; the planner's candidates are end states of its own searches. The second is what matters.
 - **Written up** in `docs/WRITEUP.md` and `README.md`. J15 is still queued in the `gpu` group.
+
+## 2026-12-11: J15 moved and read (does more time help?)
+
+- **Moved:** J15 had waited a day in the `gpu` group behind the author's other jobs. With the author's
+  agreement it ran in the `cpu` group instead (03:35 to 05:48), still on the GPU planner as registered. The
+  old queue entry was turned into a placeholder that waits for it, because another of the author's jobs
+  depends on that entry.
+- **Result (`results/j15.json`), 120 pairs, success at tics 350 / 700 / 1,050:** arm A 0.300 / 0.267 / 0.283;
+  arm D 0.442 / 0.517 / 0.550; random 0.033 / 0.000 / 0.008. Ever within range: A 0.433 / 0.475 / 0.483; D
+  0.667 / 0.742 / 0.742; random 0.233 / 0.308 / 0.375.
+- **Lines:** A's success gain −0.017 (−0.083 to 0.050), **missed**. A's ever-within gain minus random's
+  −0.092 (−0.167 to −0.017), **missed, and below zero**. D's success gain +0.108 (0.050 to 0.175), **passed**.
+- **No line:** D minus A at tic 1,050 +0.267 (0.158 to 0.375); D's gain minus A's +0.125 (0.033 to 0.217).
+  Repeat check at tic 350: same outcome as the stored runs on 0.875 (A), 0.925 (D) and 1.000 (random) of pairs.
+- **Predictions:** right that A stays flat and D gains; wrong that ever-within rises equally for A and random
+  (random rose more) and that D's gain would be mostly on far goals (0.111 near, 0.104 far).
+- **Written up** in `docs/WRITEUP.md` and `README.md`. No job is running or queued for this project.

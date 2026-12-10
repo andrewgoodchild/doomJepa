@@ -2,7 +2,7 @@
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
 Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, J5 to J9 from 2026-11-17 to
-2026-11-22, and J10 to J14 with one diagnostic, after the close, from 2026-11-23 to 2026-12-08. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
+2026-11-22, and J10 to J16 with one diagnostic, after the close, from 2026-11-23 to 2026-12-11. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
 `docs/LAB_NOTEBOOK.md`. Every number is from one Mac (M5 Max, 64 GB).
 
 ## Summary
@@ -23,11 +23,12 @@ Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15,
 - **The other follow-ups did not (J5 to J9).** A longer horizon, a pose probe as the cost, a subgoal hand-off, an
   inverse-dynamics loss, a search with 50 times the evaluations, an encoder trained end to end on Doom with the
   published LeWM code, and the published H-JEPA planners all ended at or below the first planner.
-- **Nor did the stages after the close (J10 to J14).** The published code reproduces its own four-room scores
+- **Nor did the stages after the close (J10 to J16).** The published code reproduces its own four-room scores
   here, and on Doom does no better from its own repository or a second seed. No encoder trained on Doom is a
   better cost than DINOv2, a sharper picture does not help, and a learned steps-to-goal cost does not help,
   on replays or on purposeful walks. Along walks that reach their goal the picture cost is nearly flat until
-  the last one or two hundred units.
+  the last one or two hundred units. Three times the episode length does not help the first planner (J15),
+  and a comparison that tolerates turns does not lift the picture cost's ceiling (J16).
 - **This tests goal-image planning, not everything a JEPA world model could do.** Reward and value on the same
   latents were not tried; that is a different project.
 
@@ -508,6 +509,43 @@ DINOv2. J14 ran the same three costs on the 340 test pairs no engine arm had use
   first 160, so the "about 0.4" ceiling of a picture cost with a perfect simulator stands on 500 pairs (0.386).
 - **Interrupted once** by a system restart and resumed from its saved episodes (notebook, 2026-12-07).
 
+## J15: three times the time — the memory gains, the first planner does not (added 2026-12-11)
+
+Every planning test had given the agent 350 tics (10 seconds). The author asked whether that was enough time
+to find the goal. Registered in `docs/PREREG.md` before any episode; nothing was trained or tuned. Each
+episode ran 1,050 tics (30 seconds) and also recorded what its result would have been at tics 350 and 700, so
+the three lengths come from the same run. 120 test pairs on MAP01–03 (`results/j15.json`).
+
+| Success at the last tic | 10 s | 20 s | 30 s | 30 s minus 10 s (interval) |
+|---|---|---|---|---|
+| First planner (arm A) | 0.300 | 0.267 | 0.283 | −0.017 (−0.083 to 0.050) |
+| Map memory (arm D) | 0.442 | 0.517 | 0.550 | +0.108 (0.050 to 0.175) |
+| Random presses | 0.033 | 0.000 | 0.008 | −0.025 (−0.067 to 0.008) |
+
+| Ever within range | 10 s | 20 s | 30 s | 30 s minus 10 s (interval) |
+|---|---|---|---|---|
+| First planner (arm A) | 0.433 | 0.475 | 0.483 | +0.050 (0.017 to 0.092) |
+| Map memory (arm D) | 0.667 | 0.742 | 0.742 | +0.075 (0.033 to 0.125) |
+| Random presses | 0.233 | 0.308 | 0.375 | +0.142 (0.083 to 0.208) |
+
+- **"More time helps the first planner": missed.** Its success did not rise (−0.017).
+- **"More time helps it more than chance": missed, in the other direction.** Its gain in ever coming within
+  range was 0.092 smaller than the gain of random presses (interval −0.167 to −0.017). Random presses keep
+  wandering into new places; the planner mostly stays where the cost has put it.
+- **"The memory turns time into progress": passed.** The map memory rose from 0.442 to 0.550, and at 30
+  seconds it is 0.267 above the first planner (0.158 to 0.375). Most of the gain came by 20 seconds.
+- **By start distance:** the memory gained 0.111 under 256 units and 0.104 from 256 units or more. The first
+  planner fell 0.069 under 256 units and rose 0.062 beyond, neither with an interval clear of zero.
+- **Arriving and leaving persists:** at 30 seconds the first planner had been within range in 0.483 of
+  episodes and ended there in 0.283; the memory 0.742 and 0.550.
+- **Against what I wrote beforehand:** the first planner staying flat and the memory gaining were as expected.
+  I expected ever-within-range to rise about equally for the planner and random presses, and random rose
+  more; I expected the memory's gain mostly on far goals, and it was the same near and far.
+- **Repeat check:** tic 350 of these runs gave the same outcome as the stored 10-second runs on 0.875 of
+  pairs for the first planner (0.300 here, 0.325 then) and 0.925 for the memory (0.442 here, 0.433 then).
+- **Limits:** the same goals with more time, not farther goals; one run; three training maps; the memory's
+  settings were tuned at 10 seconds.
+
 ## J16: a comparison that tolerates turns — no gain in the engine arm (added 2026-12-11)
 
 An outside review pointed out that the picture cost compares the 6 × 8 grid of DINOv2 tokens cell by cell, so
@@ -548,7 +586,8 @@ steps were registered in `docs/PREREG.md` before they were computed. Nothing was
 - **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
   at range, even one in a clear line of sight, and a trained head on the same pair of frames does not fix that.
   Nor does a learned steps-to-goal cost (J12, J13), an encoder trained on Doom (J8, J10, J14) or a sharper
-  picture (J11). Along walks that reach their goal the cost is nearly flat until the goal is close.
+  picture (J11), a comparison that tolerates turns (J16) or three times the time (J15). Along walks that
+  reach their goal the cost is nearly flat until the goal is close.
 - **With a perfect simulator a picture cost reaches the goal about 0.4 of the time** (0.386 for DINOv2 over
   500 pairs, J14) against 0.88 for true position, and about one time in six from 256 units or more.
 - **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
@@ -556,7 +595,8 @@ steps were registered in `docs/PREREG.md` before they were computed. Nothing was
 - **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
   gains from 128 tics; with either learned predictor it falls below the 16-tic planner (J5).
 - **The memory result is real but narrow.** It turns the problem into graph search plus short-range control, and
-  it depends on having recordings of the map.
+  it depends on having recordings of the map. It is also the only arm that turns more time into more success
+  (0.44 at 10 seconds, 0.55 at 30, J15).
 
 ## Limits of the evidence
 
