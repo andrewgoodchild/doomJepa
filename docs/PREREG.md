@@ -1031,3 +1031,38 @@ gain and the map memory would.
   length; the goals are still 2 to 5 seconds along a recording, so this tests more time for the same goals,
   not farther goals; three training maps, no monsters; these test pairs were used in J3 and J4.
 - **Stop rule:** one run of each arm. No tuning for the longer episode.
+
+## Shift-tolerant cost: an offline check before any engine run (written 2026-12-10, before any of it was computed)
+
+**Why.** An outside review of the repository (pasted in by the author on 2026-12-10) pointed out that arm A's
+cost compares the 6 × 8 grid of DINOv2 tokens cell by cell, so a turn of 15 to 20 degrees moves every wall by
+one to two columns and the cost may lose its slope although the goal is in view. It proposed a graded form and
+an offline check before spending engine time. Nothing is trained. J15 is queued and unread.
+
+- **Costs compared, on normalised DINOv2 latents (48 tokens, 6 rows × 8 columns):**
+  - *Plain:* arm A's, the mean squared difference over all cells.
+  - *Shifted, weight λ:* the smallest, over a column shift of −3 to +3, of the mean squared difference over
+    the columns that overlap plus λ × s × the size of the shift. s is the median plain cost over all pairs of
+    the choosing half. λ is one of 0 (pure shift), 0.02, 0.05, 0.1, 0.2.
+- **Data (`jepa/shiftcost.py`, CPU, stored latents):** 300 goal frames from each of the six MAP01–03
+  recordings (random and replay), seed 15. For each goal the candidates are the frames of the same episode 8
+  to 100 tics before or after it. Goals with no candidate inside the success test (64 units and 30 degrees)
+  are dropped and counted.
+- **Measure:** the planner's choice, offline: is the lowest-cost candidate inside the success test ("pick
+  success").
+- **Choosing λ:** on the even-numbered goals, the λ with the highest pick success. Everything below is read on
+  the odd-numbered goals only.
+- **Line:** "worth an engine-arm run" if the chosen λ's pick success minus the plain cost's is above zero with
+  the paired bootstrap interval (10,000 draws, seed 0) above zero. Otherwise no engine run is registered for
+  this cost.
+- **Also reported, no line:** every λ on the odd goals; the rank correlation of each cost with pose distance
+  per goal; and, for candidates within 64 units, the median cost relative to s by size of the heading error
+  (the width of the basin).
+- **Said before the run:** I expect a difference under 0.03 either way with an interval that spans zero,
+  because among recorded frames the plain cost's lowest candidate is usually the nearest in time, which is
+  also near in pose.
+- **Limits:** the candidates are recorded frames close in time, not the end states a planner reaches; replay
+  frames show monsters and weapon fire and the planning tests do not; a pass says nothing about goals out of
+  view, where the cost is flat whatever the comparison; a miss here does not rule the cost out in the engine,
+  it only fails to justify the run.
+- **Stop rule:** one computation. No other shift range or grid of λ after seeing it.
