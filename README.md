@@ -65,6 +65,16 @@ blue line is how alike the current view and the goal picture are judged to be (l
 dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
 units, so from far away it gives the planner nothing to follow.
 
+> **Defect found 2026-12-11, not yet resolved.** The DINOv2 latents stored on 2026-11-11, which the predictors
+> and the trained cost head learned from, were encoded in batches on the GPU, and a pooling step returned
+> scrambled tokens for every batch of more than one frame. At test time the agent's encoder is correct, so those
+> networks were trained on one thing and run on another. Results that rest on them (the learned planner's
+> scores in J3 to J7, the stage-1 probes, J5's engine arm, the offline part of J16) are in doubt until the
+> latents are re-encoded and the runs repeated. Results that do not use them stand: the engine arms of J3,
+> J11, J14 and J16 (the 0.4 ceiling of a picture cost, 0.88 for true position), the cost along a path, and the
+> runs of the published code from pixels (J9, J10, J12, J13). Evidence and scope: `docs/LAB_NOTEBOOK.md`,
+> 2026-12-11.
+
 **Status (2026-12-11).** The project closed on 2026-11-22. Stages J10 to J16 and one diagnostic (the
 cost along a path, in the figure above) were added afterwards. No job is running and none is planned. What
 the later stages found:

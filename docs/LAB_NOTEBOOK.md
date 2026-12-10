@@ -1551,3 +1551,41 @@ tracked document. No result, pass line or reading was changed.
 - **Registered** in `docs/PREREG.md` before any episode. **Smoke test (not a reading):** two episodes ran end to
   end, 12 seconds each; output deleted.
 - **Queued** at the end of the `gpu` pueue group.
+
+## 2026-12-11: a defect in the stored latents (found while building J19)
+
+- **How it was found:** J19 (a goal-conditioned proposer, not yet registered) needs DINOv2 latents of the
+  navigator walks. Before training I compared my batched GPU encoding of eight frames with the Core ML encoder
+  the agent uses. They differed by 78 % (mean absolute difference over mean absolute value).
+- **The cause:** `VitEncoder.forward` in `jepa/model.py` pools the 16 × 12 tokens 2 × 2 with `avg_pool2d` on a
+  transposed view. With torch 2.7 on MPS this returns wrong tokens whenever the batch holds more than one
+  frame. Measured on the same 16 frames: unpooled tokens on MPS match the CPU to 0.001 %; pooled, one frame at
+  a time, they match; pooled in a batch they differ by 78 %; with `.contiguous()` before the reshape they
+  match to 0.001 %. The CPU, a single frame on MPS, and Core ML agree with each other (0.4 %).
+- **The stored latents have it.** `ext/runs/latents/dinov2s14_p2` (made 2026-11-11 by `jepa/encode.py`, batches
+  of 256 on MPS) differs from a correct encoding of the same frames by 40 to 98 %, in a way that depends on
+  the frame's place in its batch: tokens are moved along the grid and mixed with the neighbouring frames'.
+- **What it did to the predictor (`pred2`), 150 held-out windows of MAP01_random, error against copy-last:**
+
+  | Latents | Step 1 | Step 2 | Step 3 | Step 4 |
+  |---|---|---|---|---|
+  | Stored (what it was trained and gated on) | 0.37 | 0.35 | 0.38 | 0.46 |
+  | Correctly encoded (what the agent sees) | 1.21 | 1.12 | 0.87 | 0.58 |
+
+  On correct latents it is worse than copying the last frame for the first two steps. The planner's cost reads
+  only the fourth step, which is probably why arm A still worked at all.
+- **In doubt, by which code read the stored latents or batch-encoded on MPS (not yet re-verified one by one):**
+  the predictors `pred1`, `pred2`, `top1`, `top2` and so the learned planner's scores (arms A, B, D, E; J3,
+  J4, J5, J7, J15); the cost head B (trained on stored latents, used as the cost in arms B, D and E); the
+  stage-1 and J1 probes and gates; J6's probe; J5's engine arm (`jepa/j5.py` encodes its rollouts in batches
+  of 256 on MPS); `jepa/j8_embed.py`; the offline part of the shift-cost check (which may be why the chosen
+  shift did not follow the heading there).
+- **Not affected:** engine arms that encode through Core ML or on the CPU (J3's two oracle arms, J11, J14's
+  DINOv2 arm, J16), so the 0.4 ceiling of a picture cost and 0.88 for pose; the memory's pictures and the
+  arrival comparator (Core ML); the cost along a path (CPU); everything trained from pixels by the published
+  code (J9, J10, J12, J13 and their engine arms).
+- **Done now:** `.contiguous()` added to `jepa/model.py`; a notice at the top of the README's status; J17 and
+  J18, which run on the affected predictor and head, stashed in the queue (not removed). `jepa/j19.py` is
+  committed unregistered and unrun. Nothing re-encoded or retrained yet; that is the author's decision.
+- **What a repair would take:** re-encode 1.36 million frames (about an hour on the GPU), retrain `pred2`
+  and head B, then repeat arm A, B and D on the test pairs. J5 and J7 would be separate reruns.

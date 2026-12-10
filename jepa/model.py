@@ -72,7 +72,9 @@ class VitEncoder(nn.Module):
         x = self.norm(x)[:, 1:]
         if self.pool > 1:
             b, _, d = x.shape
-            x = F.avg_pool2d(x.transpose(1, 2).reshape(b, d, *self.grid), self.pool).flatten(2).transpose(1, 2)
+            # .contiguous(): without it torch 2.7 on MPS returns wrong tokens for a batch of more than one frame
+            # (found 2026-12-11; the stored latents of 2026-11-11 were made without it, see docs/LAB_NOTEBOOK.md)
+            x = F.avg_pool2d(x.transpose(1, 2).contiguous().reshape(b, d, *self.grid), self.pool).flatten(2).transpose(1, 2)
         return x
 
 
