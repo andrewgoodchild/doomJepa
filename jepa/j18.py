@@ -45,14 +45,16 @@ class PictureMemory(Memory):
                           for i in range(0, len(nxt), 4096)]).cpu().numpy()
         self.step_limit = float(np.percentile(step, self.alike))
         rows, cols, dist = [], [], []
+        wide = flat.float().T                                                                # once, not once a block (2.6 GB)
         for i in range(0, n, 512):
             a = flat[i:i + 512].float()
-            d = (sq[i:i + 512, None] + sq[None, :] - 2 * a @ flat.float().T) / dim            # [512, n]
+            d = (sq[i:i + 512, None] + sq[None, :] - 2 * a @ wide) / dim                     # [512, n]
             d[torch.arange(len(a)), torch.arange(i, i + len(a))] = float('inf')
             v, j = torch.topk(d, NEAR_MAX, largest=False)
             ok = v <= self.step_limit
             rows.append((torch.arange(i, i + len(a), device=dev)[:, None].expand_as(j))[ok].cpu().numpy())
             cols.append(j[ok].cpu().numpy()); dist.append(v[ok].clamp(min=0).cpu().numpy())
+        del wide
         i, j, d = np.concatenate(rows), np.concatenate(cols), np.concatenate(dist)
         r, c = np.concatenate([nxt, i]), np.concatenate([nxt + 1, j])
         length = np.concatenate([np.full(len(nxt), float(STRIDE)), 1 + STRIDE * d / self.step_limit])

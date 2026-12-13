@@ -1625,3 +1625,32 @@ tracked document. No result, pass line or reading was changed.
   the GPU, after the other projects' jobs ahead of it.
 - **Mistake while queueing:** the first four entries were added without their dependencies (a shell quoting
   error). They were removed within a minute, before any could start, and added again.
+
+## 2026-12-13: speed-ups proposed by an outside reader, before any R1 job started
+
+Five changes were proposed to shorten the queued rebuild. R1 promises that one thing changes (the encoding), so
+only changes that give identical numbers were taken, and each was checked. Nothing of R1 had started.
+
+- **Taken:**
+  - *`jepa/j4.py encode` keeps the stored `latents.npy` of J4's branch sets* and only rolls the predictor
+    again. Those latents were made one frame at a time through Core ML (checked: within 3e-5 of single-frame
+    CPU encoding). Run with the old model on one set, the new path reproduces the old predictions exactly and
+    leaves the latent file untouched. Saves about 25 minutes. My first edit had the condition inverted; the
+    check caught it.
+  - *`jepa/j18.py` converts the pictures to float32 once per graph,* not once per block. The MAP01 graph is
+    identical edge for edge (223,669 entries); a build takes 7 s against 10 s.
+  - *`jepa/j19.py encode` skips a map whose checked file exists,* so a restart does not encode it again.
+- **Not taken, with the measured reason:**
+  - *Reuse of context-frame encodings and one `env.frame()` a chunk:* identical in principle, but the encoder
+    takes 1.6 ms a frame against 162 ms for a plan, so it saves about 2 % and touches the episode loop of
+    every arm.
+  - *A rewritten nearest-picture distance (norms and a matrix product):* the lookup is about 36 ms of arm D's
+    204 ms a replan, so it could save up to 15 % of the memory arms, but the numbers differ in rounding and a
+    different nearest picture changes an episode. Not during a correction.
+  - *No search while the agent holds or is stopped:* arm D holds on about 10 of 44 replans, so it would save
+    time, but it changes the random stream after a release, so old and new would differ by more than the
+    encoding.
+  - *Prefetch threads for the small trainings:* the heads and probes take minutes; only J19's training
+    (about two hours) would gain, and it was left as registered.
+- **Where the time is:** about half of the rebuild is the three predictor trainings (5, 7 and 11 hours), which
+  none of the proposals touch, and most of the wait is the other projects' jobs ahead in the queue.

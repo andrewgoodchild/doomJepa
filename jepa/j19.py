@@ -98,6 +98,8 @@ def encode(a):
     OUT.mkdir(parents=True, exist_ok=True)
     net = load_dinov2(pool=2).to(DEVICE).eval()
     for m in MAPS:
+        if (OUT / f'latents_{m}_nav.npy').exists():                                   # kept only after passing the check below
+            continue
         frames = np.load(DATA / f'frames_{m}_nav.npy', mmap_mode='r')
         lat = np.lib.format.open_memmap(OUT / f'latents_{m}_nav.tmp.npy', 'w+', np.float16, (len(frames), 48, 384))
         t0 = time.time()

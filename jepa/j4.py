@@ -123,9 +123,11 @@ def encode():
             continue
         frames = np.load(d / 'frames.npy', mmap_mode='r'); seqs = np.load(d / 'meta.npz')['seqs']
         n, t0 = len(frames), time.time()
-        lat = np.lib.format.open_memmap(d / 'latents.npy', 'w+', np.float16, (n, FRAMES, TOKENS, 384))
+        made = (d / 'latents.npy').exists()         # one frame at a time through Core ML, so never scrambled: kept in the rebuild of 2026-12
+        lat = np.load(d / 'latents.npy', mmap_mode='r') if made else np.lib.format.open_memmap(d / 'latents.npy', 'w+', np.float16, (n, FRAMES, TOKENS, 384))
+        assert lat.shape == (n, FRAMES, TOKENS, 384)
         pred = np.lib.format.open_memmap(d / 'predicted.tmp.npy', 'w+', np.float16, (n, BRANCHES, TOKENS, 384))
-        for i in range(n):
+        for i in range(0 if made else n):
             lat[i] = np.concatenate([models.encode(f) for f in frames[i]])
         with torch.no_grad():
             for i in range(0, n, 16):
@@ -133,7 +135,9 @@ def encode():
                 z = z[:, None].expand(-1, BRANCHES, -1, -1, -1).reshape(-1, CONTEXT, TOKENS, 384)
                 a = table[torch.from_numpy(seqs[i:i + 16]).to(DEVICE)].reshape(-1, ROLL, CHUNK * 8)
                 pred[i:i + 16] = rollout(model, z, a, ROLL)[:, -1].reshape(-1, BRANCHES, TOKENS, 384).cpu().numpy()
-        lat.flush(); pred.flush()
+        pred.flush()
+        if not made:
+            lat.flush()
         (d / 'predicted.tmp.npy').rename(d / 'predicted.npy')
         print(f'{name} {part}: {n} situations encoded and predicted, {time.time() - t0:.0f} s', flush=True)
 
