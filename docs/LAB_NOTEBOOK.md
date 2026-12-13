@@ -1654,3 +1654,24 @@ only changes that give identical numbers were taken, and each was checked. Nothi
     (about two hours) would gain, and it was left as registered.
 - **Where the time is:** about half of the rebuild is the three predictor trainings (5, 7 and 11 hours), which
   none of the proposals touch, and most of the wait is the other projects' jobs ahead in the queue.
+
+## 2026-12-14: process rules proposed by an outside reader; eight taken
+
+A reader proposed rules against three weaknesses: many stages inside one bounded framing, silent numerical
+defects, and slips in porting, quoting and refactoring. No code was changed, so the queued R1 jobs (none
+started) run what was registered.
+
+- **Taken, as "Checks before a run" in the working instructions (a local file, not tracked):** each stage names the gap it attacks and its upper bound; a
+  cheap measurement on existing data before a training run of more than 4 hours; cached features checked on
+  real frames before the file is renamed (already in `jepa/encode.py` and `jepa/j19.py`); an assertion that
+  planning feeds the model what training did; 20 steps on one fixed batch; an interface table and an action
+  round trip for ported code; numbers read from their files; identical output before a refactor is committed.
+- **Left to the author:** a budget for a whole framing (the proposal was three attempts to lift an oracle's
+  ceiling by 0.10, then change the task or the objective) and a review by a fresh context every three stages.
+  Both decide the direction of the research, not how a run is checked, and the proposed numbers have no
+  measurement behind them.
+- **Not checked:** the reader's figures (150 GPU hours for J12 and J13; a one-frame context mismatch in J9 and
+  J10c) were not verified. The notebook records a context of three frames for the LeWM planner and I found no
+  entry on a mismatch. The rules above do not depend on either.
+- **Applies from the next registered stage.** R1, J17, J18 and J19 were registered before these rules.
+
