@@ -1675,3 +1675,19 @@ started) run what was registered.
   entry on a mismatch. The rules above do not depend on either.
 - **Applies from the next registered stage.** R1, J17, J18 and J19 were registered before these rules.
 
+
+## 2026-12-15: R1 started; the predictor training was killed from outside near the end and is queued again
+
+- **Encoding (task 1610) ran 02:54 to 03:27 and passed.** All eight files: worst relative squared error of 64
+  rows against single-frame CPU encoding between 4.45e-8 and 4.54e-8 (the line is 1e-4).
+- **Predictor training (task 1611) was killed at 08:11:41,** 285 minutes in, after the step-18,000 checkpoint of
+  20,000. pueue records "killed by system or user"; it was not killed by this project's scripts or by me, and I
+  do not know by whom. The seven jobs after it stopped as dependency failures.
+- **The registered gate was not read,** because training did not finish. For the record only, the training log
+  at step 18,000 had the model at 0.420, 0.488, 0.534 and 0.572 against copy-last 0.722, 0.963, 1.115 and
+  1.207 on its own sample of 3,000 windows. Nothing is concluded from it.
+- **No resume:** the checkpoint holds no optimiser state, and R1 registers a 20,000-step run, so the training
+  starts again from step 0 with the same command and seed. The partial run is kept in
+  `ext/runs/pred2/killed_20261215`.
+- **Queued again** at the end of the `gpu` group, each after the one before: 1665 predictor, 1666 test arms,
+  1667 J5, 1668 J7, 1669 J15, 1670 J17, 1671 J18, 1672 J19. Scripts unchanged.
