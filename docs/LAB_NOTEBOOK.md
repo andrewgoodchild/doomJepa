@@ -1703,3 +1703,17 @@ started) run what was registered.
 - **So:** not a fault of R1, of the training or of the machine. The entry above ("I do not know by whom") is
   answered. The rerun (1665 to 1672) stands as queued; the priority of 20 on the first set had been given by
   the author through another session, and the new set is left at 0 on the author's word.
+
+## 2026-12-16: R1's predictor gate passed; the rebuild continues
+
+- **Training (task 1665) ran 23:21 to 07:11,** 469 minutes for 20,000 steps against 300 minutes on 2026-11-11.
+  Same command and seed; I have not looked into why it was slower.
+- **The registered gate, on the 3,000 part-a windows:** `pred2`'s error is 0.582, 0.507, 0.478 and 0.473 of
+  copy-last at steps one to four, so below copy-last at all four. **Passed**; the chain goes on to J2, J1's
+  probe, head B and J4's head.
+- **Against my prediction (0.5 to 0.8 at step four):** 0.473, just outside on the good side.
+- **Actions matter:** with shuffled actions the error is 1.38 to 1.55 times the model's.
+- **Beside the old run, from the two training logs' own samples:** the model's error is 0.420, 0.488, 0.533 and
+  0.571 now against 0.445, 0.508, 0.554 and 0.592 on the scrambled latents, so a little lower. Copy-last is
+  0.72 to 1.21 now against 1.26 to 1.51 then: the scrambling had made neighbouring frames look further apart,
+  so the old ratios flattered the model and are not comparable with the new ones.
