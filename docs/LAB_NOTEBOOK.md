@@ -1691,3 +1691,15 @@ started) run what was registered.
   `ext/runs/pred2/killed_20261215`.
 - **Queued again** at the end of the `gpu` group, each after the one before: 1665 predictor, 1666 test arms,
   1667 J5, 1668 J7, 1669 J15, 1670 J17, 1671 J18, 1672 J19. Scripts unchanged.
+
+## 2026-12-15: why the predictor training was killed
+
+- **Cause found:** a session of another project on this Mac ran `pkill -9 -f "vizdoom.*-iwad" -P 1` at the end
+  of a smoke test that finished at 08:11:41, the second task 1611 died. macOS `pkill` stops reading options at
+  the first pattern, so `-P` and `1` were taken as two more patterns, and every process of this user with a
+  `1` anywhere in its command line was sent SIGKILL. The job's script path contains `r1`.
+- **Checked without killing anything:** `pgrep` with the same arguments matches 72 processes now, and 0 with
+  the options before the pattern. The system log has no memory-pressure kill at that time.
+- **So:** not a fault of R1, of the training or of the machine. The entry above ("I do not know by whom") is
+  answered. The rerun (1665 to 1672) stands as queued; the priority of 20 on the first set had been given by
+  the author through another session, and the new set is left at 0 on the author's word.
