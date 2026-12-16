@@ -1717,3 +1717,32 @@ started) run what was registered.
   0.571 now against 0.445, 0.508, 0.554 and 0.592 on the scrambled latents, so a little lower. Copy-last is
   0.72 to 1.21 now against 1.26 to 1.51 then: the scrambling had made neighbouring frames look further apart,
   so the old ratios flattered the model and are not comparable with the new ones.
+
+## 2026-12-16: R1's second job read — every gate reads as it did; the numbers barely move
+
+Task 1665 ended at 11:49. Old numbers are from `results/scrambled/`, new from `results/`.
+
+| Gate | Old | New | Reading |
+|---|---|---|---|
+| J1 probe on predictions, MAP01–03: 8 tics, ratio to copy-last | 0.573 | 0.535 | pass, as before |
+| J1, MAP01–03: 16 tics, ratio to copy-last / to physics | 0.575 / 0.879 | 0.633 / 0.968 | (inside the pass) |
+| J1, MAP04/06: 8 tics, ratio to copy-last | 0.742 | 0.716 | weak, as before |
+| J2 fidelity, fp16 GPU: median rank agreement with torch | 0.9999 | 0.9999 | pass, as before |
+| J2 plan latency, fp16 GPU: median / p95 | 162 / 162 ms | 177 / 243 ms | line met, as before |
+| Head B gate, MAP01–03: head / latent agreement | 0.838 / 0.695 | 0.834 / 0.716 | pass, as before |
+| Head B gate, MAP04/06: head / latent agreement | 0.742 / 0.692 | 0.724 / 0.691 | |
+| J4 gate, MAP01–03, on predictions: rank correlation A / B / C | 0.143 / 0.232 / 0.212 | 0.138 / 0.216 / 0.213 | fail, as before |
+| J4 gate: C minus B (interval) | −0.020 (−0.054 to 0.013) | −0.002 (−0.035 to 0.031) | |
+
+- **Nothing changes its reading.** Five gates, five same outcomes.
+- **The latent cost itself is a little better on correct latents** (0.716 against 0.695 agreement on MAP01–03,
+  and from 0.67–0.69 to 0.81 on the three replay sets' near triplets), but the trained head ends in the same
+  place, and the what-if ranking on predictions is the same to within its interval.
+- **The 16-tic probe is worse than before** (0.633 against 0.575 of copy-last; 0.968 against 0.879 of physics).
+  I have no explanation and have not looked for one.
+- **J2's latency was measured beside heavy processes** (the file lists one at 304 % and one at 244 % of a
+  core), so the p95 of 243 ms is not a clean number. The line is still met on the median. It is not measured
+  again here; if latency is quoted in the correction, it needs a quiet run.
+- **What this suggests for the arms, written before any arm is read:** the costs rank what-if branches as they
+  did, so I now expect arms A, B and D near their old values, not the gains of my registered ranges' upper
+  halves. The registered predictions stand as written.

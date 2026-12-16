@@ -1,0 +1,1078 @@
+{
+ "what": "J1 (docs/PREREG.md): probe on predicted latents, run pred2, step 20000, part b and MAP04/06",
+ "cells": "mean position error (map units) / mean angle error (degrees)",
+ "map01_03": {
+  "8_tics_ratio_to_copy_last": 0.535,
+  "8_tics_sources_below_physics": "6/6",
+  "16_tics_ratio_to_copy_last": 0.633,
+  "16_tics_ratio_to_physics": 0.968,
+  "shuffled_action_ratio": 1.803,
+  "reading": "pass"
+ },
+ "map04_06": {
+  "8_tics_ratio_to_copy_last": 0.716,
+  "8_tics_sources_below_physics": "2/2",
+  "16_tics_ratio_to_copy_last": 0.802,
+  "16_tics_ratio_to_physics": 0.998,
+  "shuffled_action_ratio": 1.371,
+  "reading": "weak"
+ },
+ "sources": {
+  "MAP01_random": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 32.51,
+     "pos_median": 24.39,
+     "angle_mean": 20.24
+    },
+    "dead_reckoning": {
+     "pos_mean": 27.19,
+     "pos_median": 25.9,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "pos_mean": 25.7,
+     "pos_median": 24.5,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 19.72,
+     "pos_median": 14.45,
+     "angle_mean": 3.26
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 13.55,
+     "pos_median": 9.78,
+     "angle_mean": 4.45
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 30.9,
+     "pos_median": 22.3,
+     "angle_mean": 31.86
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 62.15,
+     "pos_median": 50.36,
+     "angle_mean": 37.39
+    },
+    "dead_reckoning": {
+     "pos_mean": 50.52,
+     "pos_median": 47.55,
+     "angle_mean": 0.05
+    },
+    "physics": {
+     "pos_mean": 49.46,
+     "pos_median": 46.14,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 43.27,
+     "pos_median": 34.22,
+     "angle_mean": 9.81
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 18.77,
+     "pos_median": 13.41,
+     "angle_mean": 5.09
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 56.14,
+     "pos_median": 44.33,
+     "angle_mean": 51.26
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 122.39,
+     "pos_median": 108.57,
+     "angle_mean": 66.09
+    },
+    "dead_reckoning": {
+     "pos_mean": 97.24,
+     "pos_median": 92.26,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "pos_mean": 96.64,
+     "pos_median": 90.45,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 91.32,
+     "pos_median": 77.05,
+     "angle_mean": 23.78
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 34.43,
+     "pos_median": 25.97,
+     "angle_mean": 8.5
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 110.62,
+     "pos_median": 93.18,
+     "angle_mean": 77.76
+    }
+   },
+   "mse_model_per_step": [
+    0.4382,
+    0.5056,
+    0.5559,
+    0.5936,
+    0.6276,
+    0.6586,
+    0.6862,
+    0.7107,
+    0.7317
+   ],
+   "mse_copy_per_step": [
+    0.7836,
+    1.0216,
+    1.1789,
+    1.2624,
+    1.345,
+    1.403,
+    1.4502,
+    1.4748,
+    1.5017
+   ],
+   "mse_shuf_per_step": [
+    0.6249,
+    0.7961,
+    0.886,
+    0.9397,
+    0.9712,
+    0.9897,
+    1.0044,
+    1.0137,
+    1.019
+   ]
+  },
+  "MAP01_replay": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 40.12,
+     "pos_median": 40.59,
+     "angle_mean": 17.36
+    },
+    "dead_reckoning": {
+     "pos_mean": 19.69,
+     "pos_median": 15.49,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "pos_mean": 21.7,
+     "pos_median": 17.34,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 16.38,
+     "pos_median": 11.23,
+     "angle_mean": 2.78
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 11.54,
+     "pos_median": 8.51,
+     "angle_mean": 2.97
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 35.39,
+     "pos_median": 29.71,
+     "angle_mean": 26.58
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 78.24,
+     "pos_median": 76.68,
+     "angle_mean": 31.46
+    },
+    "dead_reckoning": {
+     "pos_mean": 37.08,
+     "pos_median": 28.76,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "pos_mean": 41.85,
+     "pos_median": 34.82,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 40.86,
+     "pos_median": 32.95,
+     "angle_mean": 6.99
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 16.33,
+     "pos_median": 12.06,
+     "angle_mean": 3.31
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 67.02,
+     "pos_median": 59.59,
+     "angle_mean": 43.7
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 158.13,
+     "pos_median": 145.05,
+     "angle_mean": 53.65
+    },
+    "dead_reckoning": {
+     "pos_mean": 73.74,
+     "pos_median": 55.27,
+     "angle_mean": 0.07
+    },
+    "physics": {
+     "pos_mean": 82.54,
+     "pos_median": 66.16,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 92.86,
+     "pos_median": 76.21,
+     "angle_mean": 15.07
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 28.64,
+     "pos_median": 21.66,
+     "angle_mean": 5.28
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 141.37,
+     "pos_median": 126.68,
+     "angle_mean": 66.98
+    }
+   },
+   "mse_model_per_step": [
+    0.4269,
+    0.4881,
+    0.5273,
+    0.5621,
+    0.5918,
+    0.6222,
+    0.6487,
+    0.6719,
+    0.6955
+   ],
+   "mse_copy_per_step": [
+    0.7837,
+    1.0642,
+    1.2263,
+    1.3302,
+    1.407,
+    1.4655,
+    1.5071,
+    1.5348,
+    1.5505
+   ],
+   "mse_shuf_per_step": [
+    0.6198,
+    0.7822,
+    0.8757,
+    0.9403,
+    0.9809,
+    1.0099,
+    1.0351,
+    1.0483,
+    1.0545
+   ]
+  },
+  "MAP02_random": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 30.78,
+     "pos_median": 21.84,
+     "angle_mean": 20.07
+    },
+    "dead_reckoning": {
+     "pos_mean": 25.97,
+     "pos_median": 24.12,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "pos_mean": 25.02,
+     "pos_median": 22.96,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 21.04,
+     "pos_median": 15.03,
+     "angle_mean": 3.87
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 15.73,
+     "pos_median": 10.57,
+     "angle_mean": 5.36
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 29.53,
+     "pos_median": 21.61,
+     "angle_mean": 31.7
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 58.85,
+     "pos_median": 44.25,
+     "angle_mean": 37.0
+    },
+    "dead_reckoning": {
+     "pos_mean": 48.52,
+     "pos_median": 44.47,
+     "angle_mean": 0.05
+    },
+    "physics": {
+     "pos_mean": 48.33,
+     "pos_median": 43.53,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 44.78,
+     "pos_median": 34.35,
+     "angle_mean": 11.6
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 22.64,
+     "pos_median": 14.94,
+     "angle_mean": 6.11
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 55.15,
+     "pos_median": 41.51,
+     "angle_mean": 50.59
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 115.78,
+     "pos_median": 99.46,
+     "angle_mean": 62.52
+    },
+    "dead_reckoning": {
+     "pos_mean": 93.92,
+     "pos_median": 88.13,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "pos_mean": 94.92,
+     "pos_median": 87.53,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 94.84,
+     "pos_median": 76.28,
+     "angle_mean": 26.7
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 43.26,
+     "pos_median": 30.56,
+     "angle_mean": 10.18
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 110.57,
+     "pos_median": 91.77,
+     "angle_mean": 73.26
+    }
+   },
+   "mse_model_per_step": [
+    0.4423,
+    0.5085,
+    0.5559,
+    0.5966,
+    0.6296,
+    0.6601,
+    0.6855,
+    0.706,
+    0.7243
+   ],
+   "mse_copy_per_step": [
+    0.7617,
+    0.9986,
+    1.1447,
+    1.2289,
+    1.3052,
+    1.366,
+    1.4049,
+    1.4301,
+    1.4508
+   ],
+   "mse_shuf_per_step": [
+    0.6027,
+    0.7596,
+    0.8456,
+    0.9,
+    0.9343,
+    0.9581,
+    0.9729,
+    0.9826,
+    0.9874
+   ]
+  },
+  "MAP02_replay": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 44.0,
+     "pos_median": 43.84,
+     "angle_mean": 13.91
+    },
+    "dead_reckoning": {
+     "pos_mean": 22.31,
+     "pos_median": 17.74,
+     "angle_mean": 0.02
+    },
+    "physics": {
+     "pos_mean": 25.11,
+     "pos_median": 21.27,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 24.19,
+     "pos_median": 19.16,
+     "angle_mean": 2.91
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 17.53,
+     "pos_median": 12.64,
+     "angle_mean": 3.56
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 47.57,
+     "pos_median": 42.97,
+     "angle_mean": 21.68
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 85.04,
+     "pos_median": 81.88,
+     "angle_mean": 24.56
+    },
+    "dead_reckoning": {
+     "pos_mean": 42.13,
+     "pos_median": 33.14,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "pos_mean": 49.12,
+     "pos_median": 41.99,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 56.29,
+     "pos_median": 47.68,
+     "angle_mean": 7.29
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 27.73,
+     "pos_median": 19.45,
+     "angle_mean": 4.34
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 85.75,
+     "pos_median": 80.02,
+     "angle_mean": 33.68
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 166.05,
+     "pos_median": 157.85,
+     "angle_mean": 41.07
+    },
+    "dead_reckoning": {
+     "pos_mean": 82.44,
+     "pos_median": 64.26,
+     "angle_mean": 0.06
+    },
+    "physics": {
+     "pos_mean": 96.67,
+     "pos_median": 83.93,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 121.42,
+     "pos_median": 107.3,
+     "angle_mean": 15.07
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 52.87,
+     "pos_median": 38.41,
+     "angle_mean": 7.61
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 166.72,
+     "pos_median": 154.37,
+     "angle_mean": 53.39
+    }
+   },
+   "mse_model_per_step": [
+    0.4029,
+    0.4692,
+    0.5113,
+    0.5487,
+    0.5792,
+    0.6068,
+    0.6333,
+    0.6552,
+    0.673
+   ],
+   "mse_copy_per_step": [
+    0.6753,
+    0.9155,
+    1.0588,
+    1.1544,
+    1.224,
+    1.2828,
+    1.3184,
+    1.3401,
+    1.3479
+   ],
+   "mse_shuf_per_step": [
+    0.5296,
+    0.6683,
+    0.7557,
+    0.8199,
+    0.8624,
+    0.8982,
+    0.9272,
+    0.9494,
+    0.9623
+   ]
+  },
+  "MAP03_random": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 25.76,
+     "pos_median": 14.67,
+     "angle_mean": 20.01
+    },
+    "dead_reckoning": {
+     "pos_mean": 25.17,
+     "pos_median": 24.26,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "pos_mean": 22.86,
+     "pos_median": 20.93,
+     "angle_mean": 0.06
+    },
+    "predictor": {
+     "pos_mean": 17.49,
+     "pos_median": 11.99,
+     "angle_mean": 4.03
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 12.12,
+     "pos_median": 8.36,
+     "angle_mean": 6.22
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 25.81,
+     "pos_median": 17.84,
+     "angle_mean": 30.81
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 49.04,
+     "pos_median": 31.49,
+     "angle_mean": 36.81
+    },
+    "dead_reckoning": {
+     "pos_mean": 46.53,
+     "pos_median": 43.75,
+     "angle_mean": 0.19
+    },
+    "physics": {
+     "pos_mean": 43.67,
+     "pos_median": 38.38,
+     "angle_mean": 0.14
+    },
+    "predictor": {
+     "pos_mean": 37.05,
+     "pos_median": 24.24,
+     "angle_mean": 10.38
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 16.44,
+     "pos_median": 11.25,
+     "angle_mean": 6.27
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 46.29,
+     "pos_median": 31.05,
+     "angle_mean": 49.27
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 92.65,
+     "pos_median": 62.79,
+     "angle_mean": 63.59
+    },
+    "dead_reckoning": {
+     "pos_mean": 88.45,
+     "pos_median": 80.67,
+     "angle_mean": 0.4
+    },
+    "physics": {
+     "pos_mean": 84.1,
+     "pos_median": 76.52,
+     "angle_mean": 0.31
+    },
+    "predictor": {
+     "pos_mean": 74.59,
+     "pos_median": 50.91,
+     "angle_mean": 24.97
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 29.94,
+     "pos_median": 21.28,
+     "angle_mean": 10.02
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 87.62,
+     "pos_median": 62.25,
+     "angle_mean": 73.75
+    }
+   },
+   "mse_model_per_step": [
+    0.4874,
+    0.5661,
+    0.6219,
+    0.6649,
+    0.7012,
+    0.7337,
+    0.7574,
+    0.7779,
+    0.7998
+   ],
+   "mse_copy_per_step": [
+    0.822,
+    1.0766,
+    1.2373,
+    1.3252,
+    1.4118,
+    1.4708,
+    1.5171,
+    1.5384,
+    1.5653
+   ],
+   "mse_shuf_per_step": [
+    0.6624,
+    0.8322,
+    0.9178,
+    0.9676,
+    0.9981,
+    1.0194,
+    1.0311,
+    1.0423,
+    1.0457
+   ]
+  },
+  "MAP03_replay": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 35.31,
+     "pos_median": 38.81,
+     "angle_mean": 17.11
+    },
+    "dead_reckoning": {
+     "pos_mean": 13.14,
+     "pos_median": 12.6,
+     "angle_mean": 0.03
+    },
+    "physics": {
+     "pos_mean": 16.19,
+     "pos_median": 14.84,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 12.81,
+     "pos_median": 10.01,
+     "angle_mean": 2.82
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 9.96,
+     "pos_median": 7.12,
+     "angle_mean": 3.05
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 32.06,
+     "pos_median": 26.7,
+     "angle_mean": 25.89
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 68.99,
+     "pos_median": 70.96,
+     "angle_mean": 31.03
+    },
+    "dead_reckoning": {
+     "pos_mean": 24.16,
+     "pos_median": 23.11,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "pos_mean": 30.84,
+     "pos_median": 28.8,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 32.5,
+     "pos_median": 30.07,
+     "angle_mean": 7.5
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 14.19,
+     "pos_median": 9.89,
+     "angle_mean": 3.89
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 61.42,
+     "pos_median": 54.83,
+     "angle_mean": 42.54
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 140.47,
+     "pos_median": 133.48,
+     "angle_mean": 55.31
+    },
+    "dead_reckoning": {
+     "pos_mean": 45.38,
+     "pos_median": 39.44,
+     "angle_mean": 0.07
+    },
+    "physics": {
+     "pos_mean": 58.38,
+     "pos_median": 50.22,
+     "angle_mean": 0.0
+    },
+    "predictor": {
+     "pos_mean": 74.18,
+     "pos_median": 67.66,
+     "angle_mean": 15.99
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 25.18,
+     "pos_median": 17.42,
+     "angle_mean": 6.54
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 131.02,
+     "pos_median": 122.05,
+     "angle_mean": 67.78
+    }
+   },
+   "mse_model_per_step": [
+    0.4078,
+    0.4553,
+    0.4848,
+    0.5103,
+    0.5347,
+    0.5589,
+    0.5802,
+    0.5972,
+    0.6154
+   ],
+   "mse_copy_per_step": [
+    0.7344,
+    0.9816,
+    1.1421,
+    1.2345,
+    1.3081,
+    1.3653,
+    1.4106,
+    1.4346,
+    1.4505
+   ],
+   "mse_shuf_per_step": [
+    0.5772,
+    0.7268,
+    0.8173,
+    0.8792,
+    0.9209,
+    0.9551,
+    0.9812,
+    1.0007,
+    1.0121
+   ]
+  },
+  "MAP04_random": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 31.6,
+     "pos_median": 23.63,
+     "angle_mean": 19.02
+    },
+    "dead_reckoning": {
+     "pos_mean": 25.78,
+     "pos_median": 24.76,
+     "angle_mean": 0.04
+    },
+    "physics": {
+     "pos_mean": 24.39,
+     "pos_median": 22.95,
+     "angle_mean": 0.01
+    },
+    "predictor": {
+     "pos_mean": 21.16,
+     "pos_median": 16.19,
+     "angle_mean": 3.89
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 15.65,
+     "pos_median": 10.91,
+     "angle_mean": 6.0
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 30.55,
+     "pos_median": 23.5,
+     "angle_mean": 30.39
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 59.78,
+     "pos_median": 46.77,
+     "angle_mean": 35.64
+    },
+    "dead_reckoning": {
+     "pos_mean": 47.75,
+     "pos_median": 44.97,
+     "angle_mean": 0.09
+    },
+    "physics": {
+     "pos_mean": 46.85,
+     "pos_median": 42.87,
+     "angle_mean": 0.04
+    },
+    "predictor": {
+     "pos_mean": 45.69,
+     "pos_median": 36.11,
+     "angle_mean": 11.81
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 21.54,
+     "pos_median": 14.93,
+     "angle_mean": 6.92
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 55.61,
+     "pos_median": 43.01,
+     "angle_mean": 47.99
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 114.28,
+     "pos_median": 95.89,
+     "angle_mean": 62.01
+    },
+    "dead_reckoning": {
+     "pos_mean": 91.47,
+     "pos_median": 86.27,
+     "angle_mean": 0.17
+    },
+    "physics": {
+     "pos_mean": 90.41,
+     "pos_median": 84.49,
+     "angle_mean": 0.08
+    },
+    "predictor": {
+     "pos_mean": 94.25,
+     "pos_median": 76.03,
+     "angle_mean": 28.07
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 39.5,
+     "pos_median": 29.92,
+     "angle_mean": 11.88
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 107.17,
+     "pos_median": 89.05,
+     "angle_mean": 72.02
+    }
+   },
+   "mse_model_per_step": [
+    0.513,
+    0.6088,
+    0.6708,
+    0.717,
+    0.7533,
+    0.7798,
+    0.8043,
+    0.8277,
+    0.8408
+   ],
+   "mse_copy_per_step": [
+    0.8141,
+    1.0611,
+    1.2156,
+    1.3061,
+    1.3841,
+    1.4288,
+    1.4727,
+    1.5042,
+    1.5227
+   ],
+   "mse_shuf_per_step": [
+    0.6556,
+    0.8199,
+    0.9003,
+    0.9496,
+    0.9767,
+    0.9945,
+    1.0067,
+    1.0159,
+    1.0177
+   ]
+  },
+  "MAP06_random": {
+   "windows": 5000,
+   "8_tics": {
+    "copy_last": {
+     "pos_mean": 30.28,
+     "pos_median": 20.77,
+     "angle_mean": 19.54
+    },
+    "dead_reckoning": {
+     "pos_mean": 26.17,
+     "pos_median": 23.76,
+     "angle_mean": 0.16
+    },
+    "physics": {
+     "pos_mean": 24.72,
+     "pos_median": 22.11,
+     "angle_mean": 0.13
+    },
+    "predictor": {
+     "pos_mean": 23.15,
+     "pos_median": 16.5,
+     "angle_mean": 4.72
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 18.26,
+     "pos_median": 12.39,
+     "angle_mean": 6.86
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 30.19,
+     "pos_median": 21.95,
+     "angle_mean": 30.79
+    }
+   },
+   "16_tics_chained": {
+    "copy_last": {
+     "pos_mean": 56.76,
+     "pos_median": 42.16,
+     "angle_mean": 36.12
+    },
+    "dead_reckoning": {
+     "pos_mean": 48.15,
+     "pos_median": 43.58,
+     "angle_mean": 0.29
+    },
+    "physics": {
+     "pos_mean": 46.84,
+     "pos_median": 41.5,
+     "angle_mean": 0.24
+    },
+    "predictor": {
+     "pos_mean": 47.82,
+     "pos_median": 35.28,
+     "angle_mean": 13.91
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 27.41,
+     "pos_median": 18.63,
+     "angle_mean": 8.77
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 54.68,
+     "pos_median": 39.89,
+     "angle_mean": 47.91
+    }
+   },
+   "36_tics_chained": {
+    "copy_last": {
+     "pos_mean": 109.05,
+     "pos_median": 86.35,
+     "angle_mean": 63.36
+    },
+    "dead_reckoning": {
+     "pos_mean": 92.59,
+     "pos_median": 84.08,
+     "angle_mean": 0.57
+    },
+    "physics": {
+     "pos_mean": 90.71,
+     "pos_median": 80.56,
+     "angle_mean": 0.49
+    },
+    "predictor": {
+     "pos_mean": 95.18,
+     "pos_median": 72.72,
+     "angle_mean": 32.22
+    },
+    "ceiling_true_latents": {
+     "pos_mean": 51.17,
+     "pos_median": 35.87,
+     "angle_mean": 14.84
+    },
+    "predictor_shuffled_actions": {
+     "pos_mean": 104.7,
+     "pos_median": 81.53,
+     "angle_mean": 72.56
+    }
+   },
+   "mse_model_per_step": [
+    0.5039,
+    0.6031,
+    0.6642,
+    0.7098,
+    0.7437,
+    0.771,
+    0.7949,
+    0.8154,
+    0.8328
+   ],
+   "mse_copy_per_step": [
+    0.7694,
+    1.0108,
+    1.1577,
+    1.2503,
+    1.3206,
+    1.3707,
+    1.4143,
+    1.4419,
+    1.4634
+   ],
+   "mse_shuf_per_step": [
+    0.6289,
+    0.7793,
+    0.8562,
+    0.9045,
+    0.9332,
+    0.9536,
+    0.9681,
+    0.98,
+    0.9878
+   ]
+  }
+ }
+}

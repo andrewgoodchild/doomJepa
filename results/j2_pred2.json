@@ -1,0 +1,93 @@
+{
+ "what": "J2 (docs/PREREG.md): planning latency and Core ML fidelity, run pred2 step 20000",
+ "recorded_sequence_in_lowest_8_of_64_torch": 0.905,
+ "heavy_process": [
+  "244% /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.",
+  "304% /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalys"
+ ],
+ "training_beside": false,
+ "configs": {
+  "fp16_CPU_AND_GPU": {
+   "load_s": 16.8,
+   "plan": {
+    "median_ms": 177.06,
+    "p95_ms": 243.19,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 56.35,
+    "p95_ms": 84.5,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.06,
+    "p95_ms": 3.49,
+    "n": 30
+   },
+   "cost_finite_share": 1.0,
+   "spearman_median": 0.9999,
+   "spearman_min": 0.9985,
+   "lowest_8_shared_mean": 7.97,
+   "cost_relative_error_median": 0.00019,
+   "encoder_relative_error": 0.00374,
+   "encoder_finite": true,
+   "latency_line": true,
+   "fidelity_line": true
+  },
+  "fp32_CPU_AND_GPU": {
+   "load_s": 248.5,
+   "plan": {
+    "median_ms": 610.04,
+    "p95_ms": 660.44,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 196.93,
+    "p95_ms": 216.88,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.8,
+    "p95_ms": 3.27,
+    "n": 30
+   },
+   "cost_finite_share": 1.0,
+   "spearman_median": 1.0,
+   "spearman_min": 0.9998,
+   "lowest_8_shared_mean": 8.0,
+   "cost_relative_error_median": 0.0,
+   "encoder_relative_error": 1e-05,
+   "encoder_finite": true,
+   "latency_line": false,
+   "fidelity_line": true
+  },
+  "fp16_CPU_AND_NE": {
+   "load_s": 39.4,
+   "plan": {
+    "median_ms": 1255.06,
+    "p95_ms": 1271.07,
+    "n": 30
+   },
+   "rollout": {
+    "median_ms": 413.19,
+    "p95_ms": 416.37,
+    "n": 30
+   },
+   "encoder": {
+    "median_ms": 2.37,
+    "p95_ms": 2.47,
+    "n": 30
+   },
+   "cost_finite_share": 1.0,
+   "spearman_median": 0.9981,
+   "spearman_min": 0.978,
+   "lowest_8_shared_mean": 7.69,
+   "cost_relative_error_median": 0.00364,
+   "encoder_relative_error": 0.01716,
+   "encoder_finite": true,
+   "latency_line": false,
+   "fidelity_line": true
+  }
+ },
+ "reading": "pass"
+}
