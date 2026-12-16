@@ -20,16 +20,27 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def export(module, shapes, out, path, precision):
+    import fcntl
+    import os
     import coremltools as ct
     if path.exists():
         return path
-    example = tuple(torch.randn(s) for s in shapes.values())
-    with torch.no_grad():
-        traced = torch.jit.trace(module, example)
-    model = ct.convert(traced, inputs=[ct.TensorType(n, shape=s) for n, s in shapes.items()], outputs=[ct.TensorType(out)],
-                       minimum_deployment_target=ct.target.macOS15,
-                       compute_precision=ct.precision.FLOAT16 if precision == 'fp16' else ct.precision.FLOAT32)
-    model.save(str(path))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Arms started together export the same package: one exports under the lock and renames it into place whole,
+    # the others wait and reuse it. Two exports to one path broke R1's arm B on 2026-12-16.
+    with open(path.parent / f'{path.stem}.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists():
+            return path
+        example = tuple(torch.randn(s) for s in shapes.values())
+        with torch.no_grad():
+            traced = torch.jit.trace(module, example)
+        model = ct.convert(traced, inputs=[ct.TensorType(n, shape=s) for n, s in shapes.items()], outputs=[ct.TensorType(out)],
+                           minimum_deployment_target=ct.target.macOS15,
+                           compute_precision=ct.precision.FLOAT16 if precision == 'fp16' else ct.precision.FLOAT32)
+        tmp = path.with_name(f'{path.stem}.{os.getpid()}.tmp.mlpackage')
+        model.save(str(tmp))
+        os.replace(tmp, path)
     return path
 
 

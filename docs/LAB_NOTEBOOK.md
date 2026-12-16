@@ -1746,3 +1746,35 @@ Task 1665 ended at 11:49. Old numbers are from `results/scrambled/`, new from `r
 - **What this suggests for the arms, written before any arm is read:** the costs rank what-if branches as they
   did, so I now expect arms A, B and D near their old values, not the gains of my registered ranges' upper
   halves. The registered predictions stand as written.
+
+## 2026-12-16: R1's test job failed on arm B (two exports of one file); arms A and D finished and are read
+
+- **What failed:** task 1666 started arms A, B and D together, as the script of 2026-11 did. Arms B and D both
+  need the head-B rollout package, which did not exist yet under the new predictor, so both exported it to the
+  same path at 11:55. Arm B then failed to load it ("Error in reading the MIL network") and wrote no results.
+  In November the package already existed when the arms started. Arms A and D ran to the end (14:27).
+- **Fix, a change made during R1:** `jepa/j2.py export` now exports under a file lock to a temporary name and
+  renames it into place; a second process waits and reuses it. Checked: two processes exporting at once give
+  one package, whose costs on a fixed input equal the package on disk exactly (maximum difference 0.0). The
+  conversion itself is unchanged.
+- **Is arm D's file sound?** D loaded the head model during the collision. A wrong model should fail to load,
+  not give other numbers, but that is an argument, not a measurement. So the resumed job first runs D's first
+  20 pairs again and stops unless all 20 equal the kept file. **Arm D's numbers below are provisional until
+  that check has run.**
+- **Queued again** at the end of the `gpu` group: 1688 (D's check, arm B alone, then the rest of the test
+  script unchanged), 1689 J5, 1690 J7, 1691 J15, 1692 J17, 1693 J18, 1694 J19. Arm B runs alone where it ran
+  beside A and D before; that changes its latency, not its episodes.
+- **Arms A and D, old against new on the same 500 pairs** (paired bootstrap, 10,000 draws, seed 0):
+
+  | Arm | Old | New | Difference (95 %) | MAP01–03: old → new | MAP04/06: old → new |
+  |---|---|---|---|---|---|
+  | A | 0.282 | 0.352 | +0.070 (0.032 to 0.110) | 0.330 → 0.383 | 0.210 → 0.305 |
+  | D (provisional) | 0.310 | 0.350 | +0.040 (−0.004 to 0.084) | 0.420 → 0.473 | 0.145 → 0.165 |
+
+- **Against the registered predictions:** A at 0.383 on MAP01–03 is inside 0.34–0.40; D at 0.473 is inside
+  0.44–0.52. **Against what I wrote this morning after the gates** (arms near their old values): wrong for A,
+  whose gain is clear of zero. The gates measured ranking on recorded branches; play gained more than they
+  showed.
+- **Not read yet:** the registered lines of J3 and J4 (they need arm B and the summaries), the second test, and
+  everything after. Plan latency in these files (median 289 ms for A against 168 ms before) was taken with
+  three arms and other work on the machine and is not a clean number.
