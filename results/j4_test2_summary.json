@@ -1,0 +1,186 @@
+{
+ "what": "J4, third design (docs/PREREG.md): arm E (subgoals, stop by sight) against A and D on new test pairs",
+ "groups": {
+  "map01_03": {
+   "A": {
+    "episodes": 300,
+    "success": 0.38,
+    "ever_within": 0.46,
+    "by_start_distance": {
+     "under_256": 0.517,
+     "256_to_512": 0.242,
+     "over_512": 0.061
+    },
+    "by_source": {
+     "MAP01_random": 0.44,
+     "MAP01_replay": 0.34,
+     "MAP02_random": 0.4,
+     "MAP02_replay": 0.48,
+     "MAP03_random": 0.38,
+     "MAP03_replay": 0.24
+    },
+    "arrived_then_left": 24,
+    "left_level": 0,
+    "plan_ms_median": 401.3,
+    "plan_ms_p95": 421.0
+   },
+   "D": {
+    "episodes": 300,
+    "success": 0.417,
+    "ever_within": 0.653,
+    "by_start_distance": {
+     "under_256": 0.477,
+     "256_to_512": 0.411,
+     "over_512": 0.121
+    },
+    "by_source": {
+     "MAP01_random": 0.46,
+     "MAP01_replay": 0.42,
+     "MAP02_random": 0.34,
+     "MAP02_replay": 0.52,
+     "MAP03_random": 0.42,
+     "MAP03_replay": 0.34
+    },
+    "arrived_then_left": 71,
+    "left_level": 0,
+    "plan_ms_median": 618.6,
+    "plan_ms_p95": 648.7,
+    "goal_place_found": 0.75,
+    "success_when_found": 0.493,
+    "success_when_not": 0.187,
+    "episodes_that_stopped": 0,
+    "success_when_stopped": null
+   },
+   "E": {
+    "episodes": 300,
+    "success": 0.457,
+    "ever_within": 0.643,
+    "by_start_distance": {
+     "under_256": 0.535,
+     "256_to_512": 0.411,
+     "over_512": 0.182
+    },
+    "by_source": {
+     "MAP01_random": 0.5,
+     "MAP01_replay": 0.54,
+     "MAP02_random": 0.38,
+     "MAP02_replay": 0.48,
+     "MAP03_random": 0.48,
+     "MAP03_replay": 0.36
+    },
+    "arrived_then_left": 56,
+    "left_level": 0,
+    "plan_ms_median": 613.7,
+    "plan_ms_p95": 644.8,
+    "goal_place_found": 0.75,
+    "success_when_found": 0.542,
+    "success_when_not": 0.2,
+    "episodes_that_stopped": 119,
+    "success_when_stopped": 0.748
+   },
+   "E_minus_A": {
+    "n": 300,
+    "difference": 0.077,
+    "low": 0.013,
+    "high": 0.14
+   },
+   "E_minus_D": {
+    "n": 300,
+    "difference": 0.04,
+    "low": 0.003,
+    "high": 0.077
+   },
+   "D_minus_A": {
+    "n": 300,
+    "difference": 0.037,
+    "low": -0.027,
+    "high": 0.1
+   },
+   "reading": "weak"
+  },
+  "map04_06": {
+   "A": {
+    "episodes": 200,
+    "success": 0.29,
+    "ever_within": 0.42,
+    "by_start_distance": {
+     "under_256": 0.322,
+     "256_to_512": 0.308,
+     "over_512": 0.05
+    },
+    "by_source": {
+     "MAP04_random": 0.22,
+     "MAP06_random": 0.36
+    },
+    "arrived_then_left": 26,
+    "left_level": 0,
+    "plan_ms_median": 404.1,
+    "plan_ms_p95": 426.6
+   },
+   "D": {
+    "episodes": 200,
+    "success": 0.225,
+    "ever_within": 0.38,
+    "by_start_distance": {
+     "under_256": 0.252,
+     "256_to_512": 0.2,
+     "over_512": 0.15
+    },
+    "by_source": {
+     "MAP04_random": 0.22,
+     "MAP06_random": 0.23
+    },
+    "arrived_then_left": 31,
+    "left_level": 1,
+    "plan_ms_median": 377.8,
+    "plan_ms_p95": 417.1,
+    "goal_place_found": 0.585,
+    "success_when_found": 0.342,
+    "success_when_not": 0.06,
+    "episodes_that_stopped": 0,
+    "success_when_stopped": null
+   },
+   "E": {
+    "episodes": 200,
+    "success": 0.22,
+    "ever_within": 0.36,
+    "by_start_distance": {
+     "under_256": 0.226,
+     "256_to_512": 0.231,
+     "over_512": 0.15
+    },
+    "by_source": {
+     "MAP04_random": 0.22,
+     "MAP06_random": 0.22
+    },
+    "arrived_then_left": 28,
+    "left_level": 1,
+    "plan_ms_median": 379.6,
+    "plan_ms_p95": 421.1,
+    "goal_place_found": 0.585,
+    "success_when_found": 0.316,
+    "success_when_not": 0.084,
+    "episodes_that_stopped": 48,
+    "success_when_stopped": 0.562
+   },
+   "E_minus_A": {
+    "n": 200,
+    "difference": -0.07,
+    "low": -0.15,
+    "high": 0.01
+   },
+   "E_minus_D": {
+    "n": 200,
+    "difference": -0.005,
+    "low": -0.045,
+    "high": 0.035
+   },
+   "D_minus_A": {
+    "n": 200,
+    "difference": -0.065,
+    "low": -0.145,
+    "high": 0.015
+   }
+  }
+ }
+}

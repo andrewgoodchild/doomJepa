@@ -1789,3 +1789,45 @@ Task 1665 ended at 11:49. Old numbers are from `results/scrambled/`, new from `r
 - **What has changed between the arms on MAP01–03:** A 0.383, B 0.310, D 0.473, where it was 0.330, 0.330 and
   0.420. The trained head no longer ties with the plain latent cost; it is now below it. The registered lines
   of J3 and J4 are read in full when the test job has ended, with paired intervals between arms.
+
+## 2026-12-16: R1's test job ended — the second test and the offline readings, old against new
+
+Task 1688 ended at 20:33; J5 (1689) started. Paired bootstrap, 10,000 draws, seed 0. This is the first reading
+of the numbers; the registered lines of J3 and J4 are re-read one by one when the rebuild is complete.
+
+**Old against new, 500 pairs each**
+
+| Test | Arm | Old | New | Difference (95 %) |
+|---|---|---|---|---|
+| first | A | 0.282 | 0.352 | +0.070 (0.032 to 0.110) |
+| first | B | 0.266 | 0.270 | +0.004 (−0.040 to 0.050) |
+| first | D | 0.310 | 0.350 | +0.040 (−0.004 to 0.084) |
+| second | A | 0.274 | 0.344 | +0.070 (0.030 to 0.110) |
+| second | D | 0.330 | 0.340 | +0.010 (−0.036 to 0.058) |
+| second | E | 0.330 | 0.362 | +0.032 (−0.012 to 0.078) |
+
+**Between arms, MAP01–03 (300 pairs)**
+
+| Test | Difference | Old | New |
+|---|---|---|---|
+| first | B − A | 0.000 (−0.060 to 0.063) | −0.073 (−0.133 to −0.017) |
+| first | D − A | +0.090 (0.023 to 0.157) | +0.090 (0.023 to 0.157) |
+| first | D − B | +0.090 (0.023 to 0.157) | +0.163 (0.097 to 0.230) |
+| second | D − A | +0.150 (0.080 to 0.220) | +0.037 (−0.027 to 0.100) |
+| second | E − A | +0.143 (0.073 to 0.213) | +0.077 (0.010 to 0.143) |
+| second | E − D | −0.007 (−0.037 to 0.023) | +0.040 (0.003 to 0.077) |
+
+- **Arm A gains 0.07 on both tests,** and the two intervals are clear of zero. This is the one firm effect of the
+  fix so far.
+- **The trained head (arm B) is now below the plain latent cost** on MAP01–03 and on MAP04/06 (−0.095, −0.165 to
+  −0.030), where the two tied before. The head did not get worse; arm A got better and B did not.
+- **The map memory's lead over arm A holds on the first test and not on the second.** On the second test it was
+  +0.150 and is +0.037 with an interval that includes zero. The memory itself is unchanged (its pictures were
+  never scrambled); arm A rose under it. On MAP04/06 arm D is below arm A on both tests, as before.
+- **The arrival rule (E against D)** was no gain and is now a small one, +0.040 (0.003 to 0.077).
+- **Shift-tolerant cost, offline (`results/shiftcost.json`):** the plain cost's pick success rises from 0.535 to
+  0.792, and the shift-tolerant cost's gain over it falls from +0.239 (0.205 to 0.273) to +0.026 (0.012 to
+  0.041). The script still prints "worth an engine-arm run", but most of the gain that prompted J16 was the
+  defect. J16 itself ran on frames encoded one at a time and is not affected.
+- **J5 head test:** line not met, as before (far difference −0.021 against −0.005).
+- **Sight split (`results/j3_sight.json`):** arm A on clear-sight pairs 0.402 → 0.436; behind a wall 0.098 → 0.171.

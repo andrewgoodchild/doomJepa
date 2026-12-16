@@ -1,0 +1,6525 @@
+{
+ "what": "line of sight from start to goal for the J3 pairs (jepa/sight.py); added after the project closed",
+ "splits": {
+  "test": {
+   "pairs_trained_maps": 300,
+   "by_sight": {
+    "clear": {
+     "pairs": 234,
+     "share": 0.78,
+     "median_distance": 203.0,
+     "ran": 234,
+     "success": 0.436
+    },
+    "wall": {
+     "pairs": 41,
+     "share": 0.137,
+     "median_distance": 507.0,
+     "ran": 41,
+     "success": 0.171
+    },
+    "door": {
+     "pairs": 14,
+     "share": 0.047,
+     "median_distance": 222.0,
+     "ran": 14,
+     "success": 0.143
+    },
+    "ledge": {
+     "pairs": 11,
+     "share": 0.037,
+     "median_distance": 373.0,
+     "ran": 11,
+     "success": 0.364
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "clear_and_facing": {
+    "pairs": 79,
+    "share": 0.752,
+    "median_distance": 232.0,
+    "ran": 79,
+    "success": 0.468
+   },
+   "by_sight_under_256": {
+    "clear": {
+     "pairs": 144,
+     "share": 0.878,
+     "median_distance": 125.0,
+     "ran": 144,
+     "success": 0.556
+    },
+    "wall": {
+     "pairs": 7,
+     "share": 0.043,
+     "median_distance": 226.0,
+     "ran": 7,
+     "success": 0.286
+    },
+    "door": {
+     "pairs": 9,
+     "share": 0.055,
+     "median_distance": 204.0,
+     "ran": 9,
+     "success": 0.222
+    },
+    "ledge": {
+     "pairs": 4,
+     "share": 0.024,
+     "median_distance": 148.0,
+     "ran": 4,
+     "success": 0.5
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "by_sight_256_and_over": {
+    "clear": {
+     "pairs": 90,
+     "share": 0.662,
+     "median_distance": 366.0,
+     "ran": 90,
+     "success": 0.244
+    },
+    "wall": {
+     "pairs": 34,
+     "share": 0.25,
+     "median_distance": 552.0,
+     "ran": 34,
+     "success": 0.147
+    },
+    "door": {
+     "pairs": 5,
+     "share": 0.037,
+     "median_distance": 516.0,
+     "ran": 5,
+     "success": 0.0
+    },
+    "ledge": {
+     "pairs": 7,
+     "share": 0.051,
+     "median_distance": 381.0,
+     "ran": 7,
+     "success": 0.286
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "other_maps": {
+    "clear": {
+     "pairs": 156,
+     "share": 0.78,
+     "median_distance": 199.0,
+     "ran": 156,
+     "success": 0.372
+    },
+    "wall": {
+     "pairs": 15,
+     "share": 0.075,
+     "median_distance": 325.0,
+     "ran": 15,
+     "success": 0.0
+    },
+    "door": {
+     "pairs": 14,
+     "share": 0.07,
+     "median_distance": 184.0,
+     "ran": 14,
+     "success": 0.071
+    },
+    "ledge": {
+     "pairs": 5,
+     "share": 0.025,
+     "median_distance": 364.0,
+     "ran": 5,
+     "success": 0.2
+    },
+    "unknown": {
+     "pairs": 10,
+     "share": 0.05,
+     "median_distance": 191.0,
+     "ran": 10,
+     "success": 0.1
+    }
+   },
+   "rows": [
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166477,
+     "k": 70,
+     "distance": 509.4425354003906,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165699,
+     "k": 74,
+     "distance": 18.115819931030273,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 162002,
+     "k": 166,
+     "distance": 128.97157287597656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168418,
+     "k": 87,
+     "distance": 153.02389526367188,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165303,
+     "k": 122,
+     "distance": 235.0926513671875,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 169638,
+     "k": 90,
+     "distance": 203.39541625976562,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167512,
+     "k": 123,
+     "distance": 59.98473358154297,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165415,
+     "k": 105,
+     "distance": 336.22509765625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161599,
+     "k": 94,
+     "distance": 741.0746459960938,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165208,
+     "k": 90,
+     "distance": 202.9771728515625,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165042,
+     "k": 77,
+     "distance": 158.05540466308594,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 169433,
+     "k": 126,
+     "distance": 315.6094970703125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161736,
+     "k": 142,
+     "distance": 313.0055236816406,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168051,
+     "k": 87,
+     "distance": 335.9853210449219,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166244,
+     "k": 134,
+     "distance": 247.38214111328125,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 169681,
+     "k": 89,
+     "distance": 362.12335205078125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167734,
+     "k": 81,
+     "distance": 102.48579406738281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165586,
+     "k": 77,
+     "distance": 216.0725860595703,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 162222,
+     "k": 142,
+     "distance": 225.940185546875,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 163631,
+     "k": 167,
+     "distance": 198.42601013183594,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168425,
+     "k": 108,
+     "distance": 143.16400146484375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161830,
+     "k": 83,
+     "distance": 556.5686645507812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 163983,
+     "k": 143,
+     "distance": 210.08836364746094,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168449,
+     "k": 124,
+     "distance": 128.5093536376953,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161944,
+     "k": 74,
+     "distance": 231.90261840820312,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166119,
+     "k": 71,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166234,
+     "k": 134,
+     "distance": 217.08853149414062,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161889,
+     "k": 172,
+     "distance": 167.50970458984375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167792,
+     "k": 153,
+     "distance": 94.40326690673828,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166211,
+     "k": 135,
+     "distance": 216.6318817138672,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 164118,
+     "k": 131,
+     "distance": 465.1319274902344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168383,
+     "k": 111,
+     "distance": 67.398681640625,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167015,
+     "k": 160,
+     "distance": 432.2791748046875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166095,
+     "k": 115,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167113,
+     "k": 100,
+     "distance": 278.2165222167969,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168024,
+     "k": 70,
+     "distance": 187.21246337890625,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168325,
+     "k": 136,
+     "distance": 480.33453369140625,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168375,
+     "k": 112,
+     "distance": 80.27017211914062,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166677,
+     "k": 94,
+     "distance": 184.30953979492188,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 164270,
+     "k": 153,
+     "distance": 708.218505859375,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 163178,
+     "k": 137,
+     "distance": 356.0440368652344,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166320,
+     "k": 158,
+     "distance": 623.04345703125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 163695,
+     "k": 75,
+     "distance": 166.98251342773438,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 164103,
+     "k": 135,
+     "distance": 422.0962829589844,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 166044,
+     "k": 75,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 165993,
+     "k": 166,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 167407,
+     "k": 101,
+     "distance": 376.87774658203125,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168498,
+     "k": 135,
+     "distance": 457.5584716796875,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 168126,
+     "k": 94,
+     "distance": 225.3947296142578,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 163299,
+     "k": 144,
+     "distance": 425.2732238769531,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 166870,
+     "k": 146,
+     "distance": 191.78297424316406,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 166200,
+     "k": 169,
+     "distance": 269.79290771484375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162354,
+     "k": 107,
+     "distance": 298.8271484375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164571,
+     "k": 160,
+     "distance": 194.14480590820312,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 169764,
+     "k": 132,
+     "distance": 562.0344848632812,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 166076,
+     "k": 88,
+     "distance": 232.71324157714844,
+     "sight": "wall",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168961,
+     "k": 154,
+     "distance": 659.2835693359375,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168957,
+     "k": 73,
+     "distance": 405.03704833984375,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162646,
+     "k": 102,
+     "distance": 588.7609252929688,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165497,
+     "k": 83,
+     "distance": 203.5908203125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162304,
+     "k": 148,
+     "distance": 189.5046844482422,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165908,
+     "k": 154,
+     "distance": 388.8708190917969,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164418,
+     "k": 84,
+     "distance": 204.00555419921875,
+     "sight": "door",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162674,
+     "k": 118,
+     "distance": 611.1268310546875,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 169741,
+     "k": 82,
+     "distance": 162.98146057128906,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162957,
+     "k": 174,
+     "distance": 496.7463073730469,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 167517,
+     "k": 130,
+     "distance": 267.2157897949219,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163442,
+     "k": 112,
+     "distance": 364.74713134765625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165822,
+     "k": 119,
+     "distance": 124.82551574707031,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168457,
+     "k": 175,
+     "distance": 920.1768188476562,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165454,
+     "k": 79,
+     "distance": 67.35533142089844,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 169815,
+     "k": 132,
+     "distance": 535.0155029296875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164631,
+     "k": 140,
+     "distance": 290.91632080078125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165042,
+     "k": 143,
+     "distance": 589.824951171875,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164668,
+     "k": 121,
+     "distance": 218.82167053222656,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162303,
+     "k": 96,
+     "distance": 127.7018051147461,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163452,
+     "k": 106,
+     "distance": 325.0747985839844,
+     "sight": "ledge",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162109,
+     "k": 113,
+     "distance": 286.5753173828125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168751,
+     "k": 95,
+     "distance": 166.47567749023438,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163871,
+     "k": 126,
+     "distance": 488.046630859375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164883,
+     "k": 123,
+     "distance": 671.9360961914062,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168817,
+     "k": 155,
+     "distance": 397.0058288574219,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 167684,
+     "k": 133,
+     "distance": 558.2423706054688,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163179,
+     "k": 128,
+     "distance": 231.6297607421875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165395,
+     "k": 137,
+     "distance": 102.1525650024414,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 167445,
+     "k": 76,
+     "distance": 92.39198303222656,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 161787,
+     "k": 135,
+     "distance": 69.35128021240234,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164674,
+     "k": 77,
+     "distance": 152.6351318359375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163864,
+     "k": 134,
+     "distance": 401.4900817871094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163328,
+     "k": 119,
+     "distance": 572.360107421875,
+     "sight": "wall",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 162549,
+     "k": 155,
+     "distance": 525.349853515625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 166720,
+     "k": 162,
+     "distance": 819.3841552734375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 167316,
+     "k": 174,
+     "distance": 136.44265747070312,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 161919,
+     "k": 130,
+     "distance": 164.32785034179688,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 168860,
+     "k": 163,
+     "distance": 547.8223876953125,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 167515,
+     "k": 102,
+     "distance": 224.73678588867188,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164684,
+     "k": 160,
+     "distance": 326.367431640625,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 164407,
+     "k": 96,
+     "distance": 227.6744842529297,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 165042,
+     "k": 116,
+     "distance": 754.9738159179688,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 163495,
+     "k": 126,
+     "distance": 896.6311645507812,
+     "sight": "ledge",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 162767,
+     "k": 91,
+     "distance": 358.2226257324219,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163405,
+     "k": 166,
+     "distance": 82.05110168457031,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157599,
+     "k": 154,
+     "distance": 223.93234252929688,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161891,
+     "k": 132,
+     "distance": 179.50119018554688,
+     "sight": "door",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157731,
+     "k": 85,
+     "distance": 266.9856872558594,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 162553,
+     "k": 82,
+     "distance": 96.4955825805664,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 164043,
+     "k": 108,
+     "distance": 320.5533142089844,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 162518,
+     "k": 142,
+     "distance": 192.04379272460938,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159551,
+     "k": 150,
+     "distance": 27.097177505493164,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161711,
+     "k": 153,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157388,
+     "k": 73,
+     "distance": 34.62319564819336,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163950,
+     "k": 112,
+     "distance": 153.0946807861328,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 162722,
+     "k": 84,
+     "distance": 329.5291748046875,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 164151,
+     "k": 166,
+     "distance": 126.95188903808594,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157799,
+     "k": 140,
+     "distance": 502.4250793457031,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 160364,
+     "k": 100,
+     "distance": 37.891937255859375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159974,
+     "k": 152,
+     "distance": 52.85670471191406,
+     "sight": "ledge",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 158997,
+     "k": 106,
+     "distance": 33.74740982055664,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157362,
+     "k": 91,
+     "distance": 36.75632095336914,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159807,
+     "k": 97,
+     "distance": 68.33934020996094,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 160692,
+     "k": 153,
+     "distance": 638.8272705078125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161851,
+     "k": 109,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163972,
+     "k": 106,
+     "distance": 287.3440856933594,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 160293,
+     "k": 146,
+     "distance": 23.56018829345703,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159220,
+     "k": 85,
+     "distance": 457.8509216308594,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163792,
+     "k": 115,
+     "distance": 86.68199920654297,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 162702,
+     "k": 169,
+     "distance": 485.55096435546875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 158421,
+     "k": 110,
+     "distance": 25.7921085357666,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161814,
+     "k": 134,
+     "distance": 0.0,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161433,
+     "k": 105,
+     "distance": 30.345714569091797,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163104,
+     "k": 152,
+     "distance": 604.6964721679688,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157093,
+     "k": 122,
+     "distance": 334.6306457519531,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 158186,
+     "k": 118,
+     "distance": 269.390869140625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159472,
+     "k": 124,
+     "distance": 150.16458129882812,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 160905,
+     "k": 146,
+     "distance": 596.3076782226562,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157006,
+     "k": 91,
+     "distance": 77.91592407226562,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163899,
+     "k": 76,
+     "distance": 290.2283630371094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157832,
+     "k": 97,
+     "distance": 624.0620727539062,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163747,
+     "k": 113,
+     "distance": 174.30921936035156,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159514,
+     "k": 92,
+     "distance": 78.50774383544922,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163243,
+     "k": 148,
+     "distance": 50.14672088623047,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 157065,
+     "k": 155,
+     "distance": 371.6064758300781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159063,
+     "k": 137,
+     "distance": 348.7593078613281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161173,
+     "k": 70,
+     "distance": 76.0776138305664,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159929,
+     "k": 166,
+     "distance": 36.74676513671875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163014,
+     "k": 142,
+     "distance": 101.00170135498047,
+     "sight": "ledge",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 163435,
+     "k": 147,
+     "distance": 192.7435302734375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159762,
+     "k": 173,
+     "distance": 347.1726379394531,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 159688,
+     "k": 150,
+     "distance": 344.0044860839844,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 161441,
+     "k": 101,
+     "distance": 58.076141357421875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163083,
+     "k": 83,
+     "distance": 256.21221923828125,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 159493,
+     "k": 165,
+     "distance": 303.8511962890625,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157037,
+     "k": 96,
+     "distance": 200.26170349121094,
+     "sight": "ledge",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 160138,
+     "k": 71,
+     "distance": 85.71529388427734,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 156958,
+     "k": 158,
+     "distance": 372.80010986328125,
+     "sight": "ledge",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162259,
+     "k": 119,
+     "distance": 102.22711181640625,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158926,
+     "k": 102,
+     "distance": 455.9288635253906,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163130,
+     "k": 107,
+     "distance": 101.66451263427734,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 160274,
+     "k": 89,
+     "distance": 385.5998229980469,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163828,
+     "k": 170,
+     "distance": 286.1554260253906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 159302,
+     "k": 133,
+     "distance": 1136.2197265625,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157408,
+     "k": 122,
+     "distance": 229.38900756835938,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162032,
+     "k": 126,
+     "distance": 73.05764770507812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 161959,
+     "k": 145,
+     "distance": 556.32080078125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 164123,
+     "k": 90,
+     "distance": 95.50115203857422,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158233,
+     "k": 124,
+     "distance": 517.511474609375,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157466,
+     "k": 165,
+     "distance": 881.3703002929688,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 160393,
+     "k": 123,
+     "distance": 106.63240051269531,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162835,
+     "k": 151,
+     "distance": 319.9642333984375,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162947,
+     "k": 96,
+     "distance": 252.96707153320312,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163161,
+     "k": 161,
+     "distance": 291.257080078125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157569,
+     "k": 141,
+     "distance": 565.3597412109375,
+     "sight": "ledge",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158977,
+     "k": 93,
+     "distance": 186.05540466308594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 161616,
+     "k": 163,
+     "distance": 288.7578430175781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 161081,
+     "k": 107,
+     "distance": 36.99697494506836,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 164407,
+     "k": 139,
+     "distance": 296.0605163574219,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163518,
+     "k": 140,
+     "distance": 613.6453857421875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157783,
+     "k": 71,
+     "distance": 430.4402770996094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163680,
+     "k": 77,
+     "distance": 236.55970764160156,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158659,
+     "k": 83,
+     "distance": 338.3402404785156,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162036,
+     "k": 91,
+     "distance": 66.29132843017578,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 156995,
+     "k": 80,
+     "distance": 364.8569641113281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 159068,
+     "k": 97,
+     "distance": 244.08753967285156,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 159879,
+     "k": 173,
+     "distance": 552.1542358398438,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163524,
+     "k": 98,
+     "distance": 649.26953125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 156819,
+     "k": 132,
+     "distance": 397.64007568359375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 162801,
+     "k": 93,
+     "distance": 189.79327392578125,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158953,
+     "k": 131,
+     "distance": 404.0171813964844,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163927,
+     "k": 139,
+     "distance": 137.7441864013672,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163948,
+     "k": 150,
+     "distance": 278.8310852050781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 164382,
+     "k": 162,
+     "distance": 181.07081604003906,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 157302,
+     "k": 134,
+     "distance": 740.9447631835938,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 161337,
+     "k": 139,
+     "distance": 587.50537109375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163554,
+     "k": 149,
+     "distance": 585.6419067382812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158646,
+     "k": 152,
+     "distance": 647.6641845703125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158559,
+     "k": 133,
+     "distance": 468.48211669921875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 163375,
+     "k": 151,
+     "distance": 128.60293579101562,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 161582,
+     "k": 99,
+     "distance": 507.3028869628906,
+     "sight": "wall",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 158109,
+     "k": 95,
+     "distance": 366.2255554199219,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 159029,
+     "k": 72,
+     "distance": 48.188079833984375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164465,
+     "k": 100,
+     "distance": 28.14627456665039,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159313,
+     "k": 136,
+     "distance": 82.36068725585938,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 160594,
+     "k": 93,
+     "distance": 9.940766334533691,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158248,
+     "k": 71,
+     "distance": 148.8837432861328,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164736,
+     "k": 95,
+     "distance": 65.99337005615234,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158357,
+     "k": 81,
+     "distance": 240.57115173339844,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159598,
+     "k": 101,
+     "distance": 248.33363342285156,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158237,
+     "k": 74,
+     "distance": 148.8534393310547,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 161015,
+     "k": 128,
+     "distance": 202.58753967285156,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 157776,
+     "k": 148,
+     "distance": 25.28632354736328,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 160411,
+     "k": 159,
+     "distance": 7.959775447845459,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164747,
+     "k": 78,
+     "distance": 86.06712341308594,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 161896,
+     "k": 98,
+     "distance": 183.2861328125,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158350,
+     "k": 168,
+     "distance": 347.4132995605469,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164791,
+     "k": 127,
+     "distance": 98.25465393066406,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159805,
+     "k": 167,
+     "distance": 158.01844787597656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159672,
+     "k": 112,
+     "distance": 0.034075554460287094,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159277,
+     "k": 92,
+     "distance": 110.98670196533203,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 160600,
+     "k": 98,
+     "distance": 14.183806419372559,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159032,
+     "k": 74,
+     "distance": 291.7927551269531,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159876,
+     "k": 134,
+     "distance": 79.53380584716797,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 163191,
+     "k": 149,
+     "distance": 166.2677459716797,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158088,
+     "k": 105,
+     "distance": 235.4380645751953,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158190,
+     "k": 136,
+     "distance": 136.45620727539062,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159230,
+     "k": 130,
+     "distance": 111.43276977539062,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159505,
+     "k": 135,
+     "distance": 392.22625732421875,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164580,
+     "k": 158,
+     "distance": 6.672298908233643,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 161119,
+     "k": 169,
+     "distance": 387.83245849609375,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 157355,
+     "k": 166,
+     "distance": 49.392250061035156,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 157047,
+     "k": 107,
+     "distance": 224.16748046875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 157196,
+     "k": 111,
+     "distance": 271.97283935546875,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159055,
+     "k": 130,
+     "distance": 77.42411804199219,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162402,
+     "k": 95,
+     "distance": 231.46388244628906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 160677,
+     "k": 107,
+     "distance": 62.240726470947266,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 161681,
+     "k": 110,
+     "distance": 96.46121215820312,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158798,
+     "k": 147,
+     "distance": 238.50050354003906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 159928,
+     "k": 95,
+     "distance": 125.872314453125,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 160278,
+     "k": 113,
+     "distance": 11.00418758392334,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 156797,
+     "k": 171,
+     "distance": 284.544677734375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162041,
+     "k": 105,
+     "distance": 209.09376525878906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162569,
+     "k": 165,
+     "distance": 225.65953063964844,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162579,
+     "k": 92,
+     "distance": 198.33303833007812,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162290,
+     "k": 113,
+     "distance": 683.9793090820312,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 163538,
+     "k": 86,
+     "distance": 66.8562240600586,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162472,
+     "k": 132,
+     "distance": 429.08721923828125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 164637,
+     "k": 136,
+     "distance": 95.79875946044922,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162252,
+     "k": 174,
+     "distance": 854.7484741210938,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 162349,
+     "k": 84,
+     "distance": 486.74554443359375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 158400,
+     "k": 149,
+     "distance": 295.803955078125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 163220,
+     "k": 115,
+     "distance": 60.714481353759766,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161406,
+     "k": 171,
+     "distance": 328.97802734375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161382,
+     "k": 149,
+     "distance": 516.21826171875,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160254,
+     "k": 96,
+     "distance": 78.33821868896484,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161744,
+     "k": 72,
+     "distance": 394.1271667480469,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161884,
+     "k": 112,
+     "distance": 223.56602478027344,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 163436,
+     "k": 83,
+     "distance": 208.11721801757812,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158793,
+     "k": 87,
+     "distance": 114.8770751953125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164363,
+     "k": 134,
+     "distance": 154.17784118652344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164409,
+     "k": 133,
+     "distance": 351.1196594238281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 163110,
+     "k": 103,
+     "distance": 382.09637451171875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 159539,
+     "k": 164,
+     "distance": 511.5510559082031,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161621,
+     "k": 166,
+     "distance": 200.26173400878906,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158757,
+     "k": 142,
+     "distance": 166.52069091796875,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160063,
+     "k": 82,
+     "distance": 387.8199157714844,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 157147,
+     "k": 120,
+     "distance": 592.38720703125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 157682,
+     "k": 89,
+     "distance": 272.96295166015625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160172,
+     "k": 105,
+     "distance": 348.0987854003906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156826,
+     "k": 74,
+     "distance": 216.0628662109375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156769,
+     "k": 136,
+     "distance": 208.65481567382812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 159286,
+     "k": 136,
+     "distance": 266.5478820800781,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164156,
+     "k": 87,
+     "distance": 84.69807434082031,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161795,
+     "k": 173,
+     "distance": 86.07950592041016,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160571,
+     "k": 152,
+     "distance": 319.47430419921875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 163199,
+     "k": 142,
+     "distance": 154.91043090820312,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 162119,
+     "k": 156,
+     "distance": 313.72821044921875,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161008,
+     "k": 117,
+     "distance": 934.8701171875,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156876,
+     "k": 88,
+     "distance": 193.29673767089844,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161191,
+     "k": 165,
+     "distance": 318.312255859375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158186,
+     "k": 94,
+     "distance": 538.2500610351562,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158926,
+     "k": 148,
+     "distance": 212.1653289794922,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158323,
+     "k": 91,
+     "distance": 248.87413024902344,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164227,
+     "k": 74,
+     "distance": 273.6129455566406,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161708,
+     "k": 125,
+     "distance": 529.4601440429688,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156873,
+     "k": 137,
+     "distance": 380.69818115234375,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 162566,
+     "k": 90,
+     "distance": 256.89190673828125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160790,
+     "k": 92,
+     "distance": 356.2901611328125,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164436,
+     "k": 137,
+     "distance": 194.2216033935547,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 163182,
+     "k": 103,
+     "distance": 173.14926147460938,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164430,
+     "k": 143,
+     "distance": 202.8809814453125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156863,
+     "k": 167,
+     "distance": 512.8784790039062,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158263,
+     "k": 132,
+     "distance": 167.66888427734375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 161624,
+     "k": 99,
+     "distance": 42.26858139038086,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 159211,
+     "k": 108,
+     "distance": 647.8668212890625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 158652,
+     "k": 130,
+     "distance": 369.204833984375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 162318,
+     "k": 138,
+     "distance": 295.954833984375,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 160480,
+     "k": 92,
+     "distance": 146.6422576904297,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156855,
+     "k": 110,
+     "distance": 189.14657592773438,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 164606,
+     "k": 173,
+     "distance": 274.5758056640625,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 159239,
+     "k": 74,
+     "distance": 429.36907958984375,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156771,
+     "k": 104,
+     "distance": 230.17529296875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 112175,
+     "k": 169,
+     "distance": 50.681129455566406,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 144808,
+     "k": 78,
+     "distance": 293.6767578125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 57891,
+     "k": 148,
+     "distance": 345.0204162597656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 27418,
+     "k": 72,
+     "distance": 79.19619750976562,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 43216,
+     "k": 97,
+     "distance": 209.56552124023438,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 37183,
+     "k": 97,
+     "distance": 210.50338745117188,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 72136,
+     "k": 92,
+     "distance": 287.4379577636719,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 161826,
+     "k": 107,
+     "distance": 202.48756408691406,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 110722,
+     "k": 169,
+     "distance": 211.97032165527344,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 96025,
+     "k": 97,
+     "distance": 188.95626831054688,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 9816,
+     "k": 156,
+     "distance": 89.37079620361328,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 93646,
+     "k": 163,
+     "distance": 198.72384643554688,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 62267,
+     "k": 135,
+     "distance": 325.34857177734375,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 73371,
+     "k": 112,
+     "distance": 152.0253448486328,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 33138,
+     "k": 128,
+     "distance": 263.162841796875,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 24111,
+     "k": 104,
+     "distance": 243.0842742919922,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 149415,
+     "k": 145,
+     "distance": 364.7143859863281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 82393,
+     "k": 113,
+     "distance": 109.50260925292969,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 141571,
+     "k": 172,
+     "distance": 126.97718048095703,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 91650,
+     "k": 109,
+     "distance": 367.5209655761719,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 15150,
+     "k": 98,
+     "distance": 144.9954071044922,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 166407,
+     "k": 173,
+     "distance": 65.26143646240234,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 159461,
+     "k": 86,
+     "distance": 69.93753051757812,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 122110,
+     "k": 144,
+     "distance": 224.54759216308594,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 7989,
+     "k": 101,
+     "distance": 138.57363891601562,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 115116,
+     "k": 136,
+     "distance": 436.8761901855469,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 79233,
+     "k": 71,
+     "distance": 3.3959619998931885,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 67439,
+     "k": 108,
+     "distance": 125.85594177246094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 18922,
+     "k": 141,
+     "distance": 74.22968292236328,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 85697,
+     "k": 139,
+     "distance": 237.79248046875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 23624,
+     "k": 126,
+     "distance": 96.93978881835938,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 140861,
+     "k": 119,
+     "distance": 423.51019287109375,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 126999,
+     "k": 171,
+     "distance": 154.87887573242188,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 27195,
+     "k": 124,
+     "distance": 240.95970153808594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 15946,
+     "k": 79,
+     "distance": 123.55428314208984,
+     "sight": "unknown",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 61815,
+     "k": 76,
+     "distance": 401.9346618652344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 135400,
+     "k": 154,
+     "distance": 41.310203552246094,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 66509,
+     "k": 99,
+     "distance": 386.56353759765625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 16313,
+     "k": 155,
+     "distance": 278.447509765625,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 131541,
+     "k": 158,
+     "distance": 238.72244262695312,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 12516,
+     "k": 79,
+     "distance": 88.38446044921875,
+     "sight": "unknown",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 12183,
+     "k": 164,
+     "distance": 630.260986328125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 157304,
+     "k": 167,
+     "distance": 111.49043273925781,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 125425,
+     "k": 85,
+     "distance": 25.406984329223633,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 130345,
+     "k": 132,
+     "distance": 505.1595764160156,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 168517,
+     "k": 119,
+     "distance": 295.1493225097656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 55127,
+     "k": 87,
+     "distance": 149.59213256835938,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 169469,
+     "k": 80,
+     "distance": 50.33609390258789,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 106774,
+     "k": 78,
+     "distance": 195.54718017578125,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 73157,
+     "k": 172,
+     "distance": 272.5034484863281,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 157487,
+     "k": 149,
+     "distance": 441.25408935546875,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 78385,
+     "k": 113,
+     "distance": 211.7083740234375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 77690,
+     "k": 112,
+     "distance": 95.74036407470703,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 169463,
+     "k": 150,
+     "distance": 22.40256118774414,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 49545,
+     "k": 108,
+     "distance": 42.76517105102539,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 45749,
+     "k": 107,
+     "distance": 402.71026611328125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 57371,
+     "k": 119,
+     "distance": 327.5588684082031,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 142189,
+     "k": 86,
+     "distance": 109.40809631347656,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 137871,
+     "k": 71,
+     "distance": 202.47010803222656,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 79923,
+     "k": 109,
+     "distance": 176.9573974609375,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 142963,
+     "k": 97,
+     "distance": 245.16427612304688,
+     "sight": "unknown",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 26437,
+     "k": 121,
+     "distance": 241.24261474609375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 86226,
+     "k": 107,
+     "distance": 160.91981506347656,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 40996,
+     "k": 125,
+     "distance": 277.9595642089844,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 168719,
+     "k": 116,
+     "distance": 70.79522705078125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 86575,
+     "k": 152,
+     "distance": 110.69258117675781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 161472,
+     "k": 141,
+     "distance": 132.12466430664062,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 82870,
+     "k": 97,
+     "distance": 175.0734405517578,
+     "sight": "door",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 66250,
+     "k": 131,
+     "distance": 288.03472900390625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 26613,
+     "k": 131,
+     "distance": 74.41497039794922,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 167951,
+     "k": 97,
+     "distance": 37.835594177246094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 97260,
+     "k": 115,
+     "distance": 202.51077270507812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 159436,
+     "k": 135,
+     "distance": 95.23805236816406,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 2,
+     "k": 144,
+     "distance": 117.47952270507812,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 51026,
+     "k": 158,
+     "distance": 373.1021728515625,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 121018,
+     "k": 75,
+     "distance": 207.69505310058594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 21451,
+     "k": 172,
+     "distance": 326.71337890625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 151652,
+     "k": 157,
+     "distance": 493.68963623046875,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 163878,
+     "k": 158,
+     "distance": 115.7406005859375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 74135,
+     "k": 84,
+     "distance": 30.002775192260742,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 42003,
+     "k": 97,
+     "distance": 194.09555053710938,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 103347,
+     "k": 79,
+     "distance": 320.4241638183594,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 167200,
+     "k": 83,
+     "distance": 284.2210998535156,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 96158,
+     "k": 105,
+     "distance": 104.42227935791016,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 39814,
+     "k": 113,
+     "distance": 87.5999526977539,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 93282,
+     "k": 170,
+     "distance": 945.9087524414062,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 117838,
+     "k": 132,
+     "distance": 381.97430419921875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 106015,
+     "k": 81,
+     "distance": 114.80135345458984,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 71307,
+     "k": 123,
+     "distance": 143.71693420410156,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 86709,
+     "k": 88,
+     "distance": 396.72320556640625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 24691,
+     "k": 144,
+     "distance": 248.24671936035156,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 132032,
+     "k": 96,
+     "distance": 72.17721557617188,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 167994,
+     "k": 85,
+     "distance": 163.0908660888672,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 130842,
+     "k": 79,
+     "distance": 633.173828125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 40175,
+     "k": 120,
+     "distance": 343.3729248046875,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 51227,
+     "k": 158,
+     "distance": 94.47577667236328,
+     "sight": "ledge",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 46404,
+     "k": 159,
+     "distance": 708.5194702148438,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 8901,
+     "k": 89,
+     "distance": 22.829620361328125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 132141,
+     "k": 133,
+     "distance": 186.0115203857422,
+     "sight": "unknown",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP04_random",
+     "cross": true,
+     "t": 157003,
+     "k": 141,
+     "distance": 939.9998779296875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 79026,
+     "k": 140,
+     "distance": 115.23877716064453,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 84718,
+     "k": 75,
+     "distance": 192.9490966796875,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 49669,
+     "k": 130,
+     "distance": 401.218505859375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 100179,
+     "k": 103,
+     "distance": 133.34376525878906,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 100968,
+     "k": 157,
+     "distance": 248.57640075683594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 45277,
+     "k": 106,
+     "distance": 601.2456665039062,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 129096,
+     "k": 122,
+     "distance": 312.4028625488281,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 164242,
+     "k": 90,
+     "distance": 76.89751434326172,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 124183,
+     "k": 72,
+     "distance": 197.5060577392578,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 148402,
+     "k": 120,
+     "distance": 158.26292419433594,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 123616,
+     "k": 88,
+     "distance": 218.16549682617188,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 128755,
+     "k": 87,
+     "distance": 67.50686645507812,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 56841,
+     "k": 105,
+     "distance": 48.04178237915039,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 107525,
+     "k": 102,
+     "distance": 314.1663818359375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 29461,
+     "k": 80,
+     "distance": 104.98102569580078,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 78687,
+     "k": 77,
+     "distance": 121.70346069335938,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 62928,
+     "k": 71,
+     "distance": 217.121337890625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 81520,
+     "k": 105,
+     "distance": 93.0554428100586,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 169169,
+     "k": 101,
+     "distance": 234.41104125976562,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 76896,
+     "k": 74,
+     "distance": 314.15435791015625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 27093,
+     "k": 145,
+     "distance": 427.02874755859375,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 162564,
+     "k": 100,
+     "distance": 146.86203002929688,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 104680,
+     "k": 128,
+     "distance": 50.33943557739258,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 93553,
+     "k": 132,
+     "distance": 199.60362243652344,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 87897,
+     "k": 154,
+     "distance": 71.82476043701172,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 137824,
+     "k": 91,
+     "distance": 245.95420837402344,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 132253,
+     "k": 71,
+     "distance": 207.9864501953125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 20457,
+     "k": 90,
+     "distance": 87.09226989746094,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 67207,
+     "k": 155,
+     "distance": 275.2151794433594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 77476,
+     "k": 124,
+     "distance": 289.6530456542969,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 127876,
+     "k": 70,
+     "distance": 190.78599548339844,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 166019,
+     "k": 99,
+     "distance": 189.3429412841797,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 64490,
+     "k": 82,
+     "distance": 360.45257568359375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 152960,
+     "k": 156,
+     "distance": 287.21051025390625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 166508,
+     "k": 121,
+     "distance": 481.49835205078125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 120109,
+     "k": 74,
+     "distance": 225.8069305419922,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 100609,
+     "k": 107,
+     "distance": 140.57415771484375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 34393,
+     "k": 142,
+     "distance": 266.14788818359375,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 112535,
+     "k": 88,
+     "distance": 87.82991790771484,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 138251,
+     "k": 81,
+     "distance": 270.3856506347656,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 104850,
+     "k": 107,
+     "distance": 149.7901611328125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 116502,
+     "k": 137,
+     "distance": 281.3720703125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 121374,
+     "k": 156,
+     "distance": 397.3791809082031,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 20475,
+     "k": 88,
+     "distance": 101.12051391601562,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 98872,
+     "k": 133,
+     "distance": 283.935546875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 36367,
+     "k": 155,
+     "distance": 106.78660583496094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 34290,
+     "k": 166,
+     "distance": 779.3455810546875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 46802,
+     "k": 128,
+     "distance": 8.788657188415527,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 73152,
+     "k": 90,
+     "distance": 95.69893646240234,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 90166,
+     "k": 164,
+     "distance": 318.0854187011719,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 93364,
+     "k": 134,
+     "distance": 124.970703125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 90524,
+     "k": 140,
+     "distance": 49.383697509765625,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 120816,
+     "k": 151,
+     "distance": 317.1756896972656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 137004,
+     "k": 70,
+     "distance": 3.072986364364624,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 6537,
+     "k": 151,
+     "distance": 199.5489044189453,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 166368,
+     "k": 93,
+     "distance": 356.21514892578125,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 89767,
+     "k": 173,
+     "distance": 822.5928344726562,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 24984,
+     "k": 122,
+     "distance": 87.1678466796875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 110711,
+     "k": 94,
+     "distance": 489.50946044921875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 56336,
+     "k": 118,
+     "distance": 102.48563385009766,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 165990,
+     "k": 109,
+     "distance": 230.3263397216797,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 76653,
+     "k": 75,
+     "distance": 135.80479431152344,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 17129,
+     "k": 166,
+     "distance": 112.2065200805664,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 78238,
+     "k": 79,
+     "distance": 131.3936309814453,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 132485,
+     "k": 129,
+     "distance": 47.83383560180664,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 6835,
+     "k": 123,
+     "distance": 363.50238037109375,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 62156,
+     "k": 138,
+     "distance": 176.88540649414062,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 27985,
+     "k": 159,
+     "distance": 134.26370239257812,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 51567,
+     "k": 166,
+     "distance": 564.98095703125,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 23,
+     "k": 139,
+     "distance": 123.25973510742188,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 69841,
+     "k": 89,
+     "distance": 186.64027404785156,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 125584,
+     "k": 139,
+     "distance": 388.37451171875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 129318,
+     "k": 97,
+     "distance": 359.7609558105469,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 46766,
+     "k": 108,
+     "distance": 12.269671440124512,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 49243,
+     "k": 71,
+     "distance": 52.650997161865234,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 97676,
+     "k": 114,
+     "distance": 400.0961608886719,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 3396,
+     "k": 162,
+     "distance": 579.0219116210938,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 144637,
+     "k": 168,
+     "distance": 188.9970703125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 21001,
+     "k": 136,
+     "distance": 350.06231689453125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 23223,
+     "k": 119,
+     "distance": 307.1221008300781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 129105,
+     "k": 89,
+     "distance": 320.0408935546875,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 78017,
+     "k": 124,
+     "distance": 469.2673645019531,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 21761,
+     "k": 120,
+     "distance": 258.3360900878906,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 19625,
+     "k": 143,
+     "distance": 361.6463928222656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 34026,
+     "k": 113,
+     "distance": 739.3128662109375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 102388,
+     "k": 130,
+     "distance": 247.80833435058594,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 66658,
+     "k": 95,
+     "distance": 263.48455810546875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 61558,
+     "k": 154,
+     "distance": 574.9367065429688,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 92898,
+     "k": 97,
+     "distance": 267.2550354003906,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 139865,
+     "k": 118,
+     "distance": 71.39795684814453,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 59592,
+     "k": 119,
+     "distance": 157.8828125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 169048,
+     "k": 92,
+     "distance": 208.17306518554688,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 27398,
+     "k": 174,
+     "distance": 224.9037628173828,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 130864,
+     "k": 121,
+     "distance": 48.75565719604492,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 84997,
+     "k": 118,
+     "distance": 247.1969757080078,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 45269,
+     "k": 139,
+     "distance": 491.6282653808594,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 56377,
+     "k": 132,
+     "distance": 313.0078430175781,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 79014,
+     "k": 127,
+     "distance": 202.5589599609375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 78315,
+     "k": 174,
+     "distance": 150.26853942871094,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP06_random",
+     "cross": true,
+     "t": 61903,
+     "k": 84,
+     "distance": 80.59236907958984,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    }
+   ]
+  },
+  "deva": {
+   "pairs_trained_maps": 120,
+   "by_sight": {
+    "clear": {
+     "pairs": 93,
+     "share": 0.775,
+     "median_distance": 189.0,
+     "ran": 93,
+     "success": 0.398
+    },
+    "wall": {
+     "pairs": 21,
+     "share": 0.175,
+     "median_distance": 480.0,
+     "ran": 21,
+     "success": 0.143
+    },
+    "door": {
+     "pairs": 3,
+     "share": 0.025,
+     "median_distance": 327.0,
+     "ran": 3,
+     "success": 0.333
+    },
+    "ledge": {
+     "pairs": 3,
+     "share": 0.025,
+     "median_distance": 188.0,
+     "ran": 3,
+     "success": 0.0
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "clear_and_facing": {
+    "pairs": 23,
+    "share": 0.676,
+    "median_distance": 222.0,
+    "ran": 23,
+    "success": 0.217
+   },
+   "by_sight_under_256": {
+    "clear": {
+     "pairs": 64,
+     "share": 0.889,
+     "median_distance": 147.0,
+     "ran": 64,
+     "success": 0.5
+    },
+    "wall": {
+     "pairs": 6,
+     "share": 0.083,
+     "median_distance": 201.0,
+     "ran": 6,
+     "success": 0.5
+    },
+    "door": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    },
+    "ledge": {
+     "pairs": 2,
+     "share": 0.028,
+     "median_distance": 178.0,
+     "ran": 2,
+     "success": 0.0
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "by_sight_256_and_over": {
+    "clear": {
+     "pairs": 29,
+     "share": 0.604,
+     "median_distance": 367.0,
+     "ran": 29,
+     "success": 0.172
+    },
+    "wall": {
+     "pairs": 15,
+     "share": 0.312,
+     "median_distance": 594.0,
+     "ran": 15,
+     "success": 0.0
+    },
+    "door": {
+     "pairs": 3,
+     "share": 0.062,
+     "median_distance": 327.0,
+     "ran": 3,
+     "success": 0.333
+    },
+    "ledge": {
+     "pairs": 1,
+     "share": 0.021,
+     "median_distance": 496.0,
+     "ran": 1,
+     "success": 0.0
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "other_maps": {
+    "clear": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    },
+    "wall": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    },
+    "door": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    },
+    "ledge": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    },
+    "unknown": {
+     "pairs": 0,
+     "share": 0.0,
+     "median_distance": null,
+     "ran": 0,
+     "success": null
+    }
+   },
+   "rows": [
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 154956,
+     "k": 97,
+     "distance": 123.53902435302734,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 158662,
+     "k": 97,
+     "distance": 188.80482482910156,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 156347,
+     "k": 168,
+     "distance": 475.1532287597656,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 155801,
+     "k": 118,
+     "distance": 647.0127563476562,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 157333,
+     "k": 166,
+     "distance": 447.4939880371094,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 160109,
+     "k": 79,
+     "distance": 125.6905288696289,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161005,
+     "k": 97,
+     "distance": 333.5391845703125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 156316,
+     "k": 89,
+     "distance": 49.56964874267578,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 159654,
+     "k": 125,
+     "distance": 226.41522216796875,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 160728,
+     "k": 144,
+     "distance": 222.2471160888672,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 161043,
+     "k": 170,
+     "distance": 112.48497009277344,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 154785,
+     "k": 120,
+     "distance": 287.83563232421875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 160021,
+     "k": 103,
+     "distance": 129.55795288085938,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 157974,
+     "k": 79,
+     "distance": 189.82044982910156,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 155164,
+     "k": 146,
+     "distance": 327.0152587890625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 154771,
+     "k": 107,
+     "distance": 211.4893035888672,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 155170,
+     "k": 122,
+     "distance": 323.1816101074219,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 154533,
+     "k": 111,
+     "distance": 23.75633430480957,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 154799,
+     "k": 153,
+     "distance": 224.4976043701172,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_random",
+     "cross": false,
+     "t": 155926,
+     "k": 154,
+     "distance": 297.4326171875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153645,
+     "k": 167,
+     "distance": 374.6730651855469,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 155439,
+     "k": 153,
+     "distance": 217.41065979003906,
+     "sight": "wall",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153179,
+     "k": 175,
+     "distance": 348.2764587402344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 157223,
+     "k": 168,
+     "distance": 187.96011352539062,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 155325,
+     "k": 101,
+     "distance": 598.5269165039062,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 154498,
+     "k": 77,
+     "distance": 221.89256286621094,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153025,
+     "k": 103,
+     "distance": 226.0811004638672,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153351,
+     "k": 168,
+     "distance": 720.5994873046875,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 158145,
+     "k": 107,
+     "distance": 82.76570129394531,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 160914,
+     "k": 157,
+     "distance": 845.6549682617188,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 159386,
+     "k": 127,
+     "distance": 113.81460571289062,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 161167,
+     "k": 135,
+     "distance": 473.21954345703125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 154319,
+     "k": 125,
+     "distance": 479.7184143066406,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 159223,
+     "k": 103,
+     "distance": 176.55563354492188,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153550,
+     "k": 102,
+     "distance": 173.0294189453125,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 159381,
+     "k": 120,
+     "distance": 114.55879974365234,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 159608,
+     "k": 115,
+     "distance": 125.84461975097656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 158718,
+     "k": 81,
+     "distance": 28.777992248535156,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 157249,
+     "k": 76,
+     "distance": 168.27459716796875,
+     "sight": "ledge",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP01_replay",
+     "cross": false,
+     "t": 153420,
+     "k": 121,
+     "distance": 326.9551086425781,
+     "sight": "door",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 149497,
+     "k": 82,
+     "distance": 139.87030029296875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 155074,
+     "k": 90,
+     "distance": 170.24920654296875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 149107,
+     "k": 131,
+     "distance": 261.11077880859375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 151453,
+     "k": 161,
+     "distance": 239.04031372070312,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 152991,
+     "k": 128,
+     "distance": 123.70227813720703,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 154245,
+     "k": 102,
+     "distance": 144.2775115966797,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 156455,
+     "k": 122,
+     "distance": 238.5511474609375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 149391,
+     "k": 151,
+     "distance": 149.8702392578125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 151504,
+     "k": 104,
+     "distance": 267.00311279296875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 153909,
+     "k": 152,
+     "distance": 492.3863220214844,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 148710,
+     "k": 79,
+     "distance": 366.6153564453125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 153885,
+     "k": 80,
+     "distance": 34.2315673828125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 156474,
+     "k": 154,
+     "distance": 319.8457946777344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 152943,
+     "k": 81,
+     "distance": 53.53642654418945,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 152965,
+     "k": 73,
+     "distance": 66.5337905883789,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 151158,
+     "k": 92,
+     "distance": 78.31591796875,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 154768,
+     "k": 130,
+     "distance": 209.89195251464844,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 149366,
+     "k": 127,
+     "distance": 43.163936614990234,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 153927,
+     "k": 139,
+     "distance": 599.0375366210938,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_random",
+     "cross": false,
+     "t": 148855,
+     "k": 88,
+     "distance": 67.19737243652344,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 156343,
+     "k": 118,
+     "distance": 287.3819580078125,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155590,
+     "k": 152,
+     "distance": 191.1336669921875,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 148617,
+     "k": 123,
+     "distance": 227.29074096679688,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155057,
+     "k": 113,
+     "distance": 421.0525207519531,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 151186,
+     "k": 126,
+     "distance": 342.3571472167969,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 149084,
+     "k": 141,
+     "distance": 780.0564575195312,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155000,
+     "k": 148,
+     "distance": 563.8965454101562,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155906,
+     "k": 141,
+     "distance": 402.2322998046875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 152500,
+     "k": 119,
+     "distance": 183.61041259765625,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 153470,
+     "k": 102,
+     "distance": 283.9129638671875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 152335,
+     "k": 102,
+     "distance": 377.3690185546875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 148619,
+     "k": 108,
+     "distance": 230.9154815673828,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 151279,
+     "k": 101,
+     "distance": 74.37141418457031,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 154353,
+     "k": 80,
+     "distance": 465.2857360839844,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155294,
+     "k": 75,
+     "distance": 131.6737823486328,
+     "sight": "wall",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 155733,
+     "k": 152,
+     "distance": 495.72821044921875,
+     "sight": "ledge",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 153916,
+     "k": 133,
+     "distance": 606.5317993164062,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 151532,
+     "k": 144,
+     "distance": 244.22447204589844,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 153617,
+     "k": 138,
+     "distance": 215.57125854492188,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP02_replay",
+     "cross": false,
+     "t": 148810,
+     "k": 162,
+     "distance": 109.2532730102539,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 151436,
+     "k": 162,
+     "distance": 346.81988525390625,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 150599,
+     "k": 142,
+     "distance": 593.8319702148438,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149366,
+     "k": 157,
+     "distance": 82.44087982177734,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 154205,
+     "k": 115,
+     "distance": 76.63787841796875,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 156277,
+     "k": 114,
+     "distance": 368.368896484375,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149856,
+     "k": 86,
+     "distance": 95.76868438720703,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149785,
+     "k": 127,
+     "distance": 1.527365803718567,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 152235,
+     "k": 170,
+     "distance": 177.53843688964844,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 155076,
+     "k": 87,
+     "distance": 197.0116424560547,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149959,
+     "k": 100,
+     "distance": 167.1797637939453,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 151544,
+     "k": 170,
+     "distance": 29.447311401367188,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 151774,
+     "k": 140,
+     "distance": 151.33737182617188,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149279,
+     "k": 101,
+     "distance": 321.5188293457031,
+     "sight": "door",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 152619,
+     "k": 143,
+     "distance": 111.6137924194336,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 150592,
+     "k": 169,
+     "distance": 743.1834106445312,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 151296,
+     "k": 120,
+     "distance": 154.69337463378906,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 156234,
+     "k": 137,
+     "distance": 389.08935546875,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 155427,
+     "k": 158,
+     "distance": 365.0594787597656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 149158,
+     "k": 155,
+     "distance": 462.9212646484375,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_random",
+     "cross": false,
+     "t": 156084,
+     "k": 98,
+     "distance": 245.61048889160156,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 150308,
+     "k": 119,
+     "distance": 45.282470703125,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 155428,
+     "k": 78,
+     "distance": 42.89817428588867,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 152613,
+     "k": 86,
+     "distance": 400.8770446777344,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 152063,
+     "k": 136,
+     "distance": 509.7654113769531,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 156110,
+     "k": 166,
+     "distance": 185.26600646972656,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 149493,
+     "k": 84,
+     "distance": 162.28958129882812,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154291,
+     "k": 159,
+     "distance": 548.9703979492188,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 153996,
+     "k": 161,
+     "distance": 184.93479919433594,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 155424,
+     "k": 123,
+     "distance": 126.24266815185547,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154556,
+     "k": 168,
+     "distance": 771.3223876953125,
+     "sight": "wall",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154660,
+     "k": 81,
+     "distance": 222.76731872558594,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 149709,
+     "k": 160,
+     "distance": 155.32705688476562,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154092,
+     "k": 170,
+     "distance": 446.9064636230469,
+     "sight": "wall",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154146,
+     "k": 168,
+     "distance": 281.0054626464844,
+     "sight": "clear",
+     "facing": true,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 150881,
+     "k": 118,
+     "distance": 249.7706756591797,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154064,
+     "k": 72,
+     "distance": 210.54605102539062,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 149163,
+     "k": 118,
+     "distance": 164.1857147216797,
+     "sight": "clear",
+     "facing": true,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 148618,
+     "k": 70,
+     "distance": 73.78129577636719,
+     "sight": "clear",
+     "facing": false,
+     "success": true
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 150298,
+     "k": 128,
+     "distance": 61.64802932739258,
+     "sight": "clear",
+     "facing": false,
+     "success": false
+    },
+    {
+     "source": "MAP03_replay",
+     "cross": false,
+     "t": 154401,
+     "k": 80,
+     "distance": 487.7359313964844,
+     "sight": "door",
+     "facing": true,
+     "success": false
+    }
+   ]
+  }
+ }
+}
