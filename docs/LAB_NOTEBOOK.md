@@ -1778,3 +1778,14 @@ Task 1665 ended at 11:49. Old numbers are from `results/scrambled/`, new from `r
 - **Not read yet:** the registered lines of J3 and J4 (they need arm B and the summaries), the second test, and
   everything after. Plan latency in these files (median 289 ms for A against 168 ms before) was taken with
   three arms and other work on the machine and is not a clean number.
+
+## 2026-12-16: R1's first test complete — arm D's check passed; arm B did not move
+
+- **Arm D's check:** 20 of 20 episodes identical to the kept file, so arm D's numbers of the entry above are no
+  longer provisional.
+- **Arm B, old against new on the same 500 pairs:** 0.266 → 0.270, difference +0.004 (−0.040 to 0.050). MAP01–03:
+  0.330 → 0.310, −0.020 (−0.080 to 0.040). MAP04/06: 0.170 → 0.210, +0.040 (−0.025 to 0.105).
+- **Against my registered prediction** (B rises more than A, to 0.36–0.45 on MAP01–03): **missed**; 0.310.
+- **What has changed between the arms on MAP01–03:** A 0.383, B 0.310, D 0.473, where it was 0.330, 0.330 and
+  0.420. The trained head no longer ties with the plain latent cost; it is now below it. The registered lines
+  of J3 and J4 are read in full when the test job has ended, with paired intervals between arms.

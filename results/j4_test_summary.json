@@ -1,0 +1,316 @@
+{
+ "what": "J4, second design (docs/PREREG.md): arm D (subgoals from a memory of the map) on the J3 test pairs; the other arms are J3 results",
+ "groups": {
+  "map01_03": {
+   "A": {
+    "episodes": 300,
+    "success": 0.383,
+    "ever_within": 0.457,
+    "median_final_position_error": 181.0,
+    "on_oracle_subset": 0.4,
+    "by_start_distance": {
+     "under_256": 0.524,
+     "256_to_512": 0.293,
+     "over_512": 0.045
+    },
+    "by_source": {
+     "MAP01_random": 0.46,
+     "MAP01_replay": 0.36,
+     "MAP02_random": 0.44,
+     "MAP02_replay": 0.34,
+     "MAP03_random": 0.38,
+     "MAP03_replay": 0.32
+    },
+    "plan_ms_median": 288.0,
+    "plan_ms_p95": 342.1
+   },
+   "B": {
+    "episodes": 300,
+    "success": 0.31,
+    "ever_within": 0.5,
+    "median_final_position_error": 125.1,
+    "on_oracle_subset": 0.35,
+    "by_start_distance": {
+     "under_256": 0.421,
+     "256_to_512": 0.239,
+     "over_512": 0.045
+    },
+    "by_source": {
+     "MAP01_random": 0.46,
+     "MAP01_replay": 0.26,
+     "MAP02_random": 0.22,
+     "MAP02_replay": 0.26,
+     "MAP03_random": 0.32,
+     "MAP03_replay": 0.34
+    },
+    "plan_ms_median": 168.2,
+    "plan_ms_p95": 168.4
+   },
+   "D": {
+    "episodes": 300,
+    "success": 0.473,
+    "ever_within": 0.693,
+    "median_final_position_error": 56.8,
+    "on_oracle_subset": 0.45,
+    "by_start_distance": {
+     "under_256": 0.488,
+     "256_to_512": 0.478,
+     "over_512": 0.409
+    },
+    "by_source": {
+     "MAP01_random": 0.56,
+     "MAP01_replay": 0.6,
+     "MAP02_random": 0.4,
+     "MAP02_replay": 0.42,
+     "MAP03_random": 0.32,
+     "MAP03_replay": 0.54
+    },
+    "goal_place_found": 0.763,
+    "success_when_found": 0.576,
+    "success_when_not": 0.141,
+    "arrived_then_left": 66,
+    "plan_ms_median": 375.0,
+    "plan_ms_p95": 447.9
+   },
+   "random": {
+    "episodes": 300,
+    "success": 0.023,
+    "ever_within": 0.227,
+    "median_final_position_error": 366.4,
+    "on_oracle_subset": 0.033,
+    "by_start_distance": {
+     "under_256": 0.043,
+     "256_to_512": 0.0,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP01_random": 0.04,
+     "MAP01_replay": 0.0,
+     "MAP02_random": 0.04,
+     "MAP02_replay": 0.0,
+     "MAP03_random": 0.04,
+     "MAP03_replay": 0.02
+    }
+   },
+   "oracle_latent": {
+    "episodes": 120,
+    "success": 0.4,
+    "ever_within": 0.45,
+    "median_final_position_error": 129.9,
+    "on_oracle_subset": 0.4,
+    "by_start_distance": {
+     "under_256": 0.528,
+     "256_to_512": 0.278,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP01_random": 0.55,
+     "MAP01_replay": 0.3,
+     "MAP02_random": 0.35,
+     "MAP02_replay": 0.35,
+     "MAP03_random": 0.4,
+     "MAP03_replay": 0.45
+    }
+   },
+   "oracle_pose": {
+    "episodes": 120,
+    "success": 0.892,
+    "ever_within": 0.9,
+    "median_final_position_error": 7.3,
+    "on_oracle_subset": 0.892,
+    "by_start_distance": {
+     "under_256": 0.958,
+     "256_to_512": 0.833,
+     "over_512": 0.667
+    },
+    "by_source": {
+     "MAP01_random": 1.0,
+     "MAP01_replay": 0.75,
+     "MAP02_random": 0.95,
+     "MAP02_replay": 0.7,
+     "MAP03_random": 1.0,
+     "MAP03_replay": 0.95
+    }
+   },
+   "replay": {
+    "episodes": 150,
+    "success": 0.753,
+    "ever_within": 0.82,
+    "median_final_position_error": 11.4,
+    "on_oracle_subset": 0.733,
+    "by_start_distance": {
+     "under_256": 0.802,
+     "256_to_512": 0.641,
+     "over_512": 0.7
+    },
+    "by_source": {
+     "MAP01_random": 0.8,
+     "MAP02_random": 0.78,
+     "MAP03_random": 0.68
+    }
+   },
+   "D_minus_A": {
+    "n": 300,
+    "difference": 0.09,
+    "low": 0.02,
+    "high": 0.157
+   },
+   "D_minus_B": {
+    "n": 300,
+    "difference": 0.163,
+    "low": 0.097,
+    "high": 0.23
+   },
+   "D_minus_random": {
+    "n": 300,
+    "difference": 0.45,
+    "low": 0.39,
+    "high": 0.51
+   },
+   "reading": "weak"
+  },
+  "map04_06": {
+   "A": {
+    "episodes": 200,
+    "success": 0.305,
+    "ever_within": 0.405,
+    "median_final_position_error": 168.7,
+    "on_oracle_subset": 0.325,
+    "by_start_distance": {
+     "under_256": 0.37,
+     "256_to_512": 0.23,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP04_random": 0.22,
+     "MAP06_random": 0.39
+    },
+    "plan_ms_median": 292.1,
+    "plan_ms_p95": 363.2
+   },
+   "B": {
+    "episodes": 200,
+    "success": 0.21,
+    "ever_within": 0.345,
+    "median_final_position_error": 186.2,
+    "on_oracle_subset": 0.225,
+    "by_start_distance": {
+     "under_256": 0.252,
+     "256_to_512": 0.164,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP04_random": 0.18,
+     "MAP06_random": 0.24
+    },
+    "plan_ms_median": 167.7,
+    "plan_ms_p95": 167.9
+   },
+   "D": {
+    "episodes": 200,
+    "success": 0.165,
+    "ever_within": 0.35,
+    "median_final_position_error": 189.2,
+    "on_oracle_subset": 0.15,
+    "by_start_distance": {
+     "under_256": 0.189,
+     "256_to_512": 0.148,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP04_random": 0.14,
+     "MAP06_random": 0.19
+    },
+    "goal_place_found": 0.605,
+    "success_when_found": 0.223,
+    "success_when_not": 0.076,
+    "arrived_then_left": 37,
+    "plan_ms_median": 192.8,
+    "plan_ms_p95": 193.8
+   },
+   "random": {
+    "episodes": 200,
+    "success": 0.025,
+    "ever_within": 0.215,
+    "median_final_position_error": 340.3,
+    "on_oracle_subset": 0.0,
+    "by_start_distance": {
+     "under_256": 0.039,
+     "256_to_512": 0.0,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP04_random": 0.03,
+     "MAP06_random": 0.02
+    }
+   },
+   "oracle_latent": {
+    "episodes": 40,
+    "success": 0.25,
+    "ever_within": 0.3,
+    "median_final_position_error": 179.0,
+    "on_oracle_subset": 0.25,
+    "by_start_distance": {
+     "under_256": 0.321,
+     "256_to_512": 0.091,
+     "over_512": 0.0
+    },
+    "by_source": {
+     "MAP04_random": 0.2,
+     "MAP06_random": 0.3
+    }
+   },
+   "oracle_pose": {
+    "episodes": 40,
+    "success": 0.85,
+    "ever_within": 0.85,
+    "median_final_position_error": 9.2,
+    "on_oracle_subset": 0.85,
+    "by_start_distance": {
+     "under_256": 0.893,
+     "256_to_512": 0.727,
+     "over_512": 1.0
+    },
+    "by_source": {
+     "MAP04_random": 0.75,
+     "MAP06_random": 0.95
+    }
+   },
+   "replay": {
+    "episodes": 200,
+    "success": 0.605,
+    "ever_within": 0.705,
+    "median_final_position_error": 36.5,
+    "on_oracle_subset": 0.525,
+    "by_start_distance": {
+     "under_256": 0.622,
+     "256_to_512": 0.623,
+     "over_512": 0.333
+    },
+    "by_source": {
+     "MAP04_random": 0.56,
+     "MAP06_random": 0.65
+    }
+   },
+   "D_minus_A": {
+    "n": 200,
+    "difference": -0.14,
+    "low": -0.215,
+    "high": -0.07
+   },
+   "D_minus_B": {
+    "n": 200,
+    "difference": -0.045,
+    "low": -0.11,
+    "high": 0.02
+   },
+   "D_minus_random": {
+    "n": 200,
+    "difference": 0.14,
+    "low": 0.085,
+    "high": 0.195
+   },
+   "D_above_A": false
+  }
+ }
+}
