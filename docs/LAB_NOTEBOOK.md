@@ -1993,3 +1993,33 @@ the rebuilt arms A and D.
 - **A side reading, no line:** the rebuilt arm A beats arm D on near starts (0.524 against 0.488) and loses
   badly on far ones (0.213 against 0.456). Arm D still runs cost B, now the weaker cost.
 - **Stop rule kept:** three development runs, one test run.
+
+## 2026-12-18: R1's J15 read — all three lines as before; more time still helps only the map memory
+
+Task 1729 (moved ahead of J19 at the author's request) ran 08:10 to 09:52 and ran every episode this time
+(`ext/runs/j15/A.json` and `D.json` are new files; the random arm is kept, as registered). 120 MAP01–03 test
+pairs, 1,050 tics, read at tics 350 and 1,050 of the same episodes.
+
+| Line | Old | New | Reading |
+|---|---|---|---|
+| Arm A, success at 1,050 minus at 350 | −0.017 (−0.083 to 0.050) | +0.017 (−0.042 to 0.075) | missed before, missed now |
+| Arm A's gain in ever-within-range minus random's | −0.092 (−0.167 to −0.017) | −0.067 (−0.150 to 0.017) | missed before, missed now |
+| Arm D, success at 1,050 minus at 350 | +0.108 (0.050 to 0.175) | +0.125 (0.067 to 0.183) | held before, holds now |
+
+| Success | Old, tic 350 | Old, tic 1,050 | New, tic 350 | New, tic 1,050 |
+|---|---|---|---|---|
+| Arm A | 0.300 | 0.283 | 0.383 | 0.400 |
+| Arm D | 0.442 | 0.550 | 0.442 | 0.567 |
+| Random (not rerun) | 0.033 | 0.008 | 0.033 | 0.008 |
+| Arm A, start under 256 units (72) | 0.347 | 0.278 | 0.472 | 0.472 |
+| Arm A, start 256 units or more (48) | 0.229 | 0.292 | 0.250 | 0.292 |
+| Arm D, start under 256 units | 0.472 | 0.583 | 0.458 | 0.583 |
+| Arm D, start 256 units or more | 0.396 | 0.500 | 0.417 | 0.542 |
+
+- **Arm A is higher at every tic and still flat over time.** The fix raised its level (0.283 → 0.400 at the
+  last tic) and took away the fall on near starts (−0.069 before, 0.000 now). It passes within range more
+  often with time (0.442 → 0.517) and does not end there more often.
+- **Arm D gains as before,** and now on near and far starts alike (+0.125 each; I had said mostly far).
+- **D minus A at the last tic narrowed:** +0.267 (0.158 to 0.375) before, +0.167 (0.067 to 0.267) now; on near
+  starts +0.111 (−0.014 to 0.236), no longer clear of zero. D's gain minus A's: +0.108 (0.033 to 0.192).
+- **Repeat check:** tic 350 here matches the stored 350-tic runs on 0.950 of pairs for arm A and 0.908 for D.
