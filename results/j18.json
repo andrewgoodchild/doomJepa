@@ -1,0 +1,114 @@
+{
+ "what": "J18 (docs/PREREG.md): arm D with a memory built from pictures and time only, against the stored arms D and A, 300 MAP01-03 test pairs",
+ "settings": {
+  "what": "J18: setting chosen on the first 60 part-a development pairs, frozen before any test episode",
+  "development_success_by_alike": {
+   "25": 0.267,
+   "15": 0.017,
+   "10": 0.05
+  },
+  "settings": {
+   "cost": "B",
+   "ahead": 24,
+   "radius": 32.0,
+   "jump": 0.7,
+   "hold": 8,
+   "alike": 25
+  }
+ },
+ "groups": {
+  "all": {
+   "pairs": 300,
+   "picture": {
+    "success": 0.293,
+    "ever_within": 0.563,
+    "goal_found": 0.763
+   },
+   "D": {
+    "success": 0.473,
+    "ever_within": 0.693,
+    "goal_found": 0.763
+   },
+   "A": {
+    "success": 0.383,
+    "ever_within": 0.457
+   },
+   "picture minus A": {
+    "difference": -0.09,
+    "interval": [
+     -0.153,
+     -0.027
+    ]
+   },
+   "picture minus D": {
+    "difference": -0.18,
+    "interval": [
+     -0.247,
+     -0.113
+    ]
+   }
+  },
+  "start under 256 units": {
+   "pairs": 164,
+   "picture": {
+    "success": 0.335,
+    "ever_within": 0.659,
+    "goal_found": 0.744
+   },
+   "D": {
+    "success": 0.488,
+    "ever_within": 0.72,
+    "goal_found": 0.744
+   },
+   "A": {
+    "success": 0.524,
+    "ever_within": 0.64
+   },
+   "picture minus A": {
+    "difference": -0.189,
+    "interval": [
+     -0.28,
+     -0.104
+    ]
+   },
+   "picture minus D": {
+    "difference": -0.152,
+    "interval": [
+     -0.244,
+     -0.055
+    ]
+   }
+  },
+  "start 256 units or more": {
+   "pairs": 136,
+   "picture": {
+    "success": 0.243,
+    "ever_within": 0.449,
+    "goal_found": 0.787
+   },
+   "D": {
+    "success": 0.456,
+    "ever_within": 0.662,
+    "goal_found": 0.787
+   },
+   "A": {
+    "success": 0.213,
+    "ever_within": 0.235
+   },
+   "picture minus A": {
+    "difference": 0.029,
+    "interval": [
+     -0.059,
+     0.118
+    ]
+   },
+   "picture minus D": {
+    "difference": -0.213,
+    "interval": [
+     -0.301,
+     -0.125
+    ]
+   }
+  }
+ }
+}

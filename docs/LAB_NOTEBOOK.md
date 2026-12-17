@@ -1966,3 +1966,30 @@ Task 1717 ended 06:45. 500 test pairs, 350 tics, against the rebuilt arm A (R1) 
   and 0.135 on MAP04/06, and it arrives then leaves about as often as without the rule (0.077 against 0.073).
   It is stopped at 0.271 of replans.
 - **Stop rule kept:** one run, no threshold search.
+
+## 2026-12-18: J18 read — both lines missed; without pose labels the memory is worse than no memory
+
+Task 1718 ended 08:10. Setting chosen on the 60 development pairs: percentile 25 (0.267, against 0.017 at 15 and
+0.050 at 10), frozen in `results/j18_config.json` before the test. 300 MAP01–03 test pairs, 350 tics, against
+the rebuilt arms A and D.
+
+| | Picture memory | Arm D | Arm A | Minus A (95 %) | Minus D (95 %) |
+|---|---|---|---|---|---|
+| All 300 | 0.293 | 0.473 | 0.383 | −0.090 (−0.153 to −0.027) | −0.180 (−0.247 to −0.113) |
+| Start under 256 units (164) | 0.335 | 0.488 | 0.524 | −0.189 (−0.280 to −0.104) | −0.152 (−0.244 to −0.055) |
+| Start 256 units or more (136) | 0.243 | 0.456 | 0.213 | +0.029 (−0.059 to 0.118) | −0.213 (−0.301 to −0.125) |
+
+- **Lines:** "the memory works without pose labels" is missed: it is below arm A, with the interval below
+  zero. "Dropping the labels costs nothing measurable" is missed with it. I said 0.36 to 0.40 and gave the
+  first line an even chance; both wrong.
+- **Where it loses:** on near goals, where arm A alone scores 0.524 and the picture memory 0.335. On far goals
+  it is level with arm A and far below arm D. It passes within range more often than A (0.563 against 0.457)
+  and ends there less often.
+- **Not the goal look-up:** the goal's place is found in 0.763 of episodes in both memory arms (the same
+  look-up). The loss is in the edges and the "near the last place" test, the two things changed.
+- **The development grid was steep,** 0.267 at the loosest setting and near zero at the two tighter ones,
+  which says the graph falls apart when edges are few; the looser settings the stop rule excludes were not
+  tried and will not be.
+- **A side reading, no line:** the rebuilt arm A beats arm D on near starts (0.524 against 0.488) and loses
+  badly on far ones (0.213 against 0.456). Arm D still runs cost B, now the weaker cost.
+- **Stop rule kept:** three development runs, one test run.

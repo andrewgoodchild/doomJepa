@@ -1,0 +1,102 @@
+{
+ "what": "J18: edges of the picture memory by setting; the pose columns are analysis, never read by the agent",
+ "radius_tics": 32.0,
+ "maps": {
+  "MAP01": {
+   "25": {
+    "nodes": 36062,
+    "recorded": 35834,
+    "alike": 195168,
+    "alike_per_node": 5.41,
+    "alike_over_64_units_apart": 0.1689,
+    "alike_over_256_units_apart": 0.0749,
+    "alike_within_24_units_and_30_degrees": 0.5332,
+    "nodes_within_radius_median": 233
+   },
+   "15": {
+    "nodes": 36062,
+    "recorded": 35834,
+    "alike": 98698,
+    "alike_per_node": 2.74,
+    "alike_over_64_units_apart": 0.0962,
+    "alike_over_256_units_apart": 0.0574,
+    "alike_within_24_units_and_30_degrees": 0.7038,
+    "nodes_within_radius_median": 50
+   },
+   "10": {
+    "nodes": 36062,
+    "recorded": 35834,
+    "alike": 47240,
+    "alike_per_node": 1.31,
+    "alike_over_64_units_apart": 0.0622,
+    "alike_over_256_units_apart": 0.0419,
+    "alike_within_24_units_and_30_degrees": 0.8575,
+    "nodes_within_radius_median": 16
+   }
+  },
+  "MAP02": {
+   "25": {
+    "nodes": 35377,
+    "recorded": 35142,
+    "alike": 145558,
+    "alike_per_node": 4.11,
+    "alike_over_64_units_apart": 0.0987,
+    "alike_over_256_units_apart": 0.0407,
+    "alike_within_24_units_and_30_degrees": 0.646,
+    "nodes_within_radius_median": 68
+   },
+   "15": {
+    "nodes": 35377,
+    "recorded": 35142,
+    "alike": 80814,
+    "alike_per_node": 2.28,
+    "alike_over_64_units_apart": 0.048,
+    "alike_over_256_units_apart": 0.0241,
+    "alike_within_24_units_and_30_degrees": 0.8105,
+    "nodes_within_radius_median": 21
+   },
+   "10": {
+    "nodes": 35377,
+    "recorded": 35142,
+    "alike": 40731,
+    "alike_per_node": 1.15,
+    "alike_over_64_units_apart": 0.0244,
+    "alike_over_256_units_apart": 0.014,
+    "alike_within_24_units_and_30_degrees": 0.9329,
+    "nodes_within_radius_median": 10
+   }
+  },
+  "MAP03": {
+   "25": {
+    "nodes": 35640,
+    "recorded": 35421,
+    "alike": 164051,
+    "alike_per_node": 4.6,
+    "alike_over_64_units_apart": 0.2156,
+    "alike_over_256_units_apart": 0.1115,
+    "alike_within_24_units_and_30_degrees": 0.51,
+    "nodes_within_radius_median": 146
+   },
+   "15": {
+    "nodes": 35640,
+    "recorded": 35421,
+    "alike": 74272,
+    "alike_per_node": 2.08,
+    "alike_over_64_units_apart": 0.1297,
+    "alike_over_256_units_apart": 0.075,
+    "alike_within_24_units_and_30_degrees": 0.7127,
+    "nodes_within_radius_median": 36
+   },
+   "10": {
+    "nodes": 35640,
+    "recorded": 35421,
+    "alike": 31502,
+    "alike_per_node": 0.88,
+    "alike_over_64_units_apart": 0.0833,
+    "alike_over_256_units_apart": 0.0389,
+    "alike_within_24_units_and_30_degrees": 0.8748,
+    "nodes_within_radius_median": 11
+   }
+  }
+ }
+}

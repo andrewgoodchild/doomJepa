@@ -1,0 +1,16 @@
+{
+ "what": "J18: setting chosen on the first 60 part-a development pairs, frozen before any test episode",
+ "development_success_by_alike": {
+  "25": 0.267,
+  "15": 0.017,
+  "10": 0.05
+ },
+ "settings": {
+  "cost": "B",
+  "ahead": 24,
+  "radius": 32.0,
+  "jump": 0.7,
+  "hold": 8,
+  "alike": 25
+ }
+}
