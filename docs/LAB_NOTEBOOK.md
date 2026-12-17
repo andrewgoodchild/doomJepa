@@ -1911,3 +1911,37 @@ is 0.192 (was 0.200), at most 0.50, "the frozen features (as read by this probe)
 **J7's handoffs so far (60 development pairs; not read until `top2` is in).** Engine top with 2 subgoal steps
 0.150 → 0.300, with 4 steps 0.317 → 0.200, `top1` top 0.050 → 0.033. The arm A and arm D rows in
 `results/j7_handoff.json` are the stale development-pair runs noted on 2026-12-17 above.
+
+## 2026-12-18: R1's J7 read — all three lines as before; the J15 rerun did nothing and is queued again
+
+Task 1715 ended 05:41. The surviving `top2` training reached step 12,000 (728 minutes against 656 before; error
+0.71 to 0.78 against shuffled actions 0.81 to 0.96 on its own sample), so nothing was retrained. 60 development
+pairs, as registered.
+
+| | Run | Old | New | Registered reading |
+|---|---|---|---|---|
+| E1 | engine top level, hand-off 2 steps ahead | 0.150 | 0.300 | at most 0.35: "the hand-off itself loses the gain", as before |
+| E1 | engine top level, hand-off 4 steps ahead | 0.317 | 0.200 | at most 0.35, as before |
+| E2 | `top2`, gate 3 repeated (head B, mean of 8 steps) | 0.050 | 0.133 | under 0.30: the inverse-dynamics loss alone does not make the model plannable, as before |
+| E2 | `top2`, true action ranked first of 42 | 0.067 | 0.183 | (`top1` 0.183, `pred2` 0.450) |
+| E3 | `top1` as top level, 2 steps ahead | 0.050 | 0.033 | no arm H, as before |
+| E3 | `top2` as top level, 2 steps ahead | 0.050 | 0.017 | no arm H, as before |
+
+- **E1 against its ceiling:** the engine top level acting directly is now 0.683 (was 0.583), so the hand-off
+  loses more than it did: 0.300 and 0.200 against 0.683.
+- **E3's comparison arm is stale:** the line compares with arm A on these 60 pairs, and that row (0.300) is the
+  old development-pair run, not repeated in R1. At 0.033 and 0.017 no value of arm A changes the reading, but
+  the paired interval in the file is against the old arm and is not to be quoted.
+- **The two step counts swapped order** (2 steps ahead 0.150 → 0.300, 4 steps 0.317 → 0.200). At 60 pairs I do
+  not read that.
+
+**J15 was not rerun.** Task 1716 took 3 seconds. `jepa/j15.py` resumes from `ext/runs/j15/<arm>.json`, and the
+old files, complete at 120 episodes, were still there, so it ran no episode and copied the old numbers into
+`results/`. I caught it because the new files were byte-identical to `results/scrambled/`. My fault: R1's
+preparation moved the old results in `results/` and the old models, and missed this run directory.
+
+- **Repair:** the old run files are renamed with `_scrambled`, the three copied result files removed, and J15
+  queued again as task 1728 behind J19.
+- **Checked for the same fault elsewhere:** no other file in `results/` is byte-identical to its copy in
+  `results/scrambled/`; the run directories of J17, J18 and J19 held only their scripts before they started.
+- **J17, J18 and J19 are not affected by the order:** none reads J15's files.
