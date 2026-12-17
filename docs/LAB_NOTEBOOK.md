@@ -1945,3 +1945,24 @@ preparation moved the old results in `results/` and the old models, and missed t
 - **Checked for the same fault elsewhere:** no other file in `results/` is byte-identical to its copy in
   `results/scrambled/`; the run directories of J17, J18 and J19 held only their scripts before they started.
 - **J17, J18 and J19 are not affected by the order:** none reads J15's files.
+
+## 2026-12-18: J17 read — a miss; the stopping rule does not help the first planner
+
+Task 1717 ended 06:45. 500 test pairs, 350 tics, against the rebuilt arm A (R1) on the same pairs.
+
+| | With the rule | Arm A | Difference (95 %) |
+|---|---|---|---|
+| MAP01–03, 300 pairs (the line) | 0.370 | 0.383 | −0.013 (−0.043 to 0.017) |
+| MAP04/06, 200 pairs | 0.305 | 0.305 | 0.000 (−0.035 to 0.035) |
+| MAP01–03, start under 256 units (164) | 0.518 | 0.524 | −0.006 (−0.055 to 0.043) |
+| MAP01–03, start 256 units or more (136) | 0.191 | 0.213 | −0.022 (−0.051 to 0.000) |
+
+- **Line:** the difference on MAP01–03 is not above zero. A miss. I said +0.02 to +0.06; that was wrong.
+- **Why there was little to gain:** on these pairs the rebuilt arm A arrives and then leaves in 0.073 of
+  episodes on MAP01–03 (0.100 on MAP04/06). The stage was registered on J15's old figures (within range in
+  0.483, ending there in 0.283, at 1,050 tics on 120 pairs), which came from the faulty models and a longer
+  episode.
+- **What the rule cost:** the agent ends stopped and outside the success test in 0.087 of episodes on MAP01–03
+  and 0.135 on MAP04/06, and it arrives then leaves about as often as without the rule (0.077 against 0.073).
+  It is stopped at 0.271 of replans.
+- **Stop rule kept:** one run, no threshold search.

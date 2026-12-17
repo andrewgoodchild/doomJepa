@@ -1,0 +1,125 @@
+{
+ "what": "J17 (docs/PREREG.md): arm A with the arrival comparator (stop 0.40, release 0.55) against the stored arm A, J3 test pairs",
+ "groups": {
+  "MAP01-03": {
+   "pairs": 300,
+   "stop": {
+    "success": 0.37,
+    "ever_within": 0.447,
+    "arrived_then_left": 0.077,
+    "stopped_at_end": 0.387,
+    "stopped_at_end_and_outside": 0.087,
+    "share_of_replans_stopped": 0.271
+   },
+   "plain": {
+    "success": 0.383,
+    "ever_within": 0.457,
+    "arrived_then_left": 0.073
+   },
+   "stop minus plain, success": {
+    "difference": -0.013,
+    "interval": [
+     -0.043,
+     0.017
+    ]
+   },
+   "stop minus plain, ever": {
+    "difference": -0.01,
+    "interval": [
+     -0.023,
+     0.0
+    ]
+   }
+  },
+  "MAP04/06": {
+   "pairs": 200,
+   "stop": {
+    "success": 0.305,
+    "ever_within": 0.38,
+    "arrived_then_left": 0.075,
+    "stopped_at_end": 0.35,
+    "stopped_at_end_and_outside": 0.135,
+    "share_of_replans_stopped": 0.271
+   },
+   "plain": {
+    "success": 0.305,
+    "ever_within": 0.405,
+    "arrived_then_left": 0.1
+   },
+   "stop minus plain, success": {
+    "difference": 0.0,
+    "interval": [
+     -0.035,
+     0.035
+    ]
+   },
+   "stop minus plain, ever": {
+    "difference": -0.025,
+    "interval": [
+     -0.05,
+     -0.005
+    ]
+   }
+  },
+  "MAP01-03, start under 256 units": {
+   "pairs": 164,
+   "stop": {
+    "success": 0.518,
+    "ever_within": 0.628,
+    "arrived_then_left": 0.11,
+    "stopped_at_end": 0.524,
+    "stopped_at_end_and_outside": 0.091,
+    "share_of_replans_stopped": 0.384
+   },
+   "plain": {
+    "success": 0.524,
+    "ever_within": 0.64,
+    "arrived_then_left": 0.116
+   },
+   "stop minus plain, success": {
+    "difference": -0.006,
+    "interval": [
+     -0.055,
+     0.043
+    ]
+   },
+   "stop minus plain, ever": {
+    "difference": -0.012,
+    "interval": [
+     -0.03,
+     0.0
+    ]
+   }
+  },
+  "MAP01-03, start 256 units or more": {
+   "pairs": 136,
+   "stop": {
+    "success": 0.191,
+    "ever_within": 0.228,
+    "arrived_then_left": 0.037,
+    "stopped_at_end": 0.221,
+    "stopped_at_end_and_outside": 0.081,
+    "share_of_replans_stopped": 0.136
+   },
+   "plain": {
+    "success": 0.213,
+    "ever_within": 0.235,
+    "arrived_then_left": 0.022
+   },
+   "stop minus plain, success": {
+    "difference": -0.022,
+    "interval": [
+     -0.051,
+     0.0
+    ]
+   },
+   "stop minus plain, ever": {
+    "difference": -0.007,
+    "interval": [
+     -0.022,
+     0.0
+    ]
+   }
+  }
+ }
+}
