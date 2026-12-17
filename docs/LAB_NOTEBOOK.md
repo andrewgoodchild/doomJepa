@@ -1861,3 +1861,53 @@ in the gate files, so differences of a few episodes are not read.
 - **Stale cells in the gate files:** the "arm A / arm D on the same pairs" rows (0.300 and 0.433) are the old
   development-pair runs, copied in by the script, and were not run again in R1. They are not to be quoted
   beside the new numbers; this goes in the correction.
+
+## 2026-12-17: R1's J7 stopped partway when Homebrew's Python 3.13 was removed; J6 read; resumed
+
+**What happened.** Task 1690 failed at 20:20:58 at its first `handoffs` summary with "no such file or
+directory: ext/venv/bin/python". The environment's interpreter is a link to
+`/opt/homebrew/opt/python@3.13/bin/python3.13`, and Homebrew had removed python@3.13 (3.13.16) and openssl@3 at
+about 20:02–20:03, the minute the Codex cask was upgraded to 0.178.0 (Homebrew's cleanup of packages it takes
+to be unused; python@3.13 had come in as a dependency). No session's transcript shows a brew command at that
+time. Tasks 1691–1694 failed on their dependency.
+
+- **Nothing was lost.** J6 had finished at 17:07 and the three handoff runs at 20:20; only the summary step
+  could not start. The `top2` training the job had started (pid 7375, since 17:07) kept running on the
+  interpreter it already had in memory.
+- **Repair, with the author's yes:** `brew install python@3.13`, which gives 3.13.18 at the same path (and
+  openssl@3; ca-certificates, sqlite and xz upgraded). The environment loads torch 2.7.0, numpy 2.2.6,
+  coremltools 9.0 and vizdoom 1.3.2 as before. Installed by name, it is no longer removed as unused.
+- **A change inside R1, logged as such:** the rest of the rebuild runs on Python 3.13.18, the first part ran
+  on 3.13.16. The packages in the environment are the same files. I do not expect any number to move for
+  this, and have not tested that.
+- **Resumed** as tasks 1715–1719 (`runs/r1/e2_j7.sh`, then J15, J17, J18, J19 as before). The script waits for
+  the surviving `top2` training, retrains only if it did not reach step 12,000, then runs the rest of
+  `e_j7.sh` unchanged. The old `top2` took 656 minutes, so this is not expected before early morning.
+
+**J6 (120 test pairs), old against new.** Its line is read as before: the engine run with the probe's pose cost
+is 0.192 (was 0.200), at most 0.50, "the frozen features (as read by this probe) are the limit".
+
+| | Old | New |
+|---|---|---|
+| Probe, median position error (map units) | 111.7 | 107.8 |
+| Probe, within 64 units and 30 degrees | 0.327 | 0.336 |
+| Probe cost, engine as the model | 0.200 | 0.192 |
+| Probe cost, `pred2` as the model | 0.158 | 0.217 |
+| Arm A on the same 120 pairs | 0.325 | 0.400 |
+| Arm B on the same 120 pairs | 0.300 | 0.350 |
+| Probe with `pred2` minus arm A | −0.167 (−0.267 to −0.067) | −0.183 (−0.283 to −0.083) |
+| Probe with `pred2` minus arm B | −0.142 (−0.233 to −0.050) | −0.133 (−0.242 to −0.033) |
+| Probe: engine minus `pred2` | +0.042 (−0.050 to 0.133) | −0.025 (−0.117 to 0.067) |
+
+- **The probe barely changed,** which fits: a per-frame probe on scrambled latents could still learn most of
+  what it learns now.
+- **An open check for the full read:** the "latent cost, engine as the model" row (0.400) and the pose row
+  (0.892) in `results/j6_summary.json` come from `results/j3_test_oracle_latent.json` and
+  `j3_test_oracle_pose.json` of 17 November, which R1 does not repeat. The pose row cannot have been affected.
+  Whether the latent row encoded its frames in batches on the GPU, and so was, I have not checked. Until it is
+  checked, "probe engine minus latent engine" (−0.208, −0.317 to −0.100) is a new number against a possibly
+  faulty one. Note also that arm A on these pairs now equals that row, 0.400.
+
+**J7's handoffs so far (60 development pairs; not read until `top2` is in).** Engine top with 2 subgoal steps
+0.150 → 0.300, with 4 steps 0.317 → 0.200, `top1` top 0.050 → 0.033. The arm A and arm D rows in
+`results/j7_handoff.json` are the stale development-pair runs noted on 2026-12-17 above.
