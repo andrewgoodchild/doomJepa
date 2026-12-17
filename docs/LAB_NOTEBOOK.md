@@ -1831,3 +1831,33 @@ of the numbers; the registered lines of J3 and J4 are re-read one by one when th
   defect. J16 itself ran on frames encoded one at a time and is not affected.
 - **J5 head test:** line not met, as before (far difference −0.021 against −0.005).
 - **Sight split (`results/j3_sight.json`):** arm A on clear-sight pairs 0.402 → 0.436; behind a wall 0.098 → 0.171.
+
+## 2026-12-17: R1's J5 read — its conclusion stands; the ceilings are higher than they were
+
+Task 1689 ended about 14:26; J7 (1690) started. 60 development pairs, as registered; no intervals at this size
+in the gate files, so differences of a few episodes are not read.
+
+| Gate | Run | Old | New | Registered reading |
+|---|---|---|---|---|
+| 1, engine as the model | latent cost, mean of 8 steps | 0.267 | 0.433 | |
+| 1 | head B, mean of 8 steps | 0.583 | 0.683 | at least 0.60: "the horizon was a limit" (it was between the lines) |
+| 1 | head B, lowest of 8 steps | 0.567 | 0.450 | |
+| 1 | head B, mean of 2 steps | 0.417 | 0.483 | |
+| 1 | arrival head, mean of 8 steps | 0.517 | 0.667 | |
+| 1 | pose (no latents) | 0.833 | 0.833 | identical, as it must be |
+| 2, `pred2` rolled 32 steps | head B, mean of 8 steps | 0.150 | 0.233 | at most 0.35: the model does not hold, as before |
+| 2 | head B, mean of 2 steps | 0.317 | 0.267 | |
+| 3, `top1` (16-tic step) | head B, mean of 8 steps | 0.050 | 0.050 | at most 0.30: a learned model does not keep the gain, as before |
+
+- **J5's conclusion survives,** as I gave two-to-one before the run: with the engine as the model a long horizon
+  helps (now clearly, 0.683), and neither learned model keeps it (0.233 and 0.050).
+- **Why gate 1 moved although it uses no predictor:** its costs are read on frames that J5 encodes in batches
+  during play, which the defect scrambled. Only the pose run is untouched, and it is identical.
+- **The action check (`results/j5_action_check.json`) moved a great deal:** `pred2` ranks the true action first
+  among 42 in 0.450 of states against 0.117, with a median rank of 1 against 5; `top1` 0.183 against 0.100.
+  The short-step model now does tell actions apart; the 16-tic model mostly still does not.
+- **`top1` training:** error 0.71 to 0.79 against copy-last 1.20 to 1.55 on its own sample at step 12,000
+  (before: 0.72 to 0.78 against 1.29 to 1.86). 674 minutes against 406; again slower, cause not looked into.
+- **Stale cells in the gate files:** the "arm A / arm D on the same pairs" rows (0.300 and 0.433) are the old
+  development-pair runs, copied in by the script, and were not run again in R1. They are not to be quoted
+  beside the new numbers; this goes in the correction.

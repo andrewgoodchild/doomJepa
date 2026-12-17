@@ -1,0 +1,74 @@
+{
+ "what": "J5 gate2 (docs/PREREG.md): the learned predictor as the model, development pairs of part a",
+ "runs": {
+  "B_mean_2": {
+   "cost": "B",
+   "read": "mean",
+   "steps": 2,
+   "samples": 64,
+   "iterations": 3,
+   "run": "pred2",
+   "chunk": 4,
+   "episodes": 60,
+   "success": 0.267,
+   "ever_within": 0.517,
+   "under_256": 0.412,
+   "256_to_512": 0.118,
+   "over_512": 0.0,
+   "left_level": 0,
+   "seconds_an_episode": 31.5
+  },
+  "B_mean_8": {
+   "cost": "B",
+   "read": "mean",
+   "steps": 8,
+   "samples": 64,
+   "iterations": 3,
+   "run": "pred2",
+   "chunk": 4,
+   "episodes": 60,
+   "success": 0.233,
+   "ever_within": 0.517,
+   "under_256": 0.294,
+   "256_to_512": 0.235,
+   "over_512": 0.0,
+   "left_level": 0,
+   "seconds_an_episode": 117.3
+  },
+  "B_min_8": {
+   "cost": "B",
+   "read": "min",
+   "steps": 8,
+   "samples": 64,
+   "iterations": 3,
+   "run": "pred2",
+   "chunk": 4,
+   "episodes": 60,
+   "success": 0.167,
+   "ever_within": 0.517,
+   "under_256": 0.265,
+   "256_to_512": 0.059,
+   "over_512": 0.0,
+   "left_level": 0,
+   "seconds_an_episode": 117.4
+  },
+  "arm_A_same_pairs": {
+   "episodes": 60,
+   "success": 0.3,
+   "ever_within": 0.4,
+   "under_256": 0.441,
+   "256_to_512": 0.176,
+   "over_512": 0.0,
+   "left_level": 1
+  },
+  "arm_D_same_pairs": {
+   "episodes": 60,
+   "success": 0.433,
+   "ever_within": 0.617,
+   "under_256": 0.5,
+   "256_to_512": 0.471,
+   "over_512": 0.111,
+   "left_level": 0
+  }
+ }
+}
