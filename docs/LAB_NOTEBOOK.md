@@ -2169,3 +2169,28 @@ side by side, and every figure of a learned arm in the body is the rebuilt one; 
 J17 to J19 added; the stage sections J1a to J7, the line-of-sight section, J15 and J16's offline paragraph are
 left as first written and marked as such. `docs/J4_WRITEUP.md` keeps its numbers as first reported under a
 correction note that points to the table. The clip at the top of the README shows the old planner and says so.
+
+## 2026-12-18: collapse check of the Doom-trained encoders; SADL not needed
+
+Not a registered stage: a measurement of minutes on checkpoints and frames already on disk, made after reading
+SADL (arXiv 2611.21596, `zju3dv/SADL`), whose loss term repairs LeWM-style encoders whose output collapses
+onto one shared vector behind a batch-normalised projector. The question was whether that had happened here
+and could explain the low planning scores of J8 to J10. `jepa/collapse.py`, 2,400 recorded frames (400 evenly
+spaced from each MAP01-03 recording), CPU, batches of 32; `results/collapse_check.json`.
+
+| Checkpoint | Share of energy that varies, encoder output | Effective rank (of 192) | Share, projector output |
+|---|---|---|---|
+| LeWM, its own repository (J10 part C), epoch 1 | 0.7198 | 21.8 | 0.9955 |
+| the same, epoch 5 | 0.8216 | 49.3 | 0.9990 |
+| the same, epoch 20 | 0.9151 | 80.0 | 0.9994 |
+| the same, epoch 42 (the planner that scored 0.083) | 0.9372 | 86.0 | 0.9994 |
+| LeWM through H-JEPA's code (J8, `doom_lewm`) | 0.8586 | 46.1 | 0.9995 |
+| The inverse-dynamics one (`doom_lewm_idm`) | 0.7670 | 47.6 | 0.9994 |
+| Two-level H-JEPA (`doom_hjepa_l2`) | 0.9105 | 51.0 | 0.9995 |
+
+- **None is collapsed or degraded** by the paper's thresholds (collapsed below 0.05, degraded below 0.5).
+- **SADL is not ported or trained.** It attacks a failure these runs do not show. The paper's own tables put
+  its collapse cases on the Flash attention backend, which these MPS runs did not use.
+- **Limits:** for the H-JEPA-code models the first token of the inner encoder's output is taken to be the CLS
+  token; the projector column does not depend on that. The Temporal-Distance models of J12 and J13 were not
+  checked. The paper was read in part: its middle sections only as a machine summary.

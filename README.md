@@ -121,6 +121,13 @@ cost along a path, in the figure above) were added afterwards. What the later st
   DINOv2: none is better. A second training seed of the H-JEPA models scored 0.05 to 0.07 against 0.05 to
   0.08 for the first, so the low scores are not one unlucky run. Training the four-room model from scratch
   was not run.
+- **None of these encoders had collapsed (checked 2026-12-18):** SADL (arXiv 2611.21596) adds a loss term
+  that stops a LeWM-style encoder's output shrinking to one shared vector, and calls an encoder collapsed
+  when less than 0.05 of its output's energy varies from frame to frame. On 2,400 recorded frames that share
+  is 0.94 for LeWM from its own repository (0.72 after its first epoch), and 0.86, 0.91 and 0.77 for the
+  three models trained through H-JEPA's code (LeWM, the two-level model, the inverse-dynamics one). So
+  collapse does not explain their low planning scores, and SADL was not needed and was not run. The models
+  of J12 and J13 were not checked (`results/collapse_check.json`).
 - **A learned steps-to-goal cost (J12):** no gain. Temporal-Distance JEPA's published code, trained on the Doom
   recordings, scored 0.12 as a planner against 0.08 for plain LeWM and 0.33 for the first planner. With the
   real game as the simulator its learned cost scored 0.34, below plain distance on the same model (0.43) and
@@ -452,7 +459,7 @@ different route. The figures below are from its README.
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
   `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
   evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
-  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/costpath.py` (the cost-along-a-path figure;
+  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/collapse.py` (the collapse check; one call in each of the two environments), `jepa/costpath.py` (the cost-along-a-path figure;
   needs `matplotlib`) and `jepa/demo.py` (the clip; needs Pillow and `ffmpeg`).
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
