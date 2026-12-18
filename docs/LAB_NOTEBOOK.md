@@ -2194,3 +2194,22 @@ spaced from each MAP01-03 recording), CPU, batches of 32; `results/collapse_chec
 - **Limits:** for the H-JEPA-code models the first token of the inner encoder's output is taken to be the CLS
   token; the projector column does not depend on that. The Temporal-Distance models of J12 and J13 were not
   checked. The paper was read in part: its middle sections only as a machine summary.
+
+## 2026-12-18: J20, J21 and a quiet latency measurement registered and queued
+
+The author asked for three things after the correction: the map memory with the plain cost, more wandering
+time, and the latency measured again on a quiet machine. `docs/PREREG.md` has the three entries, written
+before any episode.
+
+- **J20 (arm D and arm E with cost A):** a setting chosen after seeing the rebuilt results, and registered
+  as that. `results/j20_subgoal_config.json` and `results/j20_arrive_config.json` are J4's frozen files with
+  `cost` A; the runs are J3's code unchanged; `jepa/j20.py` is the summary.
+- **J21 (3,150 tics):** `jepa/j21.py` sets J15's length and marks and calls its code; `jepa/j15.py` is not
+  edited. Smoke test with the random arm, 2 episodes: both ran 3,150 tics and recorded all four marks. The
+  author's request did not say what kind of wandering; the assistant chose longer episodes and said so.
+- **Latency:** the current `results/j2_pred2.json` (177 ms, beside the rebuild's jobs) is copied to
+  `results/j2_pred2_beside_rebuild_jobs.json` before the new run overwrites it. Two snakes-alive jobs are
+  running in the `cpu` queue as this is written, so the job waits up to 30 minutes for a quiet machine and
+  records what was running either way.
+- **Queue:** at the end of the shared `gpu` group, behind one doomFlybot job and four doomDreamer jobs, in
+  the order J20, J21, latency.

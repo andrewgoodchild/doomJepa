@@ -1255,3 +1255,81 @@ reduced form of it.
   pairs come from other recordings; one seed; no tuning; the test pairs have been used before.
 - **Stop rule:** one training run, one test run. If the parts check fails the test still runs once and the
   result is reported as that of a build whose parts did not work.
+
+## J20: the map memory planning with the plain cost (written 2026-12-18, after the rebuild was read and before any J20 episode)
+
+**Why.** Arm D's settings were frozen on 2026-11-15 with cost B, the trained head, because on the development
+pairs of that day cost B led. Those models had been trained on wrongly encoded latents. On the rebuilt models
+cost B is the weaker cost when planning straight to the goal (arm B 0.310 against arm A 0.383 on the 300
+MAP01–03 test pairs; −0.073, interval −0.133 to −0.013). The author chose on 2026-12-18 to run the memory with
+cost A. **This setting is chosen after seeing results** and is reported as such; it is not a replacement for
+the frozen arm D.
+
+- **What it attacks:** the cost the planner uses to reach each subgoal the memory hands it. The memory, the
+  route, the hold rule and the arrival comparator are unchanged and still use the trained heads. The most it
+  could gain is not known. If cost A's lead over cost B on direct goals (+0.073) carried over whole, arm D
+  would move from 0.473 to about 0.55; true position with the real game scores 0.892.
+- **Cheap measurement first:** none of minutes exists; nothing is trained and a run is under three hours. The
+  one earlier data point is against it: in J4's development, on the old models, cost A with these settings
+  scored 0.388 on 80 pairs (stopped) against 0.475 for cost B.
+- **Arms:** arm D with `results/j20_subgoal_config.json` (J4's frozen settings with `cost` A; nothing else
+  changed and nothing tuned) on J3's 500 test pairs and on J4's 500 second-test pairs; arm E with
+  `results/j20_arrive_config.json` (the same change) on the second-test pairs. 350 tics. J3's code unchanged.
+- **Compared with:** the stored rebuilt arms on the same pairs (not rerun): D 0.473 and A 0.383 on the first
+  test; D 0.417, E 0.457 and A 0.380 on the second (MAP01–03, 300 pairs each).
+- **Lines** (paired bootstrap, 10,000 draws, seed 0, the 300 MAP01–03 pairs):
+  - "The plain cost helps the memory" if arm D with cost A minus the stored arm D is above zero with the
+    interval above zero on the first test.
+  - "It holds on the second test" if the same difference is above zero with the interval above zero there.
+  - Otherwise misses, reported as such. An interval wholly below zero is read as "the trained cost is the
+    better cost inside the memory".
+- **Also reported, no line:** each new arm minus arm A; arm E with cost A minus the stored arm E and minus arm
+  D with cost A; MAP04/06; by start distance; ever within range; the share of replans spent holding.
+- **Said before the run:** I expect −0.03 to +0.05 on the first test with an interval that includes zero. Cost
+  B was trained on pairs of frames a short way apart, which is what a subgoal 24 steps along a route is, so
+  its weakness on far goals may not apply here; and the one earlier data point favoured cost B.
+- **Limits:** the setting is post hoc; both sets of test pairs have been used before (the first by J3, J4, J17
+  to J19; the second by J4); the stored arms were run on other days and a rerun of an arm gives the same
+  outcome on about 0.875 of pairs (J15), which adds noise but no bias; one run, one seed.
+- **Stop rule:** one run of each arm. No other setting is tried after seeing it.
+
+## J21: 90 seconds (written 2026-12-18, before any J21 episode that is kept)
+
+**Why.** The author asked for more wandering time to be tested. J15 gave 1,050 tics in place of 350: the first
+planner stayed flat (0.383 to 0.400) and the map memory gained (0.442 to 0.567, nearly all of it by tic 700).
+The author did not say whether "more" meant longer or another kind of wandering; the assistant took it as
+longer. A wandering rule that differs from the planner's own behaviour would be another stage.
+
+- **What it attacks:** nothing is trained or changed; this measures whether the limit is time. The most it
+  could show is the share of pairs each arm ever reaches: at tic 1,050 arm A had been within range in 0.517 of
+  episodes and arm D in 0.767.
+- **Cheap measurement first:** J15 is that measurement, and it says arm A will not gain.
+- **Episode:** J15's, with 3,150 tics (90 seconds), read at tics 350, 1,050, 2,100 and 3,150 of the same run.
+  `jepa/j21.py` sets the length and the marks and calls J15's code unchanged.
+- **Pairs and arms:** J15's 120 pairs (the first 20 test pairs of each MAP01–03 source); arm A, arm D with its
+  frozen settings (cost B), and random presses.
+- **Lines, each with a paired bootstrap interval over the 120 pairs (10,000 draws, seed 0):**
+  - "Still more time helps the first planner" if arm A's success at tic 3,150 minus tic 1,050 is above zero
+    with the interval above zero.
+  - "It helps it more than chance" if arm A's gain in ever-within-range from tic 1,050 to 3,150, minus the same
+    gain for random presses, is above zero with the interval above zero.
+  - "The memory keeps turning time into progress" if arm D's success at tic 3,150 minus tic 1,050 is above
+    zero with the interval above zero.
+  - Otherwise misses, reported as such.
+- **Also reported, no line:** the same differences from tic 350; figures at tic 2,100; D minus A at tic 3,150;
+  by start distance; how often tics 350 and 1,050 of these runs give the same outcome as J15's.
+- **Said before the run:** I expect all three to miss. Arm A flat within ±0.03; random presses to keep gaining
+  ever-within-range at least as fast as arm A; arm D flat or up by at most 0.03, since it had levelled off by
+  tic 700.
+- **Limits:** success is judged at the last tic, so an agent that arrives and leaves fails; the goals are
+  still 2 to 5 seconds along a recording; three training maps, no monsters; these pairs were used by J3, J4
+  and J15.
+- **Stop rule:** one run of each arm. No tuning for the longer episode.
+
+## J2's latency measured again on a quiet GPU (written 2026-12-18, before the measurement)
+
+No new line. J2's line (a planning call of at most 250 ms, median, fp16 Core ML on the GPU) is read again
+with `jepa.j2 --run ext/runs/pred2` on the rebuilt `pred2`, as the only job in the `gpu` queue. The job waits
+up to 30 minutes for no other process to use more than half a core, then measures either way and records what
+was running. The file measured beside the rebuild's jobs (177 ms median, 243 p95) is kept as
+`results/j2_pred2_beside_rebuild_jobs.json`. Median and p95 are reported beside the engine baseline.

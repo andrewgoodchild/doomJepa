@@ -1,0 +1,12 @@
+{
+ "what": "J20 (docs/PREREG.md): arm E's frozen settings (results/j4_arrive_config.json) with cost A in place of cost B; set 2026-12-18",
+ "settings": {
+  "cost": "A",
+  "ahead": 24,
+  "radius": 192,
+  "jump": 0.7,
+  "hold": 8,
+  "stop": 0.4,
+  "release": 0.55
+ }
+}

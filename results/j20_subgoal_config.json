@@ -1,0 +1,10 @@
+{
+ "what": "J20 (docs/PREREG.md): arm D's frozen settings (results/j4_subgoal_config.json) with the plain latent cost A in place of cost B; set 2026-12-18 after the rebuilt results were seen, not chosen on development pairs",
+ "settings": {
+  "cost": "A",
+  "ahead": 24,
+  "radius": 192,
+  "jump": 0.7,
+  "hold": 8
+ }
+}
