@@ -2138,3 +2138,34 @@ runs used the old `pred2` or head B and were not repeated.
 
 Both are run again with the same commands. This is a change made after seeing the rebuilt results; the old
 files are copied to `results/scrambled/` first. The correction notice waits for them.
+
+## 2026-12-18: the added runs read (R1g); the correction written into the README and the write-up
+
+Task 1732 ran 11:41 to 15:01. These runs were added after the rebuilt results had been seen (entry above).
+
+| | Pairs | Old | New |
+|---|---|---|---|
+| Arm A, part-a development pairs | 120 | 0.342 | 0.383 |
+| Arm A, the first 60 of them (the "same pairs" row of J5, J7, J8, J9, J10, J12) | 60 | 0.300 | 0.333 |
+| Arm D, frozen settings, development pairs | 120 | 0.475 | 0.442 |
+| Arm D, the first 60 | 60 | 0.433 | 0.433 |
+| J8 T1, search 50 times larger, last-step cost | 60 | 0.417 | 0.367 |
+| J8 T1, the same, cost averaged over the four steps | 60 | 0.067 | 0.383 |
+
+- **J8 T1's line reads as before:** the larger search minus arm A is +0.033 (−0.083 to 0.150); before +0.117
+  (−0.017 to 0.250). Not shown to be under-searching, and it no longer leans that way.
+- **One J8 statement is withdrawn:** "summing the cost over steps is clearly worse" (0.067, −0.233). On the
+  rebuilt model the averaged cost scores 0.383, +0.050 (−0.050 to 0.150) against arm A.
+- **The published-code planners against the rebuilt arm A,** same 60 pairs, recomputed today: every one of
+  J8 T4, J9, J10 and J12/J13 stays below it with the interval below zero (the nearest is −0.217, −0.333 to
+  −0.100). "Against 0.30" becomes "against 0.33"; no reading changes.
+- **The gate files of J5 and J7 were summarised again** so their "same pairs" rows carry the rebuilt arms.
+- **The frozen settings would not be chosen as clearly today:** on the development pairs arm D leads arm A by
+  0.442 to 0.383 where it led 0.475 to 0.342. They are not chosen again (R1).
+
+**The correction.** `README.md`: the defect notice is replaced by a correction notice with old and new numbers
+side by side, and every figure of a learned arm in the body is the rebuilt one; J17 to J19 are added.
+`docs/WRITEUP.md`: a "Correction" section with the full table, the summary and closing sections corrected,
+J17 to J19 added; the stage sections J1a to J7, the line-of-sight section, J15 and J16's offline paragraph are
+left as first written and marked as such. `docs/J4_WRITEUP.md` keeps its numbers as first reported under a
+correction note that points to the table. The clip at the top of the README shows the old planner and says so.

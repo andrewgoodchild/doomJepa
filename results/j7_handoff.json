@@ -73,17 +73,17 @@
   },
   "arm_A_same_pairs": {
    "episodes": 60,
-   "success": 0.3,
+   "success": 0.333,
    "ever_within": 0.4,
-   "under_256": 0.441,
-   "256_to_512": 0.176,
+   "under_256": 0.529,
+   "256_to_512": 0.118,
    "over_512": 0.0,
    "left_level": 1
   },
   "arm_D_same_pairs": {
    "episodes": 60,
    "success": 0.433,
-   "ever_within": 0.617,
+   "ever_within": 0.65,
    "under_256": 0.5,
    "256_to_512": 0.471,
    "over_512": 0.111,

@@ -4,6 +4,12 @@ J4 asked whether the J3 planner's limit, its cost, could be lifted. It ran three
 (`docs/PREREG.md`). The second was registered as J4's last run; a third was then registered and run, on the reasoning that a weak reading is not a fail (`docs/LAB_NOTEBOOK.md`). The result is one failed run and two weak readings.
 Every number is from the one Mac (M5 Max, 64 GB); the full log is `docs/LAB_NOTEBOOK.md`.
 
+> **Correction, 2026-12-18.** The numbers below are as first reported. The networks behind them were trained on
+> faulty latents; the runs were repeated and the corrected figures are in the "Correction" section of
+> `docs/WRITEUP.md`. In short: arm A 0.383 (was 0.330), arm D 0.473 (was 0.420) with D minus A still +0.090; on
+> the second test D minus A is +0.037 (−0.027 to 0.100), where +0.150 was reported, and E minus A is +0.077
+> (0.010 to 0.140).
+
 ## Where J4 started (J3, `results/j3_test_summary.json`)
 
 The planner is CEM over 13 primitives (64 samples, 3 iterations, 4 steps of 4 tics, replan every 8 tics) on the
