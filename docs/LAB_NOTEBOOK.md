@@ -2023,3 +2023,29 @@ pairs, 1,050 tics, read at tics 350 and 1,050 of the same episodes.
 - **D minus A at the last tic narrowed:** +0.267 (0.158 to 0.375) before, +0.167 (0.067 to 0.267) now; on near
   starts +0.111 (−0.014 to 0.236), no longer clear of zero. D's gain minus A's: +0.108 (0.033 to 0.192).
 - **Repeat check:** tic 350 here matches the stored 350-tic runs on 0.950 of pairs for arm A and 0.908 for D.
+
+## 2026-12-18: J19 read — it works at all; it does not beat search
+
+Task 1730 ran 10:15 to 11:37 (encoding of the walks, all three files at 4.5e-8 against the 1e-4 line; training
+20,000 steps in 67 minutes; test 500 pairs).
+
+**Parts check, read first (`results/j19_check.json`): the parts work.** Proposer error 0.402 against 1.028 for
+copying the current frame and 0.566 with another sample's goal; inverse model's turn error 0.52 degrees a tic
+against 2.54 for always answering zero (line: under half), key accuracy 0.977. From its own proposed latents
+the inverse model's turn error is 1.21, more than twice that from true latents.
+
+| 350 tics | Proposer | Arm A | Arm D | Random | Minus random (95 %) | Minus A (95 %) |
+|---|---|---|---|---|---|---|
+| MAP01–03, 300 (the lines) | 0.107 | 0.383 | 0.473 | 0.023 | +0.083 (0.047 to 0.120) | −0.277 (−0.340 to −0.213) |
+| MAP04/06, 200 | 0.090 | 0.305 | 0.165 | 0.025 | +0.065 (0.025 to 0.110) | −0.215 (−0.280 to −0.150) |
+| MAP01–03, start under 256 units | 0.152 | 0.524 | 0.488 | 0.043 | +0.110 (0.049 to 0.171) | −0.372 (−0.463 to −0.280) |
+| MAP01–03, start 256 units or more | 0.051 | 0.213 | 0.456 | 0.000 | +0.051 (0.015 to 0.088) | −0.162 (−0.243 to −0.081) |
+
+- **Lines:** "it works at all" holds. "A proposer beats search on a picture cost" is missed by a wide margin.
+  Minus arm D on MAP01–03: −0.367 (−0.433 to −0.300).
+- **Against what I said:** the parts check passed, as said. I expected 0.20 to 0.40 on MAP01–03; it scored
+  0.107. I expected any win over A on far goals; it loses there too. I expected MAP04/06 near random; it is
+  a little above random there (0.090 against 0.025), about as on the maps it trained on.
+- **It rarely gets near:** ever within range in 0.163 of episodes on MAP01–03, below the random arm's 0.227.
+  It is not arriving and leaving; it is not arriving.
+- **Stop rule kept:** one training run, one test run, nothing tuned.

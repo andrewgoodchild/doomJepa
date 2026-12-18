@@ -1,0 +1,194 @@
+{
+ "what": "J19 (docs/PREREG.md): a goal-conditioned proposer with an inverse model against the stored arms, J3 test pairs",
+ "check": {
+  "what": "J19 check on held-out walks (the last tenth of each map): latent errors are mean squared, normalised; turn errors in degrees a tic",
+  "proposer": 0.402,
+  "copy_current": 1.0284,
+  "wrong_goal": 0.566,
+  "key_accuracy": 0.9767,
+  "forward_accuracy": 0.9239,
+  "turn_error": 0.5164,
+  "turn_error_zero": 2.54,
+  "turn_error_from_proposed": 1.2062,
+  "forward_agreement_from_proposed": 0.8184,
+  "parts_work": true
+ },
+ "groups": {
+  "MAP01-03": {
+   "pairs": 300,
+   "proposer": {
+    "success": 0.107,
+    "ever_within": 0.163,
+    "ends_within_64_units_any_heading": 0.143
+   },
+   "A": {
+    "success": 0.383,
+    "ever_within": 0.457,
+    "ends_within_64_units_any_heading": 0.403
+   },
+   "D": {
+    "success": 0.473,
+    "ever_within": 0.693,
+    "ends_within_64_units_any_heading": 0.53
+   },
+   "random": {
+    "success": 0.023,
+    "ever_within": 0.227,
+    "ends_within_64_units_any_heading": 0.087
+   },
+   "proposer minus A": {
+    "difference": -0.277,
+    "interval": [
+     -0.34,
+     -0.213
+    ]
+   },
+   "proposer minus D": {
+    "difference": -0.367,
+    "interval": [
+     -0.433,
+     -0.3
+    ]
+   },
+   "proposer minus random": {
+    "difference": 0.083,
+    "interval": [
+     0.047,
+     0.12
+    ]
+   }
+  },
+  "MAP04/06": {
+   "pairs": 200,
+   "proposer": {
+    "success": 0.09,
+    "ever_within": 0.135,
+    "ends_within_64_units_any_heading": 0.12
+   },
+   "A": {
+    "success": 0.305,
+    "ever_within": 0.405,
+    "ends_within_64_units_any_heading": 0.33
+   },
+   "D": {
+    "success": 0.165,
+    "ever_within": 0.35,
+    "ends_within_64_units_any_heading": 0.235
+   },
+   "random": {
+    "success": 0.025,
+    "ever_within": 0.215,
+    "ends_within_64_units_any_heading": 0.095
+   },
+   "proposer minus A": {
+    "difference": -0.215,
+    "interval": [
+     -0.28,
+     -0.15
+    ]
+   },
+   "proposer minus D": {
+    "difference": -0.075,
+    "interval": [
+     -0.14,
+     -0.015
+    ]
+   },
+   "proposer minus random": {
+    "difference": 0.065,
+    "interval": [
+     0.025,
+     0.11
+    ]
+   }
+  },
+  "MAP01-03, start under 256 units": {
+   "pairs": 164,
+   "proposer": {
+    "success": 0.152,
+    "ever_within": 0.201,
+    "ends_within_64_units_any_heading": 0.22
+   },
+   "A": {
+    "success": 0.524,
+    "ever_within": 0.64,
+    "ends_within_64_units_any_heading": 0.555
+   },
+   "D": {
+    "success": 0.488,
+    "ever_within": 0.72,
+    "ends_within_64_units_any_heading": 0.579
+   },
+   "random": {
+    "success": 0.043,
+    "ever_within": 0.348,
+    "ends_within_64_units_any_heading": 0.134
+   },
+   "proposer minus A": {
+    "difference": -0.372,
+    "interval": [
+     -0.463,
+     -0.28
+    ]
+   },
+   "proposer minus D": {
+    "difference": -0.335,
+    "interval": [
+     -0.433,
+     -0.238
+    ]
+   },
+   "proposer minus random": {
+    "difference": 0.11,
+    "interval": [
+     0.049,
+     0.171
+    ]
+   }
+  },
+  "MAP01-03, start 256 units or more": {
+   "pairs": 136,
+   "proposer": {
+    "success": 0.051,
+    "ever_within": 0.118,
+    "ends_within_64_units_any_heading": 0.051
+   },
+   "A": {
+    "success": 0.213,
+    "ever_within": 0.235,
+    "ends_within_64_units_any_heading": 0.221
+   },
+   "D": {
+    "success": 0.456,
+    "ever_within": 0.662,
+    "ends_within_64_units_any_heading": 0.471
+   },
+   "random": {
+    "success": 0.0,
+    "ever_within": 0.081,
+    "ends_within_64_units_any_heading": 0.029
+   },
+   "proposer minus A": {
+    "difference": -0.162,
+    "interval": [
+     -0.243,
+     -0.081
+    ]
+   },
+   "proposer minus D": {
+    "difference": -0.404,
+    "interval": [
+     -0.493,
+     -0.316
+    ]
+   },
+   "proposer minus random": {
+    "difference": 0.051,
+    "interval": [
+     0.015,
+     0.088
+    ]
+   }
+  }
+ }
+}
