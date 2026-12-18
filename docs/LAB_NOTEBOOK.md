@@ -2049,3 +2049,92 @@ the inverse model's turn error is 1.21, more than twice that from true latents.
 - **It rarely gets near:** ever within range in 0.163 of episodes on MAP01–03, below the random arm's 0.227.
   It is not arriving and leaving; it is not arriving.
 - **Stop rule kept:** one training run, one test run, nothing tuned.
+
+## 2026-12-18: R1 read in full — every original line on the rebuilt numbers
+
+All of R1's jobs are in. Each line below is read in its registered words. Numbers are from the files in
+`results/` (new) and `results/scrambled/` (old), computed today; paired intervals are 10,000 bootstrap draws,
+seed 0. Entries of 2026-12-16 to 2026-12-18 above give the detail.
+
+| Stage | Line | Old | New | Before → now |
+|---|---|---|---|---|
+| R1 | every encoded file under 1e-4 | — | worst 4.5e-8 | holds |
+| R1 | `pred2` below copy-last at all four steps | — | 0.58, 0.51, 0.48, 0.47 of copy-last | holds |
+| J1 | probe on `pred2`, 8 tics | 0.573 | 0.535 | passed, passes |
+| J2 | Core ML fidelity | pass | 0.9999 | passed, passes |
+| J3 | head B's gate (at least 0.75) | 0.838 | 0.834 | passed, passes |
+| J3 | better arm at least 0.25, twice random, interval above zero (MAP01–03) | 0.330 | 0.383; minus random +0.360 (0.300 to 0.420) | passed, passes |
+| J3 | "generalises": the same on MAP04/06 | 0.210 | 0.305; minus random +0.280 (0.215 to 0.345) | **failed, holds** |
+| J3 | B "helps": B minus A above zero | 0.000 (−0.063 to 0.063) | −0.073 (−0.133 to −0.013) | failed, fails (B is now below A) |
+| J4, first design | head C's gate | fail | fail | failed, fails |
+| J4, second design | D at least 0.50 and D minus A above zero | 0.420; +0.090 (0.023 to 0.157) | 0.473; +0.090 (0.023 to 0.157) | weak, weak |
+| J4, third design | E at least 0.50 and E minus A above zero (new pairs) | 0.437; +0.143 (0.073 to 0.213) | 0.457; +0.077 (0.010 to 0.140) | weak, weak |
+| J5 | gate 1, engine, head B mean of 8 (at least 0.60) | 0.583 | 0.683 | **between the lines, holds** |
+| J5 | gate 2, `pred2` rolled long (at most 0.35) | 0.150 | 0.233 | failed, fails |
+| J5 | gate 3, `top1` (at most 0.30) | 0.050 | 0.050 | failed, fails |
+| J6 | probe cost with the engine at most 0.50: "the features are the limit" | 0.200 | 0.192 | as before |
+| J7 | E1 hand-off at most 0.35 | 0.150, 0.317 | 0.300, 0.200 | as before |
+| J7 | E2 `top2` gate at least 0.30 | 0.050 | 0.133 | failed, fails |
+| J7 | E3 a learned top level beats arm A | 0.050, 0.050 | 0.033, 0.017 | failed, fails |
+| J15 | more time helps arm A | −0.017 (−0.083 to 0.050) | +0.017 (−0.042 to 0.075) | failed, fails |
+| J15 | more than chance | −0.092 (−0.167 to −0.017) | −0.067 (−0.150 to 0.017) | failed, fails |
+| J15 | the memory turns time into progress | +0.108 (0.050 to 0.175) | +0.125 (0.067 to 0.183) | held, holds |
+
+J1a's two lines and J1's 16-tic reading are in the entry of 2026-12-16 and read as before.
+
+**Old against new, same pairs (no line).**
+
+| Arm | Pairs | Old | New | Difference (95 %) |
+|---|---|---|---|---|
+| A, first test, MAP01–03 | 300 | 0.330 | 0.383 | +0.053 (0.000 to 0.107) |
+| A, first test, MAP04/06 | 200 | 0.210 | 0.305 | +0.095 (0.040 to 0.150) |
+| A, second test, MAP01–03 | 300 | 0.293 | 0.380 | +0.087 (0.033 to 0.140) |
+| A, second test, MAP04/06 | 200 | 0.245 | 0.290 | +0.045 (−0.025 to 0.115) |
+| B, first test, MAP01–03 | 300 | 0.330 | 0.310 | −0.020 (−0.080 to 0.040) |
+| B, first test, MAP04/06 | 200 | 0.170 | 0.210 | +0.040 (−0.025 to 0.105) |
+| D, first test, MAP01–03 | 300 | 0.420 | 0.473 | +0.053 (−0.007 to 0.113) |
+| D, first test, MAP04/06 | 200 | 0.145 | 0.165 | +0.020 (−0.045 to 0.085) |
+| D, second test, MAP01–03 | 300 | 0.443 | 0.417 | −0.027 (−0.090 to 0.037) |
+| D, second test, MAP04/06 | 200 | 0.160 | 0.225 | +0.065 (0.000 to 0.130) |
+| E, second test, MAP01–03 | 300 | 0.437 | 0.457 | +0.020 (−0.047 to 0.083) |
+| E, second test, MAP04/06 | 200 | 0.170 | 0.220 | +0.050 (−0.010 to 0.110) |
+
+**What changed in the story, in order of weight.**
+
+- **The learned model is no longer measurably behind the game engine under the same picture cost.** Arm A
+  against the DINOv2 engine arm of J14 on the same 340 pairs: 0.338 against 0.376, −0.038 (−0.082 to 0.009);
+  with the old model −0.100 (−0.153 to −0.047). On J3's 120 MAP01–03 pairs both score 0.400, 0.000 (−0.083 to
+  0.083); the old gap was −0.075 (−0.167 to 0.008). On MAP04/06 alone a gap remains: −0.069 (−0.131 to
+  −0.006) on 160 pairs. The pose engine arm is unchanged at 0.892, so arm A's distance to it is −0.492
+  (−0.592 to −0.392). The headline (the cost is the limit) is unchanged and sharper.
+- **The first planner now passes its line on maps it never trained on** (0.305).
+- **The trained cost head no longer ties the plain cost; it is worse** on both groups of maps (−0.073 and
+  −0.095 (−0.165 to −0.025)). The memory arms D and E, J17's comparator apart, and J18 all run that head.
+- **The memory's gain did not replicate on the second test this time:** D minus A is +0.037 (−0.027 to 0.100)
+  there, against +0.150 before; on the first test it is +0.090 as before (the same figure by coincidence of
+  counts). With the arrival rule (E) it is +0.077 (0.010 to 0.140), and E minus D is +0.040 (0.007 to 0.077),
+  where before the rule added nothing (−0.007). So "one replicated gain" becomes: a gain on the first test, on
+  the second test only with the arrival rule, and at 30 seconds (J15, +0.167).
+- **On other maps the memory arms are now clearly below arm A** on the first test: D minus A −0.140 (−0.215
+  to −0.065); before −0.065 (−0.135 to 0.005).
+- **The long horizon with the engine now clears its line** (0.683); with learned models it fails as before.
+
+**Predictions of 2026-12-11 against these:** predictor ratio (0.5–0.8 at step 4): 0.47, just outside. Arm A
+0.34–0.40: 0.383, inside. Arm B 0.36–0.45: 0.310, a miss, in the wrong direction. Arm D 0.44–0.52: 0.473,
+inside. J5's conclusion surviving (two to one): it did. The headline unchanged: yes.
+
+**Checked today:** J3's latent engine arm (`results/j3_test_oracle_latent.json`, used by J6 and J8) encodes one
+frame at a time through Core ML (`jepa/j3.py`, `run_oracle`), so it was not affected; the open check of
+2026-12-17 is closed.
+
+**Found today, not in R1's list, and queued as an addition (task 1732, `runs/r1/g_dev.sh`):** two sets of
+runs used the old `pred2` or head B and were not repeated.
+
+- *Arms A and D on the 120 part-a development pairs* (`j3_deva_A.json`, 0.342 on 120 and 0.300 on the first
+  60; `j3_deva_D_B_24_h8.json`). They are the "arm A" figure that J5, J7, J8, J9, J10 and J12 are compared
+  with ("against 0.30").
+- *J8 T1's two `pred2` arms* (the search 50 times larger: 0.417 and 0.067). The scoping of 2026-12-11 checked
+  J8's embedder and wrote "J8 stands"; that was true of T2 to T4 and not of T1.
+
+Both are run again with the same commands. This is a change made after seeing the rebuilt results; the old
+files are copied to `results/scrambled/` first. The correction notice waits for them.
