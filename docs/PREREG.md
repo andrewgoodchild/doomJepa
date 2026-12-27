@@ -1190,6 +1190,8 @@ is repeated here. The author asked for the full repeat, J5 and J7 included.
   may be measured beside other jobs and is read for fidelity only).
 - **Old results:** kept unchanged in `results/scrambled/`; old models and latents kept on the Scratch volume
   with `_scrambled` in their names.
+  *(Changed 2026-12-28, after R1 was read, with the author's approval: the scrambled latents and J4's
+  `predicted_scrambled.npy` were deleted to free disk. The old results and the old models are still kept.)*
 - **Lines:**
   - *The fault is gone:* every encoded file passes the check at a relative squared error under 1e-4.
   - *The predictor is real:* `pred2`'s error on the 3,000 watched part-a windows is below copying the last

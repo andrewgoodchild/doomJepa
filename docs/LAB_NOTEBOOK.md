@@ -539,7 +539,7 @@ same. The author steered and made the decisions (see the note at the top of `doc
     few; it does not show what a head would do on V-JEPA features of all 1M frames. That would need the full
     re-encoding the test was meant to avoid, and nothing here argues for it.
   - **Also learned:** the number of training pairs matters more than the encoder (0.56 to 0.65 in the far band).
-  - **Cache:** 24 GB of features in `ext/runs/j5/headtest/` on the Scratch volume, kept.
+  - **Cache:** 24 GB of features in `ext/runs/j5/headtest/` on the Scratch volume, kept. *(Deleted 2026-12-28.)*
 - **J5 gate 2 read (`results/j5_gate2.json`): the existing predictor does not hold over 32 steps.** Same 60
   pairs and search as gate 1, head B on predicted latents. The rollout runs as one fp16 Core ML graph (in torch
   on the GPU a predictor step took about 100 ms); it matches torch to within 0.012 on the cost.
@@ -2213,3 +2213,29 @@ before any episode.
   records what was running either way.
 - **Queue:** at the end of the shared `gpu` group, behind one doomFlybot job and four doomDreamer jobs, in
   the order J20, J21, latency.
+
+## 2026-12-28: power cut; temp files moved to Scratch; finished stages' rebuildable files deleted
+
+A power cut on the morning of 2026-12-28. J20, J21 and the latency measurement had not started and are still
+queued; the queue daemon is off at the author's request. The checkpoints and results checked all load.
+
+- **Metal's empty folders.** torch on the GPU leaves empty `mpsgraph-<pid>-*` folders in the main disk's temp
+  folder: 70 for a run of a few seconds, still there after the process ends, and in the same place when `TMPDIR`
+  points at Scratch. The machine's old temp folder holds about 34 million of them (its listed size over 32 bytes
+  an entry). In a sample of 10,000 names, 2 fall in the 63 hours when only a doomJepa job held the `gpu` queue.
+- **Fix (`jepa/__init__.py`):** each `jepa` process sends Python's temp files to `ext/tmp` on Scratch and removes
+  its own Metal folders at exit. The same test then leaves 0. Outputs are identical with and without it: the torch
+  test's loss, and the hash of `pred2`'s Core ML rollout on a fixed random input.
+- **Deleted, all rebuildable (about 80 GB on Scratch):**
+  - `doom_train.h5`, `doom_val.h5`, `doom13_train.h5`, `doom13_val.h5` in `ext/runs/j8/home`. Before deletion the
+    action, pose, source and episode-length columns matched the recordings in full, and 360 random frames of each
+    file matched. Rebuild with `jepa/j8_data.py` and `jepa/j13_data.py`; J10's planner, J14's J12 and J13 models
+    and `jepa/j8_export.py` need them.
+  - J19's `latents_<map>_nav.npy`. Rebuild with `jepa.j19 encode` (about 10 minutes).
+  - The uv download cache, and five compiled Core ML copies whose packages no longer exist.
+- **Also deleted, with the author's approval, because the notes had said they were kept (about 77 GB):**
+  - `ext/runs/latents/dinov2s14_p2_scrambled_20261111` and the 14 `predicted_scrambled.npy` in J4's branch sets.
+    No code read them, and each has a corrected file of the same size. The old numbers can no longer be recomputed
+    from the stored latents; `results/scrambled/` and the `_scrambled` models remain.
+  - J5's head-test features. `jepa.headtest` rebuilds them (about 35 minutes); `results/j5_headtest.json` stays.
+- **Kept:** all recordings, all checkpoints, all result files.
