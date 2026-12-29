@@ -2239,3 +2239,28 @@ queued; the queue daemon is off at the author's request. The checkpoints and res
     from the stored latents; `results/scrambled/` and the `_scrambled` models remain.
   - J5's head-test features. `jepa.headtest` rebuilds them (about 35 minutes); `results/j5_headtest.json` stays.
 - **Kept:** all recordings, all checkpoints, all result files.
+
+## 2026-12-30: J20 read — the plain cost does not help the memory
+
+J20 (`docs/PREREG.md`) ran on 2026-12-30, 04:22 to 08:01, one run of each arm, 500 pairs each; `results/j20.json`.
+The planner's models are the rebuilt `pred2`. Success at tic 350, paired bootstrap, against the stored arms:
+
+| Pairs | Comparison | Success | Difference | Interval |
+|---|---|---|---|---|
+| First test, MAP01-03 (300) | D with cost A, against D | 0.470, 0.473 | -0.003 | -0.063 to 0.057 |
+| Second test, MAP01-03 (300) | D with cost A, against D | 0.447, 0.417 | +0.030 | -0.027 to 0.087 |
+
+- **"The plain cost helps the memory": miss.**
+- **"It holds on the second test": miss.** Neither interval is wholly below zero, so "the trained cost is the
+  better cost inside the memory" is not shown either. Inside the memory the two costs are not told apart.
+- **Said before the run:** -0.03 to +0.05 on the first test with an interval that includes zero. Right.
+- **No line, against arm A (MAP01-03):** D with cost A leads by 0.087 (0.017 to 0.160) on the first test and by
+  0.067 (0.000 to 0.133) on the second. The lead is on starts of 256 or more: +0.221 and +0.234; on nearer
+  starts it is -0.024 and -0.058, with intervals that include zero.
+- **No line, arm E (second test, MAP01-03):** with cost A 0.460 against 0.457, +0.003 (-0.053 to 0.060); against
+  D with cost A +0.013 (-0.040 to 0.063).
+- **No line, MAP04/06 (200 pairs):** D with cost A against D is 0.270 to 0.165, +0.105 (0.035 to 0.175), on the
+  first test and 0.275 to 0.225, +0.050 (-0.020 to 0.125), on the second. Both are still level with arm A at best
+  (0.305 and 0.290). One of many unregistered comparisons, and not shown on the second set: a lead, not a result.
+- **Not comparable:** planning times, since the arms ran on different days beside different jobs.
+- **Stop rule kept:** no other setting is tried.
