@@ -2208,10 +2208,10 @@ before any episode.
   edited. Smoke test with the random arm, 2 episodes: both ran 3,150 tics and recorded all four marks. The
   author's request did not say what kind of wandering; the assistant chose longer episodes and said so.
 - **Latency:** the current `results/j2_pred2.json` (177 ms, beside the rebuild's jobs) is copied to
-  `results/j2_pred2_beside_rebuild_jobs.json` before the new run overwrites it. Two snakes-alive jobs are
+  `results/j2_pred2_beside_rebuild_jobs.json` before the new run overwrites it. Two jobs of another project are
   running in the `cpu` queue as this is written, so the job waits up to 30 minutes for a quiet machine and
   records what was running either way.
-- **Queue:** at the end of the shared `gpu` group, behind one doomFlybot job and four doomDreamer jobs, in
+- **Queue:** at the end of the shared `gpu` group, behind five jobs of two other projects, in
   the order J20, J21, latency.
 
 ## 2026-12-28: power cut; temp files moved to Scratch; finished stages' rebuildable files deleted
@@ -2264,3 +2264,30 @@ The planner's models are the rebuilt `pred2`. Success at tic 350, paired bootstr
   (0.305 and 0.290). One of many unregistered comparisons, and not shown on the second set: a lead, not a result.
 - **Not comparable:** planning times, since the arms ran on different days beside different jobs.
 - **Stop rule kept:** no other setting is tried.
+
+## 2026-12-30: J21 and the quiet latency read; the project is finished
+
+**J21 (3,150 tics)** ran from 08:01 to 13:09, one run of each arm on J15's 120 pairs; `results/j21.json`.
+
+| Line | Difference | Interval | Reading |
+|---|---|---|---|
+| Arm A, success at tic 3,150 minus 1,050 | +0.058 | 0.017 to 0.108 | holds |
+| Arm A's gain in ever-within-range minus random's, 1,050 to 3,150 | -0.100 | -0.175 to -0.025 | miss, the other way |
+| Arm D, success at tic 3,150 minus 1,050 | +0.042 | -0.008 to 0.092 | miss |
+
+- **Said before the run:** all three to miss, arm A flat within 0.03, arm D up by at most 0.03. Wrong on the first
+  line, right on the other two; arm D rose slightly more than said (0.567 to 0.608).
+- **Size:** arm A 0.400 to 0.458 is 8 pairs gained and 1 lost; arm D 7 gained and 2 lost.
+- **Repeat check:** tics 350 and 1,050 give the same outcome as the rebuilt J15 on every pair in all three arms.
+- **What it changes:** the README and the write-up said the memory was the only arm that turns time into success.
+  They now say the first planner does so slightly at 90 seconds. The main finding is unchanged.
+
+**Latency.** The job waited one minute; at the start no process was above 20 % of a core. fp16 Core ML on the GPU:
+161.56 ms median, 161.71 p95 (`results/j2_pred2.json`), beside 127 ms for the engine: inside the 250 ms line, and
+the same as the 162 ms reported before the rebuild. The Neural Engine takes 1,019 ms. The one busy Python process
+the file lists is most likely the measurement itself, which had just run its CPU reference: `busy()` in
+`jepa/latency.py` leaves out only its own script by name, not `jepa.j2`.
+
+**Closing.** The author decided on 2026-12-30 to finish the project, publish the repository and put it aside. J20,
+J21 and the latency are in the README and the write-up. Two mentions of other private projects by name in the
+2026-12-18 entry were replaced with neutral words; nothing else in earlier entries was changed today.

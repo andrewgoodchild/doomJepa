@@ -5,6 +5,9 @@ its next few moves would look like? This project built one that tries, on one Ma
 **The result is mostly negative:** it gets there about half the time when the spot is a room or less away, rarely beyond
 that, and nothing tried afterwards fixed it.
 
+> **This project is finished (2026-12-30).** No further work is planned. It is published as a record of what was
+> tried, including the misses and one serious mistake that was found and corrected.
+
 ## In short
 
 ![Six attempts by the planner to reach a goal picture; two arrive](docs/media/planner.gif)
@@ -104,13 +107,14 @@ units, so from far away it gives the planner nothing to follow.
 >   (0.77 against 0.54). That check read the faulty latents. On correct ones it is 0.82 against 0.79.
 > - **Every pass mark read the same way as before, with two exceptions,** both now met: the first planner on
 >   the two other maps, and J5's first checkpoint (long planning with the real game).
-> - **Not repeated:** the timing of a planning step (162 ms; it does not depend on the weights), the
+> - **Timing:** a planning step was measured again on 2026-12-30 with the retrained networks: 162 ms, as before.
+> - **Not repeated:** the
 >   development runs that chose the map memory's settings, and the clip at the top of this page, which shows
 >   the planner as it was before the correction.
 > - **Evidence:** `docs/LAB_NOTEBOOK.md`, 2026-12-11 (the fault) and 2026-12-16 to 2026-12-18 (the rebuild,
 >   line by line).
 
-**Status (2026-12-18).** The project closed on 2026-11-22. Stages J10 to J19 and one diagnostic (the
+**Status (2026-12-30).** The project first closed on 2026-11-22. Stages J10 to J21 and one diagnostic (the
 cost along a path, in the figure above) were added afterwards. What the later stages found:
 
 - **Picture size (J11):** no gain from a sharper picture.
@@ -156,6 +160,13 @@ cost along a path, in the figure above) were added afterwards. What the later st
   off the buttons, a reduced form of InJePA. It scored 0.11 against 0.02 for random presses and 0.38 for the
   first planner (difference −0.28, interval −0.34 to −0.21). Both networks passed their own checks on
   held-out walks; in the game the agent rarely came near the goal at all.
+- **The map memory with the plain cost (J20):** no difference. Planning to the memory's subgoals by plain picture
+  similarity, in place of the trained network, scored 0.47 against 0.47 on the first 300 tests and 0.45 against
+  0.42 on the 300 fresh ones (difference +0.03, interval −0.03 to 0.09).
+- **Ninety seconds (J21):** a small gain for the first planner, which was not predicted. It scored 0.46 against
+  0.40 at 30 seconds (difference +0.06, interval 0.02 to 0.11; 8 tests gained and 1 lost of 120). Its gain in
+  coming within range at any moment was again smaller than that of random presses. The map memory reached 0.61
+  against 0.57 at 30 seconds, not clearly different.
 
 Every pass mark was written down before its run
 (`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
@@ -278,7 +289,7 @@ The reasons below are the project's reading of its results, not separate measure
 
 Each row was a separate experiment with its pass mark set in advance (the second-seed runs of J10 had none). Only one, the memory of the map, beat the
 first planner by a margin clearly different from zero, on one of its two sets of tests and with more time, and
-it did so by a different route from the rest (see the note under the table). The stage codes (J3 to J19) match
+it did so by a different route from the rest (see the note under the table). The stage codes (J3 to J21) match
 the documents in `docs/`.
 
 | Attempt | Outcome |
@@ -297,6 +308,7 @@ the documents in `docs/`.
 | **Purposeful training walks** from a code navigator in place of replays, same training as J12 (J13) | No help: 0.00 as a planner against J12's 0.12. With the real engine as simulator the learned cost scored 0.33 against J12's 0.34. Plain distance on the same model scored 0.48 there but 0.38 on 340 fresh pairs, the same as DINOv2 (J14) |
 | **A rule for stopping on arrival**, added to the first planner (J17) | No help: 0.37 against 0.38 |
 | **The map memory without position labels**, joining places by picture and time (J18) | Worse than no memory: 0.29 against 0.38, and 0.47 for the memory with labels |
+| **The map memory with plain picture similarity** in place of the trained cost (J20) | No difference: 0.47 against 0.47, and 0.45 against 0.42 on the fresh tests, interval through zero |
 | **No search**: a network that proposes the next latent and one that reads off the buttons (J19) | Far worse: 0.11 against 0.38, though above random presses (0.02) |
 
 Two things stand out:
@@ -412,6 +424,8 @@ different route. The figures below are from its README.
 | J17 | Does stopping on arrival help the first planner? | No: 0.37 against 0.38 |
 | J18 | Does the map memory work without position labels? | No: 0.29, below the first planner (0.38) and the labelled memory (0.47) |
 | J19 | Does a network that proposes the next step, with no search, beat the planner? | No: 0.11 against 0.38; above random presses (0.02) |
+| J20 | Does the map memory do better with plain picture similarity than with the trained cost? | No: 0.47 against 0.47, and 0.45 against 0.42 on fresh tests |
+| J21 | Does 90 seconds help? | The first planner a little: 0.46 against 0.40 at 30 seconds. The map memory not clearly: 0.61 against 0.57 |
 
 ## Layout
 
@@ -459,7 +473,7 @@ different route. The figures below are from its README.
   J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
   `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
   evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
-  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/collapse.py` (the collapse check; one call in each of the two environments), `jepa/costpath.py` (the cost-along-a-path figure;
+  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/j20.py` (J20), `jepa/j21.py` (J21), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/collapse.py` (the collapse check; one call in each of the two environments), `jepa/costpath.py` (the cost-along-a-path figure;
   needs `matplotlib`) and `jepa/demo.py` (the clip; needs Pillow and `ffmpeg`).
 - **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
   training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.

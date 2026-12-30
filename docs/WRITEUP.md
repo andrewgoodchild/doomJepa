@@ -1,8 +1,8 @@
-# doomJepa: project write-up (2026-11-17, extended to 2026-12-18, corrected 2026-12-18)
+# doomJepa: project write-up (2026-11-17, corrected 2026-12-18, finished 2026-12-30)
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
 Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, J5 to J9 from 2026-11-17 to
-2026-11-22, and J10 to J19 with one diagnostic, after the close, from 2026-11-23 to 2026-12-18. A fault in the stored latents was found on 2026-12-11 and the affected runs were repeated by 2026-12-18 (see "Correction" below). Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
+2026-11-22, and J10 to J21 with one diagnostic, after the close, from 2026-11-23 to 2026-12-30. A fault in the stored latents was found on 2026-12-11 and the affected runs were repeated by 2026-12-18 (see "Correction" below). Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
 `docs/LAB_NOTEBOOK.md`. Every number is from one Mac (M5 Max, 64 GB).
 
 ## Summary
@@ -29,11 +29,14 @@ Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15,
   here, and on Doom does no better from its own repository or a second seed. No encoder trained on Doom is a
   better cost than DINOv2, a sharper picture does not help, and a learned steps-to-goal cost does not help,
   on replays or on purposeful walks. Along walks that reach their goal the picture cost is nearly flat until
-  the last one or two hundred units. Three times the episode length does not help the first planner (J15),
+  the last one or two hundred units. Three times the episode length does not help the first planner (J15; nine times helps a little, J21),
   and a comparison that tolerates turns does not lift the picture cost's ceiling (J16).
-- **Nor did the last three (J17 to J19).** A rule for stopping on arrival does not help the first planner
+- **Nor did J17 to J19.** A rule for stopping on arrival does not help the first planner
   (0.370 against 0.383). The map memory with places joined by picture and time, not recorded position, scores
   0.293, below the first planner. A proposer with an inverse model and no search scores 0.107.
+- **The last two (J20, J21).** The map memory plans no better with plain latent distance than with the trained cost
+  (0.470 against 0.473). With 90 seconds in place of 30 the first planner rises from 0.400 to 0.458, a small gain
+  that was not predicted, and the memory reaches 0.608, not clearly above its 0.567 at 30 seconds.
 - **This tests goal-image planning, not everything a JEPA world model could do.** Reward and value on the same
   latents were not tried; that is a different project.
 
@@ -50,7 +53,7 @@ against single-frame CPU encoding (worst relative squared error 4.5e-8). The net
 affected run repeated with the same code, commands, seeds, pairs and frozen settings. Old result files are in
 `results/scrambled/`.
 
-**How to read the rest of this document.** The Summary above, this section, J17 to J19, "What the project
+**How to read the rest of this document.** The Summary above, this section, J17 to J21, "What the project
 shows" and "Limits of the evidence" carry the corrected numbers. **The sections J1a to J7, "Line of sight", J15
 and the offline paragraph of J16 below are left as first written and give the old numbers** for the learned
 arms; the table here replaces them. Sections J8 (apart from its first test, T1), J9 to J14 and J16's engine
@@ -90,8 +93,8 @@ A scores 0.333 on those pairs and no comparison changes sign or loses its interv
 
 - **Development pairs.** Arm A on the 120 part-a pairs: 0.342 before, 0.383 now. Arm D with the frozen
   settings: 0.475 before, 0.442 now. The settings were chosen with the faulty models and were not chosen again.
-- **Not repeated:** latency (162 ms; the rebuilt file was measured beside other jobs and is read for fidelity
-  only), `pred1`, and the development runs that chose the frozen settings.
+- **Latency:** measured again on the rebuilt `pred2` on 2026-12-30 with nothing else busy: 162 ms, as before.
+- **Not repeated:** `pred1`, and the development runs that chose the frozen settings.
 - **Incidents during the rebuild,** all in the notebook: the predictor's first training run was killed by
   another project's process clean-up and restarted; two arms exported the same Core ML package at once and one
   failed (the export now takes a lock); Homebrew removed the Python the environment points at, so the second
@@ -702,6 +705,53 @@ navigator walks on MAP01–03, encoded with the fixed encoder; 20,000 steps, one
 - **Limits:** trained and tested on the same three maps; the walks came from a navigator that reads positions;
   one seed, no tuning. This is a result about this reduced build, not about InJePA.
 
+## J20: the map memory planning with the plain cost — no difference (added 2026-12-30)
+
+Arm D (and arm E, with the arrival rule) with cost A, plain latent distance, in place of the trained cost B that
+was frozen with the faulty models. A setting chosen after the rebuilt results were seen, and registered as that.
+One run of each arm, 350 tics (`results/j20.json`).
+
+| 300 MAP01–03 pairs | With cost A | With cost B (stored) | Difference (95 %) |
+|---|---|---|---|
+| Arm D, first test (the first line) | 0.470 | 0.473 | −0.003 (−0.063 to 0.057) |
+| Arm D, second test (the second line) | 0.447 | 0.417 | +0.030 (−0.027 to 0.087) |
+| Arm E, second test (no line) | 0.460 | 0.457 | +0.003 (−0.053 to 0.060) |
+
+- **Both lines missed,** as predicted (−0.03 to +0.05 on the first test, interval through zero). Cost B is the
+  weaker cost for planning straight to the goal, but the two are not told apart on the memory's nearby subgoals.
+- **The memory's lead over arm A stays:** +0.087 (0.017 to 0.160) and +0.067 (0.000 to 0.133), all of it on starts
+  of 256 units or more (+0.221 and +0.234).
+- **MAP04/06, no line:** +0.105 (0.035 to 0.175) over cost B on the first test, +0.050 (−0.020 to 0.125) on the
+  second, and not above arm A on either. Not confirmed.
+
+## J21: 90 seconds — the first planner gains a little (added 2026-12-30)
+
+J15's 120 pairs and arms with 3,150 tics (`results/j21.json`). Nothing was trained or tuned. These runs give the
+same outcome as the rebuilt J15 on every pair at tics 350 and 1,050.
+
+| Success at the last tic | 10 s | 30 s | 60 s | 90 s | 90 s minus 30 s (95 %) |
+|---|---|---|---|---|---|
+| First planner (arm A) | 0.383 | 0.400 | 0.408 | 0.458 | +0.058 (0.017 to 0.108) |
+| Map memory (arm D) | 0.442 | 0.567 | 0.592 | 0.608 | +0.042 (−0.008 to 0.092) |
+| Random presses | 0.033 | 0.008 | 0.042 | 0.017 | +0.008 (−0.017 to 0.042) |
+
+| Ever within range | 10 s | 30 s | 60 s | 90 s | 90 s minus 30 s (95 %) |
+|---|---|---|---|---|---|
+| First planner (arm A) | 0.442 | 0.517 | 0.567 | 0.583 | +0.067 (0.025 to 0.117) |
+| Map memory (arm D) | 0.667 | 0.767 | 0.825 | 0.833 | +0.067 (0.025 to 0.117) |
+| Random presses | 0.233 | 0.375 | 0.492 | 0.542 | +0.167 (0.100 to 0.233) |
+
+- **"Still more time helps the first planner": holds, against the prediction** (flat within ±0.03). It rests on 8
+  pairs gained and 1 lost.
+- **"It helps it more than chance": missed, in the other direction,** as in J15. Its gain in ever coming within
+  range is 0.100 smaller than that of random presses (interval −0.175 to −0.025).
+- **"The memory keeps turning time into progress": missed.** 7 pairs gained and 2 lost from 30 to 90 seconds; most
+  of its gain comes by 30 seconds.
+- **At 90 seconds the memory leads the first planner by 0.150** (0.042 to 0.258), by 0.250 on starts of 256 units
+  or more (48 pairs) and by 0.083, not clear of zero, on nearer ones.
+- **Reading:** time is a small part of the limit. Nine times the time takes the first planner from 0.383 to 0.458.
+- **Limits:** the same goals with more time, not farther goals; one run; three training maps; pairs used before.
+
 ## What the project shows
 
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
@@ -709,7 +759,7 @@ navigator walks on MAP01–03, encoded with the fixed encoder; 20,000 steps, one
 - **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
   at range, even one in a clear line of sight, and a trained head on the same pair of frames makes it worse.
   Nor does a learned steps-to-goal cost (J12, J13), an encoder trained on Doom (J8, J10, J14) or a sharper
-  picture (J11), a comparison that tolerates turns (J16) or three times the time (J15). Along walks that
+  picture (J11), a comparison that tolerates turns (J16) or three times the time (J15; nine times gains 0.075, J21). Along walks that
   reach their goal the cost is nearly flat until the goal is close.
 - **With a perfect simulator a picture cost reaches the goal about 0.4 of the time** (0.386 for DINOv2 over
   500 pairs, J14) against 0.88 for true position, and about one time in six from 256 units or more.
@@ -723,8 +773,9 @@ navigator walks on MAP01–03, encoded with the fixed encoder; 20,000 steps, one
 - **The memory result is narrower than first reported.** It turns the problem into graph search plus
   short-range control. Its gain over the first planner is clear on the first test and at 30 seconds (0.567
   against 0.400, J15), and on the second test only with the arrival rule. It depends on recorded positions:
-  with places joined by picture and time it falls below the first planner (J18). It is the only arm that
-  turns more time into more success (0.44 at 10 seconds, 0.57 at 30).
+  with places joined by picture and time it falls below the first planner (J18). It turns
+  more time into more success (0.44 at 10 seconds, 0.57 at 30, 0.61 at 90), which the first planner does only
+  slightly (0.38, 0.40 and 0.46; J21).
 - **Dropping the search did not help.** A proposer with an inverse model passed its checks on recorded walks
   and reached 0.107 in the game (J19).
 

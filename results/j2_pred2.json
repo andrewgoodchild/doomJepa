@@ -2,26 +2,25 @@
  "what": "J2 (docs/PREREG.md): planning latency and Core ML fidelity, run pred2 step 20000",
  "recorded_sequence_in_lowest_8_of_64_torch": 0.905,
  "heavy_process": [
-  "244% /opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.",
-  "304% /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalys"
+  "239% /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3."
  ],
  "training_beside": false,
  "configs": {
   "fp16_CPU_AND_GPU": {
-   "load_s": 16.8,
+   "load_s": 0.7,
    "plan": {
-    "median_ms": 177.06,
-    "p95_ms": 243.19,
+    "median_ms": 161.56,
+    "p95_ms": 161.71,
     "n": 30
    },
    "rollout": {
-    "median_ms": 56.35,
-    "p95_ms": 84.5,
+    "median_ms": 53.17,
+    "p95_ms": 53.24,
     "n": 30
    },
    "encoder": {
-    "median_ms": 2.06,
-    "p95_ms": 3.49,
+    "median_ms": 1.61,
+    "p95_ms": 1.64,
     "n": 30
    },
    "cost_finite_share": 1.0,
@@ -35,20 +34,20 @@
    "fidelity_line": true
   },
   "fp32_CPU_AND_GPU": {
-   "load_s": 248.5,
+   "load_s": 0.5,
    "plan": {
-    "median_ms": 610.04,
-    "p95_ms": 660.44,
+    "median_ms": 578.24,
+    "p95_ms": 578.75,
     "n": 30
    },
    "rollout": {
-    "median_ms": 196.93,
-    "p95_ms": 216.88,
+    "median_ms": 191.82,
+    "p95_ms": 191.92,
     "n": 30
    },
    "encoder": {
-    "median_ms": 2.8,
-    "p95_ms": 3.27,
+    "median_ms": 2.33,
+    "p95_ms": 2.43,
     "n": 30
    },
    "cost_finite_share": 1.0,
@@ -62,20 +61,20 @@
    "fidelity_line": true
   },
   "fp16_CPU_AND_NE": {
-   "load_s": 39.4,
+   "load_s": 26.0,
    "plan": {
-    "median_ms": 1255.06,
-    "p95_ms": 1271.07,
+    "median_ms": 1018.65,
+    "p95_ms": 1020.35,
     "n": 30
    },
    "rollout": {
-    "median_ms": 413.19,
-    "p95_ms": 416.37,
+    "median_ms": 338.69,
+    "p95_ms": 339.51,
     "n": 30
    },
    "encoder": {
-    "median_ms": 2.37,
-    "p95_ms": 2.47,
+    "median_ms": 1.98,
+    "p95_ms": 1.99,
     "n": 30
    },
    "cost_finite_share": 1.0,
