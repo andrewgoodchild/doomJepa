@@ -2,482 +2,302 @@
 
 Can an agent in a Doom level walk to a nearby spot it has only been shown a picture of, just by imagining what
 its next few moves would look like? This project built one that tries, on one Mac, with no reward and no map.
-**The result is mostly negative:** it gets there about half the time when the spot is a room or less away, rarely beyond
-that, and nothing tried afterwards fixed it.
 
-> **This project is finished (2026-12-30).** No further work is planned. It is published as a record of what was
-> tried, including the misses and one serious mistake that was found and corrected.
+**The result is mostly negative.** The agent gets there about half the time when the spot is a room or less away,
+and rarely beyond that. The weak part is not its model of the game but how it judges progress: comparing what it
+sees with a picture of the goal says almost nothing until the goal is close. Some fifteen attempts to fix that
+followed, and only one, a memory of the map, helped.
 
-## In short
+The project ran from November to December 2026 and is finished. Every pass mark was written down before its run,
+and the misses are reported as misses.
 
 ![Six attempts by the planner to reach a goal picture; two arrive](docs/media/planner.gif)
 
-*Six attempts by the first planner, at game speed, 10 seconds each. Large view: what the agent sees. Bottom
-left: the goal picture it was given. Bottom right: its path on the map, with the goal as a green circle. Two
-arrive and four do not, near the measured rate (0.38); the misses are the far ones. The clip was made before
-the correction of 2026-12-18. The six were picked
-to show that rate and are an illustration, not a result (`jepa/demo.py`; a sharper copy is
+*Six attempts at game speed, 10 seconds each. Large view: what the agent sees. Bottom left: the goal picture it was
+given. Bottom right: its path on the map, with the goal as a green circle. Two arrive; the four that miss are the
+far ones. The six were picked to look like the measured success rate, so they are an illustration and not a result.
+They show an earlier training of the planner than the one scored below (`jepa/demo.py`; a sharper copy is
 `docs/media/planner.mp4`).*
 
-**The task.** The agent is shown a picture of a nearby spot in the same level (the goal image) and has 10 seconds
-to walk there. An attempt counts as a success if the agent ends within 64 map units (about two player-widths) of
-where the picture was taken, facing within 30° of the same way. Every score in this README is the share of
-attempts that succeeded, so 0.33 means 33 in 100.
+## The task
 
-**This is navigation, not playing Doom.** Monsters are switched off, the agent never fires, and nothing asks it
-to finish a level.
+The agent is shown a picture of a spot in the same level and has 10 seconds to walk there. An attempt succeeds if
+the agent ends within 64 map units of where the picture was taken (two player-widths), facing within 30° of the
+same way. Every score below is the share of attempts that succeeded, so 0.38 means 38 in 100.
 
-**Why the bar was set this low.** It was meant as the first rung, not the goal.
+This is navigation, not playing Doom: monsters are switched off, the agent never fires, and nothing asks it to finish
+a level. "Win the level" is not a picture, so getting to a place is the part of Doom that this method can be asked to
+do. Reaching a goal image is also the standard test in the planning papers the project follows.
 
-- **The method needs a picture of the goal.** "Win the level" is not a picture. Getting to a place is the part of
-  Doom that can be posed this way, and "reach a goal image" is the standard test in the JEPA planning papers this
-  project follows.
-- **The planner imagines only half a second ahead,** so goals a few seconds of walking away are the range it could
-  be expected to cover.
-- **Every goal is known to be reachable.** Start and goal come from the same recording, 2 to 5 seconds apart, so
-  the recorded player did walk from one to the other in that time. A failure cannot be blamed on an impossible
-  test.
-- **Published first-person tests set a similar bar.** InJePA (2026), the nearest published task, navigates
-  scanned buildings to a goal picture 5 to 10 m away. Its tasks are chosen so that the goal point is inside the
-  first view with a clear line of sight and the path is nearly straight. Here only about a third of goals were
-  in the starting view, and a fifth were behind a wall, a door or a ledge.
-- **Harder tests were planned and never earned.** The plan was to raise the bar once this worked: longer ranges,
-  and scoring the movement choices of a real Doom-playing agent in fights. Because the planner reached even
-  these goals on under four attempts in ten, the rest of the project went into finding out why.
+Start and goal come from the same recording of play, 2 to 5 seconds apart, so the recorded player did walk from one
+to the other. The median distance is about 230 units and the longest about 1,100. A door is typically 64 to 128 units
+wide and a room a few hundred across, so most goals are in the same room or the next one. In 78% of the tests nothing
+stands between the start and the goal spot, though only 35% of goals lie inside the agent's first view.
 
-| Who is playing | Success rate |
-|---|---|
-| Random button presses | 0.02 (2 in 100) |
-| This project's planner | 0.38 (38 in 100) |
-| The planner with a trained scoring network in place of plain picture similarity | 0.31 |
-| The planner with the real game as its simulator, still judging by how alike the pictures look | 0.40 |
-| The same again, but judging by true distance to the goal | 0.89 |
-| Replaying the buttons that were actually pressed in the recording (not exact: each test starts with a warp to the recorded spot in a game without monsters, not in the recorded game's state) | 0.75 |
-
-Measured on 300 tests from three levels (MAP01–03). The two real-game rows use 120 of them and the replay row
-150. How near and how visible the goals were is in "How hard were the tests?" below.
-
-**What that shows.** The planner is far better than chance, but it succeeds mostly when the goal is nearby.
-Giving it a perfect simulator does not help: on the 120 tests where both were run, it scores 0.40 with its
-learned model and 0.40 with the real game. Giving it a perfect way to judge progress more than doubles the score
-(0.40 to 0.89). So the weak part is how the planner judges progress, not its learned model of
-the game.
-
-![Picture cost along 300 walks that reach their goal](results/costpath.png)
-
-**The same thing in one picture.** Each grey line is a walk that does reach its goal, read right to left. The
-blue line is how alike the current view and the goal picture are judged to be (lower is more alike); the red
-dashed line is the true distance left. Picture similarity stays almost flat until the last hundred or two
-units, so from far away it gives the planner nothing to follow.
-
-> **Correction, 2026-12-18.** Until this date the scores of every learned planner in this README came from
-> networks trained on faulty data. The DINOv2 latents stored on 2026-11-11, which the predictors and the
-> trained cost head learned from, were encoded in batches on the GPU, and a pooling step returned scrambled
-> tokens for every batch of more than one frame. At test time the agent's encoder was correct, so those
-> networks were trained on one thing and run on another. The frames were encoded again, the networks
-> retrained, and every affected run repeated with the same code, pairs, seeds and frozen settings (R1 in
-> `docs/PREREG.md`). The numbers in this README are now the rebuilt ones. The old result files are kept in
-> `results/scrambled/`.
->
-> | | Before | Corrected |
-> |---|---|---|
-> | First planner, 300 tests on MAP01–03 | 0.33 | 0.38 |
-> | First planner, 200 tests on two maps it never trained on | 0.21 | 0.31 |
-> | Planner with the trained scoring network | 0.33 | 0.31 |
-> | Map memory, first 300 tests | 0.42 | 0.47 |
-> | Map memory, 300 fresh tests | 0.44 | 0.42 |
-> | Map memory with the arrival rule, 300 fresh tests | 0.44 | 0.46 |
-> | First planner against the real game as simulator, same cost, same 340 tests | −0.10 (−0.15 to −0.05) | −0.04 (−0.08 to 0.01) |
-> | 128-tic planning with the real game as simulator (60 tests) | 0.58 | 0.68 |
-> | The same with the learned predictors | 0.15 and 0.05 | 0.23 and 0.05 |
-> | First planner with 30 seconds in place of 10 (120 tests) | 0.30 to 0.28 | 0.38 to 0.40 |
-> | Map memory with 30 seconds in place of 10 | 0.44 to 0.55 | 0.44 to 0.57 |
->
-> - **Unchanged:** the main finding. With the real game as the simulator a picture cost tops out near 0.4 and
->   true position reaches 0.89, so the weak part is how the planner judges progress. Those runs, the cost
->   along a path, and the runs of the published code from pixels (J8's encoders, J9, J10, J12, J13, J14, J16)
->   never used the faulty latents.
-> - **Changed for the better:** the first planner is higher everywhere, is no longer measurably behind the
->   real game under the same cost, and now passes its mark on two maps it never trained on.
-> - **Changed for the worse:** the trained scoring network, which had tied plain picture similarity, is now
->   below it. The map memory's gain over the first planner, reported before as holding on both sets of tests,
->   holds on the first (+0.09, interval 0.02 to 0.16) and not on the fresh ones (+0.04, interval −0.03 to
->   0.10) unless the arrival rule is added (+0.08, interval 0.01 to 0.14).
-> - **A reading withdrawn:** the turn-tolerant comparison of J16 was said to look strong on recorded frames
->   (0.77 against 0.54). That check read the faulty latents. On correct ones it is 0.82 against 0.79.
-> - **Every pass mark read the same way as before, with two exceptions,** both now met: the first planner on
->   the two other maps, and J5's first checkpoint (long planning with the real game).
-> - **Timing:** a planning step was measured again on 2026-12-30 with the retrained networks: 162 ms, as before.
-> - **Not repeated:** the
->   development runs that chose the map memory's settings, and the clip at the top of this page, which shows
->   the planner as it was before the correction.
-> - **Evidence:** `docs/LAB_NOTEBOOK.md`, 2026-12-11 (the fault) and 2026-12-16 to 2026-12-18 (the rebuild,
->   line by line).
-
-**Status (2026-12-30).** The project first closed on 2026-11-22. Stages J10 to J21 and one diagnostic (the
-cost along a path, in the figure above) were added afterwards. What the later stages found:
-
-- **Picture size (J11):** no gain from a sharper picture.
-- **Checks of the published code (J10):** this Mac reproduces the published four-room scores from
-  the authors' checkpoints (LeWM 43.3 against 40.7, two-level H-JEPA 80.0 against 81.3). LeWM trained by its own
-  repository on the Doom recordings scored 0.08 against the first planner's 0.33. With the real game as the
-  simulator, the four encoders trained on Doom score 0.43, 0.37, 0.36 and 0.28 as a cost against 0.40 for
-  DINOv2: none is better. A second training seed of the H-JEPA models scored 0.05 to 0.07 against 0.05 to
-  0.08 for the first, so the low scores are not one unlucky run. Training the four-room model from scratch
-  was not run.
-- **None of these encoders had collapsed (checked 2026-12-18):** SADL (arXiv 2611.21596) adds a loss term
-  that stops a LeWM-style encoder's output shrinking to one shared vector, and calls an encoder collapsed
-  when less than 0.05 of its output's energy varies from frame to frame. On 2,400 recorded frames that share
-  is 0.94 for LeWM from its own repository (0.72 after its first epoch), and 0.86, 0.91 and 0.77 for the
-  three models trained through H-JEPA's code (LeWM, the two-level model, the inverse-dynamics one). So
-  collapse does not explain their low planning scores, and SADL was not needed and was not run. The models
-  of J12 and J13 were not checked (`results/collapse_check.json`).
-- **A learned steps-to-goal cost (J12):** no gain. Temporal-Distance JEPA's published code, trained on the Doom
-  recordings, scored 0.12 as a planner against 0.08 for plain LeWM and 0.33 for the first planner. With the
-  real game as the simulator its learned cost scored 0.34, below plain distance on the same model (0.43) and
-  below DINOv2 distance (0.41).
-- **Better training walks (J13):** no gain. The same training as J12 with the replays swapped for 500,000
-  frames of purposeful walks between random places, steered by doomLaya's code navigator. As a planner it
-  scored 0.00 under the learned cost and 0.03 under plain distance, below J12's 0.12. With the real game as
-  the simulator the learned cost scored 0.33, the same as J12's 0.34. All four registered lines missed. One
-  thing looked better, plain distance on the new encoder (0.48 against DINOv2's 0.41), so it was checked on
-  340 fresh pairs (J14): 0.38 against 0.38. It did not hold, and the line of work on costs and data is closed.
-- **More time (J15):** it helps the map memory and not the first planner. With 30 seconds in place of 10 the
-  first planner scored 0.40 against 0.38 (difference +0.02, interval −0.04 to 0.08), and its gain in coming
-  within range at any moment was no larger than that of random presses. The map memory rose from 0.44 to 0.57.
-- **A comparison that tolerates turns (J16):** no gain. An outside review suggested matching the goal picture
-  with its columns shifted, so that a small turn does not hide a goal in view. On recorded frames it adds little
-  (0.82 against 0.79 at picking a frame near the goal; an earlier reading of 0.77 against 0.54 used the
-  faulty latents). With the real game as the simulator it scored 0.43 against 0.41 for the plain comparison
-  (difference +0.03, interval −0.03 to 0.08), so the registered line was missed.
-- **Stopping on arrival (J17):** no gain. The first planner with a trained "have I arrived" rule scored 0.37
-  against 0.38 without it (difference −0.01, interval −0.04 to 0.02). The planner arrives and then leaves in
-  only 0.07 of tests, so there was little to recover.
-- **The map memory without position labels (J18):** worse than no memory. With "same place" judged from
-  pictures and time alone it scored 0.29, against 0.38 for the first planner (difference −0.09, interval
-  −0.15 to −0.03) and 0.47 for the memory that reads recorded positions.
-- **No search at all (J19):** one network proposes the next latent on the way to the goal and a second reads
-  off the buttons, a reduced form of InJePA. It scored 0.11 against 0.02 for random presses and 0.38 for the
-  first planner (difference −0.28, interval −0.34 to −0.21). Both networks passed their own checks on
-  held-out walks; in the game the agent rarely came near the goal at all.
-- **The map memory with the plain cost (J20):** no difference. Planning to the memory's subgoals by plain picture
-  similarity, in place of the trained network, scored 0.47 against 0.47 on the first 300 tests and 0.45 against
-  0.42 on the 300 fresh ones (difference +0.03, interval −0.03 to 0.09).
-- **Ninety seconds (J21):** a small gain for the first planner, which was not predicted. It scored 0.46 against
-  0.40 at 30 seconds (difference +0.06, interval 0.02 to 0.11; 8 tests gained and 1 lost of 120). Its gain in
-  coming within range at any moment was again smaller than that of random presses. The map memory reached 0.61
-  against 0.57 at 30 seconds, not clearly different.
-
-Every pass mark was written down before its run
-(`docs/PREREG.md`), and the misses are reported as misses. The full account is `docs/WRITEUP.md`.
-
-## How hard were the tests?
-
-### How near is "nearby"
-
-Each test starts from a moment in a recording of play, and the goal is the view that
-same recording showed 2 to 5 seconds later. So the goal is always a place that was just reached from the start
-in a few seconds, in the same level.
-
-| Straight-line distance from start to goal | Share of the 300 tests |
-|---|---|
-| Under 256 units (eight player-widths) | 55% |
-| 256 to 512 units | 31% |
-| Over 512 units | 15% |
-
-The median is about 230 units and the longest about 1,100. For scale, the player is 32 units wide, a door is
-typically 64 to 128 and a room a few hundred across, so most goals are in the same room or the one next door.
-Nothing here crosses a whole level, and nothing crosses between levels.
-
-### Was the goal in line of sight?
-
-Usually. This was worked out from the level geometry after the project closed
-(`jepa/sight.py`), by drawing a straight line from the start to the goal spot and checking what it crosses.
-
-| Between start and goal | Share of the 300 tests | Planner's success rate |
-|---|---|---|
-| Nothing: a clear line of sight | 78% (234) | 0.44 |
-| A wall, so the goal is around a corner | 14% (41) | 0.17 |
-| A closed door | 5% (14) | 0.14 |
-| A ledge or drop that hides it | 4% (11) | 0.36 |
-
-- **Out of sight is much harder:** 13 successes in the 66 tests where something was in the way (0.20), against
-  0.44 with a clear line. These are small groups; before the correction of 2026-12-18 the count was 5.
-- **In sight is not enough:** with a clear line the planner succeeds 0.56 of the time under 256 units and 0.24
-  beyond. Most failures (132 of 185) happened with nothing between the agent and the goal.
-- **The cost is nearly flat until the goal is close.** Along 300 walks that do reach their goal, the picture
-  cost falls by 8 % on the way down to 256 units from the goal, and reaches about 60 % below its start only inside
-  the success radius (still 0.84 of its start at 128 to 192 units). Between
-  walks it varies by more than that 8 %. A planner looking 16 tics ahead has almost nothing to rank until it is
-  within one or two hundred units (the figure in "In short"; a diagnostic added on 2026-12-05,
-  `results/costpath.json`).
-- **Facing the goal barely matters:** the goal lay within the agent's field of view at the start in only 35% of
-  tests, and where it was both in view and unobstructed the success rate was 0.47.
-- **What "in sight" means here:** the spot is visible, not the picture. The goal image is the view *from* that
-  spot, which may show a different part of the room from what the agent sees on the way there.
+This was meant as the first rung. Longer ranges and fights were to come next, but the planner never did well enough
+here to justify them, and the rest of the project went into finding out why.
 
 ## How it works
 
 JEPA (Joint-Embedding Predictive Architecture) is the idea of predicting the future as a compact summary of a
-picture, not as the picture itself. The agent here has three parts:
+picture, not as the picture itself. The agent has three parts, following the published DINO-WM recipe:
 
-1. **An encoder** turns each game frame into a list of numbers that summarises it. This summary is called a
-   *latent*. The encoder is DINOv2, a published image model, used as it comes and never retrained.
-2. **A predictor** (the *world model*) takes the last few latents and a button press and guesses the next latent.
-   This is the only part trained here, on about a million recorded frames.
-3. **A planner** tries many sequences of button presses in imagination, using the predictor, and carries out the
-   sequence whose imagined ending looks most like the goal image.
+1. **An encoder** turns each game frame into a list of numbers that summarises it, called a *latent*. It is DINOv2, a
+   published image model, used as it comes and never retrained.
+2. **A predictor** (the *world model*) takes the last few latents and some button presses and guesses the next
+   latent. It was trained here on about a million recorded frames.
+3. **A planner** tries many sequences of button presses in imagination and carries out the one whose imagined ending
+   looks most like the goal picture. It looks 16 tics ahead, about half a second (the game runs at 35 tics a second).
 
-The appeal is that nothing has to draw pixels and nothing needs a reward signal. This follows the published
-DINO-WM recipe.
+The planner's measure of "looks most like" is called the *cost*: here, the distance between two latents. Nothing has
+to draw pixels and nothing needs a reward. One planning step takes 162 ms.
 
-### What this does and does not test
+## What happened
 
-**It tests one way of using a JEPA world model, not everything such a model could do.**
-
-- **The part that is JEPA** is the encoder and the predictor: a summary of what the camera sees, and a guess at how
-  it changes when you act. That says nothing about what the agent should want.
-- **The part that sets the goal** is the planner's score for an imagined future. Here, as in the planning papers
-  this follows, the score is "how close is this to a picture of the goal". That choice, not JEPA itself, is what
-  limits the task to getting to a place.
-- **Reward and value were not tried.** The same world model could be given heads that predict reward and
-  long-run return, as Dreamer and TD-MPC2 do, which could express "survive" or "finish the level". LeCun's own
-  proposal includes a trainable cost of this kind. A learned estimate of how many steps separate two states
-  was tried later, still toward a goal picture, and did not help (J12, J13).
-- **So a failure here is a failure of goal-picture planning in Doom.** The one finding that reaches further is
-  that the learned predictor became too inaccurate over longer look-aheads, which would also hurt any other
-  score built on it.
-
-### Words used below
-
-| Word | Meaning |
+| Who is playing | Success rate |
 |---|---|
-| Latent | The encoder's numeric summary of one frame |
-| Cost | The planner's measure of how far an imagined ending is from the goal. Here it is the distance between two latents, so roughly "how different do the two pictures look" |
-| Tic | One step of the game clock. There are 35 a second |
-| Horizon | How far ahead the planner imagines. Here 16 tics, about half a second |
-| Map unit | Doom's unit of distance. The player is 32 units wide |
-| Real engine | The actual game, used in some tests as a perfect simulator in place of the learned predictor |
-| Test, or pair | One start position and one goal image. Experiments use 60 to 300 of them |
+| Random button presses | 0.02 |
+| **The planner** | **0.38** |
+| The planner with the real game as its simulator, still judging by picture | 0.40 |
+| The same, but judging by true distance to the goal | 0.89 |
+| Replaying the buttons pressed in the recording | 0.75 |
 
-## A closer look at the result
+*300 tests on three levels, MAP01–03. The two real-game rows use 120 of them and the replay row 150. The replay is not
+exact, because each test starts from the recorded spot but not from the recorded game's full state.*
 
-- **It works nearby and fails far away.** Success is 0.52 when the goal is under 256 units away, 0.29 at 256 to
-  512 units and 0.05 beyond that.
-- **A looser rule flatters everyone.** The planning papers count an attempt as a success if the agent is in range
-  at any moment, not only at the end. By that rule the planner scores 0.46 and random presses 0.23.
-- **The two real-engine rows differ only in the cost.** Swapping the cost adds 0.49 (95% interval 0.40 to 0.58).
-  Swapping the learned predictor for the real engine adds 0.000 (interval −0.083 to +0.083): on these 120 tests
-  the two score the same.
+The planner is far better than chance, and it carries over to new levels: on two maps its predictor never trained on
+it scores 0.31. But giving it a perfect simulator does not help. On the 120 tests where both were run, it scores
+0.40 with its learned model and 0.40 with the real game. Giving it a perfect way to judge progress more than doubles
+the score. So over half a second the learned model is good enough, and the judging is what fails.
 
-## Why it fell short
+It fails with distance:
 
-**Comparing pictures only tells you which way to go when what you see already looks like the goal picture.** In
-a first-person game it rarely does, even when the goal spot itself is in plain sight a room away.
+| Distance from start to goal | Share of the tests | The planner | Real game, judging by picture | Real game, judging by true distance |
+|---|---|---|---|---|
+| Under 256 units | 55% | 0.52 | 0.53 | 0.96 |
+| 256 to 512 units | 31% | 0.29 | 0.28 | 0.83 |
+| Over 512 units | 15% | 0.05 | 0.00 | 0.67 |
 
-The reasons below are the project's reading of its results, not separate measurements.
+*The last row is thin: 44 tests for the planner and 12 for the real-game columns.*
 
-- **Two places a corridor apart share nothing on screen.** Their latents are simply "different", and the size of
-  the difference says nothing about direction.
-- **The planner sees half a second ahead.** A level takes minutes and runs through doors, switches and keys.
-  Nothing within half a second of the player looks any more like a distant goal.
-- **Many corridors look alike,** and the planner has no memory of where it has been.
-- **There is no notion of what matters.** Monsters, health and ammunition do not appear in a distance between two
-  pictures. "Finish the level" is not a picture at all.
+### Why pictures are a poor guide
+
+![Picture cost along 300 walks that reach their goal](results/costpath.png)
+
+Each grey line is a walk that does reach its goal, read right to left. The blue line is how different the current view
+and the goal picture are judged to be, and the red dashed line is the true distance left. The picture cost falls by
+only 8% on the way down to 256 units from the goal, less than it varies from one walk to the next. A planner that
+looks half a second ahead has almost nothing to rank until it is within one or two hundred units.
+
+Hidden goals explain only part of this. Where something was in the way (a wall, a closed door or a ledge) the planner
+succeeded in 0.20 of tests, against 0.44 with a clear line. Even so, 132 of its 185 failures had nothing between the
+agent and the goal.
+
+The likely reasons, which are a reading of these results and not separate measurements:
+
+- Two places a corridor apart share nothing on screen. Their latents are simply "different", and the size of the
+  difference says nothing about direction.
+- Many corridors look alike, and the planner has no memory of where it has been.
+- Nothing within half a second of the player looks any more like a distant goal.
 
 ## What was tried to fix it
 
-Each row was a separate experiment with its pass mark set in advance (the second-seed runs of J10 had none). Only one, the memory of the map, beat the
-first planner by a margin clearly different from zero, on one of its two sets of tests and with more time, and
-it did so by a different route from the rest (see the note under the table). The stage codes (J3 to J21) match
-the documents in `docs/`.
+Each attempt was a separate experiment. The codes in brackets match the documents in `docs/`, and the table at the end
+of this section lists them all.
 
-| Attempt | Outcome |
-|---|---|
-| **A trained cost** in place of latent distance (J3, J4) | Worse: 0.31 against 0.38 (difference −0.07, interval −0.13 to −0.01) |
-| **A memory of the map**, with route-finding that hands the planner nearby subgoals (J4) | Helped on known maps, less firmly than first reported: 0.47 against 0.38 (gain clearly above zero, under the 0.50 pass mark). On 300 fresh tests 0.42 against 0.38, not clearly different; with a rule for stopping on arrival 0.46 against 0.38, clearly above zero. It needs position-labelled recordings of each map, and on the two maps no model was trained on it was worse than the first planner (0.17 against 0.31) |
-| **Planning further ahead**, 128 tics instead of 16 (J5) | With the real engine as simulator it helps: 0.68. With a learned predictor it is worse than the short planner: 0.23 and 0.05 against 0.33 |
-| **A cost that reads position** from the encoder's features (J6) | Worse: 0.19 against 0.40, both with the real engine as simulator. The position reader was itself too inaccurate |
-| **Two levels**, a top one handing subgoal pictures to the short planner (J7) | No help: 0.30 at best, even with a perfect top level, against 0.68 for that top level acting directly |
-| **A much bigger search**, about 50 times as many imagined sequences (J8) | Not clearly better: 0.37 against 0.33, with an interval of −0.08 to +0.15 that includes zero |
-| **An encoder trained on Doom** in place of DINOv2, using the published LeWorldModel design (J8) | Better at ranking recorded frames by distance, much worse at planning: 0.03 against 0.33 |
-| **The published H-JEPA planners themselves**, single-level and two-level, run from their authors' code (J9) | Worse: 0.02 to 0.08 against 0.33. The two-level planner did not beat its own lower level |
-| **LeWorldModel from its own repository**, with its own planner and settings, untuned (J10) | Worse: 0.08 against 0.33, the same score as LeWM trained through H-JEPA's code. The published checkpoints do reproduce their four-room scores on this Mac, so the set-up is not the cause |
-| **The Doom-trained encoders as the cost, with the real game as the simulator** (J10) | No better than DINOv2: LeWM's encoder 0.43 (0.37 from its own repository), the two-level model's 0.36 and the inverse-dynamics one 0.28, against 0.40 (120 pairs; true position 0.89) |
-| **A learned steps-to-goal cost** in place of latent distance, from the published Temporal-Distance JEPA code (J12) | No help: 0.12 as a planner against 0.33. With the real engine as simulator 0.34, against 0.43 for plain distance on the same model and 0.41 for DINOv2 distance |
-| **Purposeful training walks** from a code navigator in place of replays, same training as J12 (J13) | No help: 0.00 as a planner against J12's 0.12. With the real engine as simulator the learned cost scored 0.33 against J12's 0.34. Plain distance on the same model scored 0.48 there but 0.38 on 340 fresh pairs, the same as DINOv2 (J14) |
-| **A rule for stopping on arrival**, added to the first planner (J17) | No help: 0.37 against 0.38 |
-| **The map memory without position labels**, joining places by picture and time (J18) | Worse than no memory: 0.29 against 0.38, and 0.47 for the memory with labels |
-| **The map memory with plain picture similarity** in place of the trained cost (J20) | No difference: 0.47 against 0.47, and 0.45 against 0.42 on the fresh tests, interval through zero |
-| **No search**: a network that proposes the next latent and one that reads off the buttons (J19) | Far worse: 0.11 against 0.38, though above random presses (0.02) |
+**A better way to judge progress.** None of the replacements for plain picture similarity beat it. A network trained to
+score progress scored 0.31 against 0.38 (J3). A cost that reads the agent's position out of the encoder's features
+scored 0.19 against 0.40 with the real game as the simulator, because the position reader was too inaccurate (J6).
+Learning the number of steps to the goal, with the published Temporal-Distance JEPA code, scored 0.12 against 0.33 as a
+planner (J12), and training it on purposeful walks in place of replays scored 0.00 (J13). A sharper picture (J11) and
+a comparison that tolerates small turns (J16) made no measurable difference.
 
-Two things stand out:
+**A different encoder.** Encoders trained on Doom with the published LeWorldModel and H-JEPA designs were not
+measurably better than DINOv2 as a guide, even with the real game as the simulator: 0.28 to 0.43 against 0.40 (J10).
+None of the four had collapsed to a single shared output (`results/collapse_check.json`). J13's encoder looked better,
+0.48 against 0.41, but on 340 fresh tests both scored 0.38 (J14).
 
-- **Every repair but one kept the same weakness.** Each still asks whether an imagined frame looks like a target
-  frame. The map memory is the exception: it works out a route from recorded positions and only hands the planner
-  goals that are close, which is why it helps and why it needs recordings of the map. Without the recorded positions it did not help (J18).
-- **Over a longer horizon the learned model becomes a second limit.** The real engine gains from looking further
-  ahead; the learned predictors lose accuracy faster than the extra look-ahead helps.
+**A longer look ahead.** Planning 128 tics ahead helps a lot when the real game is the simulator: 0.68, against 0.33
+for the planner on the same 60 tests. With learned predictors it falls to 0.23 and 0.05, because their errors build up
+faster than the extra distance helps (J5). So over longer spans the learned model becomes a second limit. Splitting
+the job into two levels, with the top one handing down subgoal pictures, did not get around this: even a perfect top
+level reached 0.30 at best (J7).
 
-### How far these results reach
+**The published planners themselves.** H-JEPA's single-level and two-level planners and LeWorldModel, run from their
+authors' code on the Doom recordings, scored 0.02 to 0.08 against 0.33 (J9, J10). The same set-up does reproduce their
+published four-room scores from the authors' checkpoints (43.3 against 40.7, and 80.0 against 81.3), so the
+installation is not the cause.
 
-- **What the authors of the published models could fairly object to.** Their models were run here at
-  96 × 128 where they publish 224, with short training and with planners untuned or cut down. Their
-  published checkpoints reproduce their own scores on this Mac, but training their model from scratch on
-  their own task was never reproduced here, so a fault in training on this machine is not ruled out. The low
-  Doom scores are a result about goal-picture planning in Doom under those conditions, not a verdict on
-  their methods.
-- **Small budgets.** One training run of each model (two for the H-JEPA models, J10), on one machine, three
-  levels, and short training times. The
-  models trained from scratch (J8, J9) had six or seven passes over the data.
-- **J8, J9, J10 and J12 are ports, not replications.** They run published code on a game its authors never tried, with
-  cut-down settings where the published ones were too slow. They do not test those papers' own claims.
-- **The published tasks are a different setting.** They are mostly tabletop robot arms and top-down mazes, where
-  the goal usually shares something with the current view. None of those papers claims first-person results.
-- **Picture size was tested and did not matter.** The models see 128 × 96 pixels. Drawing the game at
-  320 × 240, close to what players of the original saw, did not raise the score of the real-engine test
-  (0.38 against 0.41 on the same 160 pairs). Nothing was retrained at the larger size.
-- **What a bigger machine would have bought.** Mainly training at the published picture size. LeWorldModel
-  trains at 224 pixels; on this Mac that took 7.5 seconds a batch against 0.34 at 96 × 128, so J10, J12 and J13
-  trained at 96 × 128. It would also have bought more than one training run of each model and the published
-  settings where J8 and J9 used cut-down ones. The misses themselves were clear at the sizes that were run.
-- **Six published codebases were read** for comparison at J8, and two more were run later (le-wm in J10,
-  Temporal-Distance JEPA in J12). Statements here about them come from reading code and
-  abstracts, and may be out of date or wrong in detail.
+**More search, or none.** Imagining about 50 times as many sequences was not clearly better, 0.37 against 0.33 (J8). A
+network that proposes the next step directly, with no search, scored 0.11 against 0.38 (J19).
 
-## What this says about JEPA, and what it does not
+**Stopping on arrival.** A rule for stopping once the goal is reached did not help the planner, 0.37 against 0.38. It
+arrives and then wanders off in only 7% of tests, so there was little to recover (J17).
 
-This section is opinion. The evidence behind it is one game, one Mac and mostly one training run a model, so it
-is a view on one use of JEPA, planning to a goal picture in a first-person scene, and not a verdict on the
-approach. In short: JEPA looks sound as a way to learn features, and this project did not find it enough, used
-this way, to get an agent across a level.
+**More time.** The planner gains little from it: 0.38 at 10 seconds, 0.40 at 30 and 0.46 at 90 (J15, J21).
 
-- **Not in question here:** the feature-learning results (I-JEPA, V-JEPA), and short-range control from pictures with no
-  reward, which worked here and which V-JEPA 2 reports on a real robot arm.
-- **Not shown here:** acting over long distances in a first-person view. Papers report it in mazes and
-  manipulation; this project could not get that kind of gain in Doom, with its own designs or with the published
-  H-JEPA code.
-- **Others now report the same weak point.** Since mid-2026 several papers argue that distance to a goal
-  picture is the wrong thing to plan by, and learn a steps-to-goal cost in its place (Temporal-Distance JEPA
-  and others in the references). Their gains on navigation are small so far and on top-down rooms. Run here on
-  Doom after the close (J12), Temporal-Distance JEPA's learned cost did not help, and with the real game as
-  the simulator it was worse than plain distance. Training it on purposeful walks (J13) changed neither. Updating
-  the model while it plans, the other current repair, did not help on the one navigation task its authors
-  tried (OpTTA).
-- **A guess at the role:** one ingredient inside a system that also has goals, memory and exploration. Nothing
-  here tests that.
+### The one thing that helped: a memory of the map
 
-## Where the approach does work
+The memory (J4) stores recorded frames with their positions, works out a route through them, and hands the planner
+goals that are always close by. That sidesteps the weakness instead of repairing it.
 
-- **Short-range control from pictures with no reward:** 0.52 when the goal is under 256 units away, against 0.02
-  overall for random presses, and 0.31 overall on two maps the predictor never trained on.
-- **Cheap to run:** everything trains and runs on one Mac, and one planning step takes 162 ms.
-- **Scenes where the current view and the goal picture share content,** such as the tabletop and top-down tasks
-  in the JEPA planning papers. That is those papers' report; it was not tested here.
+| | The planner | With the map memory |
+|---|---|---|
+| First 300 tests | 0.38 | 0.47 |
+| 300 fresh tests | 0.38 | 0.42, or 0.46 with a rule for stopping on arrival |
+| 120 tests with 10, 30 and 90 seconds | 0.38, 0.40, 0.46 | 0.44, 0.57, 0.61 |
+| Two maps no model was trained on, 200 tests | 0.31 | 0.17 |
 
-Playing a whole level needs a learned long-range signal, such as an estimate of how good each situation is. That
-is the subject of a separate follow-on project.
+The gain is real but modest. It is clearly above zero on the first tests (+0.09, 95% interval 0.02 to 0.16) but under
+the 0.50 pass mark. On the fresh tests it is clear only with the stopping rule (+0.08, interval 0.01 to 0.14; without
+it +0.04, interval −0.03 to 0.10). It also needs recordings of each map labelled with positions. Without those labels
+it scored 0.29, worse than no memory at all (J18).
 
-## How this compares with doomANE
+### Every stage
 
-[doomANE](https://github.com/andrewgoodchild/doomANE) is a sibling project that does play Doom, by a very
-different route. The figures below are from its README.
+"The planner" is the one described above. Its score changes from row to row because the stages use different sets of
+tests, from 60 to 340 of them.
+
+| Stage | Question | Outcome |
+|---|---|---|
+| J1a | Does latent distance follow distance in the map? | Yes, somewhat better than raw pixels: 0.70 agreement against 0.62 |
+| J1 | Does the predictor know where a button press leads? | Yes, on the second run. The first failed on a numeric overflow |
+| J2 | Is planning fast enough? | Yes on the GPU, 162 ms. The Neural Engine was 3 to 11 times slower |
+| J3 | Does the planner reach goal pictures in the real game? | 0.38 against 0.02 for random presses. A trained cost was worse, 0.31 |
+| J4 | Can a better cost, or a memory of the map, close the gap? | A second trained cost failed. The map memory helped on known maps |
+| J5 | Does looking further ahead help? | 0.68 with the real game as the simulator; 0.23 and 0.05 with learned predictors, against 0.33 |
+| J6 | Can position be read from the encoder's features and used as the cost? | No: 0.19 against 0.40, both with the real game as the simulator |
+| J7 | Does a top level that hands down subgoal pictures help? | No: 0.30 at best |
+| J8 | Does a much bigger search, or an encoder trained on Doom, help? | Not clearly (0.37 against 0.33); no (0.08 at best against 0.33) |
+| J9 | Do the published H-JEPA planners do better? | No: 0.02 to 0.08 against 0.33 |
+| J10 | Is that down to the set-up, or to one unlucky training run? | Neither shows: published scores reproduce, and a second seed scored 0.05 to 0.07. LeWorldModel from its own repository scored 0.08 |
+| J11 | Does a sharper picture help? | No: 0.38 at 320 × 240 against 0.41 at 128 × 96, with the real game as the simulator |
+| J12 | Does a learned steps-to-goal cost help? | No: 0.12 against 0.33. With the real game as the simulator, 0.34 against 0.43 for plain distance on the same model |
+| J13 | Does training it on purposeful walks help? | No: 0.00 against J12's 0.12 |
+| J14 | Was J13's one good number, its encoder's 0.48, real? | No: 0.38 on 340 fresh tests, the same as DINOv2 |
+| J15 | Do 30 seconds help, in place of 10? | The map memory, yes: 0.44 to 0.57. The planner, no: 0.38 to 0.40 |
+| J16 | Does a comparison that tolerates turns help? | No: 0.43 against 0.41, with the real game as the simulator |
+| J17 | Does stopping on arrival help the planner? | No: 0.37 against 0.38 |
+| J18 | Does the map memory work without position labels? | No: 0.29, against 0.38 with no memory and 0.47 with labels |
+| J19 | Can a network that proposes the next step replace the search? | No: 0.11 against 0.38, though above random presses |
+| J20 | Is plain picture similarity a better cost for the map memory than the trained one? | No difference: 0.47 against 0.47, and 0.45 against 0.42 on fresh tests |
+| J21 | Do 90 seconds help, in place of 30? | The planner a little: 0.40 to 0.46. The map memory not clearly: 0.57 to 0.61 |
+
+`docs/WRITEUP.md` has the intervals and limits for each.
+
+## What this does and does not say about JEPA
+
+**It tests one use of a JEPA world model: planning toward a goal picture in a first-person scene.** The JEPA part is the
+encoder and the predictor. What the agent should want is a separate choice, and here that choice, closeness to a
+picture, is what failed. The same world model could be given heads that predict reward or long-run return, as Dreamer
+and TD-MPC2 do. That was not tried.
+
+**Short-range control from pictures, with no reward, does work here,** and it is cheap enough to train and run on one
+Mac. Reading the results more widely than that is opinion: JEPA looks sound as a way to learn features, and not enough,
+used this way, to get an agent across a level. That needs a learned long-range signal, such as an estimate of how good
+each situation is.
+
+**Others report the same weak point.** Several 2026 papers argue that distance to a goal picture is the wrong thing to
+plan by and learn a steps-to-goal cost in its place. InJePA, the nearest published first-person task, navigates scanned
+buildings to a goal 5 to 10 m away, but chooses goals that are inside the first view with a clear line of sight.
+
+**The evidence has limits:**
+
+- **It is small.** One game, one machine, three training maps, and one training run of most models.
+- **The published models were not run at their best.** They were trained briefly, at 96 × 128 pixels where the authors
+  use 224, with planners untuned or cut down. Training their models from scratch on their own tasks was not reproduced
+  here. Their low scores are a result about Doom under those conditions, not a verdict on their methods.
+- **The published tasks are different.** Most are tabletop robot arms and top-down mazes, where the goal usually shares
+  something with the current view.
+- **The success rule matters.** The planning papers count an attempt if the agent is in range at any moment. By that
+  rule the planner scores 0.46 and random presses 0.23.
+
+## A fault in the data, found and repaired
+
+On 11 December 2026 the stored DINOv2 latents turned out to be scrambled. They had been encoded in batches on the GPU,
+where a pooling step returned wrong values for any batch of more than one frame. Every network trained on them had
+learned from bad data and was then run on good data.
+
+The 1.36 million frames were encoded again and checked, the networks retrained, and the affected tests repeated with
+the same settings. **All scores in this README are from the repaired runs, or from runs that never used the bad
+latents.** The main finding did not change. The planner rose from 0.33 to 0.38 and now carries over to new maps, the
+trained cost fell below plain picture similarity, and the map memory's gain became less firm.
+
+Two things were not redone: the development runs that chose the map memory's settings, and the clip at the top. The
+old results are in `results/scrambled/`. `docs/WRITEUP.md` compares old and new line by line; some of its stage sections
+are kept as first written, with the older numbers, and it says which.
+
+## Compared with doomANE
+
+[doomANE](https://github.com/andrewgoodchild/doomANE) is a sibling project that does play Doom, by a very different
+route. The figures below are from its README.
 
 | | doomANE | doomJepa |
 |---|---|---|
 | Task | Finish the level, with monsters | Walk to a spot a few seconds away, no monsters |
 | How it decides | A 421M language model picks a command, target, weapon and movement from menus that code builds | A planner picks the button presses whose imagined ending looks most like the goal picture |
-| What it is given | The level's geometry, its own position, and the list of objectives | Pictures only |
-| Result | Finishes MAP01–03 in 10, 8 and 4 games of 10; none of 18 on maps it was not developed on | Reaches the goal on 0.38 of attempts |
-| From pixels | With enemies and items read from the screen by a detector, 1 game of 4 on MAP01 at best (4 of 4 from the engine) | Everything is from pixels |
+| What it is given | The level's geometry, its own position and the list of objectives | Pictures only |
+| Result | Finishes MAP01–03 in 10, 8 and 4 games of 10; none of 18 on maps it was not developed on | Reaches the goal in 0.38 of attempts; 0.31 on maps it was not trained on |
 
-- **doomANE gets further because code does the navigation.** Its routes come from the level's geometry and a
-  table of Doom's door and lift rules, and code lists what is worth doing. This project tried to get both from
-  pictures and failed at a room's distance.
-- **Reading the world from pixels was the weak link in both.** doomANE's detector saw monsters and keys that
-  were not there; this project's cost could not tell which way a goal lay.
-- **New maps:** doomANE finished none. This project's first planner scored 0.31 on two maps it never trained
-  on, against 0.38 on the three it did; its map memory did not carry over.
-- **doomANE's split of the work has since been published as a pattern.** LeJudge (2026) has code describe
-  imagined states in a fixed set of words, a small model make a typed choice from them, and code act on it,
-  on a tabletop pushing task. It also found its world model, not its judge, was the limit.
+doomANE gets further because code does the navigation, with routes taken from the level's geometry and a table of
+Doom's door and lift rules. This project tried to get the same from pictures and failed at a room's distance. Reading
+the world from pixels was the weak link in both: with a detector reading enemies and items from the screen, doomANE
+finished 1 game of 4 on MAP01 at best, against 4 of 4 with the engine's own list.
 
-## The stages, for readers of the documents
-
-| Stage | Question | Outcome |
-|---|---|---|
-| J2a | Is the planner fast enough on Apple's Neural Engine? | Only at the smallest size. The GPU is 3 to 11 times faster, so the planner moved to the GPU |
-| J1a | Does latent distance track distance in the map? | Yes, somewhat better than raw pixels (0.70 agreement against 0.62) |
-| J1 | Does the predictor know where a button press leads? | First run failed (a numeric overflow), second passed |
-| J2 | Is the trained planner fast enough? | Yes: 162 ms a planning step |
-| J3 | Does it reach goal images in the real game? | 0.38 against 0.02 for random presses: a pass on its mark, far below what the real-engine tests show is possible |
-| J4 | Can a better cost close the gap? | One failed run and two weak results; the map memory helped on known maps |
-| J5 | Does a longer horizon with two levels help? | Stopped at its checkpoints: yes with the real engine, no with a learned predictor |
-| J6 to J9 | Do a position-reading cost, two levels, a bigger search, an encoder trained on Doom, or the published H-JEPA planners help? | No (rows four to eight of "What was tried to fix it") |
-| J10 | Does the published code reproduce its own results here, and does it do better on Doom from its own repository or a second seed? | It reproduces (43.3 and 80.0 against 40.7 and 81.3). On Doom: LeWM from its own repository 0.08 against 0.33; a second training seed 0.05 to 0.07; no Doom-trained encoder beats DINOv2 as a cost with the real game as the simulator |
-| J11 | Would a sharper picture help (320 × 240 in place of 128 × 96)? | No: with the real game as the simulator, 0.38 against 0.41 at the old size |
-| J12 | Does a learned steps-to-goal cost (Temporal-Distance JEPA) help on Doom? | No: 0.12 as a planner against 0.33; with the real game as the simulator 0.34, worse than plain distance on the same model (0.43) |
-| J13 | Do purposeful training walks, in place of replays, help the learned cost? | No: 0.00 as a planner against J12's 0.12; with the real game as the simulator 0.33 against J12's 0.34 |
-| J14 | Was the one better-looking number in J13 (its encoder as a plain-distance cost) real? | No: on 340 fresh pairs 0.38, the same as DINOv2 (0.38) and J12's encoder (0.40) |
-| J15 | Was 10 seconds too little time to find the goal? | For the first planner, no: 0.40 at 30 seconds against 0.38 at 10. For the map memory, yes: 0.57 against 0.44 |
-| J16 | Does comparing the pictures with their columns shifted, to tolerate turns, lift the ceiling of the picture cost? | No: with the real game as the simulator 0.43 against 0.41 on 160 pairs, interval through zero |
-| J17 | Does stopping on arrival help the first planner? | No: 0.37 against 0.38 |
-| J18 | Does the map memory work without position labels? | No: 0.29, below the first planner (0.38) and the labelled memory (0.47) |
-| J19 | Does a network that proposes the next step, with no search, beat the planner? | No: 0.11 against 0.38; above random presses (0.02) |
-| J20 | Does the map memory do better with plain picture similarity than with the trained cost? | No: 0.47 against 0.47, and 0.45 against 0.42 on fresh tests |
-| J21 | Does 90 seconds help? | The first planner a little: 0.46 against 0.40 at 30 seconds. The map memory not clearly: 0.61 against 0.57 |
-
-## Layout
+## The repository
 
 | Path | Holds |
 |---|---|
 | `docs/WRITEUP.md` | the whole project in one document |
-| `docs/J4_WRITEUP.md` | J4 (the map memory) in more detail |
-| `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan and the pass lines, written before the runs |
+| `docs/J4_WRITEUP.md` | the map memory in more detail |
+| `docs/PROPOSAL.md`, `docs/PREREG.md` | the plan, and the pass marks written before the runs |
 | `docs/LAB_NOTEBOOK.md` | what happened, in order, including the mistakes |
-| `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts (`j5.py`, `bakeoff.py`, `headtest.py` for J5) |
-| `docs/j8/`, `docs/j9/`, `docs/j10/` | the changes and configs used to train LeWM and the two-level model on Doom through H-JEPA's code, and the data configs for le-wm and Temporal-Distance JEPA |
+| `jepa/` | recorder, encoder, predictor, planner, memory and the stage scripts |
+| `docs/j8/`, `docs/j9/`, `docs/j10/` | the changes and configs used to run the published code on Doom |
 | `results/` | the JSON behind the numbers (the two four-room scores of J10 are in the notebook) |
 | `docs/media/` | the clip at the top of this page |
-| `doom/map_split.json` | which maps are development maps and which are held out |
+| `doom/map_split.json` | which maps are for development and which are held out. The held-out maps were never played |
 
 ## Reproducing it
 
-- **Machine:** every number is from a Mac (M5 Max, 64 GB). Everything large lives on an external volume,
-  `/Volumes/Scratch`, through symlinks under `ext/`, which is not committed.
-- **Environment:** Python 3.13 with the pinned packages in `requirements.txt`. J8's training ran in a second
-  environment (Python 3.11 with H-JEPA's own requirements); see `docs/j8/README.md`.
-- **Data that is not in this repo:** the 1 million MAP01–03 frames were recorded by a companion
-  project and are expected at `ext/data`. The MAP04 and MAP06 frames can be recorded with `jepa/record.py`.
-- **What cannot be rerun from this repo alone:** the companion project that recorded those frames is not
-  public, and neither is doomLaya, whose navigator steered J13's walks. So training from scratch needs your
-  own recordings in the format `jepa/record.py` writes, and J13's recorder needs your own navigator. The
-  result files in `results/` and the analysis that reads them (summaries, intervals, the cost-along-a-path
-  figure's statistics) are all here.
-- **Weights that are not in this repo:** for J5's encoder check, Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded
-  into a model written in `jepa/vjepa21.py` and not compared against Meta's code. For everything else, the DINOv2
-  ViT-S/14 state-dict file (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. Against
-  Meta's own code it agrees exactly when Meta's position-embedding offset is set to 0, and to a mean cosine of 0.998 at Meta's default of 0.1
-  (`results/j6_fidelity.json`).
-- **Order of the scripts, main line:** `jepa/latency.py` (J2a), `jepa/encode.py`, `jepa/stage1.py` and
-  `jepa/probe.py` (J1a), `jepa/train.py`, `jepa/j1.py`, `jepa/j2.py`, `jepa/costhead.py`, `jepa/j3.py` (J3, and
-  J4's memory arms through `--arm D` and `--arm E` after `jepa/memory.py` and `jepa/arrive.py`), `jepa/j4.py`
-  (J4's first design).
-- **Later stages:** `jepa/j5.py`, `jepa/bakeoff.py`, `jepa/headtest.py` and `jepa/j5_actcheck.py` (J5 and J7),
-  `jepa/j6.py` and `jepa/fidelity.py` (J6), `jepa/j8.py`, `jepa/j8_data.py`, `jepa/j8_embed.py`,
-  `jepa/j8_measure.py` and `jepa/j8_export.py` (J8), `jepa/j9.py` with the configuration and diff in `docs/j9/`
-  (J9), `jepa/sight.py` (the line-of-sight reading). Each file's docstring gives its command.
-- **After the close:** `jepa/j11.py` (J11, picture size; runs in the main environment). `jepa/j13_record.py` and `jepa/j13_data.py` (J13's walks and training file; the recorder needs `shapely` and a checkout of doomLaya, its path in `DOOMLAYA`). `jepa/j12.py` (J12, and J13 with `J12_STAGE=j13`; runs
-  in the le-wm environment against a clone of `HKBU-KnowComp/Temporal-Distance-JEPA`, with `J10C_REPO=tdjepa`). `jepa/j10.py` (J10's
-  encoder tests; `seeds` for the second-seed summary) and `jepa/j10c.py` (LeWM from its own repository, planned with stable-worldmodel's CEM solver).
-  J10 uses two more environments: H-JEPA's, as in J8, and one for `lucas-maes/le-wm` (Python 3.11 with
-  `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`). The changes made to run H-JEPA's
-  evaluation on a Mac are in `docs/j10/hjepa_mac.diff`, and the Doom data config for le-wm is
-  `docs/j10/lewm_doom_data.yaml`. `jepa/j14.py` (J14), `jepa/j15.py` (J15), `jepa/j20.py` (J20), `jepa/j21.py` (J21), `jepa/shiftcost.py` and `jepa/j16.py` (J16), `jepa/collapse.py` (the collapse check; one call in each of the two environments), `jepa/costpath.py` (the cost-along-a-path figure;
-  needs `matplotlib`) and `jepa/demo.py` (the clip; needs Pillow and `ffmpeg`).
-- **Not everything can be rerun from this repo alone:** the 1 million frames and a few numbers quoted from
-  training logs (the predictors' errors on recorded frames, the LeWM one-step check) live outside it.
-- **Maps:** only the development maps in `doom/map_split.json` were used. The held-out maps were never played.
+**What is not here.** The result files and the analysis that reads them are in the repo; the data and the weights are
+not. The million MAP01–03 frames were recorded by a companion project that is not public, so training from scratch
+needs your own recordings in the format `jepa/record.py` writes, placed at `ext/data`. J13's walks were steered by
+doomLaya, which is not public either, so that recorder needs your own navigator. A few numbers quoted from training
+logs also live outside the repo.
+
+**Machine and environment.** Every number is from one Mac (M5 Max, 64 GB). Large files live on an external volume,
+`/Volumes/Scratch`, through symlinks under `ext/`, which is not committed. The main environment is Python 3.13 with
+the pinned packages in `requirements.txt`. The published code needs two more:
+
+- **H-JEPA** (J8 to J10): Python 3.11 with H-JEPA's own requirements; see `docs/j8/README.md`. The changes that let its
+  evaluation run on a Mac are in `docs/j10/hjepa_mac.diff`.
+- **le-wm** (J10, J12, J13): Python 3.11 with `stable-worldmodel[train,env]` 0.1.1, `hdf5plugin` and `vizdoom`. The Doom
+  data config is `docs/j10/lewm_doom_data.yaml`.
+
+**Weights.** DINOv2 ViT-S/14 (`dinov2_vits14_pretrain.pth`) is loaded into a ViT written in `jepa/model.py`. It agrees
+exactly with Meta's code when Meta's position-embedding offset is set to 0, and to a mean cosine of 0.998 at the default
+of 0.1 (`results/j6_fidelity.json`). J5's encoder check also uses Meta's `vjepa2_1_vitb_dist_vitG_384.pt`, loaded by
+`jepa/vjepa21.py`, which was not compared with Meta's code.
+
+**Scripts.** Each file's docstring gives its command. The main line runs from top to bottom:
+
+| Stage | Scripts in `jepa/` |
+|---|---|
+| Recording and encoding | `record.py`, `encode.py` |
+| J1a, J1 | `stage1.py`, `probe.py`, `train.py`, `j1.py` |
+| J2 | `latency.py` (untrained weights), `j2.py` |
+| J3 | `costhead.py`, `j3.py`; `sight.py` for the line-of-sight reading |
+| J4 | `j4.py` (the second trained cost); `memory.py` and `arrive.py`, then `j3.py` with `--arm D` or `--arm E` (the map memory) |
+| J5, J7 | `j5.py`, `bakeoff.py`, `headtest.py`, `j5_actcheck.py` |
+| J6 | `j6.py`, `fidelity.py` |
+| J8 | `j8.py`, `j8_data.py`, `j8_embed.py`, `j8_measure.py`, `j8_export.py` |
+| J9 | `j9.py`, with the config and diff in `docs/j9/` |
+| J10 | `j10.py`, `j10c.py` (LeWorldModel from its own repository), `collapse.py` (the collapse check) |
+| J11 | `j11.py` |
+| J12, J13 | `j12.py`, in the le-wm environment with a clone of `HKBU-KnowComp/Temporal-Distance-JEPA` and `J10C_REPO=tdjepa` (`J12_STAGE=j13` for J13); `j13_record.py` (needs `shapely`, and a doomLaya checkout at `DOOMLAYA`), `j13_data.py` |
+| J14 to J21 | `j14.py` to `j21.py`; `shiftcost.py` for J16's check on recorded frames |
+| Figures | `costpath.py` (needs `matplotlib`), `demo.py` (the clip; needs Pillow and `ffmpeg`) |
 
 ## Who did the work
 
@@ -494,8 +314,8 @@ Paper identifiers are as recorded in the lab notebook when each was read; severa
 - **Planning on frozen features:** DINO-WM (arXiv 2411.04983); the JEPA-WM study, "What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?" (arXiv 2512.24497, `facebookresearch/jepa-wms`).
 - **Trained end to end:** LeWorldModel (arXiv 2603.19312, `lucas-maes/le-wm`); EB-JEPA (`facebookresearch/eb_jepa`).
 - **Hierarchies:** HWM (arXiv 2604.03208, `kevinghst/HWM_PLDM`); H-JEPA (arXiv 2610.06805, `kevinghst/H-JEPA`).
-  In this repo "H-JEPA" means LeCun's proposed hierarchy in J5 and J7, and that codebase in J8 and J9.
-- **The planning cost (read after the close):** Temporal-Distance JEPA (arXiv 2607.25337, where the paper is titled "Progress-JEPA"; its
+  In this repo "H-JEPA" means LeCun's proposed hierarchy in J5 and J7, and that codebase in J8 to J10.
+- **The planning cost:** Temporal-Distance JEPA (arXiv 2607.25337, where the paper is titled "Progress-JEPA"; its
   repository, `HKBU-KnowComp/Progress-JEPA`, calls the method Temporal-Distance-JEPA, the name used here); OpTTA
   (arXiv 2610.35636, "Adapt for Planning, Not just Prediction"); both read in full. "Predictive but Not Plannable" (arXiv 2605.07278), "Decision-Metric
   Alignment" (arXiv 2608.18746) and value-guided planning (arXiv 2601.00844): abstracts only.
