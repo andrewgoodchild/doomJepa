@@ -1,0 +1,568 @@
+{
+ "what": "Readings added on 2026-12-30 after an outside review, from episode files already in results/. Nothing is run.",
+ "horizon": {
+  "engine, trained cost minus pred2, trained cost": {
+   "all": {
+    "pairs": 60,
+    "first": 0.683,
+    "second": 0.233,
+    "difference": 0.45,
+    "interval": [
+     0.3,
+     0.6
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.706,
+    "second": 0.294,
+    "difference": 0.412,
+    "interval": [
+     0.235,
+     0.588
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.654,
+    "second": 0.154,
+    "difference": 0.5,
+    "interval": [
+     0.269,
+     0.692
+    ]
+   }
+  },
+  "engine, true distance minus engine, trained cost": {
+   "all": {
+    "pairs": 60,
+    "first": 0.833,
+    "second": 0.683,
+    "difference": 0.15,
+    "interval": [
+     0.017,
+     0.283
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.853,
+    "second": 0.706,
+    "difference": 0.147,
+    "interval": [
+     -0.029,
+     0.324
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.808,
+    "second": 0.654,
+    "difference": 0.154,
+    "interval": [
+     -0.077,
+     0.385
+    ]
+   }
+  },
+  "engine, trained cost minus engine, latent distance": {
+   "all": {
+    "pairs": 60,
+    "first": 0.683,
+    "second": 0.433,
+    "difference": 0.25,
+    "interval": [
+     0.1,
+     0.383
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.706,
+    "second": 0.559,
+    "difference": 0.147,
+    "interval": [
+     -0.029,
+     0.324
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.654,
+    "second": 0.269,
+    "difference": 0.385,
+    "interval": [
+     0.154,
+     0.615
+    ]
+   }
+  },
+  "engine, trained cost minus engine, trained cost, 32 tics": {
+   "all": {
+    "pairs": 60,
+    "first": 0.683,
+    "second": 0.483,
+    "difference": 0.2,
+    "interval": [
+     0.067,
+     0.333
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.706,
+    "second": 0.706,
+    "difference": 0.0,
+    "interval": [
+     -0.176,
+     0.147
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.654,
+    "second": 0.192,
+    "difference": 0.462,
+    "interval": [
+     0.269,
+     0.654
+    ]
+   }
+  },
+  "engine, trained cost, 32 tics minus pred2, trained cost, 32 tics": {
+   "all": {
+    "pairs": 60,
+    "first": 0.483,
+    "second": 0.267,
+    "difference": 0.217,
+    "interval": [
+     0.1,
+     0.333
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.706,
+    "second": 0.412,
+    "difference": 0.294,
+    "interval": [
+     0.118,
+     0.471
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.192,
+    "second": 0.077,
+    "difference": 0.115,
+    "interval": [
+     0.0,
+     0.269
+    ]
+   }
+  },
+  "engine, trained cost minus arm A": {
+   "all": {
+    "pairs": 60,
+    "first": 0.683,
+    "second": 0.333,
+    "difference": 0.35,
+    "interval": [
+     0.183,
+     0.517
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.706,
+    "second": 0.529,
+    "difference": 0.176,
+    "interval": [
+     -0.059,
+     0.412
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.654,
+    "second": 0.077,
+    "difference": 0.577,
+    "interval": [
+     0.346,
+     0.769
+    ]
+   }
+  },
+  "engine, latent distance minus arm A": {
+   "all": {
+    "pairs": 60,
+    "first": 0.433,
+    "second": 0.333,
+    "difference": 0.1,
+    "interval": [
+     -0.033,
+     0.233
+    ]
+   },
+   "start_under_256": {
+    "pairs": 34,
+    "first": 0.559,
+    "second": 0.529,
+    "difference": 0.029,
+    "interval": [
+     -0.176,
+     0.235
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 26,
+    "first": 0.269,
+    "second": 0.077,
+    "difference": 0.192,
+    "interval": [
+     0.038,
+     0.346
+    ]
+   }
+  }
+ },
+ "memory": {
+  "D minus A, both tests, MAP01-03": {
+   "all": {
+    "pairs": 600,
+    "first": 0.445,
+    "second": 0.382,
+    "difference": 0.063,
+    "interval": [
+     0.018,
+     0.11
+    ],
+    "interval_blocks_of_700_tics": [
+     0.005,
+     0.121
+    ]
+   },
+   "start_under_256": {
+    "pairs": 336,
+    "first": 0.482,
+    "second": 0.521,
+    "difference": -0.039,
+    "interval": [
+     -0.101,
+     0.024
+    ],
+    "interval_blocks_of_700_tics": [
+     -0.116,
+     0.037
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 264,
+    "first": 0.398,
+    "second": 0.205,
+    "difference": 0.193,
+    "interval": [
+     0.129,
+     0.258
+    ],
+    "interval_blocks_of_700_tics": [
+     0.128,
+     0.257
+    ]
+   }
+  },
+  "D minus A, first test": {
+   "all": {
+    "pairs": 300,
+    "first": 0.473,
+    "second": 0.383,
+    "difference": 0.09,
+    "interval": [
+     0.02,
+     0.157
+    ]
+   },
+   "start_under_256": {
+    "pairs": 164,
+    "first": 0.488,
+    "second": 0.524,
+    "difference": -0.037,
+    "interval": [
+     -0.134,
+     0.055
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 136,
+    "first": 0.456,
+    "second": 0.213,
+    "difference": 0.243,
+    "interval": [
+     0.154,
+     0.331
+    ]
+   }
+  },
+  "D minus A, second test": {
+   "all": {
+    "pairs": 300,
+    "first": 0.417,
+    "second": 0.38,
+    "difference": 0.037,
+    "interval": [
+     -0.027,
+     0.1
+    ]
+   },
+   "start_under_256": {
+    "pairs": 172,
+    "first": 0.477,
+    "second": 0.517,
+    "difference": -0.041,
+    "interval": [
+     -0.128,
+     0.047
+    ]
+   },
+   "start_256_or_more": {
+    "pairs": 128,
+    "first": 0.336,
+    "second": 0.195,
+    "difference": 0.141,
+    "interval": [
+     0.047,
+     0.234
+    ]
+   }
+  }
+ },
+ "overlap": {
+  "MAP01-03": {
+   "pairs": 300,
+   "same_start": 0,
+   "share_within_35_tics": 0.34,
+   "share_within_175_tics": 0.887
+  },
+  "MAP04/06": {
+   "pairs": 200,
+   "same_start": 0,
+   "share_within_35_tics": 0.05,
+   "share_within_175_tics": 0.17
+  }
+ },
+ "new_maps": {
+  "what": "near goals, random-walk recordings: MAP01-03, then MAP04/06",
+  "arm A, both tests": [
+   0.52,
+   0.347
+  ],
+  "engine as the model, first test": [
+   0.574,
+   0.441
+  ],
+  "engine minus arm A, all pairs, first test": {
+   "MAP01-03": {
+    "pairs": 300,
+    "first": 0.39,
+    "second": 0.383,
+    "difference": 0.007,
+    "interval": [
+     -0.047,
+     0.06
+    ]
+   },
+   "MAP04/06": {
+    "pairs": 200,
+    "first": 0.345,
+    "second": 0.305,
+    "difference": 0.04,
+    "interval": [
+     -0.015,
+     0.095
+    ]
+   }
+  }
+ },
+ "published": {
+  "j8_t1_model_last minus arm A": {
+   "pairs": 60,
+   "first": 0.367,
+   "second": 0.333,
+   "difference": 0.033,
+   "interval": [
+    -0.083,
+    0.15
+   ]
+  },
+  "j8_t1_model_mean minus arm A": {
+   "pairs": 60,
+   "first": 0.383,
+   "second": 0.333,
+   "difference": 0.05,
+   "interval": [
+    -0.05,
+    0.15
+   ]
+  },
+  "j8_t4_doom_lewm_big minus arm A": {
+   "pairs": 60,
+   "first": 0.033,
+   "second": 0.333,
+   "difference": -0.3,
+   "interval": [
+    -0.417,
+    -0.183
+   ]
+  },
+  "j8_t4_doom_lewm_small minus arm A": {
+   "pairs": 60,
+   "first": 0.033,
+   "second": 0.333,
+   "difference": -0.3,
+   "interval": [
+    -0.417,
+    -0.183
+   ]
+  },
+  "j8_t4_doom_lewm_idm_big minus arm A": {
+   "pairs": 60,
+   "first": 0.067,
+   "second": 0.333,
+   "difference": -0.267,
+   "interval": [
+    -0.383,
+    -0.167
+   ]
+  },
+  "j8_t4_doom_lewm_idm_small minus arm A": {
+   "pairs": 60,
+   "first": 0.083,
+   "second": 0.333,
+   "difference": -0.25,
+   "interval": [
+    -0.367,
+    -0.133
+   ]
+  },
+  "j9_reg_flat_lewm minus arm A": {
+   "pairs": 60,
+   "first": 0.083,
+   "second": 0.333,
+   "difference": -0.25,
+   "interval": [
+    -0.367,
+    -0.133
+   ]
+  },
+  "j9_reg_flat_lewm_idm minus arm A": {
+   "pairs": 60,
+   "first": 0.017,
+   "second": 0.333,
+   "difference": -0.317,
+   "interval": [
+    -0.433,
+    -0.2
+   ]
+  },
+  "j9_reg_two minus arm A": {
+   "pairs": 60,
+   "first": 0.067,
+   "second": 0.333,
+   "difference": -0.267,
+   "interval": [
+    -0.383,
+    -0.15
+   ]
+  },
+  "j9_reg_l1flat minus arm A": {
+   "pairs": 60,
+   "first": 0.05,
+   "second": 0.333,
+   "difference": -0.283,
+   "interval": [
+    -0.4,
+    -0.167
+   ]
+  },
+  "j9_s43_flat_lewm minus arm A": {
+   "pairs": 60,
+   "first": 0.05,
+   "second": 0.333,
+   "difference": -0.283,
+   "interval": [
+    -0.4,
+    -0.167
+   ]
+  },
+  "j9_s43_two minus arm A": {
+   "pairs": 60,
+   "first": 0.067,
+   "second": 0.333,
+   "difference": -0.267,
+   "interval": [
+    -0.383,
+    -0.15
+   ]
+  },
+  "j9_s43_l1flat minus arm A": {
+   "pairs": 60,
+   "first": 0.067,
+   "second": 0.333,
+   "difference": -0.267,
+   "interval": [
+    -0.4,
+    -0.133
+   ]
+  },
+  "j10_c_lewm minus arm A": {
+   "pairs": 60,
+   "first": 0.083,
+   "second": 0.333,
+   "difference": -0.25,
+   "interval": [
+    -0.383,
+    -0.117
+   ]
+  },
+  "j10_j12_td minus arm A": {
+   "pairs": 60,
+   "first": 0.117,
+   "second": 0.333,
+   "difference": -0.217,
+   "interval": [
+    -0.35,
+    -0.083
+   ]
+  },
+  "j10_j12_mse minus arm A": {
+   "pairs": 60,
+   "first": 0.117,
+   "second": 0.333,
+   "difference": -0.217,
+   "interval": [
+    -0.333,
+    -0.1
+   ]
+  },
+  "j10_j13_td minus arm A": {
+   "pairs": 60,
+   "first": 0.0,
+   "second": 0.333,
+   "difference": -0.333,
+   "interval": [
+    -0.45,
+    -0.217
+   ]
+  },
+  "j10_j13_mse minus arm A": {
+   "pairs": 60,
+   "first": 0.033,
+   "second": 0.333,
+   "difference": -0.3,
+   "interval": [
+    -0.433,
+    -0.183
+   ]
+  }
+ }
+}

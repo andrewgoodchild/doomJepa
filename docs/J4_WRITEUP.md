@@ -5,7 +5,7 @@ J4 asked whether the J3 planner's limit, its cost, could be lifted. It ran three
 Every number is from the one Mac (M5 Max, 64 GB); the full log is `docs/LAB_NOTEBOOK.md`.
 
 > **Correction, 2026-12-18.** The numbers below are as first reported. The networks behind them were trained on
-> faulty latents; the runs were repeated and the corrected figures are in the "Correction" section of
+> faulty latents; the runs were repeated and the corrected figures are in the J4 section of
 > `docs/WRITEUP.md`. In short: arm A 0.383 (was 0.330), arm D 0.473 (was 0.420) with D minus A still +0.090; on
 > the second test D minus A is +0.037 (−0.027 to 0.100), where +0.150 was reported, and E minus A is +0.077
 > (0.010 to 0.140).

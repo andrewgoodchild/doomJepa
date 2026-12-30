@@ -2291,3 +2291,44 @@ the file lists is most likely the measurement itself, which had just run its CPU
 **Closing.** The author decided on 2026-12-30 to finish the project, publish the repository and put it aside. J20,
 J21 and the latency are in the README and the write-up. Two mentions of other private projects by name in the
 2026-12-18 entry were replaced with neutral words; nothing else in earlier entries was changed today.
+
+## 2026-12-30: an outside review of the published repository; the diagnosis corrected
+
+The author passed on a review of the public repository, made by another Claude session from the code and the result
+files. I checked its figures against the episode files before changing anything (`jepa/reread.py`,
+`results/reread.json`). They reproduce. **Nothing was run or trained. These are readings made after every result was
+known, and none was registered.**
+
+- **The headline was half right.** The README said the weak part is "not its model of the game but how it judges
+  progress". That is J3's reading at 16 tics. J5 shows the reverse at 128: with cost B, the engine scores 0.683 and
+  `pred2` 0.233, a loss of 0.450 (0.300 to 0.600), where cost B loses 0.150 (0.017 to 0.283) to true pose. I had the
+  numbers from 2026-12-17 and called the model only "a second limit".
+- **A wrong sentence:** "none of the replacements for plain picture similarity beat it". At 128 tics with the engine
+  cost B beats latent distance by 0.250 (0.100 to 0.383). The README gave the 0.683 without saying it came from cost B.
+- **A stale reason:** the write-up discounted J5's latent-distance result because of a J8 reading that the rebuild had
+  withdrawn on 2026-12-18.
+- **The memory:** its gain is all on starts of 256 units or more, +0.193 (0.129 to 0.258) over both tests, and none on
+  nearer ones. J4's first write-up said so; the README did not.
+- **The second test set overlaps the first,** which no document said: on MAP01–03, 34 % of its pairs start within 35 tics
+  of a first-test pair and 89 % within 175. No start frame is shared. The intervals barely move when neighbouring starts
+  are drawn together. "Fresh" is dropped from the README.
+- **"Carries over to new levels"** is reworded: near goals from random walks fall from 0.52 to 0.35, and with the engine
+  as the model from 0.57 to 0.44.
+
+**Found while checking, not in the review:**
+
+- **The learned model already costs something at 32 tics:** 0.267 against the engine's 0.483 under cost B, −0.217
+  (−0.333 to −0.100).
+- **Two comparisons with DINOv2 still used its scrambled features.** J5 and J8 quoted its place recall as 0.216; on
+  correct latents it is 0.546. So "V-JEPA 2.1 is much better at recognising a place" (0.539) is withdrawn, and LeWM's
+  encoder (0.319) is worse than DINOv2 there, not better. Its better triplet agreement stands, 0.760 against 0.720. The
+  statement of 2026-12-18 that J8 apart from T1 did not use the faulty latents was wrong on this point.
+- **The README's J1a figure was the old one:** 0.70, now 0.72.
+
+**Changed:** the README's diagnosis and a new section on the long look-ahead; the write-up's sections J1a to J9, J10, J12,
+J13, J15, J16's offline paragraph and the line-of-sight split now carry the rebuilt numbers, with the comparisons against
+arm A computed again on the rebuilt runs. The sections as first written are in `docs/WRITEUP_FIRST_REPORTED.md`.
+`docs/PREREG.md` is unchanged.
+
+**Not done, the author's decision:** confirming the 0.683 on test pairs (160 pairs at 376 s an episode is about 17
+hours), a predictor trained for long rollouts, and publishing the trained weights.

@@ -2,7 +2,7 @@
 
 The project asked whether an action-conditioned world model on frozen image features can plan in Freedoom on one
 Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15, J5 to J9 from 2026-11-17 to
-2026-11-22, and J10 to J21 with one diagnostic, after the close, from 2026-11-23 to 2026-12-30. A fault in the stored latents was found on 2026-12-11 and the affected runs were repeated by 2026-12-18 (see "Correction" below). Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
+2026-11-22, and J10 to J21 with one diagnostic, after the close, from 2026-11-23 to 2026-12-30. A fault in the stored latents was found on 2026-12-11 and the affected runs were repeated by 2026-12-18 (see "The fault in the stored latents"). On 2026-12-30 an outside review corrected the reading of J5, and the stage sections were brought up to the rebuilt numbers. Every stage was pre-registered (`docs/PREREG.md`); the day-by-day record, with the mistakes, is
 `docs/LAB_NOTEBOOK.md`. Every number is from one Mac (M5 Max, 64 GB).
 
 ## Summary
@@ -13,18 +13,22 @@ Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15,
 - **The world model works.** A predictor on frozen DINOv2 latents learns where actions lead and plans in 162 ms.
 - **The planner works at short range only.** It reaches the goal on 0.38 of pairs against 0.02 for random
   actions: 0.52 under 256 units and 0.05 beyond 512. On two maps the predictor never trained on it scores 0.31.
-- **The cost is the limit at this horizon.** With the real engine as the model, latent distance reaches 0.40 and
+- **Half a second ahead, the cost is the limit.** With the real engine as the model, latent distance reaches 0.40 and
   a pose cost 0.89. The learned model with the same latent distance also reaches 0.40 on those pairs.
+- **3.7 seconds ahead, the learned model is the larger limit (J5).** With the engine as the model, a trained picture cost
+  reaches 0.683, and 0.654 on goals of 256 units or more where the 16-tic planner scores 0.077 on the same pairs. With the
+  learned predictor it falls to 0.233. This rests on one run of 60 development pairs.
 - **Most failures are not hidden goals.** The goal spot was in a clear line of sight on 78 % of pairs, and there
   the planner scores 0.44 (a reading added after the close).
-- **A map memory helps on known maps, less firmly than first reported.** Routing over remembered frames lifts
-  success to 0.47 on the first test (+0.090, interval 0.023 to 0.157, under the 0.50 line). On the second test
-  it is 0.42 against 0.38 (+0.037, interval −0.027 to 0.100), and clear of zero only with the arrival rule
-  (0.46, +0.077, interval 0.010 to 0.140). On the two other maps it is below the first planner. It is the only
-  repair that beat the first planner, and it does not work without recorded positions (J18).
-- **The other follow-ups did not (J5 to J9).** A longer horizon, a pose probe as the cost, a subgoal hand-off, an
-  inverse-dynamics loss, a search with 50 times the evaluations, an encoder trained end to end on Doom with the
-  published LeWM code, and the published H-JEPA planners all ended at or below the first planner.
+- **A map memory helps on far goals on known maps.** Routing over remembered frames lifts success on starts of 256 units
+  or more from 0.205 to 0.398 (+0.193, interval 0.129 to 0.258, both tests together) and does nothing for nearer ones.
+  Over all distances that is 0.473 against 0.383 on the first test and 0.417 against 0.380 on the second, under the 0.50
+  line on both. On the two other maps it is below the first planner. It is the only repair without the engine that beat
+  the first planner, and it does not work without recorded positions (J18).
+- **The other follow-ups with learned models did not (J5 to J9).** A longer horizon, a pose probe as the cost, a subgoal
+  hand-off, an inverse-dynamics loss, a search with 50 times the evaluations, an encoder trained end to end on Doom with
+  the published LeWM code, and the published H-JEPA planners all ended at or below the first planner, or not clearly
+  above it.
 - **Nor did the stages after the close (J10 to J16).** The published code reproduces its own four-room scores
   here, and on Doom does no better from its own repository or a second seed. No encoder trained on Doom is a
   better cost than DINOv2, a sharper picture does not help, and a learned steps-to-goal cost does not help,
@@ -40,69 +44,24 @@ Mac, inside a real-time budget. The main line ran from 2026-11-09 to 2026-11-15,
 - **This tests goal-image planning, not everything a JEPA world model could do.** Reward and value on the same
   latents were not tried; that is a different project.
 
-## Correction (2026-12-18)
+## The fault in the stored latents
 
-**The fault.** The DINOv2 latents stored on 2026-11-11 were encoded in batches on the GPU, and a pooling step
-returned scrambled tokens for every batch of more than one frame. `pred2`, `top1`, `top2`, cost heads B and C,
-the stage-1 and J6 probes and the offline shift-cost check read those files. At test time the agent encodes one
-frame at a time, correctly, so the networks were trained on one thing and run on another. Found on 2026-12-11
-(`docs/LAB_NOTEBOOK.md`).
+The DINOv2 latents stored on 2026-11-11 were encoded in batches on the GPU, and a pooling step returned scrambled
+tokens for every batch of more than one frame. `pred2`, `top1`, `top2`, cost heads B and C, the probes and several
+checks on recorded frames read those files. At test time the agent encodes one frame at a time, correctly, so the
+networks were trained on one thing and run on another. It was found on 2026-12-11 (`docs/LAB_NOTEBOOK.md`).
 
-**The repair (R1 in `docs/PREREG.md`).** The 1.36 million frames were encoded again and every file checked
-against single-frame CPU encoding (worst relative squared error 4.5e-8). The networks were retrained and every
-affected run repeated with the same code, commands, seeds, pairs and frozen settings. Old result files are in
-`results/scrambled/`.
+The 1.36 million frames were encoded again and every file checked against single-frame CPU encoding (worst relative
+squared error 4.5e-8). The networks were retrained and every affected run repeated by 2026-12-18 with the same code,
+commands, seeds, pairs and frozen settings (R1 in `docs/PREREG.md`). **Every number in this document is from the
+rebuilt runs or from runs that never read the faulty latents.** The sections as first reported, and a table of old
+against new, are in `docs/WRITEUP_FIRST_REPORTED.md`.
 
-**How to read the rest of this document.** The Summary above, this section, J17 to J21, "What the project
-shows" and "Limits of the evidence" carry the corrected numbers. **The sections J1a to J7, "Line of sight", J15
-and the offline paragraph of J16 below are left as first written and give the old numbers** for the learned
-arms; the table here replaces them. Sections J8 (apart from its first test, T1), J9 to J14 and J16's engine
-arms did not use the faulty latents; where they quote "arm A, 0.300" on 60 development pairs, the rebuilt arm
-A scores 0.333 on those pairs and no comparison changes sign or loses its interval.
-
-| Stage | Line or figure | As first reported | Corrected | Reading |
-|---|---|---|---|---|
-| J1 | probe on `pred2`, 8 tics | 0.573 | 0.535 | passed, passes |
-| J3 | head B's gate | 0.838 | 0.834 | passed, passes |
-| J3 | arm A, 300 MAP01–03 pairs | 0.330 | 0.383 | passed, passes |
-| J3 | arm A, 200 MAP04/06 pairs ("generalises") | 0.210 | 0.305 | failed, now holds |
-| J3 | arm B minus arm A, MAP01–03 | 0.000 (−0.063 to 0.063) | −0.073 (−0.133 to −0.013) | B does not help; it is now worse |
-| J3 | engine minus learned model, same cost, 120 pairs | +0.075 (−0.008 to 0.158) | 0.000 (−0.083 to 0.083) | |
-| J3 | the same on J14's 340 pairs | +0.100 (0.047 to 0.153) | +0.038 (−0.009 to 0.082) | |
-| J4, design 1 | head C's gate | fail | fail | |
-| J4, design 2 | arm D; D minus A | 0.420; +0.090 (0.023 to 0.157) | 0.473; +0.090 (0.023 to 0.157) | weak, weak |
-| J4, design 3 | arm E; E minus A (new pairs) | 0.437; +0.143 (0.073 to 0.213) | 0.457; +0.077 (0.010 to 0.140) | weak, weak |
-| J4 | D minus A on the new pairs (no line) | +0.150 (0.077 to 0.220) | +0.037 (−0.027 to 0.100) | the replication is lost |
-| J4 | E minus D on the new pairs (no line) | −0.007 (−0.037 to 0.023) | +0.040 (0.007 to 0.077) | the arrival rule now adds |
-| J4 | D minus A, MAP04/06, first test | −0.065 (−0.135 to 0.005) | −0.140 (−0.215 to −0.065) | |
-| J5 | gate 1, engine, head B, mean of 8 steps | 0.583 | 0.683 | between the lines, now at least 0.60 |
-| J5 | gate 2, `pred2` rolled long | 0.150 | 0.233 | failed, fails |
-| J5 | gate 3, `top1` | 0.050 | 0.050 | failed, fails |
-| J5 | action check, `pred2`: true action ranked first of 42 | 0.117 | 0.450 | |
-| J6 | probe cost with the engine | 0.200 | 0.192 | the features are the limit, as before |
-| J7 | E1, hand-off 2 and 4 steps ahead | 0.150, 0.317 | 0.300, 0.200 | at most 0.35, as before |
-| J7 | E2, `top2` at gate 3 | 0.050 | 0.133 | failed, fails |
-| J7 | E3, `top1` and `top2` as top level | 0.050, 0.050 | 0.033, 0.017 | failed, fails |
-| J8 T1 | search 50 times larger, last-step cost; minus arm A | 0.417; +0.117 (−0.017 to 0.250) | 0.367; +0.033 (−0.083 to 0.150) | not shown, as before |
-| J8 T1 | the same with the cost averaged over steps | 0.067 | 0.383 | "clearly worse" is withdrawn |
-| Line of sight | arm A: clear, wall, door, ledge | 0.402, 0.098, 0.000, 0.091 | 0.436, 0.171, 0.143, 0.364 | |
-| J15 | arm A, 1,050 tics minus 350 | −0.017 (−0.083 to 0.050) | +0.017 (−0.042 to 0.075) | failed, fails |
-| J15 | arm D, 1,050 tics minus 350 | +0.108 (0.050 to 0.175) | +0.125 (0.067 to 0.183) | held, holds |
-| J15 | arm A and arm D at 1,050 tics | 0.283, 0.550 | 0.400, 0.567 | |
-| Shift cost, offline | shifted against plain, pick success | 0.774 against 0.535 | 0.818 against 0.792 | its line still holds (+0.026, 0.012 to 0.041); J16 unaffected |
-
-- **Development pairs.** Arm A on the 120 part-a pairs: 0.342 before, 0.383 now. Arm D with the frozen
-  settings: 0.475 before, 0.442 now. The settings were chosen with the faulty models and were not chosen again.
-- **Latency:** measured again on the rebuilt `pred2` on 2026-12-30 with nothing else busy: 162 ms, as before.
-- **Not repeated:** `pred1`, and the development runs that chose the frozen settings.
-- **Incidents during the rebuild,** all in the notebook: the predictor's first training run was killed by
-  another project's process clean-up and restarted; two arms exported the same Core ML package at once and one
-  failed (the export now takes a lock); Homebrew removed the Python the environment points at, so the second
-  half ran on 3.13.18 where the first ran on 3.13.16; and the first J15 rerun resumed the old files and was
-  run again. Two sets of runs missing from R1's list (the development-pair arms and J8 T1) were added after
-  the rebuilt results had been seen.
-- **Predictions made before the rebuild:** arm A 0.34–0.40 (0.383, inside); arm D 0.44–0.52 (0.473, inside);
-  arm B 0.36–0.45 (0.310, wrong, and in the wrong direction); J5's conclusion to survive (it did).
+- **What moved most:** arm A rose from 0.330 to 0.383 and now passes its line on MAP04/06; cost B fell below the plain
+  cost at the 16-tic horizon; the engine's 128-tic result rose from 0.583 to 0.683; and the memory's gain on the second
+  test shrank from +0.150 to +0.037.
+- **Not repeated:** `pred1`, the exploratory attention readout of J1a, and the development runs that chose the frozen
+  settings.
 
 ## Set-up
 
@@ -131,30 +90,32 @@ size, and its compiles took minutes a graph (5–19 in the first bake-off, which
 
 ## J1a: is the frozen latent usable? — cost check pass, probe weak
 
-- **Cost check:** latent distance agrees with pose distance on 0.68–0.72 of triplets (line 0.65) against 0.62 for
-  pixel error, and 0.69–0.70 on MAP04/06 (`results/j1a_stage1.json`).
-- **Displacement probe:** weak. The registered readout was the weak part: an attention readout, run afterwards as
-  exploration, recovers 8-tic displacement to 10–15 units against 31–42 for copy-last.
+- **Cost check:** latent distance agrees with pose distance on 0.69 to 0.77 of triplets over the six MAP01–03 sources,
+  mean 0.716 (line 0.65), against a mean of 0.623 for pixel error. On MAP04/06 it is 0.68 and 0.70
+  (`results/j1a_stage1.json`).
+- **Displacement probe:** weak. The registered readout recovers 8-tic displacement to 15 to 23 units on MAP01–03, against
+  30 to 42 for copy-last. The attention readout used from J1 on does better, 10 to 18 units against 26 to 44 on part b
+  (`results/j1_pred2.json`, the true-latent rows).
 
 ## J1: does the predictor know where an action leads? — one fail, one pass
 
 | Line (MAP01–03, part b) | `pred1` | `pred2` | Line |
 |---|---|---|---|
-| Position error at 8 tics, as a share of copy-last | 1.005 | 0.57 | at most 0.65 |
-| Sources below physics dead reckoning | 0 of 6 | 5 of 6 | at least 4 |
-| Error at 16 tics chained, share of copy-last | 0.97 | 0.575 | at most 0.75 |
-| Error with actions shuffled, ratio | 1.07 | 1.73 | at least 1.5 |
+| Position error at 8 tics, as a share of copy-last | 1.005 | 0.535 | at most 0.65 |
+| Sources below physics dead reckoning | 0 of 6 | 6 of 6 | at least 4 |
+| Error at 16 tics chained, share of copy-last | 0.972 | 0.633 | at most 0.75 |
+| Error with actions shuffled, ratio | 1.07 | 1.80 | at least 1.5 |
 
 - **`pred1` failed** because it trained in half precision without gradient scaling and its activations
-  overflowed. It was counted as failed run one and not excused.
-- **`pred2`** is the same model in float32. On MAP04/06 it beats every baseline but misses two lines (0.74 of
-  copy-last, shuffled ratio 1.34), so "generalises" was not earned.
+  overflowed. It was counted as failed run one and not excused. It was not retrained after the fault was found.
+- **`pred2`** is the same model in float32. On MAP04/06 it beats every baseline at 8 tics but misses two lines (0.716 of
+  copy-last, shuffled ratio 1.37), so "generalises" was not earned for the predictor.
 
 ## J2: does the trained planner fit the budget? — pass
 
 One planning call takes 162 ms median and p95 as fp16 Core ML on the GPU, against 127 ms for the engine itself
-(`results/j2_pred2.json`). The fp16 costs rank action sequences as float32 does (rank correlation 0.9999). Beside
-other GPU work the call took 275 ms, so the budget holds only on a free GPU.
+(`results/j2_pred2.json`, measured with nothing else busy). The fp16 costs rank action sequences as float32 does (rank
+correlation 0.9999). Beside other GPU work the call has taken 275 ms, so the budget holds only on a free GPU.
 
 ## J3: goal reaching in the real engine — pass on its line, far below the ceilings
 
@@ -165,107 +126,148 @@ recording. Success is being within 64 units and 30° of the goal at the last of 
 | Arm | MAP01–03 | MAP04/06 |
 |---|---|---|
 | Random actions | 0.023 | 0.025 |
-| A: latent-distance cost | 0.330 | 0.210 |
-| B: trained cost head | 0.330 | 0.170 |
-| Replay of the recorded actions | 0.753 | |
-| Latent-distance cost on engine rollouts (oracle subset) | 0.400 | 0.25 |
-| Pose cost on engine rollouts (oracle subset) | 0.892 | 0.85 |
+| A: latent-distance cost | 0.383 | 0.305 |
+| B: trained cost head | 0.310 | 0.210 |
+| Replay of the recorded actions | 0.753 | 0.605 |
+| Latent-distance cost on engine rollouts (120 and 40 pairs) | 0.400 | 0.250 |
+| Pose cost on engine rollouts (120 and 40 pairs) | 0.892 | 0.850 |
 
-- **A against random:** +0.307 (95 % interval 0.250 to 0.363). **B against A:** 0.000 (−0.060 to 0.063).
-- **By start distance (A / B):** under 256 units 0.457 / 0.421; 256–512 0.239 / 0.283; beyond 0.045 / 0.091.
-- **Planning call:** 168 ms (the median over episodes of each episode's median).
-- **Reading:** replacing the learned model with the engine moves success from 0.33 to 0.40; replacing the cost
-  moves it to 0.89. The cost is the limit.
+- **A against random:** +0.360 (95 % interval 0.300 to 0.420). **B against A:** −0.073 (−0.133 to −0.013).
+- **By start distance (A / B):** under 256 units 0.524 / 0.421; 256–512 0.293 / 0.239; beyond 0.045 / 0.045.
+- **Planning call:** 168 ms (the median over episodes of each episode's median, arm B, which ran alone).
+- **Reading, at this 16-tic horizon:** on the 120 pairs both were run on, arm A scores 0.400 and so does the engine with
+  the same cost. Replacing the cost moves the engine's score to 0.892. Looking half a second ahead, the cost is the limit.
+  J5 shows that this does not carry over to a longer look-ahead.
+- **MAP04/06:** the line for "generalises" is met (+0.280 over random, 0.215 to 0.350), but the score is lower, and those
+  maps have only random-walk recordings. Comparing like with like, near goals from random walks, arm A scores 0.52 on
+  MAP01–03 and 0.35 on MAP04/06 over both tests; the engine with the same cost scores 0.57 and 0.44 on the first
+  (`results/reread.json`). Most of the drop is there without the learned model.
 - **Faults found during the run:** a use press on an exit switch ends the engine's episode and crashed two arms.
   Leaving the level was then counted as a failure and the affected arms were rerun; the reruns matched.
 
 ## J4: a better cost — one failed run, two weak readings
 
-Details are in `docs/J4_WRITEUP.md`.
+`docs/J4_WRITEUP.md` has the designs in more detail, with the numbers as first reported.
 
 | Design | Idea | Reading |
 |---|---|---|
 | 1 | A cost head trained to rank the planner's own candidate rollouts | Fail at its gate: no better than head B, and near zero for far goals |
-| 2 | A pose-labelled memory of the map, routes over it, nearby subgoals | Weak: 0.420 against 0.330 (line 0.50) |
-| 3 | Design 2 plus a trained "have I arrived" comparator, on new pairs | Weak: 0.437 against 0.293, and no better than design 2 (0.443) |
+| 2 | A pose-labelled memory of the map, routes over it, nearby subgoals (arm D) | Weak: 0.473 against 0.383 (line 0.50) |
+| 3 | Design 2 plus a trained "have I arrived" comparator (arm E), on a second set of pairs | Weak: 0.457 against 0.380; design 2 scores 0.417 there |
 
-- **Replication:** design 2's gain over arm A was +0.090 on the J3 pairs and +0.150 on 300 new pairs.
-- **Far starts:** beyond 512 units design 2 reaches 0.30–0.32 against 0.05–0.06 for arm A.
-- **Other maps:** on MAP04/06 the memory arms score 0.145–0.170 against 0.210–0.245 for arm A.
+**The memory helps on far goals and only there.** Arm D minus arm A on MAP01–03 (`results/reread.json`; the split by
+distance was reported for every arm, the pooling over the two tests was added on 2026-12-30):
 
-## J5: a hierarchy (H-JEPA) — ended at its gates, no registered run
+| Start distance | Arm A | Arm D | Difference (95 %) |
+|---|---|---|---|
+| 256 units or more, both tests (264 pairs) | 0.205 | 0.398 | +0.193 (0.129 to 0.258) |
+| Under 256 units, both tests (336) | 0.521 | 0.482 | −0.039 (−0.101 to 0.024) |
+| All, first test (300) | 0.383 | 0.473 | +0.090 (0.020 to 0.157) |
+| All, second test (300) | 0.380 | 0.417 | +0.037 (−0.027 to 0.100) |
 
-Written up 2026-11-18; registered and run on 2026-11-17. The project was reopened to test whether planning over a longer horizon, in 16-tic macro
-steps, reaches goals the 16-tic planner cannot. The design was a top level planning 128 tics ahead over a
-low level, with only learned networks at play time. It was developed in gates on 60 development pairs.
+- **Far goals gain on both tests:** +0.243 (0.154 to 0.331) and +0.141 (0.047 to 0.234).
+- **The arrival rule adds on the second test:** E minus A +0.077 (0.010 to 0.140), E minus D +0.040 (0.007 to 0.077).
+- **The second test is not independent of the first.** Its start frames are new, but both sets come from the same last
+  stretch of each recording: on MAP01–03, 34 % of its pairs start within a second of a first-test pair and 89 % within
+  five. Drawing neighbouring starts together (blocks of 20 seconds) barely widens the intervals: far goals 0.128 to
+  0.257, all pairs 0.005 to 0.121.
+- **Other maps:** on MAP04/06 the memory is below arm A, 0.165 against 0.305 on the first test and 0.225 against 0.290 on
+  the second.
 
-| Planner over 128 tics (8 macro steps), cost head B | At goal |
-|---|---|
-| Gate 1: the engine as the model, pose cost (ceiling of the search) | 0.833 |
-| Gate 1: the engine as the model | 0.583 |
-| Gate 1: the engine as the model, 32 tics only | 0.417 |
-| Gate 2: the 4-tic predictor rolled 32 steps | 0.150 |
-| Gate 3: a predictor trained with a 16-tic step, rolled 8 steps | 0.050 |
-| Arm D on the same pairs (memory and subgoals) | 0.433 |
-| Arm A on the same pairs (16-tic planner) | 0.300 |
+## J5: a longer horizon — it helps with a perfect model, and the learned model cannot follow
 
-- **The horizon looks like a limit, with a perfect model.** Head B gains 0.167 (0.033 to 0.300) from 32 to 128
-  tics of engine rollout. 0.583 is just under the 0.60 registered for "the horizon was a limit", so the gate
-  read "between" and going on was a judgement. Raw latent distance scored 0.267 at 128 tics, but only with
-  the cost averaged over the steps, a reading J8 later found to hurt the latent cost, so that number says little.
-- **A learned model loses that gain and more.** The longer the learned rollout, the worse the planner. The
-  16-tic top predictor (`top1`, not the 4-tic predictor of J1, whose error rises 1.73 times with shuffled
-  actions) beats copy-last on recorded data (0.72 to 0.78 against 1.29 to 1.86) but depends little on the
-  action (0.80 to 0.92 with shuffled actions), and a planner needs exactly that dependence.
-- **Stop rule:** gate 3's line was arm A's score; 0.050 is under it, so J5 ended with no test run.
-- **Encoder check:** V-JEPA 2.1 ViT-B/16, ported here and not verified against Meta's code, matched DINOv2 as a
-  cost (0.703 against 0.700 agreement) and under a trained head (far band 0.556 against 0.561), and was much
-  better at recognising a place (recall 0.539 against 0.216). DINOv3 was not tested.
-- **Not tried in J5:** a top level that hands subgoal latents to the low level (built later, in J7), a top
-  predictor trained on held macro actions, and more than one seed of the top predictor.
+Registered and run on 2026-11-17. The project was reopened to test whether planning over a longer horizon, in 16-tic
+macro steps, reaches goals the 16-tic planner cannot. The design was a top level planning 128 tics (3.7 seconds) ahead
+over a low level, with only learned networks at play time. It was developed in gates on 60 development pairs.
 
-## J6: is it the features or the cost? — the features, as one probe reads them
+| Planner over 128 tics (8 macro steps), cost averaged over the steps | All 60 | Start under 256 units (34) | 256 or more (26) |
+|---|---|---|---|
+| The engine as the model, pose cost (ceiling of the search) | 0.833 | 0.853 | 0.808 |
+| **The engine as the model, trained cost B** (gate 1) | **0.683** | 0.706 | 0.654 |
+| The engine as the model, trained arrival comparator | 0.667 | 0.794 | 0.500 |
+| The engine as the model, plain latent distance | 0.433 | 0.559 | 0.269 |
+| The engine as the model, cost B, 32 tics only | 0.483 | 0.706 | 0.192 |
+| `pred2` rolled 32 steps, cost B (gate 2) | 0.233 | 0.294 | 0.154 |
+| `pred2` rolled 8 steps, cost B, 32 tics only | 0.267 | 0.412 | 0.077 |
+| `top1`, a predictor with a 16-tic step, cost B (gate 3) | 0.050 | 0.029 | 0.077 |
+| Arm D on the same pairs (memory and subgoals) | 0.433 | 0.500 | 0.346 |
+| Arm A on the same pairs (16-tic planner) | 0.333 | 0.529 | 0.077 |
 
-Read 2026-11-18. A probe was trained to read the absolute pose (x, y and angle) from one frame's frozen
-latents and the map's identity. The planning cost is the pose distance between the probe's reading of a
-predicted frame and its reading of the goal image, on J3's 120 pairs.
+Paired differences (`results/reread.json`):
+
+- **At this horizon the model is the larger limit.** Replacing the engine with `pred2` under the same cost loses 0.450
+  (0.300 to 0.600). Replacing true pose with the trained picture cost loses 0.150 (0.017 to 0.283). This is the reverse
+  of J3's reading at 16 tics.
+- **A picture cost can reach far goals if the planner looks far enough.** From 32 to 128 tics the engine with cost B gains
+  0.200 (0.067 to 0.333), all of it on starts of 256 units or more (+0.462, 0.269 to 0.654; none on nearer ones).
+- **The trained cost beats plain latent distance here,** by 0.250 (0.100 to 0.383), where at 16 tics with the learned model
+  it is the worse of the two.
+- **The learned model already costs something at 32 tics:** −0.217 (−0.333 to −0.100) against the engine under cost B.
+  So "the learned model is good enough" holds for the plain cost at 16 tics and is not shown beyond that.
+- **Against its registered lines:** gate 1 was to read "the horizon was a limit" at 0.60 or more, and 0.683 does. Gates
+  2 and 3 needed 0.50; at 0.233 and 0.050 neither learned model keeps the gain, so J5 ended with no test run.
+
+Why the learned models fail:
+
+- **`pred2` was trained on 4-step rollouts and is asked here for 32.** Over one 16-tic macro action it can tell
+  actions apart: it ranks the true one first of 42 on 0.450 of checks (chance 0.024; `results/j5_action_check.json`).
+- **`top1` depends too little on the action:** 0.183 on the same check. On recorded data it beats copy-last (0.71 to 0.79
+  against 1.20 to 1.55).
+
+What limits this result:
+
+- **0.683 is one run on 60 development pairs,** with the real game as the simulator. It is the best of four readings of
+  a trained cost at 128 tics (B read at the last step 0.217, at the lowest 0.450; the arrival comparator 0.667). The
+  average over the steps was named the main reading before the runs.
+- **Cost B was trained on position labels from the same three maps,** on an earlier part of the same recordings, so it may
+  partly know them. It was not run at this horizon on MAP04/06.
+- **Not tried:** a predictor trained on long rollouts of held 16-tic actions, which is the obvious next step, and more
+  than one seed of `top1`.
+
+**Encoder check.** V-JEPA 2.1 ViT-B/16, ported here and not verified against Meta's code, is no better than DINOv2 on any
+measure: triplet agreement 0.703 against 0.720, place recall 0.539 against 0.546, and under a trained head a far band of
+0.556 against 0.577 (`results/j5_encoders.json`, `results/j5_headtest.json`). DINOv3 was not tested.
+
+## J6: can the pose be read from the features and used as the cost? — not by this probe
+
+A probe was trained to read the absolute pose (x, y and angle) from one frame's frozen latents and the map's identity.
+The planning cost is the pose distance between the probe's reading of a predicted frame and its reading of the goal
+image, on J3's 120 pairs, at the 16-tic horizon (`results/j6_summary.json`).
 
 | Arm (120 pairs) | At goal |
 |---|---|
 | Pose cost on the engine's rollouts | 0.892 |
 | Latent distance on the engine's rollouts | 0.400 |
-| Arm A (latent distance, `pred2`) | 0.325 |
-| Probe cost on the engine's rollouts | 0.200 |
-| Probe cost on `pred2` | 0.158 |
+| Arm A (latent distance, `pred2`) | 0.400 |
+| Probe cost on the engine's rollouts | 0.192 |
+| Probe cost on `pred2` | 0.217 |
 
-- **Reading:** the line was 0.50 on the engine's rollouts. At 0.200 the probe is worse than plain latent
-  distance, so the pose is not there to be read from the frozen features by this probe.
-- **Caveat:** this is one probe design, and it is weak: its median position error is 112 units against a
+- **Reading:** the line was 0.50 on the engine's rollouts. At 0.192 the probe is worse than plain latent
+  distance (−0.208, −0.317 to −0.100), so the pose is not there to be read from the frozen features by this probe.
+- **Caveat:** this is one probe design, and it is weak: its median position error is 108 units against a
   64-unit goal radius. The result says this probe is a poor cost, not that no probe could work.
-- **The 0.330 coincidence:** in J3 the latent cost and the trained head both scored 0.330. That is chance:
-  each succeeded on 99 of the 300 pairs, with only 54 in common.
 
 ## J7: a top level that hands subgoals down — the hand-off loses the gain
 
 The design of H-JEPA (LeCun 2022) and of HWM (`kevinghst/HWM_PLDM`): a top level plans in 16-tic steps and hands
-the first subgoal latent to the 16-tic planner. Run on the 60 development pairs.
+a subgoal latent to the 16-tic planner. Run on the 60 development pairs (`results/j7_handoff.json`).
 
 | Arm (60 pairs) | At goal |
 |---|---|
-| The engine plans 128 tics directly (J5 gate 1) | 0.583 |
+| The engine plans 128 tics directly (J5 gate 1) | 0.683 |
 | Arm D (memory and subgoals) | 0.433 |
-| Engine top level, subgoal 4 steps ahead, handed to the low level | 0.317 |
-| Arm A | 0.300 |
-| Engine top level, subgoal 2 steps ahead, handed to the low level | 0.150 |
-| Learned top level (`top1`), handed to the low level | 0.050 |
-| Learned top level with an inverse-dynamics loss (`top2`), handed down | 0.050 |
+| Arm A | 0.333 |
+| Engine top level, subgoal 2 steps ahead, handed to the low level | 0.300 |
+| Engine top level, subgoal 4 steps ahead, handed to the low level | 0.200 |
+| Learned top level with an inverse-dynamics loss (`top2`), planning directly | 0.133 |
+| Learned top level (`top1`), handed to the low level | 0.033 |
+| Learned top level with an inverse-dynamics loss (`top2`), handed down | 0.017 |
 
 - **Even a perfect top level loses its gain at the hand-off.** The line was 0.35; both engine-top arms are
   under it. The low level cannot reach a subgoal image any better than it reaches a goal image.
 - **An inverse-dynamics loss did not make the top predictor use its actions.** `top2` (weight 1.0, 12,000
-  steps) ranked the true macro action first of 42 on 0.067 of checks, against 0.100 for `top1`, 0.117 for
-  `pred2` and 0.024 by chance. That is 4, 6 and 7 hits of 60, so this check cannot tell the three apart.
-  Half the training sources are random-action recordings, where the action is the only thing to learn from.
+  steps) ranked the true macro action first of 42 on 0.183 of checks, the same as `top1`, against 0.450 for `pred2`
+  and 0.024 by chance.
 - **No test run:** both learned arms missed their gates, so J5's registered test was not run.
 
 ## J8: the published code on Doom
@@ -277,17 +279,19 @@ and read in detail. Five tests were registered.
   to a mean cosine of 0.998 at Meta's default of 0.1 (`results/j6_fidelity.json`). Nothing was re-encoded.
 - **T1, a search near the published budget (320 samples, 30 iterations; the papers use 300):** not shown to
   be the limit. With the engine as the model it scores 0.333 against 0.367 for 64 × 3 on the same 60 test pairs
-  (difference −0.033, interval −0.133 to +0.067). With `pred2` on 60 development pairs it scores 0.417 against
-  0.300 (interval −0.017 to +0.250), which leans positive and does not clear zero. Averaging the cost over the rollout's steps is much worse (0.067).
+  (difference −0.033, interval −0.133 to +0.067). With `pred2` on 60 development pairs it scores 0.367 against
+  0.333 (+0.033, interval −0.083 to +0.150), and 0.383 with the cost averaged over the rollout's steps (+0.050, −0.050 to
+  +0.150).
 - **T2, LeWM trained end to end on these recordings** (ViT-tiny from scratch, one latent of 192 numbers, 6
-  epochs, through H-JEPA's code with the changes in `docs/j8/hjepa_mac.diff`): a better cost on recorded frames
-  than frozen DINOv2. Agreement 0.760 against 0.700, far band 0.651 against 0.564 (line 0.65, met by 0.001),
-  place recall 0.319 against 0.216.
+  epochs, through H-JEPA's code with the changes in `docs/j8/hjepa_mac.diff`): a better order of
+  recorded frames by distance than frozen DINOv2, with triplet agreement 0.760 against 0.720 and a far band of 0.651
+  against 0.525 (line 0.65, met by 0.001). It is worse at recognising a place: recall 0.319 against 0.546
+  (`results/j8_encoders.json`, `results/j5_encoders.json`).
 - **T3, the same with an inverse-dynamics loss** (EB-JEPA's code reports its planner falling from 97 % to 1 % without
   one, as read from that repository): far band 0.588, a miss. Its predictor depends on the action far more than T2's (one-step error 0.058
   with the true action against 0.141 shuffled; T2's were 0.026 and 0.030).
 - **T4, planning with the trained model:** a miss. On the 60 pairs T2 reaches 0.033 with either search and T3
-  0.083 and 0.067 (an arm added after T3's reading), against 0.300 for arm A. All four intervals are wholly
+  0.083 and 0.067 (an arm added after T3's reading), against 0.333 for arm A. All four intervals are wholly
   under zero.
 - **T5, the published two-level hierarchy:** not run in J8, by the stop rule (J9 runs it).
 - **Reading:** a better score on the triplet measure did not make a better planner. LeWM's single latent moves
@@ -306,12 +310,12 @@ model trained for 7 epochs with the four-room configuration (`docs/j9/doom_hjepa
 success rule and the 60 development pairs are J3's. Settings were tuned on 30 other pairs, within a registered
 allowance of 10 trials a planner, and frozen in dated notes before each run on the 60 pairs.
 
-| Registered run | Success | Ever within | Minus arm A (0.300), 95 % interval |
+| Registered run | Success | Ever within | Minus arm A (0.333), 95 % interval |
 |---|---|---|---|
-| 1. Flat planner, LeWM | 0.083 | 0.233 | −0.217 (−0.350 to −0.100) |
-| 2. Flat planner, LeWM with inverse dynamics | 0.017 | 0.200 | −0.283 (−0.400 to −0.183) |
-| 3. Two-level planner, two-level model | 0.067 | 0.133 | −0.233 (−0.367 to −0.117) |
-| 4. Level 1 of the two-level model, planned flat | 0.050 | 0.100 | −0.250 (−0.383 to −0.133) |
+| 1. Flat planner, LeWM | 0.083 | 0.233 | −0.250 (−0.367 to −0.133) |
+| 2. Flat planner, LeWM with inverse dynamics | 0.017 | 0.200 | −0.317 (−0.433 to −0.200) |
+| 3. Two-level planner, two-level model | 0.067 | 0.133 | −0.267 (−0.383 to −0.150) |
+| 4. Level 1 of the two-level model, planned flat | 0.050 | 0.100 | −0.283 (−0.400 to −0.167) |
 
 - **Main line (run 3 above 0.300): missed.** Every interval against arm A is wholly under zero. No confirmation
   on the 300 test pairs was run, as registered.
@@ -338,14 +342,14 @@ level's walls, closed doors and height changes, with doors as at the level's sta
 
 | Between start and goal (300 test pairs, MAP01–03) | Pairs | Arm A at goal |
 |---|---|---|
-| Clear | 234 | 0.402 |
-| A wall | 41 | 0.098 |
-| A closed door | 14 | 0.000 |
-| A ledge | 11 | 0.091 |
+| Clear | 234 | 0.436 |
+| A wall | 41 | 0.171 |
+| A closed door | 14 | 0.143 |
+| A ledge | 11 | 0.364 |
 
-- **With a clear line:** 0.507 under 256 units (144 pairs) and 0.233 beyond (90 pairs).
+- **With a clear line:** 0.556 under 256 units (144 pairs) and 0.244 beyond (90 pairs).
 - **Clear share by distance:** 0.97 under 128 units, 0.79 at 128–256, 0.77 at 256–512, 0.43 beyond.
-- **Goal within the 90° view at the start:** 35 % of pairs; clear and in view, 0.430 (79 pairs).
+- **Goal within the 90° view at the start:** 35 % of pairs; clear and in view, 0.468 (79 pairs).
 - **Limits:** the line is to the goal's position, not to what the goal image shows; objects are not modelled;
   the split by sight was chosen after the results, so it describes them and tests nothing.
 
@@ -389,18 +393,18 @@ runs here as published.
 `doom_lewm` and `doom_hjepa_l2` trained again at seed 43, J9's runs 1, 3 and 4 with J9's frozen settings, 60
 development pairs:
 
-| J9 run | Seed 42 | Seed 43 | Seed 43 minus seed 42 | Seed 43 minus arm A (0.300) |
+| J9 run | Seed 42 | Seed 43 | Seed 43 minus seed 42 | Seed 43 minus arm A (0.333) |
 |---|---|---|---|---|
-| 1. Flat planner, LeWM | 0.083 | 0.050 | −0.033 (−0.100 to +0.033) | −0.250 (−0.367 to −0.133) |
-| 3. Two-level planner | 0.067 | 0.067 | 0.000 (−0.083 to +0.083) | −0.233 (−0.350 to −0.117) |
-| 4. Its lower level alone | 0.050 | 0.067 | +0.017 (−0.067 to +0.100) | −0.233 (−0.367 to −0.117) |
+| 1. Flat planner, LeWM | 0.083 | 0.050 | −0.033 (−0.100 to +0.033) | −0.283 (−0.400 to −0.167) |
+| 3. Two-level planner | 0.067 | 0.067 | 0.000 (−0.083 to +0.083) | −0.267 (−0.383 to −0.150) |
+| 4. Its lower level alone | 0.050 | 0.067 | +0.017 (−0.067 to +0.100) | −0.267 (−0.400 to −0.133) |
 
 A second training run moves each score by 0.03 or less, and every run stays far below arm A. J9's result is
 not an accident of one seed. (Ever within range moved more in run 4: 0.100 to 0.350.)
 
 **Part C, LeWM from its own repository** (`results/j10_c.json`). `lucas-maes/le-wm` trained on the Doom
-recordings at 96 × 128 for 42 epochs, planned with its own CEM settings: 0.083 against arm A's 0.300, −0.217
-(−0.350 to −0.083). The same score as LeWM trained through H-JEPA's code.
+recordings at 96 × 128 for 42 epochs, planned with its own CEM settings: 0.083 against arm A's 0.333, −0.250
+(−0.383 to −0.117). The same score as LeWM trained through H-JEPA's code.
 
 **Part D, each Doom-trained encoder as the cost, real engine as the simulator** (`results/j10_oracle.json`):
 
@@ -440,10 +444,10 @@ squared latent distance on the same model (`mse`).
 | Learned cost | 0.117 | 0.333 |
 | Plain distance, same model | 0.117 | 0.350 |
 | LeWM from its own repository (J10 part C) | 0.083 | 0.233 |
-| First planner (arm A) | 0.300 | 0.400 |
+| First planner (arm A) | 0.333 | 0.400 |
 
 - Learned cost minus part C's LeWM: +0.033 (−0.067 to +0.133). **"Helps on Doom" missed.**
-- Learned cost minus arm A: −0.183 (−0.317 to −0.067). **"Beats the first planner" missed.**
+- Learned cost minus arm A: −0.217 (−0.350 to −0.083). **"Beats the first planner" missed.**
 - Learned cost minus plain distance: 0.000 (−0.083 to +0.083).
 
 **Real engine as the simulator, 160 pairs** (J11's pairs and code path; `results/j12_oracle.json`):
@@ -514,11 +518,11 @@ same code.
 | Plain distance, same model | 0.033 | 0.333 |
 | Learned cost, J12 | 0.117 | 0.333 |
 | Plain distance, J12's model | 0.117 | 0.350 |
-| First planner (arm A) | 0.300 | 0.400 |
+| First planner (arm A) | 0.333 | 0.400 |
 
 - J13's learned cost minus J12's: −0.117 (−0.200 to −0.050). **"The recordings help" missed**, and the
   difference is below zero.
-- Learned cost minus arm A: −0.300 (−0.417 to −0.183). **"Beats the first planner" missed.**
+- Learned cost minus arm A: −0.333 (−0.450 to −0.217). **"Beats the first planner" missed.**
 - No line: plain distance minus J12's plain distance −0.083 (−0.183 to +0.017); learned cost minus plain
   distance within J13 −0.033 (−0.083 to 0.000).
 
@@ -590,33 +594,27 @@ the three lengths come from the same run. 120 test pairs on MAP01–03 (`results
 
 | Success at the last tic | 10 s | 20 s | 30 s | 30 s minus 10 s (interval) |
 |---|---|---|---|---|
-| First planner (arm A) | 0.300 | 0.267 | 0.283 | −0.017 (−0.083 to 0.050) |
-| Map memory (arm D) | 0.442 | 0.517 | 0.550 | +0.108 (0.050 to 0.175) |
+| First planner (arm A) | 0.383 | 0.383 | 0.400 | +0.017 (−0.042 to 0.075) |
+| Map memory (arm D) | 0.442 | 0.558 | 0.567 | +0.125 (0.067 to 0.183) |
 | Random presses | 0.033 | 0.000 | 0.008 | −0.025 (−0.067 to 0.008) |
 
 | Ever within range | 10 s | 20 s | 30 s | 30 s minus 10 s (interval) |
 |---|---|---|---|---|
-| First planner (arm A) | 0.433 | 0.475 | 0.483 | +0.050 (0.017 to 0.092) |
-| Map memory (arm D) | 0.667 | 0.742 | 0.742 | +0.075 (0.033 to 0.125) |
+| First planner (arm A) | 0.442 | 0.500 | 0.517 | +0.075 (0.033 to 0.125) |
+| Map memory (arm D) | 0.667 | 0.750 | 0.767 | +0.100 (0.050 to 0.158) |
 | Random presses | 0.233 | 0.308 | 0.375 | +0.142 (0.083 to 0.208) |
 
-- **"More time helps the first planner": missed.** Its success did not rise (−0.017).
-- **"More time helps it more than chance": missed, in the other direction.** Its gain in ever coming within
-  range was 0.092 smaller than the gain of random presses (interval −0.167 to −0.017). Random presses keep
-  wandering into new places; the planner mostly stays where the cost has put it.
-- **"The memory turns time into progress": passed.** The map memory rose from 0.442 to 0.550, and at 30
-  seconds it is 0.267 above the first planner (0.158 to 0.375). Most of the gain came by 20 seconds.
-- **By start distance:** the memory gained 0.111 under 256 units and 0.104 from 256 units or more. The first
-  planner fell 0.069 under 256 units and rose 0.062 beyond, neither with an interval clear of zero.
-- **Arriving and leaving persists:** at 30 seconds the first planner had been within range in 0.483 of
-  episodes and ended there in 0.283; the memory 0.742 and 0.550.
-- **Against what I wrote beforehand:** the first planner staying flat and the memory gaining were as expected.
-  I expected ever-within-range to rise about equally for the planner and random presses, and random rose
-  more; I expected the memory's gain mostly on far goals, and it was the same near and far.
-- **Repeat check:** tic 350 of these runs gave the same outcome as the stored 10-second runs on 0.875 of
-  pairs for the first planner (0.300 here, 0.325 then) and 0.925 for the memory (0.442 here, 0.433 then).
+- **"More time helps the first planner": missed** (+0.017, interval through zero).
+- **"More time helps it more than chance": missed.** Its gain in ever coming within range was 0.067 smaller than the
+  gain of random presses (interval −0.150 to 0.017).
+- **"The memory turns time into progress": passed.** The map memory rose from 0.442 to 0.567, and at 30
+  seconds it is 0.167 above the first planner (0.067 to 0.267). Most of the gain came by 20 seconds.
+- **By start distance:** the memory gained 0.125 under 256 units and 0.125 from 256 units or more. The first
+  planner gained 0.000 and 0.042.
+- **Repeat check:** tic 350 of these runs gave the same outcome as the stored 10-second runs on 0.950 of
+  pairs for the first planner and 0.908 for the memory.
 - **Limits:** the same goals with more time, not farther goals; one run; three training maps; the memory's
-  settings were tuned at 10 seconds.
+  settings were tuned at 10 seconds. J21 repeats this at 90 seconds.
 
 ## J16: a comparison that tolerates turns — no gain in the engine arm (added 2026-12-11)
 
@@ -626,12 +624,10 @@ steps were registered in `docs/PREREG.md` before they were computed. Nothing was
 
 - **The cost:** the smallest, over column shifts of −3 to +3, of the mean squared difference over the columns
   that overlap.
-- **Offline, on recorded frames (`results/shiftcost.json`), it looked strong.** Among frames 8 to 100 tics
-  from a goal frame in the same recording, the lowest-cost frame was inside the success test for 0.774 of 774
-  goals, against 0.535 for the plain cost: +0.239 (0.205 to 0.273). A graded form that penalises the shift
-  did worse than the pure shift at every weight tried. Checks made after the result showed the gain needed
-  the wide shifts, but did not show that the chosen shift follows the heading error (correlation −0.04).
-- **With the real game as the simulator (`results/j16.json`), 160 test pairs, it did not carry over:**
+- **Offline, on recorded frames (`results/shiftcost.json`), it adds little.** Among frames 8 to 100 tics from a goal
+  frame in the same recording, the lowest-cost frame was inside the success test for 0.818 of 774 goals, against 0.792
+  for the plain cost: +0.026 (0.012 to 0.041). On the faulty latents this check had read +0.239, which is why J16 was run.
+- **With the real game as the simulator (`results/j16.json`), 160 test pairs, there is no clear gain:**
 
 | | Shifted cost | Plain cost (J11) | Difference (interval) |
 |---|---|---|---|
@@ -645,9 +641,6 @@ steps were registered in `docs/PREREG.md` before they were computed. Nothing was
   run with the learned predictor is registered. True position as the cost scores 0.881 on the same pairs.
 - **The feared side effect did not appear:** episodes ending within 64 units but facing more than 30 degrees
   off were 0.025 with the shifted cost and 0.037 with the plain one.
-- **My predictions:** I expected almost nothing offline and got +0.24; I then expected +0.03 to +0.10 in the
-  engine and got +0.025. The offline measure, which picks among recorded frames near in time, did not predict
-  the planner's result.
 - **Limits:** one setting, one run, 160 pairs; a gain under about 0.07 would not have been detected. The
   +0.10 on MAP04/06 rests on 40 pairs and its interval touches zero.
 
@@ -757,22 +750,24 @@ same outcome as the rebuilt J15 on every pair at tics 350 and 1,050.
 - **Frozen self-supervised features are enough for a short-range world model** on consumer hardware, without
   rendering pixels and without reward.
 - **Distance to a goal image in that feature space is a local signal.** It does not order actions toward a goal
-  at range, even one in a clear line of sight, and a trained head on the same pair of frames makes it worse.
-  Nor does a learned steps-to-goal cost (J12, J13), an encoder trained on Doom (J8, J10, J14) or a sharper
-  picture (J11), a comparison that tolerates turns (J16) or three times the time (J15; nine times gains 0.075, J21). Along walks that
-  reach their goal the cost is nearly flat until the goal is close.
-- **With a perfect simulator a picture cost reaches the goal about 0.4 of the time** (0.386 for DINOv2 over
+  at range, even one in a clear line of sight. At the 16-tic horizon nothing tried in its place did better: a trained head on
+  the same pair of frames (worse), a learned steps-to-goal cost (J12, J13), an encoder trained on Doom (J8, J10, J14), a
+  sharper picture (J11) or a comparison that tolerates turns (J16). Three times the time did not help either (J15; nine
+  times gains 0.075, J21). Along walks that reach their goal the cost is nearly flat until the goal is close.
+- **With a perfect simulator and 16 tics of look-ahead, a picture cost reaches the goal about 0.4 of the time** (0.386 for DINOv2 over
   500 pairs, J14) against 0.88 for true position, and about one time in six from 256 units or more.
-- **At the 16-tic horizon the learned model costs little or nothing.** With the same cost it is 0.338 against
+- **At the 16-tic horizon the learned model costs little or nothing under the plain cost.** With the same cost it is 0.338 against
   the engine's 0.376 on the same 340 pairs (−0.038, interval −0.082 to 0.009), and 0.400 against 0.400 on J3's
-  120. On MAP04/06 alone a gap remains (−0.069, interval −0.131 to −0.006, 160 pairs).
+  120. On MAP04/06 a gap remains on those pairs (−0.069, interval −0.131 to −0.006, 160 pairs); with J3's 40
+  added it is −0.040 (−0.095 to 0.015).
 - **The oracle arms were the most useful instrument.** Running the planner on the engine's own rollouts
   separated the model's error from the cost's, for the price of two more arms.
-- **A longer horizon needs a better model, not only a better cost.** With the engine as the model the planner
-  gains from 128 tics; with either learned predictor it falls below the 16-tic planner (J5), before and after the correction.
-- **The memory result is narrower than first reported.** It turns the problem into graph search plus
-  short-range control. Its gain over the first planner is clear on the first test and at 30 seconds (0.567
-  against 0.400, J15), and on the second test only with the arrival rule. It depends on recorded positions:
+- **A picture cost only works near the goal, so the planner must look far enough ahead to get near it, and the learned
+  model cannot.** With the engine as the model, a trained picture cost over 128 tics scores 0.683 against 0.833 for true
+  pose. With `pred2` it scores 0.233, below the 16-tic planner's 0.333 (J5). So at half a second the limit is the
+  cost, and at 3.7 seconds it is mostly the model. A predictor trained for long rollouts was not tried.
+- **The memory works by reaching far goals.** It turns the problem into graph search plus short-range control: +0.193 on
+  starts of 256 units or more and nothing on nearer ones (J4). It depends on recorded positions:
   with places joined by picture and time it falls below the first planner (J18). It turns
   more time into more success (0.44 at 10 seconds, 0.57 at 30, 0.61 at 90), which the first planner does only
   slightly (0.38, 0.40 and 0.46; J21).
@@ -781,7 +776,7 @@ same outcome as the rebuilt J15 on every pair at tics 350 and 1,050.
 
 ## Limits of the evidence
 
-- **A fault in the stored latents affected every learned arm until 2026-12-18** (see "Correction"). The
+- **A fault in the stored latents affected every learned arm until 2026-12-18** (see "The fault in the stored latents"). The
   rebuild kept the frozen settings chosen with the faulty models, ran on test pairs already used, and is one
   seed, so the corrected figures share those limits.
 - **One seed** of each network, except the two H-JEPA models, which had a second (J10 part B); one machine,
@@ -792,11 +787,18 @@ same outcome as the rebuilt J15 on every pair at tics 350 and 1,050.
   reproduced here.
 - **Only one way of setting the goal was tested:** closeness to a goal image. Nothing here bears on reward- or
   value-based planning over the same kind of world model.
-- **The line-of-sight reading is after the fact** and was not registered.
+- **The line-of-sight reading is after the fact** and was not registered. Nor were the readings in `results/reread.json`,
+  added on 2026-12-30 after an outside review of the published repository.
+- **The long-horizon result is thin:** one run on 60 development pairs, with a cost trained on position labels from the
+  same three maps (J5).
+- **The two sets of test pairs are not independent.** They share no start frame, but on MAP01–03 34 % of the second set
+  start within a second of a pair in the first (J4).
+- **The tests cannot be rerun from the public repository,** which has the pairs and the results but not the trained
+  weights.
 - **"The cost is the limit" is a reading at the 16-tic horizon.** It rests on the gap between the two engine
   arms (+0.492, interval 0.400 to 0.583), not on J3's registered rule, which needed the latent engine arm to
   fall under 0.25. The engine's gain over the learned predictor is 0.000 (−0.083 to +0.083) on those pairs. The engine arms
-  idle 2 tics at each replan. At 128 tics the learned model is a limit too (J5).
+  idle 2 tics at each replan. At 128 tics the learned model is the larger limit (J5).
 - **The success rule matters.** Under "within range at any time", the planner scores 0.457 and random actions
   0.227, against 0.383 and 0.023 at the last tic.
 - **The beyond-512 figures rest on 44 pairs** (12 in the engine arms).
